@@ -1,0 +1,25 @@
+{
+  "question": "Can false matches be reduced without losing the round-four recall improvement on companies excluded from all previous evaluations?",
+  "action": "Before any round-five fit or model scores, freeze 21 baseline artifacts and approve one finite experiment: 444 legacy weak training pairs plus 600 new training units, 200 new validation units, 200 locked test units; the unchanged 38 lexical features; fixed logistic, gradient boosting and extra trees learners; 91 thresholds each selected on validation only, no validation refit.",
+  "outcome": "Design registered before fitting. Selection requires validation recall at least max(0.65, frozen adapted baseline recall + 0.02) and fewer false positives. Final success requires fewer false positives on the same new test, recall no lower than its frozen baseline and at least 0.59, and full coverage. Infeasible selection has a predefined LR/0.5 descriptive fallback and cannot be adopted.",
+  "status": "planned",
+  "actor": "Codex root",
+  "event_date": "2026-11-14",
+  "artifacts": [
+    "data/raw/continuation/2026-11-14-round5-root/baseline/manifest.json",
+    "scripts/evaluate_ml_round5.py",
+    "scripts/prepare_precision_cohorts_round5.py",
+    "src/ticker_afterlife/research_precision.py"
+  ],
+  "limitations": [
+    "Weak SEC filer-name labels do not establish legal or security identity. Known components and cached aliases are excluded; unknown corporate-family, source and time independence are not established. No Neyman-Pearson population error guarantee is claimed."
+  ],
+  "next_step": "Verify frozen cohorts and selected candidate hashes before once-only final release; collect historical documents independently of ML labels.",
+  "tags": [
+    "round5",
+    "pre-fit-design",
+    "false-matches",
+    "recall",
+    "unseen-companies"
+  ]
+}

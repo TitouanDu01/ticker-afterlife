@@ -1,0 +1,148 @@
+[
+  {
+    "actor": "Codex / historical sources round 2",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Can genuinely additional pre-EDGAR and 1990s ticker documents expand discovery without fabricating identity lifetimes?",
+    "action": "Implemented a bounded public HTML collector and source adapter. Retained a 7 April 1997 public forwarded symbol inventory, six FINRA-hosted primary NASD NMS notices, five discovery pages, acquisition timestamps and SHA-256 manifests. Staged evidence only; the integrator copied the frozen proposal to historical_document_evidence.parquet and added that file to the supplemental historical-evidence loop.",
+    "outcome": "9,995 published document claims cover 9,844 symbols: 9,600 inventory claims and 395 NASD claims. The seven publication days span 1984-05-29 to 1997-04-07. Against the frozen 94,705-symbol discovery baseline, 298 distinct symbols are newly evidenced (236 inventory; 62 NASD). A separate historical-evidence-only comparison finds 844 additional symbols; that larger denominator comparison is not the net discovery contribution. No CIK, identity run, exchange delisting or event boundary was generated.",
+    "status": "implemented",
+    "source_urls": [
+      "https://user.xmission.com/~mcjathan/cgi/lwgate.cgi/CANSLIM/archives/v01.n130/Date/article-22.html",
+      "https://www.finra.org/rules-guidance/notices/89-81",
+      "https://www.finra.org/rules-guidance/notices/93-91",
+      "https://www.finra.org/rules-guidance/notices/84-29",
+      "https://www.finra.org/rules-guidance/notices/84-59",
+      "https://www.finra.org/rules-guidance/notices/84-49",
+      "https://www.finra.org/rules-guidance/notices/84-67"
+    ],
+    "evidence": {
+      "accepted_claims": 9995,
+      "unique_symbols": 9844,
+      "baseline_unique_symbols": 94705,
+      "baseline_sha256": "2382a84349f600ea5dd48e74e8116b1aec91d07f65680a6dac87cfeeae0dbb4a",
+      "net_new_discovery_symbols": 298,
+      "new_symbols_absent_historical_evidence_only": 844,
+      "distinct_publication_days": 7,
+      "distinct_ticker_publication_day_pairs": 9988,
+      "separate_printed_action_date_claims": 381,
+      "pending_nms_claims_without_action_date": 14,
+      "raw_documents": 12,
+      "raw_bytes": 1809786,
+      "evidence_sha256": "c9535de185284d3530cfc5d8553525bf9688eb8565b58207557d0422f1944fed",
+      "manifest_sha256": "8922fbf320fbdfc4db9103d48a916b2d9623e6e88a92e54a89f85467d2dacad6",
+      "tests": "14 focused tests passed; all raw/output SHAs, counts, blank CIK/CUSIP, publication-point dates and absence of event columns independently verified. An isolated integration test compares actual claims/votes/events/trading observations and SEC-corroborated ML pair readers before and after adding a conflicting historical claim: evidence changes; all those identity/training inputs remain unchanged."
+    },
+    "artifacts": [
+      "src/ticker_afterlife/sources/historical_documents.py",
+      "scripts/collect_historical_documents.py",
+      "tests/test_historical_documents.py",
+      "docs/SOURCE_REVIEW.md",
+      "data/raw/continuation/2026-11-14-round2-historical/manifest.json",
+      "data/raw/continuation/2026-11-14-round2-historical/historical_document_facts.parquet",
+      "data/raw/continuation/2026-11-14-round2-historical/proposed_historical_evidence.parquet",
+      "data/release/historical_document_evidence.parquet"
+    ],
+    "limitations": "The mailing-list inventory is unverified and may have been stale when posted. NASD NMS status is not exchange listing status; pending/scheduled actions are not independently verified execution. Publication metadata assert days, not actual historical publication timestamps. Multiple security types are retained and these are not counts of companies. Six notices share one upstream publisher. Public access does not establish an affirmative redistribution license for either family; no CC0 or publisher endorsement is claimed.",
+    "next_step": "Keep both source families evidence-only during the frozen core rebuild. Review explicit historical transitions against independent primary issuer filings before curating any CIK or boundary. Preserve attribution and source-specific terms for any redistribution.",
+    "tags": [
+      "historical-sources",
+      "NASD",
+      "NMS",
+      "pre-EDGAR",
+      "ticker-discovery",
+      "publication-date",
+      "evidence-only",
+      "provenance",
+      "integration-regression"
+    ]
+  },
+  {
+    "actor": "Codex / historical sources round 2",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Does whitespace parsing invent bare ticker claims from printed class and warrant suffixes?",
+    "action": "Inspected original fixed-width rows and corrected the new inventory adapter to parse the verified eight-character symbol field. Rows such as BRK  A and ZLC X remain quarantined rather than moving the class/warrant code into the company name. Expanded later NASD title/header recognition and distinguished reported joined, pending and prospective NMS claims.",
+    "outcome": "The preliminary whitespace interpretation of 9,709 inventory claims with 50 flagged rows was corrected before release integration to exactly 9,600 simple-symbol claims and 167 quarantined spaced-symbol fields. Three non-data notice routing tables are also excluded. Every raw line, source row locator and rejected layout remains auditable. A short schedule lead-in may reuse only a unique explicitly printed matching month/day from the preceding paragraph; no year or CIK is guessed.",
+    "status": "corrected",
+    "source_urls": [
+      "https://user.xmission.com/~mcjathan/cgi/lwgate.cgi/CANSLIM/archives/v01.n130/Date/article-22.html",
+      "https://www.finra.org/rules-guidance/notices/89-81",
+      "https://www.finra.org/rules-guidance/notices/93-91",
+      "https://www.finra.org/rules-guidance/notices/84-29",
+      "https://www.finra.org/rules-guidance/notices/84-59",
+      "https://www.finra.org/rules-guidance/notices/84-49",
+      "https://www.finra.org/rules-guidance/notices/84-67"
+    ],
+    "evidence": "Fourteen tests cover fixed-width class/warrant traps, publication/effective-date separation, prospective versus retrospective/pending status, original new/old roles, unsupported fixed-income tables, canonical source scope, real date validation, index discovery, and isolated release/claims/vote/event/ML non-contamination. Final SHA-verified data contain 167 prospective NMS claims, 124 reported NMS claims, 56 NMS deletion claims, 34 new/old symbol-or-name role claims and 14 pending claims. Same-symbol name changes remain name claims, not ticker reuse.",
+    "artifacts": [
+      "src/ticker_afterlife/sources/historical_documents.py",
+      "tests/test_historical_documents.py",
+      "data/raw/continuation/2026-11-14-round2-historical/parser_quarantine.json"
+    ],
+    "limitations": "Spaced class/suffix spellings remain unresolved rather than guessed. Names in combined New/Old Security cells are preserved as printed instead of heuristic name splitting. Reported or announced dates do not automatically validate security continuity.",
+    "next_step": "A future reviewed mapping can recover explicit class/warrant fields only with source-specific semantics and regression tests; do not add bare root symbols from those rows.",
+    "tags": [
+      "parser-correction",
+      "fixed-width",
+      "quarantine",
+      "share-class",
+      "date-semantics",
+      "regression"
+    ]
+  },
+  {
+    "actor": "Codex / historical sources round 2",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Can all historical NASD notices be considered collected after first-page discovery and intermittent host errors?",
+    "action": "Attempted primary FINRA index/notice downloads. Initial HTTP 429 and a later batch HTTP 429 stopped further requests to that host; preserved the partial run manifests. After cooldown, a smaller public request pass spaced notices 30 seconds apart succeeded. No challenge bypass or alternate-host evasion was used.",
+    "outcome": "Six actual raw NASD notice documents are retained with HTTP-200 acquisition metadata, not merely links or transcriptions. The four fetched year-index pages for 1984, 1989, 1993 and 1996 each contain 40 notice rows; a larger requested items_per_page value was ignored. Twenty-one candidate links were discovered across those bounded pages. This does not constitute a complete annual or 1983-1996 corpus; no relevant title on the 1996 first page is not proof of historical absence.",
+    "status": "partial",
+    "source_urls": [
+      "https://www.finra.org/rules-guidance/notices"
+    ],
+    "evidence": "collection_run_20261114T1214028036420000.json preserves the HTTP-429 response for notice 84-49 and skipped-after-host-block outcomes. collection_run_20261114T1218280116290000.json preserves the following offline partial run. The final manifest records six accepted notice parsers and bounded first-page index dispositions. Collection caps each document at 4 MiB, the current download run at 40 MiB and requested notices at 30.",
+    "artifacts": [
+      "scripts/collect_historical_documents.py",
+      "data/raw/continuation/2026-11-14-round2-historical/collection_run_20261114T1214028036420000.json",
+      "data/raw/continuation/2026-11-14-round2-historical/collection_run_20261114T1218280116290000.json",
+      "data/raw/continuation/2026-11-14-round2-historical/notice_candidates.json"
+    ],
+    "limitations": "No claim of complete yearly collection, uninterrupted coverage, or guaranteed future host availability. Historical CMS dates may express only a publisher-asserted day. A currently successful cache does not erase previous access failures.",
+    "next_step": "For a later bounded expansion, inspect and follow actual publisher pagination links, retain HTTP dispositions and honor rate limits. Do not blindly repeat the blocked large batch or infer absence from an empty page/candidate set.",
+    "tags": [
+      "source-acquisition",
+      "access-failure",
+      "rate-limit",
+      "bounded-corpus",
+      "coverage-limits"
+    ]
+  },
+  {
+    "actor": "Codex / historical sources round 2",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Are NASD FIPS symbol-change notices usable as historical equity identity evidence?",
+    "action": "Reviewed primary notice leads 96-79 and 98-41 and checked their fixed-income subject matter before designing the equity-table parser.",
+    "outcome": "Rejected these leads for this equity collector: FIPS denotes fixed-income bond information here. Coupon/maturity/FIPS table guards prevent bond symbols from silently entering the new stock evidence layer. No FIPS bond rows were ingested.",
+    "status": "rejected",
+    "source_urls": [
+      "https://www.finra.org/rules-guidance/notices/96-79",
+      "https://www.finra.org/rules-guidance/notices/98-41"
+    ],
+    "evidence": "The dedicated fixed-income test rejects a symbol/company table carrying coupon and maturity columns even inside a scoped NMS article.",
+    "artifacts": [
+      "src/ticker_afterlife/sources/historical_documents.py",
+      "tests/test_historical_documents.py"
+    ],
+    "limitations": "A page title mentioning symbols does not identify the instrument class. This rejection concerns the equity identity task, not the usefulness of those documents for bond research.",
+    "next_step": "Keep instrument-class screening ahead of ticker canonicalization when expanding the notice corpus.",
+    "tags": [
+      "rejected-source",
+      "FIPS",
+      "fixed-income",
+      "instrument-type"
+    ]
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "actor": "Codex / root round-three integration",
+  "event_date": "2026-11-14",
+  "record_origin": "live",
+  "question": "Can the newly resolved GORO clocks and two primary source batches be integrated with a reproducible complete rerun?",
+  "action": "Froze sixteen baseline artifacts, integrated one primary corporate-date GORO row under the existing legal end-of-day contract, and preserved separate July20 exchange-trading facts in a full curated security proposal. Added the explicit security_conversion event type and narrowly attributed NYSE hosts. Appended 1,352 NASD claims without replacing the prior9,995, and installed309 evidence-only NYSE action claims. Added an offline core/reports runner with unique command logs, immutable input hashes, failure stopping, successful-core retry checkpoints, explicit workspace selection and separately tracked mutable cache. Created a current comparison report/figure generator.",
+  "outcome": "The active core reconstruction is using54 frozen source-input hashes. Before its final exports, the complete code suite passes472 tests with no failures/errors/skips. The GORO documentary validator verifies27 raw sources and correct proposed market behavior. Independent source audit reproduces387,374 evidence rows, preserving all385,713 prior rows and yielding215 new discovery symbols. Early offline wheel smoke verifies all issuer/security APIs, the GORO successor episode and identical lexical research probabilities outside the checkout. The core rebuild and post-build reports remain in progress at this entry.",
+  "status": "implemented",
+  "evidence": [
+    "data/validation/round3/prebuild_tests.xml:472 passes, zero failures/errors/skips.",
+    "data/validation/round3/source_integration_audit.json:45 raw paths,41 distinct hashes, zero lost prior rows/provenance keys; page integer-to-string normalization only.",
+    "data/reference/proposals/2026-11-14_round3_goro/validation.json:27 primary/source records, two named actions, four execution records and availability-abstention checks.",
+    "tests/test_research_pipeline.py: actual subprocess failure stops later steps, preserves successful core for reports-only retry, fixes data home and rejects changed mutable cache.",
+    "An old fixed15-event export test failed after valid expansion to20; it now checks every curated event/episode identifier instead of a stale dataset-size constant.",
+    "The current core process started before the runner review enhancements. Its actual data home is this checkout and its immutable input guard is valid; a mutable cache fingerprint was recorded during the core before CIK filling, without pretending a pre-start timestamp. Future version2 runs capture cache before/after explicitly."
+  ],
+  "artifacts": [
+    "scripts/run_research_pipeline.py",
+    "scripts/summarize_round3.py",
+    "scripts/check_wheel_portability.py",
+    "src/ticker_afterlife/security.py",
+    "src/ticker_afterlife/historical.py",
+    "src/ticker_afterlife/source_diagnostics.py",
+    "src/ticker_afterlife/inventory.py",
+    "data/reference/verified_issuer_transitions.csv",
+    "data/reference/security_lifecycle.json",
+    "data/release/historical_document_evidence.parquet",
+    "data/release/nyse_action_evidence.parquet",
+    "data/validation/round3/early_wheel.json",
+    "data/validation/round3/mutable_cache_observed_during_core.json"
+  ],
+  "limitations": [
+    "GORO legal effect July17 at day end is not its first NYSEAmerican session July20; intraday old-share trading on July17 remains a different question.",
+    "Exact first-print time, API original publication and trade-level CUSIPs remain unknown.",
+    "A source date filter and terminal page do not prove coverage; the NYSE2020 sample is truncated and June2009 has zero accepted facts only.",
+    "New source facts supply no guessed CIK, automatic boundary vote or ML truth label.",
+    "Repeated benchmark research is adaptive; boosting AP and its small post-hoc subset worsen despite primary F1/error improvement.",
+    "No final release success or post-build test count is claimed before the active pipeline completes."
+  ],
+  "next_step": "Complete core reconstruction and the logged reports phase; verify actual scalar/bulk legal handoff, market-day and Hertz probes; regenerate graphs and current status/evaluation before closeout.",
+  "source_urls": [
+    "https://www.sec.gov/Archives/edgar/data/1515964/000114331326000040/GORO.pdf",
+    "https://www.nyse.com/api/nyseservice/v1/corpax/?action_date__gte=2026-07-17&action_date__lte=2026-07-22&page=1&page_size=100",
+    "https://ftp.nyse.com/ShortData/Amexshvol/Amexshvol2026/Amexshvol202607/Amexshvol20260720.txt"
+  ],
+  "tags": [
+    "round3-integration",
+    "Q023",
+    "Q024",
+    "Q026",
+    "Q027",
+    "pipeline",
+    "ongoing-rebuild"
+  ]
+}

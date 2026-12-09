@@ -1,0 +1,61 @@
+{
+  "actor": "Codex / public QuantConnect collection",
+  "event_date": "2026-11-15",
+  "status": "verified",
+  "question": "Which QuantConnect historical symbology resources can actually be obtained publicly without purchase or an account?",
+  "action": "Pinned the official LEAN repository commit, downloaded every public US-equity map/factor sample CSV plus primary documentation, license, inventories and native readers; checked date/field semantics and Git blob/checksum integrity. Saved an external holdout manifest and report without ingestion or model work.",
+  "outcome": "Obtained 26 map files / 66 rows / 33 distinct mapped-symbol strings and 22 factor files / 897 rows, totaling 25,606 CSV bytes. This is a small older sample fixture, not the advertised 27,500-equity production master. Free cloud access and separately priced local internal-use access are documented; no account, login, purchase or production dataset download occurred.",
+  "evidence": {
+    "commit": "82d26047e95a89b53c9cbe02b67efaa3c4455ed9",
+    "commit_author_date": "2026-11-13T21:23:58Z",
+    "map_files": 26,
+    "map_rows": 66,
+    "distinct_mapped_symbols": 33,
+    "factor_files": 22,
+    "factor_rows": 897,
+    "CSV_bytes": 25606,
+    "git_blob_mismatches": 0,
+    "successful_raw_payloads_rechecked_with_stdlib_TLS": 56,
+    "all_stdlib_raw_payload_hashes_match": true,
+    "map_sentinel_rows": 18,
+    "factor_sentinel_rows": 22,
+    "latest_non_sentinel_map_date": "2021-01-20",
+    "latest_non_sentinel_factor_date": "2021-03-24",
+    "missing_exchange_map_rows": 6,
+    "CIK_or_issuer_fields": false,
+    "malformed_dates": 0,
+    "nonfinite_factor_cells": 0,
+    "provider_advertised_cloud_access": "Free",
+    "provider_advertised_on_premise_access": "USD 600/year for internal use, observed 2026-11-15",
+    "license": "Repository root Apache-2.0 retained; CSVs have no individual notice; separately licensed production access is not covered by this collection.",
+    "failed_attempt": "Data/README.md returned 404; actual Data/readme.md was then downloaded, with the first failed response retained.",
+    "transport": "Initial concurrent requests-library acquisitions emitted TLS warnings even with verify=True requested. Every successful raw repository payload was independently re-fetched via stdlib urllib and ssl.create_default_context requiring certificates and hostname checks; all hashes matched. Official HTML pages were also reacquired through this path. Both initial and verification receipts remain in the manifest.",
+    "ML_fits": 0,
+    "new_scores": 0,
+    "canonical_mutations": 0,
+    "central_journal_appended": false
+  },
+  "source_urls": [
+    "https://www.quantconnect.com/data/quantconnect-us-equity-security-master",
+    "https://www.quantconnect.com/docs/v2/writing-algorithms/datasets/quantconnect/us-equity-security-master",
+    "https://github.com/QuantConnect/Lean/tree/82d26047e95a89b53c9cbe02b67efaa3c4455ed9/Data/equity/usa/map_files",
+    "https://github.com/QuantConnect/Lean/tree/82d26047e95a89b53c9cbe02b67efaa3c4455ed9/Data/equity/usa/factor_files",
+    "https://github.com/QuantConnect/Lean/blob/82d26047e95a89b53c9cbe02b67efaa3c4455ed9/LICENSE"
+  ],
+  "artifacts": [
+    "data/holdouts/external_security_masters/2026-11-15/quantconnect/collection_manifest.json",
+    "data/holdouts/external_security_masters/2026-11-15/quantconnect/audit.json",
+    "data/holdouts/external_security_masters/2026-11-15/quantconnect/report.md",
+    "data/holdouts/external_security_masters/2026-11-15/quantconnect/data/map_files",
+    "data/holdouts/external_security_masters/2026-11-15/quantconnect/data/factor_files"
+  ],
+  "limitations": [
+    "Only the two public sample directories were collected. The full advertised master and underlying prices were not downloaded.",
+    "Sample end dates are stale and 20501231 is a sentinel; file dates do not prove legal event or publication clocks.",
+    "33 symbol strings and 26 filename series do not mean 33 independent companies. The files lack native issuer identifiers.",
+    "A repository license and public cloud availability do not establish open redistribution of the separately offered production dataset.",
+    "This external resource is preserved outside training and ingestion and is not a fresh untouched model evaluation set."
+  ],
+  "next_step": "Integrator can append this contribution and inventory these samples alongside other external sources. Use only a separately authorized, newly reserved protocol for any future source comparison; keep full-product access distinct from public fixtures.",
+  "tags": ["external-security-master", "QuantConnect", "LEAN", "public-samples", "source-audit", "holdout", "no-ingestion", "no-ML-changes"]
+}

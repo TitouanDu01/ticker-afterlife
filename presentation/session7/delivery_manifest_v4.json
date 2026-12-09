@@ -1,0 +1,51 @@
+{
+  "revision": 4,
+  "created_at_utc": "2026-11-17T16:49:22.574846+00:00",
+  "page_id": "page_6461a7b826a88191b8abbe878bf3e9cc",
+  "slides": 3,
+  "speech_words": [
+    92,
+    106,
+    118
+  ],
+  "total_speech_words": 316,
+  "timing": {
+    "pause_seconds": 20,
+    "at_90_wpm_seconds": 230.66666666666666,
+    "at_95_wpm_seconds": 219.57894736842107,
+    "at_100_wpm_seconds": 209.60000000000002
+  },
+  "bounds_and_text_width_check": "PASS",
+  "originals_preserved": "presentation\\session7\\superseded_before_revision4",
+  "native_deck_update": "committed",
+  "rendered_pdf_review": "PASS: all3slides and1speech page",
+  "files": {
+    "presentation\\Ticker_Afterlife_slides.pptx": "fcd756e7788705bac80758c7ee240a42b8763af7930e3e92aebcd13364a1bc1e",
+    "presentation\\Ticker_Afterlife_slides.pdf": "890c1514b83fc1a366121764bfd91273365c9bed7b32bf8e4f055681f239a79b",
+    "presentation\\Ticker_Afterlife_speech.pdf": "a778cda6831c00f1f25457df651d36584dd6fbb4fda845f528e952f4dc928575",
+    "presentation\\ticker_afterlife_talk.html": "a1c04b08654702759c918236fc42784229ed32c2f1ebdb84129cc7892761ebba"
+  },
+  "data_or_model_changes": false,
+  "committed_state_version": 13,
+  "slide_ids": [
+    "sl/luobm9",
+    "sl/w58gdm",
+    "sl/s34zqb"
+  ],
+  "native_render_review": "PASS: all3slides",
+  "powerpoint_validation": "PASS:3slides,editable shapes,exactcore speaker notes; no PowerPointapplication inspection",
+  "separate_library_copies": "not saved:local uploadhelperreports prepare_uploads unavailable; stoppedbeforetransfer",
+  "saved_deck_url": "https://chatgpt.com/space/page_6461a7b826a88191b8abbe878bf3e9cc",
+  "source_count_semantics": "23372storedhistoricalissuerIDswithincurrentNYSE/Nasdaqscope;notcompleteindependentbusinesses",
+  "ml_result": {
+    "found_events": 7,
+    "known_events": 49,
+    "missed_events": 42,
+    "priority_cases": 189,
+    "priority_non_events": 182,
+    "interpretation": "weak,source-derivedtarget,notdeployed"
+  },
+  "conservative_expanded_spoken_units": 325,
+  "conservative_seconds_at_90wpm_with20s_pauses": 236.66666666666666,
+  "independent_final_fact_audit": "PASS: PDF/PPTX/speech/content parity; no material misleading claims; timing needs rehearsal"
+}

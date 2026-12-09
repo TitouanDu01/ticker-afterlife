@@ -1,0 +1,79 @@
+{
+  "question": "Did the single authorized fresh remediation assessment preserve its unseen-component/source constraints and fixed candidate?",
+  "action": "Verified root hash-bound final authorization, released retained key privately without printing bytes, and reran offline source/exclusion/row validator against the byte-identical original fresh payload after once-only scoring. Independently rehashed the preserved failed-envelope archive and all86unchanged original inputs. No refit, threshold adjustment, selection change or acquisition followed results.",
+  "outcome": "PASS: original full plaintext SHAc81936f09b51897b5ffb6fe7a8f34ea6c14716d550487be57d9388e56ac840bf,92bound artifact hashes and all433released rows/200connected units verified. Exact one-candidate criterion passed:125errors versus148raw/160oldlexical, positive recall0.590 versus0.215oldlexical. Tradeoff retained: candidate43false positives versus3oldlexical(4raw), with precision0.733 versus0.935oldlexical. This supports only the prespecified weak-metadata experiment, not improved primary legal-identity or deployment guarantees.",
+  "status": "verified",
+  "actor": "adjudicate_reuse_round2",
+  "event_date": "2026-11-14",
+  "source_urls": [],
+  "evidence": {
+    "root_authorization_sha256": "d361dda12afc050995c3e39de135e3c03dd0fc7ac95307338a533346851a5c01",
+    "candidate_freeze_sha256": "e37caf18aadb1600f6c22f852b317b889f6209344b0c96f1383ff53d7d500ff9",
+    "evaluation_protocol_sha256": "e352dca7c8afd32f9950e7a5d2d33be2f6f022c9e422a25c642ce7ae330e74c2",
+    "candidate_model_sha256": "32631914ed4ff2f2dbd7561ffeb11afe1c4635438898d7bee078f0b8e971b0bf",
+    "cohort_manifest_sha256": "5f30c86fe6052056adde0eb6dad0c869f1a239d82af521bfe00ddf9e007c1d08",
+    "released_plaintext_sha256": "c81936f09b51897b5ffb6fe7a8f34ea6c14716d550487be57d9388e56ac840bf",
+    "preserved_failed_envelope_archive_validation": {
+      "validated_at_utc": "2026-11-14T17:51:25.746848+00:00",
+      "passed": true,
+      "failed_manifest_sha256": "d078f362e90b827699e505739c9a2f008c0587b8b706c3061340bef647826fd9",
+      "preserved_failed_outputs_hashed": 4,
+      "unchanged_original_input_hashes": 86,
+      "identical_full_plaintext_sha256": "c81936f09b51897b5ffb6fe7a8f34ea6c14716d550487be57d9388e56ac840bf",
+      "counts_unchanged": true,
+      "protocol_unchanged": true,
+      "sampler_source_unchanged": true,
+      "models_or_scores_read": false
+    },
+    "validator": {
+      "validated_at_utc": "2026-11-14T17:52:20.741586+00:00",
+      "passed": true,
+      "manifest_sha256": "5f30c86fe6052056adde0eb6dad0c869f1a239d82af521bfe00ddf9e007c1d08",
+      "bound_artifact_hashes_checked": 92,
+      "new_scores_accessed": false,
+      "counts": {
+        "rows": 433,
+        "units": 200,
+        "companies": 433,
+        "positive_pairs": 200,
+        "negative_pairs": 233,
+        "by_kind": {
+          "same_cik_former_name": 200,
+          "hash_random_distinct_filer": 200,
+          "near_first_core_token": 33
+        }
+      },
+      "heldout_rows_inspected": true
+    },
+    "metrics_sha256": "90e7347586d83b170f040b9ed4749a6248e02aa77a6e4ca0d83cba1627238d2e",
+    "original_round4_unchanged": true,
+    "no_post_test_refit_or_selection": true,
+    "recorded_at_utc": "2026-11-14T17:53:21.789766+00:00"
+  },
+  "artifacts": [
+    "data/experiments/round4_remediation/fresh_key_release.json",
+    "data/experiments/round4_remediation/fresh_released_adjudication.json",
+    "data/experiments/round4_remediation/fresh_source_validation_released.json",
+    "data/experiments/round4_remediation/envelope_archive_validation.json",
+    "data/experiments/round4_remediation/metrics.csv",
+    "data/experiments/round4_remediation/final_unseal_completed.json"
+  ],
+  "limitations": [
+    "Fresh labels are cached SEC filer-name associations with historical-stock screening; no new document-adjudicated primary cohort was acquired.",
+    "Known CIK/alias components are disjoint but ultimate-parent, publisher and temporal independence are not guaranteed.",
+    "Case-control construction does not estimate population financial-market prevalence or legal decision probabilities.",
+    "The registered criterion did not impose a precision floor; the observed increase in false positives must accompany any reported gain.",
+    "The original primary/weak failures remain unchanged and are not retrospectively relabeled as success."
+  ],
+  "next_step": "Integrate the separate fresh weak result and precision/false-positive tradeoff into reports/slides, retain original failed assessments, and stop model search. Future stronger legal-identity claims need a separately designed and sufficiently sourced untouched primary cohort.",
+  "tags": [
+    "round4",
+    "remediation",
+    "authorized_once_only",
+    "fresh_holdout",
+    "weak_labels",
+    "tradeoff",
+    "no_retuning",
+    "source_validation"
+  ]
+}

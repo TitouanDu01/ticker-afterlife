@@ -1,0 +1,59 @@
+{
+  "question": "Does the contextual issuer pilot preserve its pre-fit cache correction, source-independent candidates, unseen target-family partitions and native evidence features without label leakage?",
+  "action": "Independently checked all frozen source/code/artifact/preservation hashes; compared the superseded and corrected preparations; reconstructed native alias plus known-family component hashes and every target split/purge; checked every pair label and observation-count feature. Verified20deterministic pairs, their fuzzy candidate rosters,25claim records with436native observations and20actual query rows. No current model or score artifacts parsed, fits or predictions.",
+  "outcome": "Audit passes. Exactly77values of the declared count feature changed; allotherfeatures, pairmetadata and sixcopiedfiles remainidentical. All7748labels,38743CIKcomponents and allreserved/finalsplit assignments match, withzero held-out target-family candidates in train or test-family candidates in validation. Whole-query purges are26train and6validation; all293testqueries remain. All20sampled pairchecks,25native claimrecords/436observations and20native queryrows pass.",
+  "status": "verified",
+  "actor": "Codex / independent contextual pilot integrity and anti-leak audit",
+  "event_date": "2026-11-15",
+  "record_origin": "live",
+  "source_urls": [
+    "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+    "https://aclanthology.org/2021.econlp-1.2/"
+  ],
+  "evidence": {
+    "audit": "data/validation/contextual_pilot_independent_audit_20261115.json",
+    "freeze_sha256": "6f8a7030bd49a151d2bf54c1aa7b3e3da189d4ff9de6cf5a7dda05ea539fd297",
+    "old_freeze_sha256": "778892e1ce5a2ff57222b95d5c2977b0e97de2c5f5d5ef6bbea8dec6e33d127f",
+    "changed_count_values": 77,
+    "pair_labels_checked": 7748,
+    "CIKcomponents_checked": 38743,
+    "label_or_group_mismatches": 0,
+    "partition_or_purge_mismatches": 0,
+    "train_heldout_candidates": 0,
+    "validation_test_candidates": 0,
+    "bounded_pair_checks": 20,
+    "native_claim_records": 25,
+    "native_observations": 436,
+    "native_queries": 20,
+    "auditor_fits": 0,
+    "auditor_predictions": 0,
+    "current_model_score_files_parsed": false,
+    "audit_attempt_correction": "Initial audit attempt stopped before saving because of an inefficient repeated sample-conversion/component hashing loop. Optimized audit rerun uses the identical predetermined sample and checks; experiment untouched."
+  },
+  "artifacts": [
+    "data/validation/contextual_pilot_independent_audit_20261115.json",
+    "data/experiments/contextual_issuer_pilot_v1/freeze.json",
+    "data/experiments/contextual_issuer_pilot_v1/prefit_cache_correction.json",
+    "data/experiments/contextual_issuer_prefit_superseded_20261115/executed_code"
+  ],
+  "limitations": [
+    "Publisher-CIK agreement is not independently adjudicated legal/security identity.",
+    "20pair sample, not full fuzzy retrieval or raw-query reconstruction.",
+    "All candidate labels, partition purges and corrected observation features were checked.",
+    "Known-family grouping is incomplete ultimate-parent independence; familiar distractors remain allowed.",
+    "Report-year ticker claims are regex-derived associations, not exact effective dates.",
+    "Audit hashes old model/score files only to check preservation; no numeric outputs parsed.",
+    "This audit validates construction and sampled source parity, not predictive performance or legal identity."
+  ],
+  "next_step": "Integrator may append this contribution and cite the audit. Keep final scores immutable, describe publisher-CIK agreement and retrieval misses honestly, and require primary adjudication before legal-error or operational adoption claims.",
+  "tags": [
+    "contextual-issuer-pilot",
+    "independent-audit",
+    "prefit-correction",
+    "native-source-parity",
+    "unseen-targets",
+    "anti-leakage",
+    "no-score-access",
+    "no-fit"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "question": "Did further feed arrivals appear after the immutable158-event audit and final release checks?",
+  "action": "Compared the final preserved live snapshot with the frozen9895-row source, separating event-type policy rewrites from genuinely new claims. Compared new triples with the released event table and registered precise uncertainty keys for unmatched actions. Replayed all frozen event stores under the updated reference.",
+  "outcome": "After the original158-row pending audit froze,15 later feed claims arrived:11 match existing released action triples and4 need primary effective-clock verification. All15 remain outside this release. Four precise keys are quarantined for future rebuilds; no new boundary is allowed solely from them. Frozen released events replay exactly; core database, ML models/scores and original audit input remain unchanged.",
+  "status": "verified",
+  "actor": "Codex / root final source observation",
+  "event_date": "2026-11-15",
+  "artifacts": [
+    "data/validation/continuation_round2_20261115/postfreeze_15_action_registry.csv",
+    "data/validation/continuation_round2_20261115/live_event_policy_reconciliation_final.json",
+    "data/reference/secondary_event_quarantine.csv"
+  ],
+  "limitations": [
+    "The4 postfreeze action claims have no new primary effective-date adjudication in this release. An exact released triple for11 others is corroboration, not validation of the new route/parser.",
+    "The158 original pending actions remain the fixed audited batch; later arrivals do not silently expand its evaluation or the consumed ML test."
+  ],
+  "next_step": "Verify AMSUE/AMSU, ALEX.WI/ALEX, AGFL/GDFI andALNSD/AWEB from primary dated records in a separately frozen update before any new boundary ingestion."
+}

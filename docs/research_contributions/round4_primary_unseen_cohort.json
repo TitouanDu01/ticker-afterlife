@@ -1,0 +1,65 @@
+{
+  "question": "Can a new primary-adjudicated historical-company name cohort pass both old-CIK/alias and known-family guards without selecting cases from model errors?",
+  "action": "Reserved the first256 hash-ranked components per split from the frozen historical-stock pool; conducted bounded SEC registry, filed-cover/common-stock and corporate-family review; froze strict and separately secondary cohorts before scores; encrypted all locked labels and explicit rejection/selection audit.",
+  "outcome": "Frozen31units/34pairs/46endpointCIKs: strict14units/17pairs/16CIKs, separately secondary17units/17pairs/30CIKs. StrictDEV7units/7pairs has6positive and1negative unit; strictTEST7units/10pairs has6positive rename units(9pairs) and1negative unit. SecondaryDEV10units/10pairs has4positive and6negative; secondaryTEST7negative-only units. StrictDEV fails the predeclared minimum10units and3units each class, so policy-grid selection is ineligible before any scores. Larger target attrition is documented rather than hidden.",
+  "status": "verified",
+  "actor": "adjudicate_reuse_round2",
+  "event_date": "2026-11-14",
+  "source_urls": [
+    "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+  ],
+  "evidence": {
+    "frozen_manifest_sha256": "a624102c3c595d0b4102abc7a265798addbc567e77e6f210865623c57596cf0f",
+    "locked_plaintext_sha256": "125ff152fff56254c96d98e00053f506df62da5dbef1570bf3c2f8a9f42bfbae",
+    "source_integrity": {
+      "downloaded_raw_sources": 191,
+      "receipt_hashes": 196,
+      "parsed_official_registry_sources": 73,
+      "requests": 196,
+      "bytes_received_conservative": 85215776,
+      "DEV_requests": 105,
+      "DEV_bytes_received_conservative": 44614431,
+      "TEST_requests": 91,
+      "TEST_bytes_received_conservative": 40601345,
+      "approved_initial_cap_requests": 180,
+      "approved_initial_cap_bytes": 83886080,
+      "approved_prescore_DEV_extension_requests": 20,
+      "approved_prescore_DEV_extension_bytes": 12582912
+    },
+    "validation": "Offline raw/receipt/hash verification, exact official registry name membership, CIK/component/split/old-alias guards and cited DEV stock excerpt locators passed. Test row/document semantics were checked by adjudicator before encryption; default replay does not decrypt TEST. Five synthetic validator regression tests passed.",
+    "collection_failures": "Five unavailable, transport-failed or capped/quarantined requests retained. Known original/cross-split/outside-reservation parents and unresolved later-parent leads excluded strict; source-access failures are not evidence no report exists.",
+    "recorded_at_utc": "2026-11-14T17:21:23.094940+00:00"
+  },
+  "artifacts": [
+    "data/experiments/round4_unseen/primary_cohort/cohort_manifest.json",
+    "data/experiments/round4_unseen/primary_cohort/pre_score_amendment.json",
+    "data/experiments/round4_unseen/primary_cohort/source_inventory.json",
+    "data/experiments/round4_unseen/primary_cohort/development_pairs.csv",
+    "data/experiments/round4_unseen/primary_cohort/secondary_development_pairs.csv",
+    "data/experiments/round4_unseen/primary_cohort/development_adjudications.json",
+    "data/experiments/round4_unseen/primary_cohort/locked_test.fernet",
+    "data/experiments/round4_unseen/primary_cohort/primary_source_validation.json",
+    "scripts/validate_round4_primary_cohort.py",
+    "tests/test_primary_cohort_round4.py"
+  ],
+  "limitations": [
+    "Purposeful historical NYSE/Nasdaq common-equity cohort, not current-company or population accuracy.",
+    "CIK/known-alias component novelty does not guarantee exhaustive all-time ultimate-parent independence or statistical independence.",
+    "Strict family attrition makes the planned primary policy selection infeasible; secondary cases never rescue selection.",
+    "Secondary TEST contains only negative pairs; positive recall/F1/AUC are not interpretable as general classification estimates.",
+    "SEC publisher and historical-time conventions are not held out; source counts are not independent confirmations.",
+    "Filing, report, historical listing, registry observation, retrieval and publication clocks are distinct.",
+    "Hashes prove cached-byte integrity, not source truth. All labels remain outside ingestion/training."
+  ],
+  "next_step": "Root confirms immutable model/candidate decision hash, then adjudicator releases test key with separate authorization artifact. Preserve manifest unchanged and perform once-only final scoring plus byte-identical released-packet source validation; no post-test tuning.",
+  "tags": [
+    "round4",
+    "unseen_companies",
+    "primary_sources",
+    "heldout",
+    "negative_result",
+    "family_leakage",
+    "score_blind",
+    "sealed_test"
+  ]
+}

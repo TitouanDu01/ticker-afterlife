@@ -1,0 +1,33 @@
+[
+  {
+    "actor": "Codex / slide speech editor",
+    "event_date": "2026-11-17",
+    "record_origin": "live",
+    "question": "Can the presentation explain the identity problem, actual deliverable and measured ML result in under four minutes without overstating scope or performance?",
+    "action": "Reviewed the current status, prior native-deck narrative, failed graph report, ticker-return pilot and research registers; drafted three concise English slide speeches and optional Q&A. After integrator steering, retained the measured ticker-return study in the core and moved the later graph failure into Q&A.",
+    "outcome": "Prepared revision4_story_draft.md with 336 spoken words ([99, 117, 120]), counting written-out numbers. At100words/minute plus20seconds of pauses the estimate is 221.6seconds. Core claims retain incomplete coverage, current scoped issuer-ID count, planned public release, observed identifier-change target,7events/189priorities/182non-events, weak prediction and no deployment. The separate graph pilot failure remains explicit in optional Q&A.",
+    "status": "implemented",
+    "evidence": [
+      "docs/STATUS.md:23,372in-scope stored issuerIDs, latest audit16November2026.",
+      "docs/TICKER_REASSIGNMENT_ML_PILOT.md:7of49known targetevents among189prioritycases,182non-events,4unknowncases.",
+      "docs/GRAPH_ML_PILOT_20261116.md:separate failed name/graph pilot remains in optional Q&A.",
+      "Timing is a word-count estimate, not an actual timed recording."
+    ],
+    "artifacts": [
+      "presentation/session7/revision4_story_draft.md"
+    ],
+    "limitations": [
+      "No slide deck or exports were edited by this worker. Integrator chooses final slide wording/layout.",
+      "The English delivery must be rehearsed; actual duration depends on speaking rate and pauses.",
+      "The return forecast is retrospective vendor-observation prediction, not verified legal reuse, an exact return date or a deployed service."
+    ],
+    "next_step": "Integrator should match speaker notes and PDFs to the final approved wording, visually review slide hierarchy, and verify actual rehearsal timing.",
+    "tags": [
+      "presentation",
+      "speech-edit",
+      "under-four-minutes",
+      "honest-ML",
+      "no-production-changes"
+    ]
+  }
+]

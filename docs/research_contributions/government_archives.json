@@ -1,0 +1,240 @@
+[
+  {
+    "question": "Do US government archives hold pre-EDGAR electronic issuer/security records?",
+    "action": "Opened the official NARA SEC electronic-records guide and checked listed series and coverage.",
+    "outcome": "Verified CIN, ORS, PSS, ROS, IVT and Institutional Investor Study holdings. Their existence does not establish ticker fields, annual universes or actual successful downloads.",
+    "status": "verified",
+    "source_urls": [
+      "https://www.archives.gov/research/electronic-records/sec.html"
+    ],
+    "evidence": "NARA guide lists CIN NAID634590; ORS572696; PSS567822; ROS597825; IIS619529; IVT614738.",
+    "next_step": "Obtain actual file inventory, codebook and a sample before writing any ingestion parser."
+  },
+  {
+    "question": "Does the Corporation Index System provide ticker history?",
+    "action": "Read the official CIN field description in NARA disposition schedule N1-266-94-001, PDF pages4–5.",
+    "outcome": "CIK, company status, current/former/cross-reference names, SEC reporting file number, SIC, filing requirements and start-file date are explicitly described. No ticker field is listed in the inspected description.",
+    "status": "verified",
+    "source_urls": [
+      "https://www.archives.gov/files/records-mgmt/rcs/schedules/independent-agencies/rg-0266/n1-266-94-001_sf115.pdf"
+    ],
+    "evidence": "CIN is an issuer/name/file-number anchor candidate, not an attested equity ticker master.",
+    "next_step": "Inspect a true CIN data dictionary and example record; keep status and dates as administrative facts."
+  },
+  {
+    "question": "Do CIN start-file dates imply continuous annual snapshots since the1960s?",
+    "action": "Compared current NARA guide with historical retention instructions.",
+    "outcome": "No. Old start dates are fields within preserved records. The old schedule describes a permanent December8 1993 release and permits disposal of earlier releases. It is superseded; this is not proof that earlier versions were actually destroyed.",
+    "status": "verified",
+    "source_urls": [
+      "https://www.archives.gov/research/electronic-records/sec.html",
+      "https://www.archives.gov/files/records-mgmt/rcs/schedules/independent-agencies/rg-0266/n1-266-94-001_sf115.pdf",
+      "https://www.archives.gov/files/records-mgmt/rcs/schedules/independent-agencies/rg-0266/n1-266-96-002_sf115.pdf"
+    ],
+    "evidence": "Temporal coverage of fields must be distinguished from snapshot coverage and survival of versions.",
+    "next_step": "Request the actual retained-release inventory before claiming1966–1994 annual coverage."
+  },
+  {
+    "question": "Can CIN machine files and codebooks be downloaded immediately from the catalog?",
+    "action": "Opened catalog NAID634590 and its Download/search-within link; retried with JavaScript-capable TinyFish extraction.",
+    "outcome": "Catalog pages exposed only a JavaScript shell; TinyFish returned empty_content. No machine-data file or data dictionary was downloaded.",
+    "status": "blocked",
+    "source_urls": [
+      "https://catalog.archives.gov/id/634590",
+      "https://catalog.archives.gov/search-within/634590?levelOfDescription=fileUnit&sort=naId:asc"
+    ],
+    "evidence": "The official guide's Download label is verified, but actual asset access was not completed in this environment.",
+    "next_step": "Use a normal catalog session or an authorized NARA API key to enumerate child files and digital-object URLs."
+  },
+  {
+    "question": "Can the legacy NARA Catalog API retrieve those assets without setup?",
+    "action": "Tested the older v1 record query and read official current API setup/enhancement pages.",
+    "outcome": "Legacy APIv1 was retired inSeptember2023. Current v2 documentation requires a key issued by NARA Catalog engineers. No key was requested, account created or access control bypassed.",
+    "status": "blocked",
+    "source_urls": [
+      "https://catalog.archives.gov/api/v1/?naIds=634590",
+      "https://www.archives.gov/research/catalog/help/api-getting-started",
+      "https://www.archives.gov/research/catalog/ngc-preview"
+    ],
+    "evidence": "Do not implement an unauthenticated v1 collector on the assumption that historical tutorials remain current.",
+    "next_step": "If authorized later, use v2 read-only metadata search with a supplied key; distinguish metadata availability from data files."
+  },
+  {
+    "question": "Can ORS insider-transaction records supply old issuer observations?",
+    "action": "Checked NARA's guide, the historical ORS schedule description and the Library of Congress research guide.",
+    "outcome": "Verified issuer/security names, transaction/report dates, holdings and reporting-person information; records span1978–2001 in multiple files. A CUSIP or ticker field was not verified from the actual dictionary.",
+    "status": "verified",
+    "source_urls": [
+      "https://www.archives.gov/research/electronic-records/sec.html",
+      "https://www.archives.gov/files/records-mgmt/rcs/schedules/independent-agencies/rg-0266/n1-266-94-001_sf115.pdf",
+      "https://guides.loc.gov/historical-company-research/public"
+    ],
+    "evidence": "Useful dated issuer/security observations if retrieved. Insider-trading presence is not a full listing universe and absence is not a delisting.",
+    "next_step": "Inspect ORS codebooks and the semantics of issuer number, amendments and duplicate transactions."
+  },
+  {
+    "question": "Can AAD's ORS search provide a live sample without the catalog API?",
+    "action": "Followed the Library of Congress link to the AAD series description.",
+    "outcome": "AAD series625 returned HTTP403 through the research tool. No rows were retrieved.",
+    "status": "blocked",
+    "source_urls": [
+      "https://aad.archives.gov/aad/series-description.jsp?s=625"
+    ],
+    "evidence": "Blocked access is a session/tool result, not evidence that ORS is unavailable or paywalled everywhere.",
+    "next_step": "Retry from a supported ordinary browsing context or obtain catalog downloads; do not invent file/table IDs."
+  },
+  {
+    "question": "Can Proposed Sale of Securities records establish old market participation?",
+    "action": "Checked official PSS series coverage and field descriptions.",
+    "outcome": "Verified Form144-derived issuer/security names, proposed-sale dates, exchange codes and withdrawn-filing indicators, with coverage1972–2000 and gaps. Proposed sales are not proof of execution or listing continuity.",
+    "status": "verified",
+    "source_urls": [
+      "https://www.archives.gov/research/electronic-records/sec.html",
+      "https://www.archives.gov/files/records-mgmt/rcs/schedules/independent-agencies/rg-0266/n1-266-94-001_sf115.pdf"
+    ],
+    "evidence": "NAID567822 is a sparse attributed-evidence lead; ticker field and actual record layouts remain unverified.",
+    "next_step": "Find the PSS codebook and an actual data file before ingestion."
+  },
+  {
+    "question": "Does a genuine government dataset explicitly identify stocks by ticker before1970?",
+    "action": "Opened the official SEC News Digest of22July1971, first PDF page.",
+    "outcome": "Yes: the public Institutional Investor Study I-1 summary tape is explicitly organized by stock, with CUSIP, stock name and ticker symbol, plus stock-month/respondent-type trading summaries.",
+    "status": "verified",
+    "source_urls": [
+      "https://www.sec.gov/news/digest/1971/dig072271.pdf"
+    ],
+    "evidence": "Historical order reference NN-371-208, I-1 Summary Tape. The announcement describes9-track800BPI IBM EBCDIC tape. The1971$60 price is historical and is not a current access quote.",
+    "next_step": "Locate the modern copy and its actual I-1 summary codebook; exact stock-month coverage and universe completeness still need verification."
+  },
+  {
+    "question": "Is the I-1 summary tape already a verified freely downloadable bulk file today?",
+    "action": "Checked NARA IIS seriesNAID619529, catalog page, official bulk-download index and exact tape-title searches.",
+    "outcome": "No modern asset was retrieved or verified. NARA's guide lists76 IIS data files and study-era coverage but does not show the same Online Access:Download label as CIN/ORS. The broad IIS1964–1970 description must not be assigned automatically to this specific I-1 file.",
+    "status": "open",
+    "source_urls": [
+      "https://catalog.archives.gov/id/619529",
+      "https://www.archives.gov/research/electronic-records/sec.html",
+      "https://www.archives.gov/research/catalog/catalog-bulk-downloads"
+    ],
+    "evidence": "A real ticker-bearing government dataset is attested, but machine-file availability, exact layout, row count and current access remain unresolved.",
+    "next_step": "Ask NARA for the retained I-1 summary file/stock-identification table and codebook underNAID619529/NN-371-208 only if the user authorizes contact."
+  },
+  {
+    "question": "Can the scanned Institutional Investor Study report substitute for the tape?",
+    "action": "Opened a309-page SEC report copy hosted by the SEC Historical Society and then searched its text.",
+    "outcome": "Initial retrieval exposed form instructions and CUSIP field descriptions; subsequent find calls returned404. This is documentation, not demonstrated I-1 summary machine data. No row inventory was collected.",
+    "status": "blocked",
+    "source_urls": [
+      "https://www.sechistorical.org/collection/papers/1970/1971_0310_SECInstitutionalInvestor_20.pdf"
+    ],
+    "evidence": "Do not confuse a primary-authored report scan with the underlying dataset; do not infer tape offsets from another questionnaire's record layout.",
+    "next_step": "Obtain a stable government-hosted report/codebook copy and verify that it describes the exact I-1 summary release."
+  },
+  {
+    "question": "Do pre-EDGAR SEC News Digests contain useful dated evidence?",
+    "action": "Opened the archive index and actual1969/1970 PDF issues.",
+    "outcome": "Verified public year indexes1956–2013 and issuer names, SEC file numbers, filings, suspensions and delisting notices in inspected documents. There is no verified complete ticker column.",
+    "status": "verified",
+    "source_urls": [
+      "https://www.sec.gov/news/digest.shtml",
+      "https://www.sec.gov/news/digest/digarchives/digarch1969.shtml",
+      "https://www.sec.gov/news/digest/1969/dig102969.pdf"
+    ],
+    "evidence": "The1969 index contains mislabeled/duplicate links, so document-internal dates must be checked against URL/index labels.",
+    "next_step": "Pilot a small manifest-based OCR/text extractor with document/date verification and page-level evidence, not a guessed daily URL calendar."
+  },
+  {
+    "question": "Can the project verify an actual1970 exchange delisting rather than merely infer an end date?",
+    "action": "Read page3 of the official10August1970 News Digest.",
+    "outcome": "Verified Health Industries Inc., formerly Kennebec Consolidated Mining Company: common stock withdrawn from Salt Lake Stock Exchange effective opening13August1970, Release34-8952. The notice gives no ticker.",
+    "status": "verified",
+    "source_urls": [
+      "https://www.sec.gov/news/digest/1970/dig081070.pdf"
+    ],
+    "evidence": "This is an exchange-specific name-level delisting event. It does not establish the issuer stopped OTC trading or a ticker-to-CIK mapping.",
+    "next_step": "Store as unlinked archival event evidence with explicit exchange, security class, publication/effective dates and no invented ticker."
+  },
+  {
+    "question": "Can old SEC file numbers bridge issuer names to modern CIKs?",
+    "action": "Compared Merck's file-number entry in the29October1969 Digest with an official2006 EDGAR filing index and2001 filing cover.",
+    "outcome": "The1969 OCR has Merck&Co and1-3305-2; the modern EDGAR index identifies issuerCIK64978 with FileNo001-03305. This is a verified documentary candidate bridge, not an automatic permanence rule.",
+    "status": "verified",
+    "source_urls": [
+      "https://www.sec.gov/news/digest/1969/dig102969.pdf",
+      "https://www.sec.gov/Archives/edgar/data/64978/000120919106053951/0001209191-06-053951-index.htm",
+      "https://www.sec.gov/Archives/edgar/data/64978/000095012301507511/y54197e8-k.htm"
+    ],
+    "evidence": "Current project sec_issuers.parquet has no file-number column. The old trailing-2 notation, OCR errors, multiple registrations, successor issuers and number reuse require verification.",
+    "next_step": "Retain historical filing fileNumber metadata with CIK/date/source, normalize cautiously and require compatible full names and dates before accepting a link."
+  },
+  {
+    "question": "Can SEC annual reports act as a free complete old ticker master?",
+    "action": "Inspected search excerpts from official1965 and1970 annual reports.",
+    "outcome": "Inspected passages list exchanges, aggregate delisting counts and selected named cases. They are useful contextual/coverage evidence but are not a demonstrated ticker-by-issuer master.",
+    "status": "rejected",
+    "source_urls": [
+      "https://www.sec.gov/files/1965.pdf",
+      "https://www.sec.gov/files/1970.pdf"
+    ],
+    "evidence": "1970 report distinguishes57stock issues,53issuers and62exchange removals—proof that counting delisting events as distinct companies is wrong.",
+    "next_step": "Use aggregate counts to audit event-reconstruction coverage; search appendices selectively rather than treating the whole publication series as a bulk master."
+  },
+  {
+    "question": "Does Library of Congress digitization provide all older SEC filings as free PDFs?",
+    "action": "Read the official historical-company and corporate-annual-report collection guides.",
+    "outcome": "The SEC filing index is digitized, but the microfiche report sets themselves are not digitized and are not complete. On-site subscription sources and paid duplication are separate access routes.",
+    "status": "verified",
+    "source_urls": [
+      "https://guides.loc.gov/historical-company-research/public",
+      "https://guides.loc.gov/corporate-annual-reports"
+    ],
+    "evidence": "A digitized inventory is not a digitized full-text filing archive.",
+    "next_step": "Use the public index as a coverage/issuer-name discovery source; obtain scans only for high-value unresolved cases through authorized access."
+  },
+  {
+    "question": "Can the old RG266 guide be treated as a downloadable stock database?",
+    "action": "Read the official record-group overview.",
+    "outcome": "It describes large textual holdings of registration/correspondence files and older machine-readable studies. This proves archival holdings, not a ready CSV or complete online digitization.",
+    "status": "open",
+    "source_urls": [
+      "https://www.archives.gov/research/guide-fed-records/groups/266.html"
+    ],
+    "evidence": "The overview is based on a1995guide and explicitly describes physical textual records; collection extent is not row count or download coverage.",
+    "next_step": "Find specific series/file units and access restrictions; prioritize CIN/IIS codebooks before broad physical-archive extraction."
+  },
+  {
+    "question": "Does NARA's bulk-download page already expose SEC/CIN/IIS packages?",
+    "action": "Read the current official bulk-download index.",
+    "outcome": "The inspected index lists selected requested packages for other subjects, not SEC/CIN/IIS. No ready SEC package was found there; that is not proof none exists elsewhere.",
+    "status": "rejected",
+    "source_urls": [
+      "https://www.archives.gov/research/catalog/catalog-bulk-downloads"
+    ],
+    "evidence": "Catalog bulk exports are request-generated public packages, not a universal complete record-group dump.",
+    "next_step": "Use a supplied API key or explicitly authorized archive request for targeted file-unit metadata."
+  },
+  {
+    "question": "Could the pre-modern EDGAR transfer help recover early electronic filings?",
+    "action": "Checked NARA's SEC guide and historical EDGAR retention schedule.",
+    "outcome": "Verified a1992–1996EDGAR seriesNAID12082151 and permanent public-data retention instructions. Actual filenames, digital availability and incremental coverage versus sec.gov were not verified.",
+    "status": "open",
+    "source_urls": [
+      "https://www.archives.gov/research/electronic-records/sec.html",
+      "https://catalog.archives.gov/id/12082151",
+      "https://www.archives.gov/files/records-mgmt/rcs/schedules/independent-agencies/rg-0266/n1-266-96-002_sf115.pdf"
+    ],
+    "evidence": "Potential gap-filling archive, not proof of a1960s ticker source.",
+    "next_step": "Compare a small verified file inventory against existing EDGAR accession coverage before downloading any large package."
+  },
+  {
+    "question": "Does the 1971 public I-1 ticker-bearing release establish that readable machine data survives today?",
+    "action": "Found and read the official NARA internal-disposal schedule N2-266-93-001 and its1992 worksheet; checked the listed file labels.",
+    "outcome": "No. NARA documented disposal of damaged, undocumented, incomplete or duplicate IIS tapes after a preservation review. The worksheet includes I-1-related labels and the original Final Master. Some records were extracted/preservation-copied or retained in another version, so this is not proof that all I-1 data were lost.",
+    "status": "verified",
+    "source_urls": [
+      "https://www.archives.gov/files/records-mgmt/rcs/schedules/independent-agencies/rg-0266/n2-266-93-001_sf115.pdf"
+    ],
+    "evidence": "Historical existence, public-release status and series preservation do not guarantee that a specific readable release/codebook survives. Current NARA series619529 still exists; the actual retained file inventory is decisive.",
+    "next_step": "Ask for the retained I-1 summary/stock-identification record copy and valid documentation, not merely the disposed tape volume; keep recovery status unresolved until actual records are inspected."
+  }
+]

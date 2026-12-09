@@ -1,0 +1,12 @@
+{
+  "actor": "Codex / separate post-diagnostic remediation design",
+  "event_date": "2026-11-14",
+  "question": "Can development-only adaptation improve the historical filer-name task after the first untouched test exposed domain shift?",
+  "action": "Preserved the original once-only final results and registered a separate one-candidate experiment before any fresh-holdout score. The first study found lexical159/429 versus raw145/429 weak-test errors and lexical9/10 versus raw8/10 small strict-test errors. Requested one fixed L2 logistic candidate with the existing38 lexical features, training-only standardization, C=1, lbfgs, max_iter=2000, random_state=0 and threshold0.5, fit only to the frozen444weak-development rows. Assigned an independent worker to freeze/encrypt200fresh connected test units from unused original locked-pool components, excluding every prior weakDEV/TEST component and aliases plus the complete512-component primary reservation.",
+  "outcome": "The separate design tests a concrete development-data adaptation hypothesis rather than editing the failed first test or searching its outcomes. Acceptance requires strictly fewer fresh errors than BOTH old frozen models and positive recall no lower than old lexical_v3. All precision/recall/F1/AUC/AP and error tradeoffs must remain visible. Candidate/model/code/protocol hashes will be frozen before root-authorized once-only fresh unseal. Stop after this one fresh assessment regardless of result; no additional source acquisition.",
+  "status": "planned",
+  "artifacts": ["data/experiments/round4_unseen/summary.json", "data/experiments/round4_remediation"],
+  "limitations": ["The hypothesis is informed by the first test and is not presented as its original preregistration.", "The new candidate and test concern weak SEC filer-name associations and historical-stock candidate metadata, not independently proved legal identity or ultimate-parent coldstart.", "No old final/secondary/primary row may enter candidate training or threshold choice; known original publishers and domains remain shared.", "No production resolver or original saved model is automatically replaced."],
+  "next_step": "Finish the fresh encrypted metadata-only cohort and pre-fit protocol, fit the single candidate, freeze it, then authorize one fresh assessment and update every report with both studies.",
+  "tags": ["round4", "separate-remediation", "development-only-training", "fresh-holdout", "negative-results-preserved"]
+}

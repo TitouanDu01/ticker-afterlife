@@ -1,0 +1,60 @@
+{
+  "actor": "Codex / contextual V2 preparation",
+  "event_date": "2026-11-15",
+  "status": "partial",
+  "question": "Can broader independent SEC names and distinct-issuer retrieval improve source-heldout issuer matching on genuinely untouched target companies?",
+  "action": "Inspected the immutable V1 protocol, exclusions and structural candidate failures. Attempted a stricter fresh same-scope pool, then prospectively registered a separately approved XASE-only stress study after the original pool was exhausted. Implemented new ranking, explicit NULL abstention, strong normalized-name baselines, finite four-option development and hash-gated stages. Copied archived preintegration SEC inputs and accepted staged additions, prepared all new cases without fitting, ran focused tests and verified the freeze.",
+  "outcome": "The old NYSE/Nasdaq query scope has zero untouched target families after excluding all consumed V1 query/candidate CIKs and aliases. A prospectively approved XASE-only scope has 478 actual issuer-era queries from 261 CIKs. After whole-query candidate-family purges, 240 train, 107 development and 65 test queries remain, with 54 train and 12 development queries retained as purged records. All 65 test queries remain. Preparation meets registered minimums; no learner was fitted or scored. Development and final stages require separate integrator authorizations.",
+  "evidence": {
+    "initial_same_scope_fresh_queries": 0,
+    "V1_consumed_query_CIKs": 837,
+    "V1_consumed_query_or_candidate_CIKs": 1838,
+    "structural_diagnosis_not_new_prediction": {
+      "V1_final_missing_reference_candidates": 55,
+      "reference_CIK_in_full_SEC_catalogue": 49,
+      "reference_CIK_absent_full_SEC_catalogue": 6
+    },
+    "score_blind_other_venues": {"XASE": {"queries": 478, "CIKs": 261}, "ARCX": {"queries": 6, "CIKs": 4}, "BATS": {"queries": 3, "CIKs": 3}, "explicit_OTC": {"queries": 0}},
+    "selected_scope": "XASE ONLY, prospectively approved; no ARCX/BATS/empty-venue or OTC substitution",
+    "frozen_train": {"queries": 240, "groups": 132, "K10_real_pairs": 3815, "K30_real_pairs": 11399, "candidate_coverage_both_K": 0.9708333333333333},
+    "frozen_development": {"queries": 107, "groups": 56, "K10_real_pairs": 1690, "K30_real_pairs": 5099, "candidate_coverage_both_K": 0.9252336448598131},
+    "frozen_test": {"queries": 65, "groups": 40, "K10_real_pairs": 1004, "K30_real_pairs": 3050, "candidate_coverage_both_K": 0.9846153846153847},
+    "whole_query_purges": {"train": 54, "development": 12, "test": 0},
+    "independent_catalogue": {"alias_rows": 97476, "claim_rows": 51810, "source_family": "SEC only"},
+    "accepted_SEC_additions": {"observations": 493, "native_profiles": 276, "former_names": 237, "quarantined_leads_excluded": 49, "not_542_new_firms": true},
+    "freshness": {"blocked_CIKs": 30366, "blocked_alias_keys": 128475, "new_target_CIK_overlap_V1": 0, "scope": "known cached alias/family closure, not complete ultimate-parent independence"},
+    "freeze_sha256": "418dde86a2a47e5c6aa862841c2a813f0995dea4a2fdf231e0087179c3c7d086",
+    "integrity": {"frozen_source_paths": 229, "prior_experiment_files_verified_unchanged": 257, "new_focused_tests_passed": 12, "real_fits": 0, "real_predictive_scores": 0},
+    "maximum_registered_fits": 4,
+    "finite_grid": {"K": [10, 30], "C": [0.1, 1.0]},
+    "null_interpretation": "NULL is abstention and is NEVER counted as a correct issuer assignment, including when no reference candidate exists. Correct unknown rejections and rejected possible correct links are separate metrics.",
+    "authorization": "No development_authorized.json or final_authorized.json was created by this worker. Each stage checks matching freeze/decision hashes."
+  },
+  "source_urls": [
+    "https://massive.com/docs/rest/stocks/tickers/all-tickers",
+    "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+  ],
+  "artifacts": [
+    "src/ticker_afterlife/research_contextual_v2.py",
+    "scripts/evaluate_contextual_v2.py",
+    "scripts/report_contextual_v2.py",
+    "tests/test_contextual_v2.py",
+    "data/experiments/contextual_issuer_pilot_v2/venue_feasibility.json",
+    "data/experiments/contextual_issuer_pilot_v2/input_snapshot",
+    "data/experiments/contextual_issuer_pilot_v2/protocol.json",
+    "data/experiments/contextual_issuer_pilot_v2/freeze.json",
+    "data/experiments/contextual_issuer_pilot_v2/cohort_counts.json",
+    "data/experiments/contextual_issuer_pilot_v2/report.md"
+  ],
+  "limitations": [
+    "Prepared candidate coverage is not predictive model performance. There are no new ML results yet.",
+    "XASE is a new exchange scope, not a replacement sample from the exhausted NYSE/Nasdaq universe. Comparing the two cohort accuracies would confound scope with implementation.",
+    "Only 65 untouched test queries in 40 target groups remain; uncertainty and eras must be reported.",
+    "Current SEC names and former-name records are reconstructed retrospectively, not investor-time information or proof of stock listing validity.",
+    "The reference is source-reported CIK, not independently adjudicated legal/security identity. Vendor CS/ADRC labels do not prove operating-company scope.",
+    "Familiar distractors can occur. Whole-query purges protect reserved target families; ultimate-parent independence is not established.",
+    "No expected gain, production adoption, calibrated probability or financial backtest improvement is promised."
+  ],
+  "next_step": "Integrator independently reviews the frozen preparation and code, then may authorize exactly the four development fits. Freeze the DEV-only model/baseline/policy decisions and review them before authorizing one final score batch. Preserve the immutable V1 and reassignment finals.",
+  "tags": ["contextual-ML-v2", "XASE", "new-targets", "same-scope-exhaustion", "source-heldout", "NULL-abstention", "finite-registration", "prepare-only", "no-fit-yet"]
+}

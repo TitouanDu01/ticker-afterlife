@@ -1,0 +1,54 @@
+{
+  "actor": "Codex / independent reassignment methods and label review",
+  "event_date": "2026-11-15",
+  "question": "Does the new reassignment pilot construct first-return labels, risk intervals and disjoint temporal cohorts correctly from raw vendor snapshots?",
+  "action": "Reviewed the new module and experiment driver without fitting or reading model/score artifacts. Independently scanned raw ticker/native-CIK rosters, rebuilt all eligible vacancy landmarks, reconstructed full bipartite ticker/CIK connected components, verified reviewed-component exclusions and chronological reservation, rescanned selected first returns against the registered outcome cutoffs, and compared every training interval with an independently generated expected row. Verified frozen source, code and cohort hashes before and after the audit.",
+  "outcome": "Independent audit passes: all 6734 eligible landmarks and 3501 selected episodes match, with zero status/date/CIK mismatches and zero differences across 7972 training intervals. Full component hashes, reviewed exclusions and split reservations agree. Three leading empty 2003 snapshots are excluded; 93 nonempty quarters begin in 2003Q4. ADRP occurs in zero eligible departures, so its explicitly declared inclusion has no empirical effect in this pilot. This verifies construction and integrity, not predictive performance, legal identity, bankruptcy or historical completeness.",
+  "status": "verified",
+  "evidence": {
+    "audit": "data/validation/reassignment_pilot_independent_audit.json",
+    "freeze_sha256": "d9ae6b2e502b81a10bebe86fd488b4a00d12a5c4dcc7dfbf40f65c8d2dcb95b0",
+    "source_files": 96,
+    "nonempty_quarters": 93,
+    "first_usable_observation": "2003-10-02",
+    "all_eligible_landmarks": 6734,
+    "selected_episodes": 3501,
+    "status_date_CIK_mismatches": 0,
+    "training_intervals": 7972,
+    "training_interval_mismatches": 0,
+    "train_statuses": {"no_return": 910, "different_cik": 110, "same_cik": 17, "unknown_return": 35},
+    "validation_statuses": {"no_return": 513, "different_cik": 20, "same_cik": 9},
+    "test_statuses": {"no_return": 1807, "different_cik": 49, "same_cik": 27, "unknown_return": 4},
+    "outcome_cutoffs": {"train": "2014-12-31", "validation": "2019-12-31", "test": "2025-12-31"},
+    "selected_raw_types": {"train_CS": 1072, "validation_CS": 531, "validation_ADRC": 11, "test_CS": 1775, "test_ADRC": 112, "all_eligible_ADRP": 0},
+    "reviewed_fixes": [
+      "The protocol now explicitly retains one landmark per vacancy spell, allowing repeated episodes within one component, rather than claiming one lifetime landmark.",
+      "Continuous known-owner tenure breaks at blank-CIK observations. Separate last actual and last known CIK fields prevent an unknown quarter from extending known tenure.",
+      "Preferred ADRs remain an explicitly declared possible origin type, while all raw instrument types always count for presence and return detection."
+    ],
+    "controls": {"model_or_score_files_read": false, "model_fits": 0, "model_predictions": 0, "source_mutations": 0, "frozen_inputs_unchanged_during_audit": true},
+    "auditor_correction": "The first independent audit attempt used sorted JSON key order as split order and stopped before saving. The auditor corrected this bookkeeping mistake by ordering windows chronologically. Project code, cohorts and sources were unchanged."
+  },
+  "source_urls": [
+    "https://massive.com/knowledge-base/article/what-are-the-different-types-of-tickers-that-massive-supports",
+    "https://massive.com/knowledge-base/article/does-massive-have-a-downloadable-security-master"
+  ],
+  "artifacts": [
+    "src/ticker_afterlife/research_reassignment.py",
+    "scripts/evaluate_reassignment_pilot.py",
+    "tests/test_reassignment_pilot.py",
+    "data/experiments/reassignment_pilot_v1/protocol.json",
+    "data/experiments/reassignment_pilot_v1/freeze.json",
+    "data/validation/reassignment_pilot_independent_audit.json"
+  ],
+  "limitations": [
+    "The target is the first observed return under a different vendor-reported CIK. A same-CIK first return is terminal competition even if a different CIK appears later.",
+    "Missing-CIK returns remain unresolved and censor before their interval. Complete-case Brier evaluation must report its coverage and cannot establish population calibration when identity missingness is informative.",
+    "Cached vendor rosters were reconstructed retrospectively. Nonempty files and row-count guards do not prove historical completeness or information availability to an investor at the time.",
+    "Source CIK and ticker-component separation is not exhaustive ultimate-parent independence or proof of legal/security continuity.",
+    "The selected training cohort contains only CS-coded origins. No ADR-specific learned effect is established, despite ADRC observations in later evaluation windows.",
+    "No prediction or model-performance conclusion forms part of this independent audit."
+  ],
+  "next_step": "Integrator can append this contribution and link the audit in the pilot report. Preserve all unknown outcomes, report performance honestly against the fixed baselines, and do not revise models or thresholds using final results.",
+  "tags": ["reassignment-pilot", "independent-audit", "raw-labels", "competing-risk", "temporal-split", "native-CIK", "no-score-access", "no-source-mutation"]
+}

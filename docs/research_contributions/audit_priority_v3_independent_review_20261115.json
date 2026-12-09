@@ -1,0 +1,65 @@
+{
+  "question": "Does the new source-review prioritization study isolate target families and reference labels, and can its final result be reproduced from saved scores and original query records without new inference?",
+  "action": "Before development, independently inspected the frozen driver, method and record-budget logic; projected only split/candidate/query metadata and verified15protocol checks. After root explicitly unsealed the final, recomputed all four saved metric sets, era diagnostics, exact20-record queues and500paired-family bootstrap samples; checked all345native historical query rows and recovery provenance without fitting or predictor calls.",
+  "outcome": "All protocol and saved-arithmetic/provenance checks pass. The ML queue finds10source-CIK disagreements in20record checks across14families versus8for the DEV-selected ambiguity rule,9for lowconfidence and8for compositeconflict. ItsAP0.37336 is lower than lowconfidence0.42941; the paired gain interval[-1,+9]includeszero. This supports a modest descriptive review-budget result, not broad ranking superiority or legal/financial accuracy.",
+  "status": "verified",
+  "actor": "Codex / independent V3 protocol and saved-result review",
+  "event_date": "2026-11-15",
+  "source_urls": [],
+  "evidence": {
+    "frozen_sha256": "de9e96d93d64bf4187144f28936c0148cb39843cc3a8d72d311ac1bd3fc24fb3",
+    "protocol_checks_passed": 15,
+    "saved_result_checks_passed": 10,
+    "native_query_records_verified": 345,
+    "retained_split_counts": {
+      "train": 543,
+      "development": 242,
+      "test": 345
+    },
+    "primary_metric": {
+      "review_ML": 10,
+      "low_confidence": 9,
+      "ambiguity": 8,
+      "composite_conflict": 8
+    },
+    "source_disagreements": 31,
+    "MLreviewed_families": 14,
+    "bootstrap": {
+      "resamples": 500,
+      "point": 2,
+      "descriptive95pct": [
+        -1.0,
+        9.0
+      ]
+    },
+    "final_prediction_attempts": 2,
+    "statistically_distinct_final_experiments": 1,
+    "independent_fits": 0,
+    "independent_predictor_calls": 0,
+    "recovery_refits": 0,
+    "recovery_option_changes": 0
+  },
+  "artifacts": [
+    "data/validation/continuation_round2_20261115/independent_protocol_review.json",
+    "data/validation/continuation_round2_20261115/audit_priority_v3_saved_results_independent.json",
+    "data/validation/continuation_round2_20261115/independent_audit_v3_saved.py"
+  ],
+  "limitations": [
+    "Native publisherCIK disagreement is not independently primary-adjudicated legal/security error.",
+    "The cohort is historical2003–2016 with retrospectiveSECnames/dateevidence; it is not a temporal financialforecast or live-market test.",
+    "Twenty record reviews need not represent20independentcompanies. The MLqueue spans14families.",
+    "The first final prediction attempt failed during ndarrayCSVserialization before scores/queues/metrics were saved. Original vectors are unavailable for a bytecomparison; same frozen model,matrix,order,code and explicit deterministic recovery authorization are verified.",
+    "Known cached alias/component closure is not a complete ultimate-parent map. QueryCIKs absent fromSECcatalogue were outside the cached family table in this cohort; future grouping should addallqueryCIKs before cachedcomponentunions or assert the same condition."
+  ],
+  "next_step": "Preserve this consumed final and the original failed-attempt receipts. Replays may compute saved arithmetic only. Operational adoption remains deferred; any method change requires a new untouched cohort and separately adjudicated error labels.",
+  "tags": [
+    "independent-protocol-review",
+    "gold-feature-independence",
+    "whole-query-purges",
+    "20-record-cost",
+    "native-query-provenance",
+    "saved-arithmetic-only",
+    "transparent-execution-recovery",
+    "no-new-inference"
+  ]
+}

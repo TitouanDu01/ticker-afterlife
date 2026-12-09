@@ -1,0 +1,86 @@
+{
+  "revision": 3,
+  "title": "Ticker Afterlife: the identity problem before machine learning",
+  "recorded_at_utc": "2026-11-15T00:42:21.671826+00:00",
+  "page_id": "page_6461a7b826a88191b8abbe878bf3e9cc",
+  "artifact_ref": "artifact_external_8140decf-6dd8-4911-a649-0d045d7072a7",
+  "committed_state_version": 12,
+  "slide_ids": [
+    "sl/luobm9",
+    "sl/w58gdm",
+    "sl/s34zqb"
+  ],
+  "slides": 3,
+  "native_tables": 1,
+  "native_charts": 1,
+  "speech_words": [
+    97,
+    108,
+    111
+  ],
+  "total_speech_words": 316,
+  "target_seconds": [
+    60,
+    60,
+    60
+  ],
+  "notes_contain_exact_speech": true,
+  "all_slides_rendered_and_visually_reviewed": true,
+  "chart": {
+    "values": [
+      7,
+      42
+    ],
+    "meaning": [
+      "Known target events among top189priority cases",
+      "Known target events outside those189priority cases"
+    ],
+    "y_axis": [
+      0,
+      50
+    ],
+    "priorities": 189,
+    "priority_non_events": 182,
+    "test_known": 1883,
+    "unknown": 4
+  },
+  "table_verified_lookup_snapshots": [
+    {
+      "symbol": "S",
+      "date": "2010-06-01",
+      "issuer": "Sprint",
+      "cik": "101830"
+    },
+    {
+      "symbol": "S",
+      "date": "2024-06-01",
+      "issuer": "SentinelOne",
+      "cik": "1583708"
+    }
+  ],
+  "framing": "Hypothetical young NasdaqML researcher. Rename can split one issuer history; ticker reuse can mix issuers. Dated identity checks support MLinput preparation, with provenance/uncertainty. No measured return uplift.",
+  "scope_count_meaning": "20508storedhistoricalissuerIDs in current NYSE/Nasdaq scope, includesdelisted and nonCIK issuerkeys, notverifiedindependentbusinesses orcompletecoverage. Alternativeauditor17,081CIK-linkedsubset is notusedasif identical.",
+  "data_and_model_changes": false,
+  "previous_model_results_preserved": true,
+  "public_access": "Free documented public-source release is a goal. Code/localexports exist; publicURL/permissions-aware publication stillplanned. Current fullresearchdata not blanketredistributed.",
+  "delivery": "Saved Spaces deck; PowerPoint export/download through viewer. No separate PPTXcopy and no claim of PowerPointapplication inspection.",
+  "speech_file": "presentation/session7/Speech_EN_3min_v3.txt",
+  "content_file": "presentation/session7/revision3_narrative.json",
+  "limitations": [
+    "Approximate3minute timing requires student rehearsal with pauses.",
+    "Coverage is incomplete and heterogeneous. CIKisissuer-level, FIGIisinstrument-level, CRSPPERMNOislicensedsecurityID; no interchangeabilityclaim.",
+    "Weak vendor-CIKfirst-returnforecast is experimental and mayincluderelatedreorganizations. No operational orbankruptcypredictionclaim."
+  ],
+  "source_urls": [
+    "https://investor.atmeta.com/investor-news/press-release-details/2022/Meta-Platforms-Inc.-to-Change-Ticker-Symbol-to-META-on-June-9/default.aspx",
+    "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2022-125",
+    "https://www.openfigi.com/api/overview",
+    "https://www.openfigi.com/about/overview",
+    "https://indexes.morningstar.com/research-data-products/permno"
+  ],
+  "sha256": {
+    "presentation/session7/Speech_EN_3min_v3.txt": "c143a7e17efb31e7f74aa0e3c23891ee8f020a791c2646b51bf25d75a1ad28ef",
+    "presentation/session7/revision3_narrative.json": "62dc3374f0ac45a1d4580c8351a983411f3e9dcddb629c125a5c76dbfbadfe42",
+    "presentation/session7/revision3_author.mjs": "70b993a0d81d6cc1d85813c72bcb93b8023d0f52237897660ca94a5179fbdb2a"
+  }
+}

@@ -1,0 +1,63 @@
+[
+  {
+    "actor": "Codex / alternative ML literature integration",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Which other academically grounded small ML tasks fit Ticker Afterlife after the failed name/graph experiment?",
+    "action": "Reviewed current journals, ideas, source and experiment reports; delegated event-extraction, ticker-text and lifecycle/source-quality searches; personally checked primary conference/journal/author records for SENTiVENT, TradeTheEvent, JaCorpTrack, cashtag collision resolution, HIPE2022 and temporal truth discovery.",
+    "outcome": "Ranked corporate-action text classification first because relevant English human event annotation resources are published and the output directly enriches source evidence. Additional proposed targets are historical OCR ticker-row recognition, contextual ticker/cashtag disambiguation and dated source-claim staleness. These are new target/adaptation recommendations, not new fitted results. The previous negative graph result and consumed cohorts are preserved.",
+    "status": "verified",
+    "source_urls": [
+      "https://aclanthology.org/2021.findings-acl.186/",
+      "https://link.springer.com/article/10.1007/s10579-021-09562-4",
+      "https://huggingface.co/datasets/GillesJacobs/sentivent",
+      "https://aclanthology.org/2025.emnlp-industry.177/",
+      "https://ceur-ws.org/Vol-3180/paper-83.pdf",
+      "https://www.aaup.edu/about-university/faculty-members/majdi-owda/publications/methodology-resolution-cashtag-collisions",
+      "https://www.vldb.org/pvldb/vol2/vldb09-335.pdf",
+      "https://engineering.purdue.edu/~lusu/papers/KDD2015Yaliang.pdf"
+    ],
+    "evidence": [
+      "TradeTheEvent2021 EDT has eleven event types and9721Englisharticles, including acquisition and forward/reverse splits, not ready ticker-change/delisting classes.",
+      "SENTiVENT LRE2022 online2021 supplies human event/argument/factuality annotations; current author card documents288articles and228/30/30splits. No payload was downloaded or model run in this review.",
+      "JaCorpTrack EMNLPIndustry2025 directly extracts organizational history before/after names and dates, but the data are Japanese.",
+      "Evans etal2019 directly studies colliding cashtags with text/context classifiers; author-university metadata/abstract were accessible but original open training data/code and full-text access were not verified.",
+      "HIPE2022 concerns noisy historical NER/linking, not stock ticker labels. Dynamic truth-discovery papers support source freshness/copying methods, not direct legal ticker accuracy."
+    ],
+    "artifacts": [
+      "docs/OTHER_ML_IDEAS_20261116.md",
+      "docs/IDEAS.md",
+      "docs/OPEN_QUESTIONS.md",
+      "docs/research_contributions/alternative_event_ml_20261116.md",
+      "docs/research_contributions/alternative_ticker_text_20261116.md",
+      "docs/research_contributions/alternative_lifecycle_ml_20261116.md"
+    ],
+    "limitations": [
+      "A public paper or dataset card is not a completed data download, installation or verified reproduction.",
+      "General event/NER labels do not provide historical ticker ownership, legal event execution or first-trade truth.",
+      "Current corpus terms retain third-party content rights; original cashtag data and free delisting replication data were not established.",
+      "Newer blocked preprints and indexed404repositories remain leads rather than implementation-ready recommendations.",
+      "No teacher acceptance, originality, future performance or superiority over keywords is guaranteed."
+    ],
+    "next_step": "If the event-classification direction is pursued, first verify the chosen English corpus payload/terms and supported labels, then freeze a narrow task, keyword comparator and untouched document/issuer/event-separated evaluation plus a local transfer sample.",
+    "tags": ["academic-literature", "alternative-ml", "event-classification", "historical-OCR", "cashtags", "source-freshness"]
+  },
+  {
+    "actor": "Codex / alternative ML literature integration",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "What would make the recommended event-reader experiment small, useful and honestly evaluated?",
+    "action": "Wrote a prospective narrow event-classification plan, with train-only TF-IDF, one logit/SVM candidate, strong keyword and majority baselines, preserved source labels, multilabel support, provenance-backed evidence and explicit local notice-domain transfer checks; added Q045.",
+    "outcome": "Recommend classifying supported corporate-event evidence before attempting full names/dates extraction. Dates and before/after roles require separate labels. Pending/completed statement-status classification is an optional adaptation, not a direct interpretation of existing modality labels. No new training, scoring or canonical changes were performed.",
+    "status": "planned",
+    "evidence": [
+      "The original SENTiVENT paper distinguishes epistemic certainty and negation, notes modality-agreement limits, and does not make these labels proof of actual legal completion.",
+      "The published event/NER corpora do not justify a hypothetical ticker-change/delisting class without additional annotation.",
+      "Historical OCR and source-validity alternatives require genuinely new manual scan/primary-evidence labels rather than parser/resolver outputs as gold truth."
+    ],
+    "artifacts": ["docs/OTHER_ML_IDEAS_20261116.md", "docs/OPEN_QUESTIONS.md"],
+    "limitations": ["There are no new measured results for any proposed alternative."],
+    "next_step": "Use a separately registered experiment and genuinely untouched final data if the user chooses implementation; do not retune consumed name/graph/reassignment tests.",
+    "tags": ["prospective-design", "Q045", "label-quality", "no-new-model"]
+  }
+]

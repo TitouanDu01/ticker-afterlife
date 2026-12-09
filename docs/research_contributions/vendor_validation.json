@@ -1,0 +1,38 @@
+[
+  {
+    "question": "Is the Quotelinks delisting CSV actually retrievable despite the generic web tool rejecting its content type?",
+    "action": "Opened the publisher report, observed the CSV application/octet-stream rendering failure, then retrieved the same public CSV with TinyFish text extraction.",
+    "outcome": "The complete 478-row, 14-column reference was acquired. A tool rendering limitation was not a dead source. Raw claims and an extraction/hash manifest were preserved outside production inputs.",
+    "status": "verified",
+    "source_urls": ["https://www.quotelinks.com/delisted-stocks-report.html", "https://www.quotelinks.com/datasets/delisted-companies-1b.csv"],
+    "evidence": {"rows": 478, "columns": 14, "first_claimed_date": "2021-10-21", "last_claimed_date": "2026-10-05", "missing_outcome_links": 3, "raw_file": "data/holdouts/quotelinks_delistings_extracted.csv", "manifest": "data/holdouts/quotelinks_manifest.json", "license_scope": "Publisher permits research and teaching with Quotelinks credit and report link; no broader open license inferred."},
+    "next_step": "Keep this selected large-company source as an attributed external reference, never an exhaustive universe or automatic identity input."
+  },
+  {
+    "question": "Can the secondary CSV be treated as exact last-trading-day ground truth?",
+    "action": "Compared SPLK's CSV date with Nasdaq corporate-action alert ECA2024-132 and Cisco's completion announcement.",
+    "outcome": "Quotelinks claims 2024-03-14; Nasdaq explicitly states last trading date 2024-03-15, merger close 2024-03-18, and suspension effective 2024-03-19. The raw claim remains unchanged; separate primary adjudication records the conflict. Unlike event dates cannot be scored as interchangeable boundary errors.",
+    "status": "verified",
+    "source_urls": ["https://www.quotelinks.com/datasets/delisted-companies-1b.csv", "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2024-132", "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2024/m03/cisco-completes-acquisition-of-splunk.html"],
+    "evidence": {"publisher_last_trade": "2024-03-14", "primary_last_trade": "2024-03-15", "primary_merger_close": "2024-03-18", "primary_suspension": "2024-03-19", "adjudication_file": "data/holdouts/primary_adjudications.csv"},
+    "next_step": "Build typed event-date contracts and independently adjudicate a random or stratified sample before estimating date accuracy."
+  },
+  {
+    "question": "Do other primary notices corroborate the CSV, and can primary adjudications remain held out?",
+    "action": "Verified ATVI and SGEN notices and implemented an offline diagnostic evaluator with a separate primary overlay and a source-leakage guard.",
+    "outcome": "ATVI's 2023-10-12 and SGEN's 2023-12-13 last-trade dates agree with the CSV. Three deliberately selected primary checks include one disagreement; this does not estimate the source-wide error rate. No reference or adjudication was used for identity building, boundary fitting or model training.",
+    "status": "verified",
+    "source_urls": ["https://nasdaqtrader.com/TraderNews.aspx?id=ECA2023-588", "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2023-721", "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2024-132"],
+    "evidence": {"adjudicated_symbols": ["SPLK", "ATVI", "SGEN"], "primary_date_conflicts": 1, "evaluator": "scripts/evaluate_delistings.py", "diagnostic_output": "data/validation/quotelinks_boundary_diagnostics.csv", "summary": "data/validation/quotelinks_boundary_summary.json", "tests_at_implementation": "8 passed"},
+    "next_step": "Expand independently verified cases while preserving source holdout and avoiding claims of unseen-issuer validation. Investigate public Nasdaq alert archives as a dated ticker/CUSIP source."
+  },
+  {
+    "question": "Does withholding a source automatically make its evaluation independent and representative?",
+    "action": "Compared the 478 canonical symbols with existing Quant-Lodge and royelee references and reviewed the publisher's universe and upstream sources.",
+    "outcome": "Eight symbols overlap Quant-Lodge and 167 overlap royelee; no identical ticker/claimed-date pairs were found in royelee. Quotelinks selects recent companies above $1bn and uses EODHD prices plus mixed outcome sources. Source withholding differs from unseen-issuer validation, and source ancestry still needs checking.",
+    "status": "verified",
+    "source_urls": ["https://www.quotelinks.com/delisted-stocks-report.html", "https://github.com/Quant-Lodge/ticker-reference-data", "https://github.com/royelee/delist-detection"],
+    "evidence": {"reference_symbols": 478, "quantlodge_symbol_overlap": 8, "royelee_symbol_overlap": 167, "royelee_same_ticker_date_overlap": 0, "scope": "Common stocks and ADRs, final market cap above $1bn, last US-exchange trading day since October 2021; funds and SPACs excluded."},
+    "next_step": "Report descriptive boundary/name diagnostics rather than population accuracy; document selection bias and any shared upstream data."
+  }
+]

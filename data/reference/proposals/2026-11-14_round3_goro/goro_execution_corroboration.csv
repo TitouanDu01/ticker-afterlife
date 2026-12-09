@@ -1,0 +1,5 @@
+Date,Symbol,Short Exempt Volume,Short Volume,Total Volume,Market,source_id,source_locator,date_meaning,identity_caveat
+20260716,GORO,93787,159472,7145270,A,Amexshvol20260716,Date=20260716 and Symbol=GORO,exchange_execution_day_not_settlement_date,"No CIK, CUSIP or issuer name appears in this venue-volume row."
+20260717,GORO,419099,568207,13149746,A,Amexshvol20260717,Date=20260717 and Symbol=GORO,exchange_execution_day_not_settlement_date,"No CIK, CUSIP or issuer name appears in this venue-volume row."
+20260720,GORO,60675,114360,572162,A,Amexshvol20260720,Date=20260720 and Symbol=GORO,exchange_execution_day_not_settlement_date,"No CIK, CUSIP or issuer name appears in this venue-volume row."
+20260721,GORO,12745,20875,396350,A,Amexshvol20260721,Date=20260721 and Symbol=GORO,exchange_execution_day_not_settlement_date,"No CIK, CUSIP or issuer name appears in this venue-volume row."

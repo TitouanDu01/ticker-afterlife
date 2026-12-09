@@ -1,0 +1,152 @@
+[
+  {
+    "question": "Does allowing abstention make difficult ticker-reuse matching reliable?",
+    "action": "Reran rule, logistic and boosting evaluation on every sampled pair with both endpoint issuers excluded from training; retained split-labelled held-out predictions and evaluated seven prespecified margins.",
+    "outcome": "20,604 pairs were scored once in 15 splits. Logistic accepted error versus weak labels is 5.096% at full coverage and 1.432% at 79.334% coverage with margin 0.45. Positive coverage is 77.050%, so low aggregate error must not conceal rejected positives. The 13 same-ticker pairs remain weak; high model scores can still be wrong.",
+    "status": "implemented",
+    "source_urls": [
+      "https://www.jmlr.org/papers/volume11/el-yaniv10a/el-yaniv10a.pdf",
+      "https://proceedings.mlr.press/v97/geifman19a.html",
+      "https://papers.nips.cc/paper_files/paper/2024/hash/047c84ec50bd8ea29349b996fc64af4b-Abstract-Conference.html"
+    ],
+    "evidence": {
+      "pairs": 20604,
+      "splits": 15,
+      "margins_fixed_before_evaluation": [
+        0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.45,
+        0.49
+      ],
+      "production_threshold_changed": false
+    },
+    "artifacts": [
+      "src/ticker_afterlife/selective.py",
+      "scripts/evaluate.py",
+      "data/release/name_model_oof.parquet",
+      "data/release/name_model_risk_coverage.csv",
+      "data/release/name_model_review_queue.csv",
+      "docs/figures/name_model_risk_coverage.png"
+    ],
+    "limitations": "Sampled weak labels are not deployment truth; CIK-disjoint does not guarantee corporate-family-disjoint. No calibration/risk guarantee or automatic relabeling is claimed.",
+    "next_step": "Obtain primary-adjudicated unseen cases before calibrating or selecting a production rejection rule.",
+    "tags": [
+      "ML",
+      "abstention",
+      "hard-cases",
+      "negative-results"
+    ],
+    "actor": "Codex / integrated deep review",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "contribution_file": "deep_enhancement_20261114.json"
+  },
+  {
+    "question": "Are newly collected symbols being confused with stale-export corrections or new companies?",
+    "action": "Saved initial release counts, rebuilt the existing discovery inventory before import, then compared the official FTD symbols with that refreshed baseline.",
+    "outcome": "The stale export had 83,418 symbols; existing inputs alone rebuild 87,366. The 19 accepted FTD archives add 7,339 symbols beyond that fresh baseline, versus 7,546 compared with the older export and 9,193 new to the historical-evidence table alone. These are different denominators and none is a count of new companies.",
+    "status": "corrected",
+    "source_urls": [
+      "https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data"
+    ],
+    "evidence": {
+      "baseline_universe_rows": 87366,
+      "baseline_sha256": "3dbd4152b36f1048ac04997b01aabc3425b0adecf653e1c6d5bbe82d5611079e",
+      "novel_ftd_symbols_against_fresh_baseline": 7339,
+      "prior_stale_export_rows": 83418
+    },
+    "artifacts": [
+      "data/raw/continuation/2026-11-14-audit/baseline_counts.json",
+      "data/raw/continuation/2026-11-14-audit/fresh_universe_baseline.json",
+      "data/raw/continuation/2026-11-14-ftd/combined_collection_summary.json"
+    ],
+    "limitations": "Discovery symbols include multiple security types and venues and do not establish complete US common-stock coverage.",
+    "next_step": "Use refreshed manifests and marginal unique symbols when selecting new data sources.",
+    "tags": [
+      "denominator",
+      "freshness",
+      "FTD",
+      "counts"
+    ],
+    "actor": "Codex / integrated deep review",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "contribution_file": "deep_enhancement_20261114.json"
+  },
+  {
+    "question": "Which academic foundations are documented, and which full papers were actually acquired?",
+    "action": "Verified primary papers and publisher documentation for record linkage, temporal linkage, source dependence, selective prediction and delisting bias; added implementation-scope notes and downloaded bounded local reading copies.",
+    "outcome": "METHOD.md now documents 8 academic references. Seven full PDFs were downloaded, parsed for page counts and hashed; the Shumway author-PDF request returned HTTP 502 and is recorded as failed. Existing methods are prior art, not claims of a new general algorithm or full paper replication.",
+    "status": "verified",
+    "source_urls": [
+      "https://doi.org/10.1080/01621459.1969.10501049",
+      "https://www.lunadong.com/publication/dependence_vldb.pdf",
+      "https://www.vldb.org/pvldb/vol4/p956-li.pdf",
+      "https://www.vldb.org/pvldb/vol5/p2006_peili_vldb2012.pdf",
+      "https://www.jmlr.org/papers/volume11/el-yaniv10a/el-yaniv10a.pdf",
+      "https://proceedings.mlr.press/v97/geifman19a.html",
+      "https://papers.nips.cc/paper_files/paper/2024/hash/047c84ec50bd8ea29349b996fc64af4b-Abstract-Conference.html",
+      "https://www.tylergshumway.org/Shumway-DelistingBiasCRSP-1997.pdf"
+    ],
+    "evidence": {
+      "references": 8,
+      "downloaded_pdfs": 7,
+      "failed_binary_downloads": 1
+    },
+    "artifacts": [
+      "docs/METHOD.md",
+      "data/raw/literature/2026-11-14/manifest.json"
+    ],
+    "limitations": "References inform design; Bayesian dependence learning, CHRONOS clustering, SelectiveNet and AUGRC are not implemented. Local PDF acquisition is separate from a citation being verified.",
+    "next_step": "Use cited method distinctions in the class presentation and retry the unavailable reading copy only if needed.",
+    "tags": [
+      "literature",
+      "scope",
+      "negative-results"
+    ],
+    "actor": "Codex / integrated deep review",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "contribution_file": "deep_enhancement_20261114.json"
+  },
+  {
+    "question": "Does a same-CIK join still mix different documented share classes?",
+    "action": "Ran the public batch security audit on the actual 124-row FTD stress sample and two GOOG dates, preserving settlement-date meaning and original columns; generated a primary-episode versus settlement-observation figure.",
+    "outcome": "GOOG on 2014-04-01 and 2014-04-04 both resolve to CIK 1288776, while the security audit distinguishes Class A / CUSIP 38259P508 and Class C / CUSIP 38259P706 and flags mixed_security_lines. The 124-row stress sample has 70 unknown, 39 ok, 9 mixed-line, 5 transition-day and 1 scoped-gap rows; these are context diagnostics, not error rates.",
+    "status": "verified",
+    "source_urls": [
+      "https://nasdaqtrader.com/content/GOOGfaqs.pdf",
+      "https://www.finra.org/sites/default/files/2021-07/UPC-48-2021-HTZGQ.pdf"
+    ],
+    "evidence": {
+      "stress_rows": 124,
+      "unknown_security": 70,
+      "ok": 39,
+      "mixed_security_lines": 9,
+      "transition_day": 5,
+      "symbol_gap": 1,
+      "plotted_observations": 65
+    },
+    "artifacts": [
+      "scripts/plot_security_history.py",
+      "docs/figures/security_lifecycle.png",
+      "data/release/security_settlement_comparison.csv",
+      "data/validation/security_stress_audit_20261114.parquet"
+    ],
+    "limitations": "Worked curated cases do not independently validate the whole database. Settlement obligations can retain old symbols after cancellation; flagged rows do not imply invalid trades.",
+    "next_step": "Expand verified security-line coverage using additional primary corporate-action documents.",
+    "tags": [
+      "security",
+      "CUSIP",
+      "worked-example",
+      "settlement-clock"
+    ],
+    "actor": "Codex / integrated deep review",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "contribution_file": "deep_enhancement_20261114.json"
+  }
+]

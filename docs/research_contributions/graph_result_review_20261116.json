@@ -1,0 +1,47 @@
+[
+  {
+    "actor": "Codex / independent graph result audit",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Do the graph pilot's saved direct, closure and review metrics reproduce independently without another model execution?",
+    "action": "After the completion marker existed, ran saved-score replay and independently recomputed direct confusion, component closure via breadth-first traversal/group counters, every20-edge blind withdrawal and registered gates from saved vectors/queues only.",
+    "outcome": "All independently recomputed counts matched. Replay passed331705saved pairs with385guarded artifacts unchanged and no new fitting/prediction. All815nodes and57same-CIK reference pairs were retained. No frozen artifact was modified.",
+    "status": "verified",
+    "source_urls": [],
+    "evidence": ["python scripts/evaluate_graph_pilot_20261116.py replay: PASS", "Independent saved-output audit: direct/closure/budget/gate PASS", "data/experiments/graph_review_pilot_20261116/execution_completed.json"],
+    "artifacts": ["docs/research_contributions/graph_result_review_20261116.md", "data/experiments/graph_review_pilot_20261116/output/metrics.json"],
+    "limitations": ["Saved-score verification checks reproduction and implementation consistency, not the historical truth of SEC-name/CIK labels."],
+    "next_step": "Report the measured tradeoffs and failed joint criterion without retuning this consumed pilot.",
+    "tags": ["independent-audit", "saved-score-replay", "graph-pilot", "verification"]
+  },
+  {
+    "actor": "Codex / independent graph result audit",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Did the existing small learned matcher improve the new all-pairs SEC-name grouping result?",
+    "action": "Compared both frozen scorer outputs on the identical331705candidate pairs and815nodes, using exact source-CIK reference equality and no new threshold selection.",
+    "outcome": "No useful matching improvement: logistic has21true/1984false direct links, precision1.05%, recall36.84%, versus rule19true/629false, precision2.93%, recall33.33%. Logistic transitive closure produces60948false implied pairs versus5513for the rule. The extra2true direct links cost1355extra false links on this rare-positive sample.",
+    "status": "failed",
+    "source_urls": [],
+    "evidence": ["data/experiments/graph_review_pilot_20261116/output/metrics.json scorer direct_pairs and before sections", "Only57positive pairs among331705;41multi-name CIKs."],
+    "artifacts": ["docs/research_contributions/graph_result_review_20261116.md"],
+    "limitations": ["All-pairs weak-label prevalence differs from deployment blocking; these precision values are not production/population accuracy estimates.", "Current/former SEC-name association is not independently adjudicated legal/security truth or a point-in-time identity model."],
+    "next_step": "Keep existing production data unchanged and preserve this negative out-of-cohort result.",
+    "tags": ["negative-result", "weak-labels", "false-positive-cost", "ml"]
+  },
+  {
+    "actor": "Codex / independent graph result audit",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Did bridge-confidence review meet the preregistered joint improvement criterion without losing more true implied links?",
+    "action": "Audited static equal20-edge confidence, bridge and bridge-confidence queues and blind withdrawal, keeping all nodes. Recomputed separate and joint acceptance conditions from saved outcomes.",
+    "outcome": "Joint gate fails. Rule combined queue removes2041false implied pairs versus106confidence, loses0true pairs in both and passes its gate. ML combined removes16958versus3068but loses3true implied pairs versus0, reducing recall27/57to24/57; its gate fails. All queues find20/20source-disagreeing direct edges, so no direct review-yield gain is demonstrated. Lost true relations are indirect closure pairs; no true direct edge was withdrawn.",
+    "status": "failed",
+    "source_urls": [],
+    "evidence": ["output/metrics.json registered_joint_graph_pilot_gate=false", "Rule per-scorer gate=true; logistic per-scorer gate=false.", "Combined queue family reach: rule28versus26confidence; logistic33versus37confidence.", "Impure components increase44to48(rule) and40to50(logistic) as large mixed components split, despite fewer false implied pairs."],
+    "artifacts": ["docs/research_contributions/graph_result_review_20261116.md", "data/experiments/graph_review_pilot_20261116/output/review_queues.csv"],
+    "limitations": ["The graph-only ML arm removes17837false pairs at the same3true-pair cost; choosing it afterward would not rescue the frozen joint gate.", "Weak-label descriptive gains do not justify automatic database correction or general graph superiority."],
+    "next_step": "Describe the graph idea as useful impact diagnostics with mixed/negative overall results; primary group adjudication remains necessary before adoption.",
+    "tags": ["failed-criterion", "graph-impact", "recall-loss", "no-adoption"]
+  }
+]

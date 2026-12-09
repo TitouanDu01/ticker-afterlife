@@ -1,0 +1,39 @@
+{
+  "title": "Ticker Afterlife — Session 7",
+  "language": "English",
+  "page_id": "page_6461a7b826a88191b8abbe878bf3e9cc",
+  "artifact_ref": "artifact_external_5e4d5add-b066-4639-99c5-c23b770e1442",
+  "slides": 3,
+  "core_speech_words": [92, 111, 128],
+  "target_timing_seconds": [50, 65, 65],
+  "speaking_time_note": "331 words target about three minutes at a comfortable speaking pace, with a pause for the opening question. Rehearsal determines actual time.",
+  "course_requirement": "The supplied HTML specifies five minutes and three slides for session seven. The user requests three minutes. Preserve three slides and provide optional two-minute extension/Q&A notes.",
+  "specification_zip": "C:/Users/barou/Downloads/ml_project_specs.html.zip",
+  "specification_sha256": "53ba9ea68a34d3e3749d8f73a16006b3e26b2863ad8bbf916f6ccc8b82044ebd",
+  "attachment_handling": "Read HTML as course reference. No attached script or instruction was executed. No email was sent.",
+  "audience_messages": [
+    "Ticker-only joins can silently combine prices, news and accounts from different companies.",
+    "The scope is US exchange listings, with 20508 historical in-scope issuer IDs rather than that many currently listed firms.",
+    "Reused symbols, conflicting source clocks and missing history make the task difficult.",
+    "Daily workflow code and local exports/package exist. An actual public release URL is planned, not verified live.",
+    "A name-matching logistic exercise gives a concrete result: FP40 versus27 on428 unseen weak pairs, with recall50% versus48%. No adoption follows."
+  ],
+  "source_files": [
+    "docs/STATUS.md",
+    "docs/DATA_QUALITY.md",
+    "docs/RESULTS.md",
+    "docs/ROUND5_CONTINUATION_REVIEW.md",
+    ".github/workflows/daily-update.yml",
+    "data/experiments/round5_precision/summary.json",
+    "data/experiments/round5_precision/evaluation_protocol.json"
+  ],
+  "editable_chart": {"categories": ["Previous model", "New candidate"], "values": [40, 27], "y_axis_minimum": 0},
+  "visual_review": "All three slides rendered and inspected. The initially hidden results axis introduced a misleading visual baseline in the preview. Making the zero-based count axis visible corrected the rendered proportions. No clipped text or chart labels remain.",
+  "ai_disclosure": "Visible on slide three and discussed in speaker notes. Codex assistance covers source research, implementation, testing, documentation and presentation. No claim of unaided manual verification by the student.",
+  "background_asset": {
+    "path": "presentation/session7/assets/ticker-tape-concept.png",
+    "tool": "Built-in image_gen",
+    "meaning": "Conceptual illustration, not an authentic historical document or market event.",
+    "prompt": "Use case: stylized-concept. Asset type: cinematic editorial background for an elegant university finance presentation titled Ticker Afterlife, about tracing a stock ticker to the correct historical company. Create an original, restrained macro photograph / realistic conceptual still life of a single long off-white paper stock ticker tape curling diagonally through the RIGHT HALF of a dark charcoal archival desk. Its ink marks should be faint and unreadable, with no words, logos, numbers, or fake financial facts. One delicate gap between two paper ends suggests missing historical evidence. Soft grazing light, subtle warm paper fibres, deep neutral graphite background with a very faint cool green reflection. LEFT HALF must be almost empty near-black negative space for editable typography. Sophisticated financial editorial art direction, tactile, quiet, high contrast, no stock-market screen, no neon chart, no buildings, no people, no cemetery imagery. Wide 16:9 landscape composition. Do not add any title, label, caption or watermark."
+  }
+}

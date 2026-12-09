@@ -1,0 +1,59 @@
+[
+  {
+    "actor": "Codex / academic ML review integration",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Which small academic ML addition is appropriate for Ticker Afterlife given its existing experiments?",
+    "action": "Reviewed current project results and instructions, delegated two complementary primary-literature searches, personally opened FASD's publisher article/PDF, the SAFE398 institutional page, GraLMatch's EDBT paper and authors' repositories, and compared their methods with src/ticker_afterlife/ml.py.",
+    "outcome": "Recommend presenting the existing supervised financial entity matcher with FASD2016 and similarity-encoding2023 academic grounding. An optional fresh experiment can study GraLMatch-inspired false transitive group links using a fixed small pair classifier and graph review flags. The graph step itself is heuristic. No classifier was trained, benchmark reopened or canonical identity modified in this task.",
+    "status": "verified",
+    "source_urls": [
+      "https://redfame.com/journal/index.php/aef/article/download/1164/1331",
+      "https://safe-frankfurt.de/publications/working-papers/details/publicationname/entity-matching-with-similarity-encoding-a-supervised-learning-recommendation-framework-for-linking-big-data.html",
+      "https://openproceedings.org/2025/conf/edbt/paper-10.pdf",
+      "https://github.com/pi-kappa-devel/r-neer-match",
+      "https://github.com/pi-kappa-devel/py-neer-match",
+      "https://github.com/FernandoDeMeer/GraLMatch"
+    ],
+    "evidence": [
+      "FASD journal PDF identifies Applied Economics and Finance3(1), February2016, DOI10.11114/aef.v3i1.1164; its earlier receipt/acceptance year is2015.",
+      "SAFE's institutional record identifies Working Paper398, August2023; current author-linked R/Python implementations show MIT licensing and later neural-symbolic extensions.",
+      "GraLMatch EDBT2025 explicitly covers companies and financial securities, asynchronously updated providers, learned pair matching and heuristic minimum-cut/betweenness cleanup.",
+      "The current project already implements logit/boosting pair matching and has later failed/limited matching and review experiments documented in RESULTS.md. These are not replaced by literature scores."
+    ],
+    "artifacts": [
+      "docs/ACADEMIC_ML_RECOMMENDATIONS_20261116.md",
+      "docs/IDEAS.md",
+      "docs/OPEN_QUESTIONS.md",
+      "docs/research_contributions/academic_financial_papers_20261116.md",
+      "docs/research_contributions/academic_small_ml_20261116.md"
+    ],
+    "limitations": [
+      "SAFE398 full PDF access encountered an anti-bot page; primary institutional abstract, metadata and current code were checked, not a complete full-text experimental review.",
+      "GraLMatch vendor data are not openly redistributable; synthetic benchmarks do not validate real US ticker history. A permissive root code licence was not visible in the inspected GraLMatch repository.",
+      "Source-derived CIK labels are weak legal-identity labels; issuer and security equivalence and succession must remain distinct.",
+      "There is no claim of improved accuracy, novelty, calibrated probabilities or guaranteed course acceptance."
+    ],
+    "next_step": "Use the literature review to explain the existing ML component to the teacher; only a separately frozen fresh-data experiment can establish benefit from optional graph review flags.",
+    "tags": ["academic-literature", "financial-entity-matching", "ml", "prior-art", "small-experiment"]
+  },
+  {
+    "actor": "Codex / academic ML review integration",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "How could a future GraLMatch-inspired experiment stay small and avoid overstating improvement?",
+    "action": "Wrote a prospective rule/ML and graph/no-graph comparison with candidate coverage, issuer-family exclusion, fixed review budget, accepted-link coverage, primary labels and explicit source-clock requirements; added idea and open-question Q044.",
+    "outcome": "A feasible additional study would flag potentially damaging bridge edges for review while keeping the canonical database unchanged. The existing ML scorer remains the learned component. The experiment is planned only; label availability is a feasibility gate and insufficient labels lead to a descriptive audit.",
+    "status": "planned",
+    "source_urls": ["https://openproceedings.org/2025/conf/edbt/paper-10.pdf"],
+    "evidence": [
+      "The paper's group-size rule relies on at most one record per source, which does not directly apply to repeated historical observations.",
+      "A real rename may be a graph bridge; acquisition and successor relations must not be collapsed into same-registrant edges.",
+      "Existing consumed test cases may illustrate results but cannot choose or certify a new graph policy."
+    ],
+    "artifacts": ["docs/ACADEMIC_ML_RECOMMENDATIONS_20261116.md", "docs/OPEN_QUESTIONS.md", "docs/IDEAS.md"],
+    "limitations": ["No new group labels, graph policies, fitted models or measured gains were produced."],
+    "next_step": "If this extension is pursued, freeze its eligibility, fresh group labels, development choices and heldout evaluation before scoring; retain candidate misses and false splits in the results.",
+    "tags": ["gralmatch", "prospective-design", "graph-audit", "heldout-evaluation"]
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "question": "Which native or derived issuer labels and candidate catalogues can support a publisher-heldout contextual issuer-assignment ML exercise without hidden Massive contamination?",
+  "action": "Read source collectors, parsers, compilers and enrichment paths; audited SEC catalogue genealogy; checked a deterministic sample directly against the original local SEC bulk ZIP; reviewed primary temporal linkage, unseen-entity evaluation and human-review papers. No candidate cohorts, fits, predictions or old-source modifications.",
+  "outcome": "SEC issuer and former-name tables have a SEC-native bulk writer with no Massive lookup or target-CIK selection. All16profile and16former-name CIK samples (25distinctCIKs) match their native ZIP fields exactly. Item5 ticker association, EDGAR-FTS owner assignment and populated CMU CIKs remain derived or heuristic and cannot be treated as independent gold. Fixed known-catalogue retrieval with unseen target families is defensible with all-query recall and explicit train/validation candidate-endpoint guards.",
+  "status": "verified",
+  "actor": "Codex / independent contextual source-genealogy and methods audit",
+  "event_date": "2026-11-15",
+  "record_origin": "live",
+  "source_urls": [
+    "https://www.vldb.org/pvldb/vol4/p956-li.pdf",
+    "https://www.openproceedings.org/2024/conf/edbt/paper-14.pdf",
+    "https://pages.cs.wisc.edu/~anhai/papers/corleone-sigmod14.pdf",
+    "https://arxiv.org/abs/2003.13114",
+    "https://aclanthology.org/2021.econlp-1.2/",
+    "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+    "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data"
+  ],
+  "evidence": {
+    "audit": "data/validation/contextual_source_genealogy_audit_20261115.json",
+    "issuer_rows": 66948,
+    "former_name_rows": 30534,
+    "raw_sample_distinct_CIKs": 25,
+    "raw_profile_CIKs": 16,
+    "raw_former_name_CIKs": 16,
+    "raw_profile_mismatch_CIKs": 0,
+    "raw_former_name_mismatch_CIKs": 0,
+    "model_fits": 0,
+    "cohorts_created": 0,
+    "source_mutations": 0
+  },
+  "artifacts": [
+    "data/validation/contextual_source_genealogy_audit_20261115.json"
+  ],
+  "limitations": [
+    "No model fit, candidate cohort, scoring or metric claims in this audit.",
+    "No cikaliases_ source was found in searched repository paths or bounded market_data/edgar filename search; unknown alias files cannot be certified.",
+    "Known SEC name catalogue metadata is available retrospectively; no historical-availability claim.",
+    "Ultimate-parent family grouping may remain incomplete and must be described.",
+    "Bounded sample verifies selected native cache fields only, not every SEC row.",
+    "SEC current tickers are undated; native former-name dates do not establish trading lifetime.",
+    "Source agreement is not independent legal/security truth; current risk flags cannot serve as error labels.",
+    "No performance, novelty or real-world error-detection success is established by this methods audit."
+  ],
+  "next_step": "Integrator may append this contribution. Register retrieval, target-family splits, candidate-endpoint filtering, baselines and review budget before fitting; preserve misses and unknown adjudications.",
+  "tags": [
+    "contextual-issuer-assignment",
+    "source-genealogy",
+    "SEC-native",
+    "publisher-heldout",
+    "no-fit",
+    "unseen-targets",
+    "candidate-recall",
+    "label-noise"
+  ]
+}

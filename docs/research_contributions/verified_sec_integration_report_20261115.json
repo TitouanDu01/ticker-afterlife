@@ -1,0 +1,206 @@
+{
+  "question": "What actually changed in the promoted canonical release after the verified SEC intake, and how can the evidence be graphed without inflating company counts or inventing trading history?",
+  "action": "Implemented a promotion-gated report generator, independently compared main release tables with the archived baseline, checked earlier model/experiment and complete-SEC-run hashes, separated source and publisher-family support, and rendered a scientific two-panel figure. Added four focused guard/diff/date-point tests, performed visual QA, corrected a minor annotation overlap, and enforced strict JSON output. Recorded the concurrent event-snapshot reconciliation and deferred raw actions explicitly.",
+  "outcome": "Final promoted release contains 70,880 ticker\u2013issuer periods and 56,096 symbols, both seven above baseline. All 70,873 prior segment/issuer anchors remain, with seven additions; 89 temporal keys were added and 82 replaced, and 93 retained anchors changed a temporal window or active flag. Profiles rise by two and former-name rows by eleven. FB starts on 18 rather than 17 May 2012. The final figure shows493/7/42 intake outcomes and nine primary observation points plus seven current points without connecting them into continuous histories. All266 archived earlier model/experiment files and the original complete SEC run remain unchanged. The153 concurrent raw actions are excluded pending separate verification.",
+  "status": "verified",
+  "actor": "Codex / promoted SEC integration report and scientific figure",
+  "event_date": "2026-11-15",
+  "source_urls": [
+    "https://www.sec.gov/Archives/edgar/data/1326801/000132680113000003/fb-12312012x10k.htm"
+  ],
+  "evidence": {
+    "totals": {
+      "identity": {
+        "before": 70873,
+        "after": 70880,
+        "delta": 7
+      },
+      "tickers": {
+        "before": 56089,
+        "after": 56096,
+        "delta": 7
+      },
+      "nyse_nasdaq_stocks": {
+        "before": 26310,
+        "after": 26318,
+        "delta": 8
+      },
+      "events": {
+        "before": 354058,
+        "after": 354444,
+        "delta": 386
+      },
+      "historical_evidence": {
+        "before": 390578,
+        "after": 390578,
+        "delta": 0
+      },
+      "sec_issuers": {
+        "before": 66948,
+        "after": 66950,
+        "delta": 2
+      },
+      "sec_name_history": {
+        "before": 30534,
+        "after": 30545,
+        "delta": 11
+      },
+      "in_scope_symbols": {
+        "before": 21130,
+        "after": 21136,
+        "delta": 6
+      },
+      "in_scope_issuer_ids": {
+        "before": 20508,
+        "after": 20513,
+        "delta": 5
+      }
+    },
+    "identity_diff_summary": {
+      "period_key_columns": [
+        "ticker",
+        "issuer_id",
+        "valid_from",
+        "valid_to",
+        "is_active"
+      ],
+      "anchor_key_columns": [
+        "ticker",
+        "segment",
+        "issuer_id"
+      ],
+      "period_keys_retained": 70791,
+      "period_keys_added": 89,
+      "period_keys_removed": 82,
+      "anchor_keys_retained": 70873,
+      "anchor_keys_added": 7,
+      "anchor_keys_removed": 0,
+      "matched_anchors_with_temporal_changes": 93,
+      "matched_anchor_field_changes": {
+        "valid_from": 36,
+        "valid_to": 46,
+        "valid_from_min": 38,
+        "valid_to_max": 55,
+        "is_active": 28,
+        "sources": 496,
+        "n_sources": 496,
+        "n_source_families": 3,
+        "confidence": 115,
+        "issuer_name": 89,
+        "sec_type": 108,
+        "scope": 54
+      }
+    },
+    "support_counts": {
+      "before": {
+        "source_support_occurrences": 121674,
+        "publisher_family_support_occurrences": 111181,
+        "periods_by_family_count": {
+          "1": 44173,
+          "2": 15352,
+          "3": 9095,
+          "4": 2246,
+          "5": 7
+        }
+      },
+      "after": {
+        "source_support_occurrences": 122186,
+        "publisher_family_support_occurrences": 111191,
+        "periods_by_family_count": {
+          "1": 44177,
+          "2": 15355,
+          "3": 9095,
+          "4": 2246,
+          "5": 7
+        }
+      }
+    },
+    "verification": {
+      "lead_rows": 542,
+      "accepted_current_rows": 500,
+      "quarantined_rows": 42,
+      "accepted_by_profile": 493,
+      "accepted_by_primary_adjudication": 7,
+      "primary_filing_observation_points": 9,
+      "changed_or_new_profile_rows": 237
+    },
+    "quality": {
+      "passed": true,
+      "errors": 0,
+      "warnings": 140408,
+      "generated_at": null
+    },
+    "preservation": {
+      "earlier_model_experiment_files_checked": 266,
+      "changed": 0,
+      "original_complete_SEC_run_unchanged": true,
+      "baseline_files": 360
+    },
+    "FB_start": {
+      "before": "2012-05-17",
+      "after": "2012-05-18"
+    },
+    "event_snapshot_reconciliation": {
+      "at_utc": "2026-11-15T03:52:23.449938+00:00",
+      "reason": "Promotion preflight detected one unrelated concurrent raw-event append; no production release writes occurred.",
+      "candidate_identity_snapshot": "_event_index constructed before name enrichment; enrichment observed03:08:51UTC, before raw-event write03:31:50UTC",
+      "candidate_identity_recomputed": false,
+      "candidate_identity_changed": false,
+      "baseline_event_rows": 354444,
+      "mixed_final_event_rows_before": 354597,
+      "live_raw_event_path": "data/events/change_pages.parquet",
+      "live_raw_event_sha256": "1a59d75eb3b97a3eb78cbb981ad3213025561c10d6fdf89ade45f5c5314941ea",
+      "live_raw_file_must_remain_unchanged": true,
+      "pending_external_event_rows": 153,
+      "pending_min_date": "2007-07-30",
+      "pending_max_date": "2016-04-21",
+      "candidate_release_event_strategy": "Use the explicit archived event snapshot consistently with reconstructed boundaries; preserve all newer raw events as pending separate verification.",
+      "quality_errors": 0,
+      "quality_warnings": 140408,
+      "live_raw_event_sha256_at_report": "1a59d75eb3b97a3eb78cbb981ad3213025561c10d6fdf89ade45f5c5314941ea",
+      "live_raw_matches_reviewed_archive_at_report": true
+    },
+    "figure_visual_review": {
+      "at_utc": "2026-11-15T04:00:39.483598+00:00",
+      "figure_path": "docs/figures/verified_sec_integration_20261115.png",
+      "figure_sha256": "ed29e44cbcbe9141dc75b43e28166b8b2d09337f882c13e0fd3bd497d3362b77",
+      "visually_inspected": true,
+      "findings": "Both panels and every ticker/date label are legible. Footer/annotations separated after a small layout correction. Nine documentary points and seven current markers remain unconnected. Zero-based bars retain the493/7/42 scale.",
+      "strict_metrics_JSON_passed": true,
+      "report_sha256": "1b0fa3fa974bc771d076701df13b21817a15c6e71f54a614aa36827f69add68c"
+    },
+    "focused_tests_passed": 4,
+    "strict_metrics_JSON": true,
+    "new_model_fits_by_worker": 0,
+    "core_data_writes_by_worker": 0
+  },
+  "artifacts": [
+    "scripts/report_verified_sec_integration_20261115.py",
+    "tests/test_verified_sec_integration_report.py",
+    "docs/VERIFIED_SEC_INTEGRATION_20261115.md",
+    "docs/figures/verified_sec_integration_20261115.png",
+    "data/validation/verified_sec_integration_20261115/report_metrics.json",
+    "data/validation/verified_sec_integration_20261115/report_visual_review.json",
+    "data/validation/verified_sec_integration_20261115/report_tests.xml"
+  ],
+  "limitations": [
+    "Stored historical issuer IDs and mechanical scope changes are not a census of independent companies.",
+    "Source-support occurrences overlap across periods; repeated SEC publications are not independent publisher votes.",
+    "The seven additions have documentary/current observations, not independently authenticated first-trade dates or continuous security histories.",
+    "The386-row stored-event difference is an export-snapshot alignment;153 separately captured raw actions remain unverified and outside this release.",
+    "Transferred comparator rows cannot later be claimed as untouched external test cases.",
+    "The figure/report concern data integration; new ML performance belongs to its separate registered experiment."
+  ],
+  "next_step": "Integrator should append this contribution and link the final report/figure with the separately reported ML results. Keep the pending153actions outside the promoted release until reviewed. A future pre-sorted name-index optimization requires explicit score/candidate-tie parity checks; do not change the completed reconstruction or consumed final evaluations.",
+  "tags": [
+    "promoted-release",
+    "baseline-diff",
+    "scientific-figure",
+    "visual-QA",
+    "point-observations",
+    "source-clocks",
+    "event-snapshot-reconciliation",
+    "no-new-fit",
+    "model-preservation"
+  ]
+}

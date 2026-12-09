@@ -1,0 +1,190 @@
+{
+  "question": "Which of 542 raw SEC symbol leads can be verified as current issuer observations, and which are spelling variants, stale references, prospective listings or unresolved securities?",
+  "action": "Retrieved 276 native submissions profiles for all 542 leads, two official current directories and 20 bounded primary filings. Implemented pure verification/classification helpers, staged every per-row result with hashes, preserved conflicts, and separately adjudicated seven new current associations with nine filing-day observation points. Kept canonical integration to the root worker.",
+  "outcome": "530 of 542 raw symbols already exist after project canonicalization. Native/current verification accepts 493 associations and quarantines 49. Primary filings plus the current directory resolve seven of 12 genuinely new symbols, producing 500 combined current observations and 42 unresolved leads. New accepted symbols are QUIT, XGPU, CRMN, LOVIW, SCQCR, SCQCW and LOB.PRB; these include three common-share names and four other securities. 276 native profiles and 237 former names are staged. No IPO/start date or exact trading execution is inferred.",
+  "status": "verified",
+  "actor": "Codex / SEC additions verification",
+  "event_date": "2026-11-15",
+  "source_urls": [
+    "https://data.sec.gov/submissions/",
+    "https://www.nasdaqtrader.com/dynamic/symdir/nasdaqlisted.txt",
+    "https://www.nasdaqtrader.com/dynamic/symdir/otherlisted.txt",
+    "https://www.sec.gov/Archives/edgar/data/1462120/000146212026000075/lob-20261104.htm",
+    "https://www.sec.gov/Archives/edgar/data/1462120/000146212026000081/lob-20261109.htm",
+    "https://www.sec.gov/Archives/edgar/data/1503802/000119312526444164/d141618d8k.htm",
+    "https://www.sec.gov/Archives/edgar/data/1503802/000119312526448516/d122780d8k.htm",
+    "https://www.sec.gov/Archives/edgar/data/1561540/000106299326005869/form6k.htm",
+    "https://www.sec.gov/Archives/edgar/data/1812727/000149315226048229/form8-k.htm",
+    "https://www.sec.gov/Archives/edgar/data/1812727/000149315226050810/form8-k.htm",
+    "https://www.sec.gov/Archives/edgar/data/1982960/000149315226048803/form6-k.htm",
+    "https://www.sec.gov/Archives/edgar/data/1982960/000149315226051607/form6-k.htm",
+    "https://www.sec.gov/Archives/edgar/data/2031009/000121390026118516/ea0312035-6k_skyline.htm",
+    "https://www.sec.gov/Archives/edgar/data/2031009/000121390026118491/ea0311820-6k_skyline.htm",
+    "https://www.sec.gov/Archives/edgar/data/2115191/000121390026105260/ea0306958-8k_live6.htm",
+    "https://www.sec.gov/Archives/edgar/data/2115191/000121390026118124/ea0311750-8k_live6.htm",
+    "https://www.sec.gov/Archives/edgar/data/2131303/000118518526005145/spac8k110226.htm",
+    "https://www.sec.gov/Archives/edgar/data/2131303/000118518526005247/spac8k110626.htm",
+    "https://www.sec.gov/Archives/edgar/data/2162540/000119312526455481/d338869ds1.htm",
+    "https://www.sec.gov/Archives/edgar/data/927971/000119312526393059/d538647d6k.htm",
+    "https://www.sec.gov/Archives/edgar/data/927971/000119312526426817/d166655d6k.htm",
+    "https://www.sec.gov/Archives/edgar/data/949858/000119312526410781/achv-20261001.htm",
+    "https://www.sec.gov/Archives/edgar/data/949858/000119312526455404/achv-20261110.htm"
+  ],
+  "evidence": {
+    "base_summary": {
+      "input_rows": 542,
+      "native_profile_requests": 276,
+      "valid_native_profiles": 276,
+      "native_former_names": 237,
+      "accepted_current_associations": 493,
+      "quarantined": 49,
+      "reasons": {
+        "native_SEC_profile_confirms_current_ticker_CIK": 493,
+        "official_directory_exchange_conflict": 28,
+        "ticker_not_in_current_native_profile": 20,
+        "current_native_exchange_disagrees_with_feed": 1
+      },
+      "security_type_hints": {
+        "PFD": 322,
+        "WARRANT": 78,
+        "RIGHT": 34,
+        "CS": 21,
+        "": 17,
+        "NOTE": 16,
+        "UNIT": 4,
+        "ADRC": 1
+      },
+      "scope_status": {
+        "known_other_security": 454,
+        "NYSE_Nasdaq_stock_name_hint": 22,
+        "unknown_security_class": 17
+      },
+      "existing_canonical_symbols_after_normalization": 530,
+      "genuinely_new_canonical_symbols": 12,
+      "accepted_genuinely_new_symbols": 0,
+      "directory_audit": [
+        {
+          "source": "nasdaqlisted",
+          "http_status": 200,
+          "parsed_rows": 5604,
+          "printed_creation_line": "File Creation Time: 1113202621:31|||||||"
+        },
+        {
+          "source": "otherlisted",
+          "http_status": 200,
+          "parsed_rows": 7682,
+          "printed_creation_line": "File Creation Time: 1113202621:31||||||"
+        }
+      ],
+      "local_identity_sha256": "95419a6eddf23574dcdfc7f005878c21041e828c3e276189531b9528f672ee11",
+      "local_identity_unchanged": true,
+      "current_clock_only": true,
+      "same_SEC_publisher_not_independent_gold": true,
+      "model_fits": 0,
+      "canonical_data_writes": 0
+    },
+    "independent_checks": {
+      "source_receipts_checked": 298,
+      "all_HTTP200_and_SHA256_match": true,
+      "initial_request_start_minimum_gap_seconds": 0.335506,
+      "initial_max_request_starts_in_one_second": 3,
+      "primary_observation_points_checked": 9,
+      "all_primary_points_equal_native_filing_date": true,
+      "primary_current_rows_checked": 7,
+      "all_current_points_retrieved_20261115": true,
+      "base_transfer_rows": 493,
+      "primary_extension_current_rows": 7,
+      "combined_current_rows": 500,
+      "unresolved_leads_after_primary": 42,
+      "raw_source_bytes": 50609292,
+      "model_fits": 0,
+      "canonical_writes_by_this_task": 0
+    },
+    "primary_transfer": {
+      "created_at_utc": "2026-11-15T02:36:11.104822+00:00",
+      "base_transfer_unchanged": true,
+      "accepted_current_rows": 7,
+      "accepted_primary_observation_points": 9,
+      "accepted_current_symbols": [
+        "CRMN",
+        "LOB.PRB",
+        "LOVIW",
+        "QUIT",
+        "SCQCR",
+        "SCQCW",
+        "XGPU"
+      ],
+      "unresolved_symbols": [
+        "ABGC",
+        "GLLD",
+        "KNRXF",
+        "KPTIQ",
+        "TORXF"
+      ],
+      "files": [
+        {
+          "path": "accepted_primary_current.csv",
+          "rows": 7,
+          "bytes": 5936,
+          "sha256": "f32b7ac3e56d954bce5a1bfbe0a52fc1fb8c019dac14bf65dc7d5d94004b264e"
+        },
+        {
+          "path": "primary_symbol_observation_points.csv",
+          "rows": 9,
+          "bytes": 5307,
+          "sha256": "cd755b2b8c9b802e986ff9d69262a108f9e3ecaaeea1f04d56c5b28abad7f34f"
+        },
+        {
+          "path": "primary12_adjudication_matrix.csv",
+          "rows": 12,
+          "bytes": 4672,
+          "sha256": "da3ee67a101033a4ac66f8197c6c39d11bafe01a700a7c97560a2c10083def38"
+        }
+      ]
+    },
+    "focused_tests_passed": 13,
+    "initial_validation_corrections": [
+      "Native null venue entries remain unknown rather than rejecting an entire issuer profile.",
+      "A focused ADR/depositary-share test caught rule ordering and was fixed before final transfer."
+    ],
+    "private_headers_saved": false,
+    "new_models_fitted": 0,
+    "canonical_data_writes_by_worker": 0
+  },
+  "artifacts": [
+    "scripts/verify_sec_additions_20261115.py",
+    "src/ticker_afterlife/sec_additions.py",
+    "tests/test_sec_additions.py",
+    "data/validation/sec_additions_20261115/collection_manifest.json",
+    "data/validation/sec_additions_20261115/transfer_manifest.json",
+    "data/validation/sec_additions_20261115/primary_adjudication_transfer.json",
+    "data/validation/sec_additions_20261115/per542_audit.csv",
+    "data/validation/sec_additions_20261115/accepted_current_observations.csv",
+    "data/validation/sec_additions_20261115/accepted_primary_current.csv",
+    "data/validation/sec_additions_20261115/primary_symbol_observation_points.csv",
+    "data/validation/sec_additions_20261115/primary12_adjudication_matrix.csv",
+    "data/validation/sec_additions_20261115/verification_report.md",
+    "data/validation/sec_additions_20261115/independent_verification_checks.json"
+  ],
+  "limitations": [
+    "Native SEC submissions and ticker feeds share a publisher and are not independent legal/security gold.",
+    "Directory classifications are printed-name/flag hints, not a complete independently adjudicated common-stock scope.",
+    "The nine primary dates are filing observations; no continuous history, IPO date or actual exchange first print is established.",
+    "XGPU remains current-only despite an earlier intended date; CRMN announced effect is not execution verification.",
+    "Five genuinely new leads and 42 total leads remain unresolved after bounded follow-up.",
+    "The 493-row subset is a partial source, not a complete daily snapshot. The full 10,404-row feed remains reserved."
+  ],
+  "next_step": "Root should integrate only explicitly selected current/point observations with SEC-family weighting, retain partial-source semantics and all quarantines, preserve frozen earlier models/tests and register any new ML experiment separately.",
+  "tags": [
+    "SEC-verification",
+    "542leads",
+    "native-CIK",
+    "canonical-spellings",
+    "primary-filings",
+    "current-observation",
+    "partial-source",
+    "security-types",
+    "no-backdating",
+    "no-fit"
+  ]
+}

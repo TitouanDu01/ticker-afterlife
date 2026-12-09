@@ -1,0 +1,79 @@
+[
+  {
+    "actor": "Codex / alternative lifecycle and source-quality literature",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Is learned temporal source reliability a different small ML task from the failed ticker name-matching experiment?",
+    "action": "Read current project instructions, ideas, source review, bankruptcy/reassignment reports and source_diagnostics.py; opened the primary VLDB2009 and KDD2015 papers and checked their targets and methods.",
+    "outcome": "Verified Dong, Berti-Equille and Srivastava2009 Truth Discovery and Copying Detection in a Dynamic World, and Li et al.2015 On the Discovery of Evolving Truth (DOI10.1145/2783258.2783277). Both motivate learning source quality over time rather than equating majority agreement with truth. KDD2015 includes stock data, but a continuous market attribute rather than ticker identities. A small source-claim staleness/validity classifier is a proposed adaptation, not a reproduced or measured result.",
+    "status": "verified",
+    "source_urls": [
+      "https://www.vldb.org/pvldb/vol2/vldb09-335.pdf",
+      "https://engineering.purdue.edu/~lusu/papers/KDD2015Yaliang.pdf",
+      "https://doi.org/10.1145/2783258.2783277"
+    ],
+    "evidence": [
+      "VLDB2009 primary PDF abstract explicitly models coverage, exactness and freshness, HMM source copying and Bayesian truth histories.",
+      "KDD2015 primary PDF identifies authors/year/DOI and a Stock Record experiment with1000stocks/55sources duringJuly2011; it assumes a continuous information type.",
+      "The current repository has empirical count-based source diagnostics, not a validated learned source-claim truth model."
+    ],
+    "artifacts": ["docs/research_contributions/alternative_lifecycle_ml_20261116.md"],
+    "limitations": [
+      "Fresh primary-adjudicated label classes and valid publication/observation clocks remain prerequisites; already inspected examples cannot supply a new independent test.",
+      "Publisher dependence and source-family overlap prevent treating copied sources as independent evidence.",
+      "No reusable author code was verified and no model was trained."
+    ],
+    "next_step": "If selected, first freeze a bounded new primary-labelled claim cohort, then compare one small classifier with current source rules/family-majority at equal coverage and review budget.",
+    "tags": ["alternative-ml", "source-quality", "temporal-truth-discovery", "prior-art"]
+  },
+  {
+    "actor": "Codex / alternative lifecycle and source-quality literature",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Does a direct US delisting-ML paper supply an easy free lifecycle prediction dataset?",
+    "action": "Verified the publisher abstract/DOI for Neuhausler et al.2025, attempted its PDF, checked the primary SDSU author-project profile, and reviewed the JFE voluntary-delisting paper metadata and data discussion.",
+    "outcome": "Verified Prediction of Delisting Using a Machine Learning Ensemble, International Journal of Statistics and Probability14(3),2025, DOI10.5539/ijsp.v14n3p58. It is directly relevant to US delistings but the associated author project used subscription WRDS company/market/delisting data and Bloomberg. No free replication dataset or independent public US exit-cause benchmark was verified. The tempting idea is lower priority for a small no-price/free-data addition.",
+    "status": "partial",
+    "source_urls": [
+      "https://ccsenet.org/journal/index.php/ijsp/article/view/0/52132",
+      "https://ccsenet.org/journal/index.php/ijsp/article/download/0/0/52132/56762",
+      "https://library.sdsu.edu/news/2024/s3-library-awards",
+      "https://doi.org/10.1016/j.jfineco.2024.103832"
+    ],
+    "evidence": [
+      "Publisher abstract specifies8870USfirms1970–2022, quarterly ratios, economic indices and five learners plus ensemble.",
+      "Primary SDSU2024 author-project statement explicitly identifies WRDS subscription and Bloomberg inputs.",
+      "Publisher PDF reader rejected malformed application/pdf' content type; JFE university PDF route encountered anti-bot access denial."
+    ],
+    "artifacts": ["docs/research_contributions/alternative_lifecycle_ml_20261116.md"],
+    "limitations": [
+      "An absent source ticker is not an independently identified delisting or failure event.",
+      "Exchange transfers, acquisitions, voluntary exits and bankruptcy require different target labels.",
+      "No full replication or public dataset download was completed."
+    ],
+    "next_step": "Prefer source-quality or document tasks for a small addition; if delisting risk is chosen, audit independent event labels and historical accounting availability before modelling.",
+    "tags": ["delisting", "data-access", "academic-literature", "feasibility"]
+  },
+  {
+    "actor": "Codex / alternative lifecycle and source-quality literature",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Does a newly located2026bankruptcy preprint remove the project's existing predictor-collection barrier?",
+    "action": "Compared the existing ECL feasibility report with a newly indexed primary arXiv abstract, attempted direct full-text routes and inspected a search-indexed author repository link.",
+    "outcome": "Located Zhang et al.2026 Bankruptcy Prediction from10-K Narratives: Evidence from Interpretable Text Scores and Accounting Baselines, arXiv2606.05623, describing a distress dictionary and SEC accounting baselines. Bankruptcy was already a documented project idea. Direct arXiv routes were disabled after the primary abstract appeared in search, and the indexed GitHub repository returned404. Full methods, usable code and actual predictor data were not verified, so this remains a supporting lead rather than an implementation-ready recommendation.",
+    "status": "partial",
+    "source_urls": [
+      "https://arxiv.org/abs/2606.05623",
+      "https://github.com/BillZhenZhang/10k-bankruptcy-prediction-open-access"
+    ],
+    "evidence": [
+      "Primary search result dates preprint4June2026 and identifies Zhen Zhang,Moxuan Zheng,Tongchen Zhang,Luyun Lin,Yiqing Wang,Lixing Lin.",
+      "Repository404 contradicts any claim that a working public implementation was verified this session.",
+      "Existing project audit already obtained ECL metadata but explicitly found no narrative/accounting predictors."
+    ],
+    "artifacts": ["docs/research_contributions/alternative_lifecycle_ml_20261116.md", "docs/BANKRUPTCY_ML_FEASIBILITY.md"],
+    "limitations": ["Search metadata and an abstract do not verify the detailed experimental design or repository availability; the paper's performance does not transfer to this project."],
+    "next_step": "Keep the lead separate from fully reviewed papers; require accessible full text, dated predictor collection and proper eligibility/time/CIK controls before recommending a new bankruptcy run.",
+    "tags": ["bankruptcy", "unreviewed-lead", "blocked-access", "prior-project-context"]
+  }
+]

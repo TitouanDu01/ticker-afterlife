@@ -1,0 +1,556 @@
+[
+  {
+    "question": "Can a bounded new 1995\u20131996 primary NASD batch improve historical evidence without duplicate prior claims, guessed dates or identity labels?",
+    "actor": "Codex / round-five historical primary-source expansion",
+    "event_date": "2026-11-14",
+    "action": "Followed at most three actual same-filter FINRA index pages per year and up to 20 notice candidates, excluded 46 prior attempts, spaced requests by 30 seconds and stopped acquisition within budget. Extended bounded pagination with default one page unchanged; added exact-heading case/number checks and conservative malformed/mixed-date handling. Replayed cached bytes offline and independently validated all locators, date quarantine, novelty and prior signatures. Wrote separate staging only; no release, state, events, identifiers or ML-bound implementation changed.",
+    "outcome": "Fourteen accepted new notices yield 1,827 publication claims for 1,608 symbols, including 116 new symbols versus 95,427. Three whole documents have notice-year/CMS-date contradictions and remain rejected. In 96-21, 82 publication claims remain while their entire mixed-order additions-date column is quarantined; no date flipping. All 12,666 prior signatures and 27 prior evidence fields/multiplicity survive the proposed 14,493-row union.",
+    "status": "verified",
+    "source_urls": [
+      "https://www.finra.org/rules-guidance/notices/94-51",
+      "https://www.finra.org/rules-guidance/notices/95-108",
+      "https://www.finra.org/rules-guidance/notices/96-30",
+      "https://www.finra.org/rules-guidance/notices/94-5",
+      "https://www.finra.org/rules-guidance/notices/95-99",
+      "https://www.finra.org/rules-guidance/notices/96-21",
+      "https://www.finra.org/rules-guidance/notices/94-42",
+      "https://www.finra.org/rules-guidance/notices/95-92",
+      "https://www.finra.org/rules-guidance/notices/96-12",
+      "https://www.finra.org/rules-guidance/notices/95-78",
+      "https://www.finra.org/rules-guidance/notices/96-06",
+      "https://www.finra.org/rules-guidance/notices/95-71",
+      "https://www.finra.org/rules-guidance/notices/95-57",
+      "https://www.finra.org/rules-guidance/notices/95-52",
+      "https://www.finra.org/rules-guidance/notices/95-40",
+      "https://www.finra.org/rules-guidance/notices/95-31",
+      "https://www.finra.org/rules-guidance/notices/95-18"
+    ],
+    "evidence": {
+      "accepted_notices": 14,
+      "rejected_notices": 3,
+      "new_claims": 1827,
+      "symbols": 1608,
+      "net_new_symbols": 116,
+      "baseline_symbols": 95427,
+      "requests": 22,
+      "new_bytes": 2746826,
+      "raw_hashes_checked": 24,
+      "reused_indices": 2,
+      "HTTP_blocks": 0,
+      "parsed_numeric_dates": 1740,
+      "action_dates_quarantined": 82,
+      "other_unresolved_action_dates": 5,
+      "parser_review_entries": 107,
+      "prior_signatures_preserved": 12666,
+      "prior_evidence_fields_preserved": 27,
+      "prospective_union_rows": 14493,
+      "duplicate_provenance_keys": 0,
+      "focused_tests_passed": 24,
+      "proposal_sha256": "c4f06b75e762129beab1b7ad7be6acb73f50aebcc156f5b6ac514d4bd3c1e145"
+    },
+    "artifacts": [
+      "scripts/collect_historical_documents.py",
+      "scripts/validate_historical_collection.py",
+      "src/ticker_afterlife/sources/historical_documents.py",
+      "tests/test_historical_documents.py",
+      "tests/test_historical_index_pagination.py",
+      "data/raw/continuation/2026-11-14-round5-historical/manifest.json",
+      "data/raw/continuation/2026-11-14-round5-historical/collection_summary.json",
+      "data/raw/continuation/2026-11-14-round5-historical/source_validation.json",
+      "docs/SOURCE_REVIEW.md"
+    ],
+    "limitations": [
+      "Publication/action/retrieval clocks differ. These facts do not independently prove execution, legal identity, common-stock classification or ticker lifetimes.",
+      "Numeric-format uncertainty is quarantined, not corrected from apparent chronological intent. Five malformed 2/1496 rows and one displaced descriptor row are excluded. Three contradictory whole-document CMS dates remain raw evidence only.",
+      "The 107 parser entries include 82 retained publication claims with quarantined action dates; they are not 107 excluded facts.",
+      "One publisher family and bounded index pagination do not establish independent confirmations or full annual/market history.",
+      "No affirmative open redistribution license verified; preserve attribution, original terms and internal audit-copy limits.",
+      "The first online run loaded the older heading check; typography-only1996 rejections were corrected by tested cached replay, with earlier run manifests retained. Further raw-date review changed date interpretation only before final freeze."
+    ],
+    "next_step": "Integrator may merge the frozen evidence-only proposal, preserve the 82 action-date quarantine flags and rerun published preservation/quality reports. No new acquisitions or date guesses are required.",
+    "tags": [
+      "round5",
+      "primary-NASD",
+      "1995-1996",
+      "bounded-acquisition",
+      "raw-locators",
+      "mixed-date-quarantine",
+      "no-identity-votes"
+    ]
+  },
+  {
+    "question": "Can round-five generic cohort validation mistake repeated group IDs across roles or overwrite partial frozen protocol bytes?",
+    "actor": "Codex / generic score-blind sampler code review",
+    "event_date": "2026-11-14",
+    "action": "Read only scripts/prepare_precision_cohorts_round5.py during spaced historical downloads; did not call selection/freezing or inspect any real cohort rows, models, labels or keys. Reported two pre-freeze issues to the independent adjudicator.",
+    "outcome": "Adjudicator fixed component/alias ownership to bind (role, evaluation_group), preventing identical group strings from bridging training/validation. Partial-freeze outputs now fail closed, preserving protocol/envelope bytes; adjudicator reports six focused synthetic tests passed before construction.",
+    "status": "corrected",
+    "artifacts": [
+      "scripts/prepare_precision_cohorts_round5.py"
+    ],
+    "limitations": [
+      "This was a generic code review, not validation of any real cohort or observation of model performance. Synthetic test completion was reported by the implementing adjudicator."
+    ],
+    "next_step": "Integrator/adjudicator own actual freeze validation; reviewer performs no real cohort inspection or further acquisition.",
+    "tags": [
+      "round5",
+      "read-only-code-review",
+      "cross-role-exclusion",
+      "partial-freeze",
+      "no-test-data-access"
+    ]
+  },
+  {
+    "question": "Can a larger precision-focused experiment obtain new training, threshold-selection validation and locked assessment companies without reusing any earlier case or alias group?",
+    "action": "Read the current project record, audited offline feasibility before construction, and received root approval for600NEWtraining/200validation/200locked connected units. Constructed one originalDEV hash-rank stream assigned first600toNEWtraining and next200to validation, plus200unused originalLOCKED units. Excluded original benchmark closure, full512primary reservation,873priorweakDEV/TEST components,433priorremediationfresh components and all cached aliases, including73primary registries. Froze all3cohorts together before any new model fit/score; retained the locked key privately with immediate flushed persistence and a canonical timestamp-free payload.",
+    "outcome": "Approved targets achieved: NEWtraining1317pairs/600units/1317endpointCIKs(600positive,717negative,117near); validation424pairs/200units/424CIKs(200positive,224negative,24near); locked428pairs/200units/428CIKs(200positive,228negative,28near). Total2169new weak metadata pairs and endpointCIKs in1000connected sampling units. All2169selected known components and every cached alias of all linked CIks pass zero-prior/cross-unit/cross-cohort overlap checks before encryption. Exclusion ledger16632components/99493alias keys. Original444weakDEV remains separate legacy training only, with all its groups excluded from new cohorts. No new source acquisition or outcome-based sampling.",
+    "status": "verified",
+    "actor": "adjudicate_reuse_round2",
+    "event_date": "2026-11-14",
+    "source_urls": [],
+    "evidence": {
+      "manifest_sha256": "cf68fbebf2f12e400700207cb930b66e7faa91c44154e29f2843cd32d4c2bded",
+      "sampling_protocol_sha256": "a3738cf3f0f7394db2dfe936ca0df37275310b67d79826f7aa43c801bddac6b6",
+      "locked_plaintext_sha256": "ba7fddc484ea16e49fbe8e44049da2eb47740e6a1c8d093855a218df6d6f34c7",
+      "locked_rows_canonical_sha256": "8e1f51efe65bed0e8261cc3059c5c475f8a15aea4cae87ffd762a420d092f996",
+      "counts": {
+        "training": {
+          "rows": 1317,
+          "units": 600,
+          "companies": 1317,
+          "positive_pairs": 600,
+          "negative_pairs": 717,
+          "by_kind": {
+            "same_cik_former_name": 600,
+            "hash_random_distinct_filer": 600,
+            "near_first_core_token": 117
+          }
+        },
+        "validation": {
+          "rows": 424,
+          "units": 200,
+          "companies": 424,
+          "positive_pairs": 200,
+          "negative_pairs": 224,
+          "by_kind": {
+            "same_cik_former_name": 200,
+            "hash_random_distinct_filer": 200,
+            "near_first_core_token": 24
+          }
+        },
+        "locked_test": {
+          "rows": 428,
+          "units": 200,
+          "companies": 428,
+          "positive_pairs": 200,
+          "negative_pairs": 228,
+          "by_kind": {
+            "same_cik_former_name": 200,
+            "hash_random_distinct_filer": 200,
+            "near_first_core_token": 28
+          }
+        }
+      },
+      "feasibility_before_construction": {
+        "development": {
+          "unused_components": 4088,
+          "former_name_anchor_ready_components": 1243
+        },
+        "locked_test": {
+          "unused_components": 2075,
+          "former_name_anchor_ready_components": 497
+        }
+      },
+      "validation": "104bound artifact hashes and training/validation component/name/all-cached-alias semantics pass. The default validator does not decrypt or inspect locked rows. Adjudicator checked all3partitions before encryption.",
+      "peer_review": "Independent generic code review identified crossrole reuse possible with identical unit strings and partial-protocol overwrite after failure. Both fixed BEFORE construction; assignments now bind(role,unitID), and any partial cohort freeze fails closed preserving bytes.",
+      "tests": "6synthetic tests passed: deterministic original-rank role stream/no input mutation, component/undisplayed-alias checks including identical-ID crossrole reuse, original split isolation, other-CIK aliases inside a selected component, canonical payload/persisted key recovery, and partial protocol byte preservation.",
+      "new_source_acquisitions": 0,
+      "recorded_at_utc": "2026-11-14T19:32:30.994624+00:00"
+    },
+    "artifacts": [
+      "scripts/prepare_precision_cohorts_round5.py",
+      "tests/test_precision_cohorts_round5.py",
+      "data/experiments/round5_precision/feasibility.json",
+      "data/experiments/round5_precision/sampling_protocol.json",
+      "data/experiments/round5_precision/cohort_manifest.json",
+      "data/experiments/round5_precision/new_training.parquet",
+      "data/experiments/round5_precision/validation.parquet",
+      "data/experiments/round5_precision/locked_test.fernet",
+      "data/experiments/round5_precision/excluded_components.csv",
+      "data/experiments/round5_precision/excluded_alias_keys.json",
+      "data/experiments/round5_precision/cohort_validation.json"
+    ],
+    "limitations": [
+      "New labels are cached SEC filer-name associations and constructed different-filer controls, not newly primary-adjudicated legal/business/security identity.",
+      "EndpointCIKs and known alias components are reported separately from connected sampling units; none is a guarantee of distinct ultimate-parent business families.",
+      "Historical-stock screening is not current listing or population prevalence; same publisher/time conventions remain.",
+      "Blinding is procedural because deterministic frozen metadata inputs exist; model developer/root received no locked identities, labels or key before authorization.",
+      "Inherited used-set-copy partner filtering made the one construction slow; unchanged frozen code completed correctly. This is performance overhead, not extra sampling or inference."
+    ],
+    "next_step": "Model owner registers the bounded3candidate/threshold-grid experiment before all fits and validation scores. Choose model/threshold using only new validation, freeze choice/code/model, then root verifies hashes and authorizes one locked unseal. Never refit on validation or tune after locked results.",
+    "tags": [
+      "round5",
+      "precision",
+      "offline",
+      "disjoint_cohorts",
+      "weak_labels",
+      "train_validation_test",
+      "pre_score",
+      "peer_review",
+      "key_persistence"
+    ]
+  },
+  {
+    "question": "Does the authorized round-five descriptive assessment preserve the simultaneously frozen train/validation/locked data and complete known-alias exclusions?",
+    "action": "Verified root authorization bound to candidate/model/protocol/cohort hashes, privately released the immediately persisted key without printing bytes, waited for model-owner completion, then ran the independent offline validator against byte-identical canonical released test JSON. No models, thresholds, rows, source bytes or cohort artifacts were changed.",
+    "outcome": "PASS:104bound artifact hashes and all3partitions verified, including every cached alias across2169selected known components. Newtraining1317pairs/600units,validation424/200,test428/200; prior/cross-unit/cross-cohort component and cached-alias overlaps remain zero. All273validation operating points were ineligible, so the preregistered LR/.5 fallback was assessed descriptively once. Final criterion failed: FP40to27 and precision.7143to.7805 improve, while recall.50to.48 falls and misses.59floor. No adoption or further search is authorized.",
+    "status": "verified",
+    "actor": "adjudicate_reuse_round2",
+    "event_date": "2026-11-14",
+    "source_urls": [],
+    "evidence": {
+      "root_authorization_sha256": "9787d6e7e435ea264bba30bcac0a1772b183f7fc8776cb5d3c25230fca03822b",
+      "candidate_freeze_sha256": "42376b4dd5285ae0f8f186d80607c20c540103c767e69d53d5e51a8628366be8",
+      "evaluation_protocol_sha256": "34676142a503e904f56a4c885da924f450e8033c01ab1c1f6a1c047d4809ed94",
+      "model_sha256": "1b7e062baf2e983497b14f4a855a571765078a334e46407fcaf80ee454f9b925",
+      "cohort_manifest_sha256": "cf68fbebf2f12e400700207cb930b66e7faa91c44154e29f2843cd32d4c2bded",
+      "released_plaintext_sha256": "ba7fddc484ea16e49fbe8e44049da2eb47740e6a1c8d093855a218df6d6f34c7",
+      "validator": {
+        "validated_at_utc": "2026-11-14T19:37:12.908818+00:00",
+        "passed": true,
+        "manifest_sha256": "cf68fbebf2f12e400700207cb930b66e7faa91c44154e29f2843cd32d4c2bded",
+        "bound_artifact_hashes_checked": 104,
+        "validated_partitions": {
+          "training": {
+            "rows": 1317,
+            "units": 600,
+            "companies": 1317,
+            "positive_pairs": 600,
+            "negative_pairs": 717,
+            "by_kind": {
+              "same_cik_former_name": 600,
+              "hash_random_distinct_filer": 600,
+              "near_first_core_token": 117
+            }
+          },
+          "validation": {
+            "rows": 424,
+            "units": 200,
+            "companies": 424,
+            "positive_pairs": 200,
+            "negative_pairs": 224,
+            "by_kind": {
+              "same_cik_former_name": 200,
+              "hash_random_distinct_filer": 200,
+              "near_first_core_token": 24
+            }
+          },
+          "locked_test": {
+            "rows": 428,
+            "units": 200,
+            "companies": 428,
+            "positive_pairs": 200,
+            "negative_pairs": 228,
+            "by_kind": {
+              "same_cik_former_name": 200,
+              "hash_random_distinct_filer": 200,
+              "near_first_core_token": 28
+            }
+          }
+        },
+        "all_cached_alias_checks": {
+          "component_reuse": 0,
+          "all_cached_alias_reuse": 0,
+          "old_alias_overlap": 0,
+          "all_component_aliases_checked": 2169,
+          "alias_key_counts_by_partition": {
+            "training": 7230,
+            "validation": 2153,
+            "locked_test": 2267
+          },
+          "alias_key_sha256_by_partition": {
+            "training": "0c0727e33fac83c8b9f135c975e36b84391f1f0bc00dc7a7694e87fcf6b71e7b",
+            "validation": "835ce7e1dc8ac008599d629f26e68ef1e484ffd422004126fbb2cacaab99d5a1",
+            "locked_test": "62fb9c01a96ad2e3d8294f7d8c2a7b094d6d581139ee66e8fdd99bdddff26c68"
+          }
+        },
+        "locked_rows_inspected": true,
+        "model_or_scores_read": false
+      },
+      "selection_status": "infeasible_validation_constraints_descriptive_fallback",
+      "final_criterion": {
+        "passed": false,
+        "candidate_fp": 27,
+        "baseline_fp": 40,
+        "candidate_recall": 0.48,
+        "baseline_recall": 0.5,
+        "absolute_recall_floor": 0.59,
+        "lower_fp": true,
+        "paired_recall_noloss": false,
+        "absolute_recall_at_least_059": false,
+        "full_coverage": true,
+        "rule": "Strictly fewer FP than frozen adapted LR on the SAME fresh test, recall no lower than that baseline and at least .59, full coverage"
+      },
+      "no_post_test_refit_selection_or_acquisition": true,
+      "recorded_at_utc": "2026-11-14T19:40:11.936035+00:00"
+    },
+    "artifacts": [
+      "data/experiments/round5_precision/key_release.json",
+      "data/experiments/round5_precision/final_released_cohort.json",
+      "data/experiments/round5_precision/cohort_validation_released.json",
+      "data/experiments/round5_precision/metrics.csv",
+      "data/experiments/round5_precision/final_unseal_completed.json"
+    ],
+    "limitations": [
+      "Cached SEC weak filer-name associations with historical-stock screening; no new primary-adjudicated legal-identity test.",
+      "Known CIK/component/all-cached-alias separation is not complete ultimate-parent, publisher or time independence.",
+      "Purposefully constructed pairs do not estimate market prevalence or calibrated identity probabilities.",
+      "Lower false matches/total errors cannot override a failed recall constraint or validation infeasibility."
+    ],
+    "next_step": "Publish the failed validation/final precision-recall criterion and descriptive fallback honestly, retain all prior results, and stop this bounded search. Routine replay uses saved arithmetic and source hashes only.",
+    "tags": [
+      "round5",
+      "authorized_release",
+      "cohort_validation",
+      "negative_result",
+      "no_adoption",
+      "no_retuning"
+    ]
+  },
+  {
+    "question": "Can the round-five publication/reconstruction checks misstate or incompletely verify their data and results?",
+    "action": "Read-only review of summarize_round5.py, validate_round5_release.py and round-five pipeline/evaluate/wheel changes, without opening locked rows before model-owner completion. Sent actionable findings to integrator; did not edit reviewed files.",
+    "outcome": "Identified component-versus-unit report wording (200units span428endpointCIKs), stale/missing latest_reports checkpoint after phaseall, a recall-retention heading contradicted by final recall decline, historical containment-plus-length checks weaker than exact addition multiset equality, and an unbound stage-source file read for the publication notice catalog. Also requested that no-retraining reproduction wording be limited to frozen research candidates because the pre-existing original baseline report still fits its model. Integrator correction/verification remains separate; no wheel inference mismatch found by static inspection.",
+    "status": "verified",
+    "actor": "adjudicate_reuse_round2",
+    "event_date": "2026-11-14",
+    "source_urls": [],
+    "evidence": {
+      "review_scope": "Static code and public saved schemas/metrics only; no hidden test reconstruction or model modification.",
+      "corrections_observed": "Source catalog grouping changed from url to source_url, and report now says200sampling units/428endpointCIKs. Other suggested safeguards were sent for integrator action.",
+      "recorded_at_utc": "2026-11-14T19:40:11.936035+00:00"
+    },
+    "artifacts": [
+      "scripts/summarize_round5.py",
+      "scripts/validate_round5_release.py",
+      "scripts/run_research_pipeline.py",
+      "scripts/evaluate.py",
+      "scripts/check_wheel_portability.py"
+    ],
+    "limitations": [
+      "Read-only review does not substitute for final source preservation, pipeline, rendering, tests or installed-wheel execution.",
+      "The multiset/stage-hash findings identify general verification gaps; they do not assert corruption in the current historical batch."
+    ],
+    "next_step": "Integrator implements justified corrections and regression checks, runs source-coherent reports/tests/wheel and records outcomes in its own contribution.",
+    "tags": [
+      "round5",
+      "read_only_review",
+      "publication",
+      "verification_gaps",
+      "precision_recall"
+    ]
+  },
+  {
+    "question": "Were the independent round-five publication and verification findings addressed before final reporting?",
+    "action": "Read-only follow-up inspection after integrator reported corrections; no source, cohort, model or reviewed file edited.",
+    "outcome": "Confirmed code now accepts latest successful round5all/reports checkpoints, uses a neutral false-match/recall heading, rejects proposed/prior provenance overlap and checks the exact prior-plus-new document multiset, binds the staging proposal hash to both selected raw and preservation audits, reports200testunits spanning428endpointCIKs/components, and distinguishes frozen R4/R5 replay from existing legacy baseline fitting. These are static code observations; final regression/source/pipeline/render/wheel execution remains the integrator\u2019s check.",
+    "status": "verified",
+    "actor": "adjudicate_reuse_round2",
+    "event_date": "2026-11-14",
+    "source_urls": [],
+    "evidence": {
+      "recorded_at_utc": "2026-11-14T19:41:30.627514+00:00",
+      "read_only": true,
+      "new_model_studies": 0,
+      "additional_source_acquisition": 0
+    },
+    "artifacts": [
+      "scripts/summarize_round5.py",
+      "scripts/validate_round5_release.py",
+      "scripts/evaluate.py",
+      "docs/research_contributions/round5_cohort_release_and_review.json"
+    ],
+    "limitations": [
+      "Static review does not establish final runtime success or complete historical/source truth.",
+      "Earlier finding entry describes the code as first reviewed; this follow-up records the subsequently observed fixes without rewriting history."
+    ],
+    "next_step": "Integrator completes its source-coherent pipeline, tests, publication rendering and installed-wheel checks, then reports the failed precision/recall criterion without adoption or further model search.",
+    "tags": [
+      "round5",
+      "review_followup",
+      "verification_safeguards",
+      "no_model_change"
+    ]
+  },
+  {
+    "actor": "Codex / round-five finite precision-recall experiment",
+    "event_date": "2026-11-14",
+    "question": "Can a small predeclared larger-data learner family reduce false matches without losing adapted-model recall on newly unseen company-name pairs?",
+    "action": "Preserved all old models, tests, predictions and results. Registered108frozen data/model/input hashes, seven scorer/dependency hashes and numerical versions before fitting or validation inference. Fit exactly the approved three fixed models on1761weak pairs: original444development plus1317new training pairs in600new units. Used424new validation pairs/200units only for the approved3x91learner/threshold grid. Required recall>=max(.65,baseline validation recall+.02) and FP strictly below baseline; did not change the grid, floors or learners. Zero points were eligible, so froze the predeclared larger-dataLR/.5 descriptive nonadoption fallback without refitting on validation. Root verified all bindings and authorized one final assessment; key released privately, test scored exactly once, then saved-only replay verified arithmetic without fitting, predicting, decrypting or selection. Generated separate descriptive development-frontier metadata from the immutable grid; no test-driven method revision.",
+    "outcome": "Joint objective failed and adoption is rejected. On428new locked weak pairs/200units, the fallback reduced FP40\u219227 and increased precision.714286\u2192.780488, but recall fell.500\u2192.480 (TP100\u219296; FN100\u2192104) and remained below the absolute.59floor. Errors fell140\u2192131, F1 rose.588235\u2192.594427, AUC.693618\u2192.723772 and AP.737817\u2192.764590, but these secondary improvements do not satisfy the registered recall-preservation goal. Validation already showed the conflict: minimum FP at recall>=.65 was53LR/56GB/58ET versus baseline39; maximum recall while reducing FP was.570LR/.550GB/.575ET. This is a negative result for the specific fixed family and data, not proof that every name model is incapable.",
+    "status": "rejected",
+    "evidence": {
+      "registered_utc": "2026-11-14T19:32:01+00:00",
+      "candidate_freeze_utc": "2026-11-14T19:32:27+00:00",
+      "final_completed_utc": "2026-11-14T19:34:46+00:00",
+      "protocol_sha256": "34676142a503e904f56a4c885da924f450e8033c01ab1c1f6a1c047d4809ed94",
+      "candidate_freeze_sha256": "42376b4dd5285ae0f8f186d80607c20c540103c767e69d53d5e51a8628366be8",
+      "chosen_model_sha256": "1b7e062baf2e983497b14f4a855a571765078a334e46407fcaf80ee454f9b925",
+      "decision_sha256": "8a2066fb08855d24fa559a7b40952a1802c245e453348c52906532f808d03d19",
+      "cohort_manifest_sha256": "cf68fbebf2f12e400700207cb930b66e7faa91c44154e29f2843cd32d4c2bded",
+      "root_authorization_sha256": "9787d6e7e435ea264bba30bcac0a1772b183f7fc8776cb5d3c25230fca03822b",
+      "released_plaintext_sha256": "ba7fddc484ea16e49fbe8e44049da2eb47740e6a1c8d093855a218df6d6f34c7",
+      "artifact_manifest_sha256": "aaaf3be9ff83f0ecc8dca83968f5d12d0d117b977bc5c41c7dc8b87e22158473",
+      "training": {
+        "legacy_pairs": 444,
+        "new_pairs": 1317,
+        "total_pairs": 1761,
+        "connected_units": 800,
+        "positive_pairs": 800,
+        "negative_pairs": 961,
+        "combined_sha256": "52dc47a296ffe7f7345df2bf6d795dd44d397319bd60178e8254c7629d615a5f"
+      },
+      "validation": {
+        "pairs": 424,
+        "units": 200,
+        "positives": 200,
+        "negatives": 224,
+        "points": 273,
+        "eligible_points": 0,
+        "baseline_fp": 39,
+        "baseline_recall": 0.56,
+        "required_recall": 0.65
+      },
+      "fresh_test": {
+        "pairs": 428,
+        "units": 200,
+        "endpoint_filers": 428,
+        "positive_pairs": 200,
+        "negative_pairs": 228,
+        "near_negative_pairs": 28
+      },
+      "baseline_metrics": {
+        "fp": 40,
+        "fn": 100,
+        "tp": 100,
+        "tn": 188,
+        "errors": 140,
+        "precision": 0.7142857142857143,
+        "recall": 0.5,
+        "f1": 0.5882352941176471,
+        "auc": 0.6936184210526316,
+        "ap": 0.7378172260865197,
+        "coverage": 1.0
+      },
+      "descriptive_fallback_metrics": {
+        "fp": 27,
+        "fn": 104,
+        "tp": 96,
+        "tn": 201,
+        "errors": 131,
+        "precision": 0.7804878048780488,
+        "recall": 0.48,
+        "f1": 0.5944272445820433,
+        "auc": 0.7237719298245614,
+        "ap": 0.7645897542052928,
+        "coverage": 1.0
+      },
+      "registered_criterion": {
+        "lower_fp": true,
+        "paired_recall_noloss": false,
+        "absolute_recall_at_least_059": false,
+        "full_coverage": true,
+        "passed": false
+      },
+      "by_kind": {
+        "same_filer_positives200": {
+          "baseline_fn": 100,
+          "fallback_fn": 104
+        },
+        "random_negatives200": {
+          "baseline_fp": 38,
+          "fallback_fp": 21
+        },
+        "first_token_negatives28": {
+          "baseline_fp": 2,
+          "fallback_fp": 6
+        }
+      },
+      "descriptive_paired_intervals": {
+        "fp_count_difference": {
+          "point": -13,
+          "lower": -23.0,
+          "upper": -3.9750000000000227
+        },
+        "recall_difference": {
+          "point": -0.020000000000000018,
+          "lower": -0.06,
+          "upper": 0.020000000000000018
+        },
+        "error_rate_difference": {
+          "point": -0.021028037383177545,
+          "lower": -0.047961630695443624,
+          "upper": 0.004619743273000742
+        },
+        "unit": "1000paired connected-unit resamples; descriptive, not a formal noninferiority or population guarantee"
+      },
+      "portable_inference": {
+        "unchanged_feature_count": 38,
+        "lr_max_abs_parity": 2.220446049250313e-16,
+        "gb_max_abs_parity": 2.7755575615628914e-16,
+        "et_max_abs_parity": 1.3322676295501878e-15,
+        "logistic_solver_iterations": 58
+      },
+      "verification": "Twenty-two synthetic ML tests pass, including model/ID isolation, float32 tree branching, invalid topology/shape/finite contracts, exact recall-floor boundary, finite family/fallback, three final conditions, saved-only replay and exclusive once-only marker. Independent sampler default validator passed104hashes and all newtraining/validation cached-alias checks before fit. Completed saved-only replay passed. Registered sources/model files remain unchanged."
+    },
+    "limitations": [
+      "This is an adaptive follow-up to earlier observed false positives, with new untouched companies, not the original study's preregistration. Earlier successes and failures remain unchanged.",
+      "All new labels remain cached SEC filer-name metadata and constructed controls, not independently document-adjudicated legal entity/security continuity. Historical stock screening does not imply current listing.",
+      "Known CIK/component/all-cached-alias exclusion reduces observed overlap without exhaustive ultimate-parent independence. Publisher and historical-time conventions remain shared.",
+      "Three fixed learners and91thresholds introduce development selection uncertainty. The selector is empirical constrained optimization; it does not implement Tong/Feng/Li's NP umbrella method or inherit its finite-sample guarantees.",
+      "Precision, PR and AP depend on prevalence. The purposeful grouped sample does not establish financial-market population precision or calibrated legal identity probabilities.",
+      "The paired recall interval includes zero, but that does not turn the strict failed recall-preservation criterion into a pass or establish noninferiority.",
+      "The generic immutable scientific plot labels a selected candidate; publication derivatives must explicitly identify the predeclared descriptive fallback and nonadoption. No registered plot/code was rewritten after scores.",
+      "A separate development-report helper initially wrote a publication-figure path concurrently with integration; it was changed to metadata-only and ownership returned to root. Bound experiment outputs were unaffected.",
+      "No production changes, threshold relaxation, further candidate search or post-test refitting are made. This bounded experiment stops after the failed joint goal."
+    ],
+    "source_urls": [
+      "https://pubmed.ncbi.nlm.nih.gov/29423442/",
+      "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118432"
+    ],
+    "artifacts": [
+      "src/ticker_afterlife/research_precision.py",
+      "scripts/evaluate_ml_round5.py",
+      "tests/test_ml_round5.py",
+      "scripts/summarize_ml_round5_development.py",
+      "data/experiments/round5_precision/evaluation_protocol.json",
+      "data/experiments/round5_precision/candidate_freeze.json",
+      "data/experiments/round5_precision/chosen_candidate_decision.json",
+      "data/experiments/round5_precision/chosen_model.json",
+      "data/experiments/round5_precision/training_diagnostics.json",
+      "data/experiments/round5_precision/validation_grid.csv",
+      "data/experiments/round5_precision/development_frontier_diagnostic.json",
+      "data/experiments/round5_precision/cohort_validation.json",
+      "data/experiments/round5_precision/final_released_cohort.json",
+      "data/experiments/round5_precision/final_scores.parquet",
+      "data/experiments/round5_precision/metrics.csv",
+      "data/experiments/round5_precision/by_kind.csv",
+      "data/experiments/round5_precision/summary.json",
+      "data/experiments/round5_precision/artifact_manifest.json",
+      "data/experiments/round5_precision/final_unseal_completed.json",
+      "docs/figures/round5_precision_recall.png"
+    ],
+    "next_step": "Stop model/threshold search. Integrator reports the failed joint objective, observed reduction in false matches with recall loss, full validation frontier and all previous outcomes; routine regeneration uses saved-only replay. Stronger claims require a separately designed untouched primary-adjudicated cohort and genuinely additional information, not another threshold selected from this test.",
+    "tags": [
+      "round5",
+      "joint-objective-failed",
+      "nonadoption",
+      "precision-recall-tradeoff",
+      "validation-infeasible",
+      "unseen-companies",
+      "finite-family",
+      "portable-models",
+      "no-test-tuning"
+    ]
+  }
+]

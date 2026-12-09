@@ -1,0 +1,67 @@
+{
+  "actor": "Codex / root round-three closeout",
+  "event_date": "2026-11-14",
+  "record_origin": "live",
+  "question": "Does the completed third continuation resolve GORO and deliver expanded primary evidence, improved ML and fully rerun artifacts?",
+  "action": "Completed the full core rebuild and logged reports pipeline, regenerated the current comparison report and three research/source/GORO figures, visually corrected a clipped GORO title, verified local links and code-wheel source parity, and retained prior artifacts and contrary primary documents. Tested actual scalar/bulk legal queries and separate security session probes against the exported release.",
+  "outcome": "GORO legal issuer handoff now uses July17 at day end; named NYSE action records and actual venue executions establish July20 as the successor first session. All legal scalar/bulk probes return the documented successor after the legal boundary, while the security layer preserves conversion, registration, suspension/trading and administrative-removal meanings. The final release has70,873 identity periods,56,089 identity symbols,26,310 in-scope NYSE/Nasdaq stock periods,387,374 historical evidence rows and95,218 discovery symbols. This round adds1,661 primary-source claims and215 net-new symbols. The lexical experiment improves primary logistic F1 .94655\u2192.95291 and errors884\u2192776; boosting F1 .96027\u2192.96264 and errors647\u2192608, with AP and post-hoc diagnostic regressions explicitly retained. Full post-build suite472passed, zero failures/errors/skips; release gate zero invariant errors and140,324 warning occurrences;300 interval probes pass. Main18gold cases remain smoke checks. All pipeline steps complete successfully.",
+  "status": "verified",
+  "evidence": [
+    "data/validation/round3/latest_core_run.json: successful core and54 frozen immutable source-input hashes; source guard passed.",
+    "data/validation/round3/latest_reports_run.json: every child exit code0, selected-run test/wheel outputs, release-artifact hashes and unchanged mutable cache across reports.",
+    "data/validation/round3/integration_summary.json: actual counts, 215-symbol union novelty and legal-date query assertions; current release/source hashes rechecked before report generation.",
+    "data/validation/round3/source_integration_audit.json: zero missing prior rows; all factual/provenance fields retained; NYSE page integer/string normalization only.",
+    "data/validation/round3/final_delivery_checks.json:13 document/readme link checks,39 packaged Python files byte-equal to checkout, installed wheel SHA22b0d86b04c9812ce7cf48c42b594dd8a9cdd968c9095b0239ce30d2bf7baa98.",
+    "The event export refreshes252 existing change_pages rows (raw file updated14:24:10UTC before14:42:03 core freeze), separate from new evidence-only imports. Initial-to-core overlapping source changes are only that event file and the two intentionally updated canonical references.",
+    "data/release/source_diagnostics.json:33 named sources/19 publisher buckets, no stale-inventory warning; publisher buckets do not prove independence.",
+    "Selected-run wheel check exercises resolve,security_history,assess_security,audit_security and standalone lexical prediction; model scores match within1e-12 with release-only restored data.",
+    "All generated figures were inspected; source/ML figures retain collection/benchmark limits, and GORO figure separates17July legal,20July first session and old27July snapshot."
+  ],
+  "artifacts": [
+    "docs/ROUND3_CONTINUATION_REVIEW.md",
+    "docs/ROUND3_GORO_ADJUDICATION.md",
+    "docs/RESULTS.md",
+    "docs/STATUS.md",
+    "docs/DATA_QUALITY.md",
+    "docs/SOURCE_REVIEW.md",
+    "docs/METHOD.md",
+    "docs/OPEN_QUESTIONS.md",
+    "docs/IDEAS.md",
+    "docs/figures/round3_goro_clocks.png",
+    "docs/figures/round3_source_expansion.png",
+    "data/experiments/round3_ml/feature_comparison.png",
+    "data/release/name_model_lexical_v3.json",
+    "data/validation/round3/integration_summary.json",
+    "dist/deep-review-20261114-round3/ticker_afterlife-0.1.0-py3-none-any.whl"
+  ],
+  "limitations": [
+    "Exact first-print time, original publication of API/daily-execution data and the reason for the contradictory issuer paragraph remain unknown.",
+    "Trade-level CUSIPs are blank where venue files provide none; dated class associations are not upgraded into actual execution identifiers.",
+    "Source batches include multiple security types, explicit complex-symbol quarantines and truncated/empty query outcomes; they do not establish market completeness.",
+    "The newly fitted lexical block and subsequent cached replay use an adaptively inspected weak-label benchmark, not new independent generalization evidence.",
+    "Boosting AP falls .96261\u2192.95679 and13-row diagnostic errors rise3\u21924; logistic high-margin coverage also has tradeoffs.",
+    "472 code tests,18smokes and300synthetic probes do not prove population historical accuracy or calibrated model scores.",
+    "Current core ran the earlier runner checkpoint schema with a verified ROOT workspace; the separately observed mutable cache before its filling stage and after core is unchanged. Future schema2 runs capture pre/post cache explicitly."
+  ],
+  "next_step": "Requested continuation is complete. Future work can add independently adjudicated unseen corporate families and dates, more bounded primary archives and calibrated rejection studies without reusing inspected cases as new holdouts.",
+  "source_urls": [
+    "https://www.sec.gov/Archives/edgar/data/1515964/000114331326000040/GORO.pdf",
+    "https://www.nyse.com/api/nyseservice/v1/corpax/?action_date__gte=2026-07-17&action_date__lte=2026-07-22&page=1&page_size=100",
+    "https://ftp.nyse.com/ShortData/Amexshvol/Amexshvol2026/Amexshvol202607/Amexshvol20260720.txt",
+    "https://users.cecs.anu.edu.au/~christen/publications/mcd2006.pdf",
+    "https://www.cs.cmu.edu/~wcohen/postscript/ijcai-ws-2003.pdf"
+  ],
+  "tags": [
+    "round3-complete",
+    "Q018",
+    "Q021",
+    "Q022",
+    "Q023",
+    "Q024",
+    "Q026",
+    "Q027",
+    "final-validation",
+    "reports",
+    "graphs"
+  ]
+}

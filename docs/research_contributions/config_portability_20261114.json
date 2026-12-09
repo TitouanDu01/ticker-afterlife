@@ -1,0 +1,27 @@
+[
+  {
+    "actor": "Codex / package portability",
+    "event_date": "2026-11-14",
+    "question": "Can an installed wheel resolve a user-supplied database outside the editable checkout without creating data in installation directories?",
+    "action": "Added TICKER_AFTERLIFE_HOME workspace selection, source-layout/pyproject detection for the checkout default and ~/.ticker_afterlife for installed wheels. Added five unit tests and an offline build/install smoke command using only the built wheel in a temporary target.",
+    "outcome": "Wheel build and isolated installation both passed. From a directory outside the checkout, the installed wheel resolved a tiny fixture in the explicitly selected workspace. Without the override it selected a temporary user home; no data directory was created inside the installation or its ancestors.",
+    "status": "implemented",
+    "source_urls": [],
+    "evidence": "python scripts/check_wheel_portability.py builds with --no-deps --no-build-isolation and PIP_NO_INDEX=1, installs with --target outside the active environment and validates strict JSON output. The saved report includes wheel SHA-256 6997115de60b1d7066298cf45f250acdc46b0867aaf0b24259b766b4795fda39. Combined relevant tests: 86 passed.",
+    "artifacts": [
+      "src/ticker_afterlife/config.py",
+      "tests/test_config_portability.py",
+      "scripts/check_wheel_portability.py",
+      "data/validation/wheel_portability_smoke_20261114.json"
+    ],
+    "limitations": "TICKER_AFTERLIFE_HOME is a workspace root containing data/ and optional config.local.json, not the release directory itself. The wheel smoke uses an isolated tiny fixture and installed dependency versions; it does not bundle the production database or establish all-platform compatibility.",
+    "next_step": "Document workspace selection and keep the installed-wheel smoke available for release checks.",
+    "tags": [
+      "packaging",
+      "portability",
+      "Q015",
+      "configuration",
+      "regression"
+    ]
+  }
+]

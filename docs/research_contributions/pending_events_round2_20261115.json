@@ -1,0 +1,90 @@
+{
+  "question": "Which of the exact158 pending historical secondary actions have primary support, and can their effective dates safely constrain identity history?",
+  "action": "Audited the fixed continuation snapshot and consumed release; traced every pending action to parsed archive receipts; re-fetched bounded public sources with standard-library verified TLS; independently parsed original FINRA fields; compared literal archived StockAnalysis JSON; adjudicated issuer, fund, venue and when-issued cases; wrote separate transfers, constraints, source-policy proposal and evidence-gate tests. No canonical ingestion, model fit, prediction or new ML score inspection.",
+  "outcome": "All158 have dispositions.44 downloadable-primary actions comprise42 FINRA actions and2 issuer-filing corrections;42 action triples already exist in the consumed release and only LRW/TBI2007-12-18 and APAT/CLFD2008-01-02 are new triples. Native FINRA corrects HECC/HECCQ fromApr18 toApr15,2016. All100 pending StockAnalysis triples reproduce literal archived provider fields; primary examples expose later-symbol substitution and date errors. Proposed narrow quarantine covers1944 consumed-release/2044 raw StockAnalysis actions while preserving discovery evidence and other routes. Eight browser-primary adjudications remain separately qualified;93 StockAnalysis and13 other secondary rows remain unresolved after explicit decisions.",
+  "status": "verified",
+  "actor": "Codex / independent pending historical events audit",
+  "event_date": "2026-11-15",
+  "source_urls": [
+    "https://otce.finra.org/otce/assets/archives/otcDailyList/Daily_List_2011.zip",
+    "https://otce.finra.org/otce/assets/archives/otcDailyList/DL_04142016.txt",
+    "https://investor.trueblue.com/sec-filings/all-sec-filings/content/0001104659-07-089827/0001104659-07-089827.pdf",
+    "https://ir.seeclearfield.com/sec-filings/all-sec-filings/content/0001157523-08-010045/0001157523-08-010045.pdf",
+    "https://web.archive.org/web/20211027173033id_/https://stockanalysis.com/actions/changes/2007/",
+    "https://www.sec.gov/Archives/edgar/data/841071/000106299313002153/exhibit99-5.htm",
+    "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2017-155",
+    "https://www.nyse.com/publicdocs/nyse/markets/nyse-arca/rule-interpretations/2017/RB-17-107.pdf"
+  ],
+  "evidence": {
+    "summary": {
+      "recorded_at_utc": "2026-11-15T04:43:27.184686+00:00",
+      "pending_rows": 158,
+      "registry_status_counts": {
+        "secondary_provider_action_unconfirmed": 93,
+        "primary_exact_redundant": 41,
+        "secondary_only_unresolved": 13,
+        "primary_contradicted_destination_and_date": 3,
+        "secondary_date_contradicted_primary_corrected": 3,
+        "primary_contradicted_destination_and_unsettled_trading_clock": 1,
+        "primary_exact_browsed_common_stock_venue_change": 1,
+        "primary_browsed_supported_schedule_plus_current_symbol_observation": 1,
+        "primary_browsed_exact_when_issued_to_regular_way": 1,
+        "primary_browsed_exact_fund_outside_operating_stock_scope": 1
+      },
+      "accepted_primary_transfer_rows": 44,
+      "native_finra_transfer_rows": 42,
+      "issuer_filing_transfer_rows": 2,
+      "history_constraints": 2,
+      "transfer_exact_actions_already_in_consumed_release": 42,
+      "pending_literal_secondary_reproduced": 100,
+      "primary_download_successes": 23,
+      "failed_downloads": 14,
+      "canonical_writes": 0,
+      "model_fits_or_scores": 0
+    },
+    "input_sha256": "1bbc9fede436dee96771ae68de3f46f7b4f9bc391a3d79b10760d7fc44ac5cc4",
+    "artifact_manifest": "data/validation/pending_events_round2_20261115/artifact_manifest.json",
+    "focused_tests_passed": 5,
+    "primary_payloads_publisher_hosted": 20,
+    "exchange_authored_syndicated_copies": 1,
+    "secondary_payloads": 2,
+    "download_attempts": 37,
+    "downloaded_payload_bytes": 2312298,
+    "all7_integrity_checks_pass": true,
+    "primary_browser_access_is_not_raw_native_file_download": true
+  },
+  "artifacts": [
+    "scripts/verify_pending_events_round2_20261115.py",
+    "tests/test_pending_events_round2_20261115.py",
+    "data/validation/pending_events_round2_20261115/report.md",
+    "data/validation/pending_events_round2_20261115/event_registry.csv",
+    "data/validation/pending_events_round2_20261115/accepted_primary_event_transfer.csv",
+    "data/validation/pending_events_round2_20261115/narrow_history_constraints.json",
+    "data/validation/pending_events_round2_20261115/primary_browsed_adjudications.json",
+    "data/validation/pending_events_round2_20261115/source_policy_proposal.json",
+    "data/validation/pending_events_round2_20261115/literal_secondary_claim_audit.json",
+    "data/validation/pending_events_round2_20261115/public_source_manifest.json",
+    "data/validation/pending_events_round2_20261115/artifact_manifest.json"
+  ],
+  "limitations": [
+    "All158 are structurally audited; many individual histories still lack primary adjudication. A primary policy quarantine is not a claim that every provider row is false.",
+    "42/44 accepted actions are already exact triples in the consumed release; repeated source routes do not constitute independent ground truth or new companies.",
+    "CIKs bind filers, not every immutable security or fund series. FINRA suffix/status actions are not unrelated-issuer reassignment labels.",
+    "SEC direct-byte403 and DTCC404 failures retained; eight primary browser fact records have no full-native-file SHA and no automatic exact transfer.",
+    "CIPH legal name and trading clocks remain distinct and unresolved in this batch; no exact trading boundary emitted.",
+    "The downloaded NYSE Arca DWPP document establishes unlisted trading privileges, not the primary listing venue.",
+    "No new authenticated S fiche scan obtained; suspicious older labels remain unresolved.",
+    "Initial PDF text display failed under Windows default encoding after extraction; corrected explicit UTF8 read, with no data or source modification."
+  ],
+  "next_step": "Integrator may intake only the explicit primary transfer and narrow common-stock constraints; keep source-level StockAnalysis action uncertainty and exact pending EOD quarantines separate, preserve raw bytes and consumed experiments, and rerun release invariants/reports after isolated integration.",
+  "tags": [
+    "pending158",
+    "primary-historical-sources",
+    "provider-retrospective-mapping",
+    "source-clock-quarantine",
+    "FINRA-effective-date",
+    "issuer-security-distinction",
+    "no-model-fit",
+    "fixed-input-snapshot"
+  ]
+}

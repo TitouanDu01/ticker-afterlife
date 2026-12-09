@@ -1,0 +1,99 @@
+[
+  {
+    "actor": "Codex / graph pilot integrator",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Can the proposed small learned matcher and GraLMatch-inspired graph review be tried on genuinely unused local records?",
+    "action": "After user authorization, audited previous experiments and alias/family exclusions, selected every remaining historical-stock-pool SEC current/former literal name, fixed the all-pairs experiment and three graph review queues, added a deterministic graph implementation and scoreless replay, and hash-froze the protocol/code/inputs/model before a single score run.",
+    "outcome": "Prepared 815 nodes from766CIKs/764known family components after excluding46255CIKs and200472alias keys. All331705unordered pairs were scored once using the unchanged11feature logistic model at0.5 and existing rule at0.8. Exact source CIK equality yields57weak positive pairs across41multinameCIKs, with only8three-name groups. No independent primary equivalence-labelled group cohort was available; the primary-accuracy feasibility gate failed and the run was explicitly limited to weak SEC-name-family association.",
+    "status": "implemented",
+    "source_urls": ["https://openproceedings.org/2025/conf/edbt/paper-10.pdf"],
+    "evidence": {
+      "pairs": 331705,
+      "nodes": 815,
+      "ciks": 766,
+      "positive_pairs": 57,
+      "new_fits": 0,
+      "score_runs": 1,
+      "fixed_review_budget": 20,
+      "frozen_artifacts_unchanged_at_completion": 385,
+      "registered_manifest": "data/experiments/graph_review_pilot_20261116/registered_manifest.json",
+      "execution_receipt": "data/experiments/graph_review_pilot_20261116/execution_completed.json"
+    },
+    "artifacts": [
+      "src/ticker_afterlife/research_graph_review.py",
+      "scripts/prepare_graph_pilot_20261116.py",
+      "scripts/evaluate_graph_pilot_20261116.py",
+      "scripts/report_graph_pilot_20261116.py",
+      "tests/test_research_graph_review.py",
+      "tests/test_graph_pilot_20261116.py",
+      "data/experiments/graph_review_pilot_20261116/protocol.json",
+      "data/experiments/graph_review_pilot_20261116/input/exclusion_manifest.json"
+    ],
+    "limitations": [
+      "Native SEC CIK/name-family labels are not independently adjudicated legal or security identity truth.",
+      "Retrospective name records have unavailable publication/retrieval clocks; no point-in-time claim is made.",
+      "Historical-stock-pool membership is derived scope screening, not new primary verification of common-stock eligibility.",
+      "Only known aliases/family relationships can be excluded; the ancestry is not exhaustive."
+    ],
+    "next_step": "Preserve the single fixed run and report its direct and transitive results, including failure and coverage costs; this cohort is now consumed.",
+    "tags": ["gralmatch", "small-ml", "registered-pilot", "fresh-weak-labels", "reproducibility"]
+  },
+  {
+    "actor": "Codex / graph pilot integrator",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Did the existing small ML matcher and graph review produce good results on the fresh SEC-name cohort?",
+    "action": "Compared fixed rule and logistic predictions on all331705pairs, computed complete connected-component closure metrics, and evaluated confidence, bridge and combined bridge-confidence rankings at the same static20-edge budget. Withdrew every selected edge without consulting labels and applied the predeclared joint criterion.",
+    "outcome": "Results are poor overall. Logistic finds21of57source matches with1984false direct links (precision1.0474%,recall36.8421%); the rule finds19with629false links (precision2.9321%,recall33.3333%). Rule combined withdrawal reduces false implied pairs5513to3472 without losing true implied pairs, versus5407false pairs under confidence-only. ML combined reduces60948to43990 but loses3of27true implied pairs; confidence-only keeps all27and leaves57880false implied pairs. The rule graph gate passes, ML graph gate fails and registered joint gate FAILS. No automatic adoption is supported.",
+    "status": "failed",
+    "evidence": {
+      "registered_joint_graph_gate": false,
+      "rule": {"tp": 19, "fp": 629, "fn": 38, "accepted_edges": 648, "initial_closure_tp": 23, "initial_closure_fp": 5513, "combined_closure_tp": 23, "combined_closure_fp": 3472},
+      "logistic": {"tp": 21, "fp": 1984, "fn": 36, "accepted_edges": 2005, "initial_closure_tp": 27, "initial_closure_fp": 60948, "combined_closure_tp": 24, "combined_closure_fp": 43990},
+      "review_disagreements_found": "20/20 for every scorer/ranking; no review-yield advantage",
+      "metric_file": "data/experiments/graph_review_pilot_20261116/output/metrics.json"
+    },
+    "artifacts": [
+      "docs/GRAPH_ML_PILOT_20261116.md",
+      "docs/figures/graph_ml_pilot_20261116.png",
+      "data/experiments/graph_review_pilot_20261116/output/metrics.json",
+      "data/experiments/graph_review_pilot_20261116/output/review_queues.csv",
+      "data/experiments/graph_review_pilot_20261116/output/pair_scores.parquet",
+      "docs/RESULTS.md",
+      "docs/IDEAS.md",
+      "docs/OPEN_QUESTIONS.md"
+    ],
+    "limitations": [
+      "Positive prevalence is only57/331705=.0172%; many easy negatives and source-label ambiguity constrain deployment interpretation.",
+      "Existing scorer thresholds accept different coverage, so the cross-scorer comparison is not equal-coverage. Graph comparisons are within-scorer at equal review budget.",
+      "All20withdrawn direct edges are source-disagreeing; the3lost true ML relations are implied paths, not true direct edges selected for deletion.",
+      "Splitting large impure components reduces wrong implied pairs but can increase the number of impure components. Do not call the result fewer wrong groups.",
+      "No policy or threshold was retuned on these results; no statistical or population legal-identity accuracy claim is supported."
+    ],
+    "next_step": "Keep the negative result in the academic project; retain the rule-side graph effect as a bounded diagnostic. Any future adoption requires a separately designed test with new primary group labels and controlled candidate scope.",
+    "tags": ["negative-result", "false-matches", "transitive-errors", "no-adoption", "Q044"]
+  },
+  {
+    "actor": "Codex / graph pilot integrator",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Do the graph pilot's calculations reproduce and preserve prior work?",
+    "action": "Added meaningful module/runner tests, obtained separate pre-score protocol/code review and post-score BFS/confusion audit, replayed saved predictions without invoking scoring, checked hashes and visually inspected the generated comparison figure.",
+    "outcome": "Thirty focused tests pass, including deep-graph traversal, brute-force random closure checks, name-only scalar/vector score parity, label-blind queue invariance, complete pair validation, source-label path loss, zero-budget queues and no-fit/no-predict replay. Independent direct/closure/ranking/gate recalculation agrees with saved metrics. Replay verifies331705saved pairs and385unchanged frozen artifacts. No canonical records or existing model artifacts changed.",
+    "status": "verified",
+    "evidence": [
+      "python -m pytest -q tests/test_research_graph_review.py tests/test_graph_pilot_20261116.py:30passed",
+      "python scripts/evaluate_graph_pilot_20261116.py replay:PASS,0newfits/predictions,385guardedartifactsunchanged",
+      "Independent result review recomputes confusion and closure from saved score vectors without using the experiment's metric implementation."
+    ],
+    "artifacts": [
+      "docs/research_contributions/graph_result_review_20261116.md",
+      "docs/research_contributions/graph_protocol_review_20261116.md",
+      "docs/GRAPH_ML_PILOT_20261116.md"
+    ],
+    "limitations": ["Passing software tests validates the implementation and reproducibility, not the legal truth of source-derived labels."],
+    "next_step": "Complete the full project regression run and append its actual result separately; preserve this experiment for saved-score replay only.",
+    "tags": ["tests", "independent-review", "replay", "data-preservation"]
+  }
+]

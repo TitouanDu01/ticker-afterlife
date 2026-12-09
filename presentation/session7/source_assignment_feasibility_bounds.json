@@ -1,0 +1,15 @@
+{
+  "massive_hist": {
+    "nominal_rows": 45547,
+    "nonblank_cik_rows": 36180,
+    "rows_outside_known_component_exclusions_upper_bound": 11755,
+    "ciks_outside_known_component_exclusions_upper_bound": 4782
+  },
+  "sec_daily": {
+    "nominal_rows": 13143,
+    "nonblank_cik_rows": 13143,
+    "rows_outside_known_component_exclusions_upper_bound": 2992,
+    "ciks_outside_known_component_exclusions_upper_bound": 1802
+  },
+  "qualification": "Aggregate score-blind upper bounds only. All-cached-alias, stock-scope, date quality and independent-candidate coverage still need verification. No benchmark constructed and no prediction performed."
+}

@@ -1,0 +1,55 @@
+{
+  "rows": 100451,
+  "events": 540,
+  "base_rate": 0.00537575534340126,
+  "rate_spac": 0.03303055326176713,
+  "rate_renamed": 0.030525030525030524,
+  "rate_not_fitting": 0.004160654967620709,
+  "rate_renamed_and_not_fitting": 0.032818532818532815,
+  "all": {
+    "n_test": 42540,
+    "events_test": 414,
+    "base_rate_test": 0.009732016925246827,
+    "gbm_auc": 0.5811642310244332,
+    "gbm_pr_auc": 0.012751897711568119,
+    "logit_auc": 0.5728155996698197,
+    "renamed_only_auc": 0.49113984822619783,
+    "top1pct_hit": 0.007042253521126761,
+    "placebo_auc": 0.4982179926748395,
+    "importance": {
+      "years_on_ticker": 1893,
+      "zipf": 1332,
+      "prior_tickers": 294,
+      "n_names": 258,
+      "length": 175,
+      "fits_name": 112,
+      "nyse": 88,
+      "renamed_12m": 36,
+      "has_suffix": 6,
+      "spac": 6
+    }
+  },
+  "no_spac": {
+    "n_test": 40355,
+    "events_test": 338,
+    "base_rate_test": 0.00837566596456449,
+    "gbm_auc": 0.6402417655928183,
+    "gbm_pr_auc": 0.012908674071236692,
+    "logit_auc": 0.6737372193740736,
+    "renamed_only_auc": 0.4832481328571451,
+    "top1pct_hit": 0.0049504950495049506,
+    "placebo_auc": 0.500774781664538,
+    "importance": {
+      "years_on_ticker": 1856,
+      "zipf": 1345,
+      "prior_tickers": 306,
+      "n_names": 252,
+      "length": 189,
+      "fits_name": 102,
+      "nyse": 100,
+      "renamed_12m": 45,
+      "has_suffix": 5,
+      "spac": 0
+    }
+  }
+}

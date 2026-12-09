@@ -1,0 +1,303 @@
+[
+  {
+    "question": "Can a governmental archived mapping still assign the wrong issuer?",
+    "action": "Checked restored directory claims against Google's and Hertz's primary corporate filings, then quarantined the source for identity voting.",
+    "outcome": "The cached 2017-2018 directory carried stale pre-reorganization CIKs. Its 6,256 runs remain disputed evidence with claimed_cik, while authoritative identity rows no longer use them.",
+    "status": "corrected",
+    "supersedes": "R000027",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1652044/000165204417000008/goog10-kq42016.htm",
+      "https://www.sec.gov/Archives/edgar/data/1364479/000136447917000008/herc2016form10-k.htm"
+    ],
+    "artifacts": [
+      "data/state/source_assessments.json",
+      "data/release/quarantined_source_claims.parquet"
+    ],
+    "limitations": "Source quarantine is conservative; it does not establish that every old mapping is wrong.",
+    "next_step": "Validate a stratified primary-adjudicated sample before allowing any subset back into votes.",
+    "actor": "Codex integration",
+    "event_date": "2026-11-12",
+    "record_origin": "live",
+    "evidence": "See linked generated artifacts and source-specific contribution records.",
+    "tags": [
+      "continuation",
+      "integration"
+    ],
+    "contribution_file": "continuation_integration.json"
+  },
+  {
+    "question": "Can quarantining a source in the identity build leave contamination elsewhere?",
+    "action": "Inspected model-label construction and discovery observation endpoints separately and added policy-aware exclusions with regression tests.",
+    "outcome": "Quarantined directory rows are excluded from ML training-label construction and cannot extend identity_last_observed_date. Disputed document facts remain visible in the separate evidence envelope.",
+    "status": "implemented",
+    "source_urls": [],
+    "artifacts": [
+      "scripts/evaluate.py",
+      "src/ticker_afterlife/inventory.py",
+      "tests/test_research_continuation.py"
+    ],
+    "limitations": "Future data consumers also need to respect source eligibility; the public source label alone is not a trust decision.",
+    "actor": "Codex integration",
+    "event_date": "2026-11-12",
+    "record_origin": "live",
+    "evidence": "See linked generated artifacts and source-specific contribution records.",
+    "tags": [
+      "continuation",
+      "integration"
+    ],
+    "contribution_file": "continuation_integration.json"
+  },
+  {
+    "question": "Can verified corporate facts replace synthetic filing-window boundaries for specific CIK pairs?",
+    "action": "Added four ticker-scoped primary references for three legal reorganizations and retained raw claims, old/new CIKs, effective-date semantics and filing URLs.",
+    "outcome": "DIS uses old CIK1001039 before2019-03-20 and new1744489 after; GOOG/GOOGL use Alphabet1652044 after2015-10-02; HTZ uses1657853 after2016-06-30 for the scoped issuer transition. Sample live resolver checks match these facts.",
+    "status": "implemented",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1744489/000095015719000301/form8k-12b.htm",
+      "https://www.sec.gov/Archives/edgar/data/1652044/000119312515336577/d82837d8k12b.htm",
+      "https://www.sec.gov/Archives/edgar/data/1657853/000110465916131559/a16-14596_18k.htm"
+    ],
+    "artifacts": [
+      "data/reference/verified_issuer_transitions.csv",
+      "tests/test_verified_transitions.py"
+    ],
+    "limitations": "Corporate effectiveness is not automatically the first trading session. These are narrowly scoped issuer corrections, not complete security lifetimes.",
+    "actor": "Codex integration",
+    "event_date": "2026-11-12",
+    "record_origin": "live",
+    "evidence": "See linked generated artifacts and source-specific contribution records.",
+    "tags": [
+      "continuation",
+      "integration"
+    ],
+    "contribution_file": "continuation_integration.json"
+  },
+  {
+    "question": "Does a synthetic transition affect only the inferred predecessor span?",
+    "action": "Traced the first-filing-minus90-day split and propagated its provenance to both sides unless an explicitly verified primary correction supersedes it.",
+    "outcome": "The new release flags276 filing-heuristic periods, rather than hiding an invented successor start behind high confidence. Confidence caps remain enforced.",
+    "status": "corrected",
+    "source_urls": [],
+    "artifacts": [
+      "src/ticker_afterlife/build.py",
+      "docs/DATA_QUALITY.md"
+    ],
+    "limitations": "This makes the approximation honest; it does not turn unknown legal-entity dates into ground truth.",
+    "actor": "Codex integration",
+    "event_date": "2026-11-12",
+    "record_origin": "live",
+    "evidence": "See linked generated artifacts and source-specific contribution records.",
+    "tags": [
+      "continuation",
+      "integration"
+    ],
+    "contribution_file": "continuation_integration.json"
+  },
+  {
+    "question": "Should a unique but zero-confidence candidate be returned as ordinary ok?",
+    "action": "Changed resolve and audit to abstain when the sole exact candidate has nonpositive or missing confidence, retaining candidate metadata.",
+    "outcome": "Both public interfaces report uncertain for zero-confidence candidates. Two such periods remain explicitly visible in the release warnings.",
+    "status": "implemented",
+    "source_urls": [],
+    "artifacts": [
+      "src/ticker_afterlife/api.py",
+      "tests/test_research_continuation.py"
+    ],
+    "limitations": "Nonzero heuristic confidence is still not a calibrated probability.",
+    "actor": "Codex integration",
+    "event_date": "2026-11-12",
+    "record_origin": "live",
+    "evidence": "See linked generated artifacts and source-specific contribution records.",
+    "tags": [
+      "continuation",
+      "integration"
+    ],
+    "contribution_file": "continuation_integration.json"
+  },
+  {
+    "question": "Did the new collection add genuinely new symbols or mostly overlapping records?",
+    "action": "Merged attributed CSI evidence and compared the broad union with the prior64,531-symbol milestone.",
+    "outcome": "The discovery universe contains78,136 symbols, a net increase of13,605. CSI's56,524 accepted records and49,932 symbols overlap existing sources substantially and are not counts of new companies.",
+    "status": "verified",
+    "source_urls": [
+      "https://apps.csidata.com/factsheets.php?type=stock&format=csv&exchangeid=NYSE",
+      "https://apps.csidata.com/factsheets.php?type=stock&format=csv&exchangeid=NASDAQ",
+      "https://apps.csidata.com/factsheets.php?type=stock&format=csv&exchangeid=AMEX"
+    ],
+    "artifacts": [
+      "data/release/universe.parquet",
+      "data/release/csi_evidence.manifest.json"
+    ],
+    "limitations": "CSI active/inactive flags and series dates remain vendor claims; unsupported rows are quarantined.",
+    "actor": "Codex integration",
+    "event_date": "2026-11-12",
+    "record_origin": "live",
+    "evidence": "See linked generated artifacts and source-specific contribution records.",
+    "tags": [
+      "continuation",
+      "integration"
+    ],
+    "contribution_file": "continuation_integration.json"
+  },
+  {
+    "question": "Can an options-operational document supply valid stock-symbol evidence?",
+    "action": "Required explicit underlying-equity text and reviewed two OCC memo facts rather than accepting option-symbol headings.",
+    "outcome": "Integrated SIVB→SIVBQ effective2023-03-28 and BBBY→BBBYQ effective2023-05-03 as two attributed events and four document-evidence records. No issuer CIK was guessed.",
+    "status": "implemented",
+    "source_urls": [
+      "https://infomemo.theocc.com/infomemos?number=52179",
+      "https://infomemo.theocc.com/infomemos?number=52354"
+    ],
+    "artifacts": [
+      "src/ticker_afterlife/sources/occ.py",
+      "data/release/occ_evidence.parquet",
+      "data/events/occ_symbol_changes.parquet"
+    ],
+    "limitations": "Operational memos can be revised; initial inputs are factual excerpts, not original PDF byte downloads.",
+    "actor": "Codex integration",
+    "event_date": "2026-11-12",
+    "record_origin": "live",
+    "evidence": "See linked generated artifacts and source-specific contribution records.",
+    "tags": [
+      "continuation",
+      "integration"
+    ],
+    "contribution_file": "continuation_integration.json"
+  },
+  {
+    "question": "Does the complete real name-model evaluation preserve the supplied class prevalence?",
+    "action": "Ran15 issuer-fold-pair splits after excluding quarantined label sources; required each supplied pair to be tested once and both endpoint issuers excluded from training.",
+    "outcome": "20,604/20,604 pairs were scored exactly once. Input/scored positive prevalence both39.48%. F1: rule0.8993, logistic0.9368, boosting0.9411 on this sampled weak-label task.",
+    "status": "verified",
+    "supersedes": "R000011",
+    "source_urls": [],
+    "artifacts": [
+      "data/release/name_model_validation.json",
+      "docs/RESULTS.md"
+    ],
+    "limitations": "Training-pair fractions vary44.81%–71.09%; sampled weak labels and corporate-family overlap still prevent deployment/population-accuracy claims.",
+    "actor": "Codex integration",
+    "event_date": "2026-11-12",
+    "record_origin": "live",
+    "evidence": "See linked generated artifacts and source-specific contribution records.",
+    "tags": [
+      "continuation",
+      "integration"
+    ],
+    "contribution_file": "continuation_integration.json"
+  },
+  {
+    "question": "Does good aggregate F1 settle the difficult reused-ticker problem?",
+    "action": "Examined the hard_same_ticker subgroup and the information available to a name-only matcher.",
+    "outcome": "Only13 hard-same-ticker pairs are present; boosting accuracy there is46.15%, far weaker than aggregate metrics. This is too small and weakly labelled to establish robust transition performance.",
+    "status": "open",
+    "source_urls": [],
+    "artifacts": [
+      "docs/RESULTS.md",
+      "docs/OPEN_QUESTIONS.md"
+    ],
+    "limitations": "Same-brand legal reorganizations need historical identifiers/events; better string matching alone cannot supply missing identity facts.",
+    "next_step": "Build a larger primary-adjudicated transition/security-line benchmark before promoting the model into automated identity decisions.",
+    "actor": "Codex integration",
+    "event_date": "2026-11-12",
+    "record_origin": "live",
+    "evidence": "See linked generated artifacts and source-specific contribution records.",
+    "tags": [
+      "continuation",
+      "integration"
+    ],
+    "contribution_file": "continuation_integration.json"
+  },
+  {
+    "question": "Do the 18 broad name-regex smoke cases validate historical share classes?",
+    "action": "Rechecked displayed GOOG2012 descriptions after source quarantine and compared what the gold regex actually tests.",
+    "outcome": "The broad Google-name case passes even when the description includes later ClassC wording. A correct company CIK and passing name regex do not establish historical security-class metadata.",
+    "status": "open",
+    "source_urls": [],
+    "artifacts": [
+      "docs/RESULTS.md",
+      "docs/OPEN_QUESTIONS.md"
+    ],
+    "limitations": "Class-level temporal verification is not implemented; this remains a declared defect/limitation rather than being hidden by18/18 smoke results.",
+    "actor": "Codex integration",
+    "event_date": "2026-11-12",
+    "record_origin": "live",
+    "evidence": "See linked generated artifacts and source-specific contribution records.",
+    "tags": [
+      "continuation",
+      "integration"
+    ],
+    "contribution_file": "continuation_integration.json"
+  },
+  {
+    "question": "What did the continued release validate, and what warnings remain?",
+    "action": "Rebuilt all identity/evidence tables, exported the union and ran full tests plus real-data invariants.",
+    "outcome": "The milestone has41,469 identity periods,34,895 identity tickers,177,234 evidence rows,273,707 events and78,136 discovery symbols. The full suite passed231 tests. The invariant report has zero errors, with explicit uncertainty warnings.",
+    "status": "verified",
+    "source_urls": [],
+    "artifacts": [
+      "docs/STATUS.md",
+      "docs/DATA_QUALITY.md",
+      "docs/CONTINUATION_REVIEW.md"
+    ],
+    "limitations": "Identity counts decreased after trust corrections. Zero invariant errors do not establish completeness, no bias or historical truth.",
+    "actor": "Codex integration",
+    "event_date": "2026-11-12",
+    "record_origin": "live",
+    "evidence": "See linked generated artifacts and source-specific contribution records.",
+    "tags": [
+      "continuation",
+      "integration"
+    ],
+    "contribution_file": "continuation_integration.json"
+  },
+  {
+    "question": "How will a later Claude session preserve the same project history?",
+    "action": "Created AGENTS.md and CLAUDE.md instructions, a structured append-only journal CLI, tamper-detection tests and a generated human-readable view with a dead-end index.",
+    "outcome": "Future assistants with repository access are instructed to read and append this shared record. Earlier reconstruction is marked retrospective; later corrections are linked without rewriting old claims.",
+    "status": "implemented",
+    "source_urls": [],
+    "artifacts": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "docs/RESEARCH_JOURNAL.md",
+      "docs/research_log.jsonl",
+      "scripts/log_research.py"
+    ],
+    "limitations": "An unrelated Claude chat does not automatically see this workspace; no other Claude session was invoked or observed reading the log.",
+    "actor": "Codex integration",
+    "event_date": "2026-11-12",
+    "record_origin": "live",
+    "evidence": "See linked generated artifacts and source-specific contribution records.",
+    "tags": [
+      "continuation",
+      "integration"
+    ],
+    "contribution_file": "continuation_integration.json"
+  },
+  {
+    "question": "Which proposed advances are supported, and which are only ideas?",
+    "action": "Separated implemented source trust, validation and logging improvements from prospective security graphs, pre-EDGAR bridges, freshness models and calibration.",
+    "outcome": "The ideas register gives concrete experiments and failure criteria. A real I-1 ticker/CUSIP archival lead was documented, but its readable modern file was not obtained. No broad algorithm novelty or complete free CRSP-equivalent claim is made.",
+    "status": "planned",
+    "source_urls": [
+      "https://www.sec.gov/news/digest/1971/dig072271.pdf",
+      "https://www.archives.gov/research/electronic-records/sec.html"
+    ],
+    "artifacts": [
+      "docs/IDEAS.md",
+      "docs/OPEN_QUESTIONS.md",
+      "docs/PROJECT_STORY_NOTES.md"
+    ],
+    "limitations": "Promising evidence and original aggregation value are not proof of being first or groundbreaking.",
+    "actor": "Codex integration",
+    "event_date": "2026-11-12",
+    "record_origin": "live",
+    "evidence": "See linked generated artifacts and source-specific contribution records.",
+    "tags": [
+      "continuation",
+      "integration"
+    ],
+    "contribution_file": "continuation_integration.json"
+  }
+]

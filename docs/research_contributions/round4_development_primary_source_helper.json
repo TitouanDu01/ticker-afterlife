@@ -1,0 +1,48 @@
+{
+  "question": "Can a bounded, score-blind development-only primary SEC review supply legally supported unseen-company cases while enforcing the frozen corporate-family exclusions?",
+  "actor": "Codex / development-only primary-source helper",
+  "event_date": "2026-11-14",
+  "action": "Used only the development reservation and caches, acquired primary SEC submissions/filings within adjudicator-allocated request/byte partitions, normalized visible filing text without hidden inline-XBRL, retained failed requests and source hashes, reviewed common-equity scope and legal identity, and staged terminal strict/secondary proposals for adjudicator sealing. No model scores, locked-test artifacts, canonical tables or release inputs were accessed or mutated by this helper.",
+  "outcome": "The source review reduced the originally proposed12 strict development units to7 source-feasible units before scoring. Ten separately tagged secondary units retain useful historical cases whose known or unresolved family links prevent strict independent-company inclusion. The adjudicator owns final validation, sealing and any score authorization.",
+  "status": "partial",
+  "evidence": {
+    "development_request_receipts": 105,
+    "downloaded_SEC_filings": 67,
+    "downloaded_SEC_profiles": 36,
+    "retained_failures": 2,
+    "distinct_public_source_URLs": 105,
+    "conservatively_charged_received_bytes": 44614431,
+    "proposed_strict_units": 7,
+    "proposed_secondary_units": 10,
+    "strict_secondary_component_overlap": 0,
+    "raw_hashes_reverified": 103,
+    "scores_accessed": false,
+    "locked_test_files_read": false
+  },
+  "artifacts": [
+    "data/raw/continuation/2026-11-14-round4-primary/development/helper_historical/development_terminal_manifest.json",
+    "data/raw/continuation/2026-11-14-round4-primary/development/helper_historical/collect_development_primary.py",
+    "data/raw/continuation/2026-11-14-round4-primary/development/helper_historical/normalize_development_filings.py",
+    "data/raw/continuation/2026-11-14-round4-primary/development/helper_historical/assemble_development_terminal.py",
+    "data/experiments/round4_unseen/primary_cohort/development_scope_dispositions.json"
+  ],
+  "limitations": [
+    "Counts describe requests and retained SEC source files from one publisher, not independent confirmations or market coverage.",
+    "The selected first annualURL404 is a source-access failure, not proof that no filing exists. The profile transport failure is conservatively charged2MiB because interrupted body accounting was unrecoverable; it is not a retained source proof.",
+    "Registry former-name observation windows are not legal effective dates. Historical common-equity listing proof does not imply current listing.",
+    "SameCIK alone does not resolve disputed EIN/legal-reorganization continuity; such cases remain excluded.",
+    "Corporate-family review is bounded and incomplete; prospective mergers, unresolved successor chains, source-verified completions and private relationships remain distinct.",
+    "Secondary cases cannot rescue strict policy selection. No accuracy or improvement conclusion follows from this source acquisition.",
+    "Adjudicator may exclude additional cases under automatic old-alias/source validation; this helper does not seal the cohort."
+  ],
+  "next_step": "Adjudicator validates and seals both partitions before any scores; integrator may import this aggregate-only contribution after sealing and report actual source attrition and tiny strict sample.",
+  "tags": [
+    "round4",
+    "primary-SEC",
+    "development-only",
+    "source-feasibility",
+    "family-guard",
+    "score-blind",
+    "bounded-acquisition"
+  ]
+}

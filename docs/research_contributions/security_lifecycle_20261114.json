@@ -1,0 +1,74 @@
+[
+  {
+    "question": "Can ticker/CIK continuity conceal a canceled security or a different share class?",
+    "action": "Independently reread Hertz's annual report, NYSE suspension notice, OCC47774/48946/49547, FINRAUPC48-21, the issuer emergence release preserved in an SEC exhibit, and Nasdaq's Google2014 distribution FAQ.",
+    "outcome": "Verified two distinct Hertz common-security lines under the same CIK and three Google2014 trading/security lines. The ledger distinguishes issuer, security class, CUSIP, symbol, venue, legal delisting, cancellation, registration and actual trading dates.",
+    "status": "verified",
+    "actor": "Codex / security lifecycle continuation",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1657853/000165785322000012/htz-20211231.htm",
+      "https://s2.q4cdn.com/154085107/files/doc_news/NYSE-Announces-Decision-to-Suspend-and-Remove-Hertz-Global-Holdings-Inc.-HTZ-From-the-List-2020.pdf",
+      "https://infomemo.theocc.com/infomemos?number=47774",
+      "https://www.finra.org/sites/default/files/2021-07/UPC-48-2021-HTZGQ.pdf",
+      "https://infomemo.theocc.com/infomemos?number=48946",
+      "https://www.sec.gov/Archives/edgar/data/1657853/000110465921089858/tm2121430d1_ex99-1.htm",
+      "https://infomemo.theocc.com/infomemos?number=49547",
+      "https://nasdaqtrader.com/content/GOOGfaqs.pdf"
+    ],
+    "evidence": [
+      "HTZ equity symbol changed to HTZGQ2020-10-30, while option-root dates in the same OCC memo are2020-11-02.",
+      "FINRA's2021-07-01 notice confirms HTZGQ deletion2021-06-30 at15:52:24Eastern; share cancellation has no separately established intraday timestamp.",
+      "Old Hertz common CUSIP42806J106 and new common CUSIP42806J700 identify different security lines under CIK1657853.",
+      "Nasdaq's FAQ directs GOOG ClassA history to GOOGL and GOOCV ClassC history to GOOG effective2014-04-03; it lists38259P508,38259P706 and temporary ex-distribution38259P128.",
+      "The original Hertz newsroom PDF route returned404; the dated issuer release was successfully read as an SEC exhibit instead."
+    ],
+    "artifacts": ["data/reference/security_lifecycle.json", "docs/SECURITY_LIFECYCLE.md"],
+    "limitations": "Eight primary documents were read via web document text; original PDF bytes were not cached by this branch. These curated production facts are not independent benchmark observations. First publication remains unknown for the annual report and Nasdaq FAQ; the FAQ version date is not substituted. The dated issuer release's original publisher day is distinct from later EDGAR availability.",
+    "next_step": "Extend security histories only with separately attributed primary facts, retaining legal, trading, source-publication and retrieval clocks.",
+    "tags": ["Q002", "Q017", "security-identity", "primary-source", "Hertz", "Google", "date-semantics"]
+  },
+  {
+    "question": "Can a bounded security layer answer questions an issuer-only resolver cannot without fabricating a complete security master?",
+    "action": "Implemented a versioned security reference, separate event/episode tables, security_history, assess_security, strict publication-date filtering and release validators. Added targeted adversarial regressions and a standalone table builder.",
+    "outcome": "The layer contains15events,9boundedepisodes and5explicitly local/nonpermanent security-line labels for two issuers. It reports Google's same-CIK class switch, Hertz's documented HTZ symbol gap and old/new security distinction, and conservative transition-day or unknown answers. Existing issuer spans and held-out benchmark data are not rewritten.",
+    "status": "implemented",
+    "actor": "Codex / security lifecycle continuation",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "source_urls": ["https://nasdaqtrader.com/content/GOOGfaqs.pdf", "https://www.finra.org/sites/default/files/2021-07/UPC-48-2021-HTZGQ.pdf"],
+    "evidence": [
+      "python -m pytest tests/test_security_lifecycle.py -q:32passed after adding the batch audit.",
+      "python scripts/build_security.py --output-dir data/raw/continuation/2026-11-14-security-review completed, writing15event rows and9episode rows.",
+      "assess_security('HTZ','2021-04-01') returns documented_symbol_gap scoped only to the reviewed Hertz issuer; GOOG2014-04-01 and2014-04-04 have the same CIK but different classes, CUSIPs and local lines.",
+      "Unknown publication dates are excluded under as_known_on. Source filtering runs before alias/line expansion so future connections cannot select earlier records. Review cutoffs return unknown afterward rather than synthetic delistings."
+    ],
+    "artifacts": ["src/ticker_afterlife/security.py", "scripts/build_security.py", "data/reference/security_lifecycle.json", "tests/test_security_lifecycle.py", "docs/SECURITY_LIFECYCLE.md", "data/raw/continuation/2026-11-14-security-review/security_events.parquet", "data/raw/continuation/2026-11-14-security-review/security_episodes.parquet"],
+    "limitations": "This is a small curated worked-example layer, not exhaustive US security history or calibrated probabilistic inference. Event-bounded episodes do not assert an observation on every day. Local labels are descriptive project identifiers, not permanent market IDs. Publication filtering concerns publisher dates at day granularity, not investor/system acquisition.",
+    "next_step": "Integrate the two new tables and optional validation gate into release creation, export the public functions, and expand an independent evaluation set outside these production references.",
+    "tags": ["Q002", "Q011", "Q017", "implementation", "uncertainty", "security-layer", "regression-tests"]
+  },
+  {
+    "question": "Can a batch audit flag same-ticker security changes while preserving settlement-date observations and original data?",
+    "action": "Added audit_security with cached unique ticker/date/CIK queries and tests for duplicate indexes, original columns, transitions, missing dates and publisher cutoffs. Ran it on the124-row official FTD stress-security sample acquired by the source-expansion worker.",
+    "outcome": "The observed batch contains70unknown-security rows,39documented rows flagged ok,9rows in mixed-security-line ticker series,5transition-day rows and1scoped symbol-gap row. These are bounded-context diagnostics, not error rates or evidence of illegal trading.",
+    "status": "implemented",
+    "actor": "Codex / security lifecycle continuation",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "source_urls": [
+      "https://www.sec.gov/files/data/frequently-requested-foia-document-fails-deliver-data/cnsfails201404a.zip",
+      "https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data"
+    ],
+    "evidence": [
+      "The actual124-row Parquet retained GOOG/ClassA CUSIP38259P508 on settlement2014-04-03 and ClassC38259P706 on2014-04-04; the audit returns transition_day then mixed_security_lines in the sampled ticker series.",
+      "HTZ with old CUSIP42806J106 appears on settlement2020-11-02 after the OTC symbol change; HTZGQ with that CUSIP appears on2021-07-01 after documented cancellation. These rows preserve settlement meaning rather than being treated as trading observations.",
+      "Batch tests assert original frame/index/order/value preservation, exact query deduplication, conservative missing-source-date behavior, and no conversion of settlement observations into unlawful-trading labels."
+    ],
+    "artifacts": ["src/ticker_afterlife/security.py", "tests/test_security_lifecycle.py", "docs/SECURITY_LIFECYCLE.md", "data/raw/continuation/2026-11-14-ftd-stress/ftd_stress_security_observations.parquet"],
+    "limitations": "The diagnostic sample is targeted around known cases, not random or independent population validation. It cannot establish a resolver accuracy rate or imply that an old-symbol settlement record is erroneous. Only documented episodes contribute resolved line counts.",
+    "next_step": "Retain the stress sample's source and settlement-date semantics in user-facing reports; compare independently verified trade-date data separately.",
+    "tags": ["security-audit", "FTD", "settlement-not-trade-date", "same-CIK", "counterevidence", "data-preservation"]
+  }
+]

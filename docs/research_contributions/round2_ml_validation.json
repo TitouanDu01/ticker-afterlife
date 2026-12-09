@@ -1,0 +1,48 @@
+[
+  {
+    "actor": "Codex / round-two ML validation follow-up",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Can report readers distinguish the improved paired research model from the original benchmark and its different training rule?",
+    "action": "Moved the paired 20,591-pair raw_v2 comparison to the start of the ML report section. Labeled the original benchmark and original abstention diagnostics separately. Kept original baseline metrics and per-kind CSV diagnostics, while removing the second displayed legacy same-ticker abstention table. Added a report-order smoke test without rerunning model fitting.",
+    "outcome": "The ML section now presents the current versioned research model before the reproducibility baseline, explains global diagnostic exclusion versus the original training rule, and includes each research comparison and original baseline subsection once.",
+    "status": "implemented",
+    "source_urls": [],
+    "evidence": ["tests/test_ml_round2_integrity.py::test_report_leads_with_paired_comparison_and_includes_legacy_once passed."],
+    "artifacts": ["scripts/evaluate.py", "tests/test_ml_round2_integrity.py"],
+    "limitations": ["This changes report presentation, not the measured model results or training populations. The integrator still needs to regenerate the complete main report after source integration."],
+    "next_step": "Regenerate docs/RESULTS.md during the integrated release checks.",
+    "tags": ["reporting", "paired-comparison", "baseline-preservation"]
+  },
+  {
+    "actor": "Codex / round-two ML validation follow-up",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Could malformed portable models or stale experiment caches silently produce plausible-looking predictions or reports?",
+    "action": "Added saved-model schema/version, vector shape, finite-value, positive-scale and threshold checks before prediction. Added cache checks for complete original names, labels, CIKs, order, folds, feature-set metadata, finite scores in [0,1], and recomputed split-level training exclusions. Anchored OOF files, metadata and the staged candidate with a post-fit SHA256 manifest, explicitly distinguished from preregistration. Preserved original registered ML implementation bytes before changing inference checks; cached reuse requires an AST-identical full module after excluding only predict and validate_saved_model. Any fitting, feature, constant or import change requires a new experiment directory. Recorded the validation-only amendment without replacing the earlier reporting amendment.",
+    "outcome": "Found and fixed a genuine shape-validation gap: a one-element scaler vector could previously broadcast across every feature silently. Legacy unversioned baseline JSON remains supported. The cached experiment reran successfully with verified original outputs and unchanged primary results: logistic F1 0.94655 and boosting F1 0.96027. No models were refitted. Relevant regression suite: 28 passed, with two sklearn/SciPy optimizer deprecation warnings.",
+    "status": "verified",
+    "source_urls": [],
+    "evidence": [
+      "Executed python -m pytest -q tests/test_ml_round2.py tests/test_ml_round2_integrity.py tests/test_evaluation_continuation.py tests/test_selective.py: 28 passed.",
+      "Executed python scripts/evaluate_ml_round2.py: verified cached baseline and raw_v2 predictions reused, unchanged metrics, versioned research export regenerated.",
+      "Original registered ML hash 00e0073f96aaebe37cf549eceb60d5773933930d51d306cb70d43b859cd5c812 preserved by registered_ml_implementation.py.",
+      "Regression tests reject wrong vector lengths, nonfinite values, unsupported model schema, corrupted original pair labels/names/folds, wrong feature metadata and inconsistent exclusion counts. They also verify that a fitting or feature change fails the training-AST compatibility check."
+    ],
+    "artifacts": [
+      "src/ticker_afterlife/ml.py",
+      "scripts/evaluate_ml_round2.py",
+      "tests/test_ml_round2_integrity.py",
+      "data/experiments/round2_ml/registered_ml_implementation.py",
+      "data/experiments/round2_ml/fitted_artifact_manifest.json",
+      "data/experiments/round2_ml/validation_revision.json"
+    ],
+    "limitations": [
+      "Post-fit integrity hashes detect accidental changes; they are not evidence that result values were known before fitting and are not claimed as preregistered outcomes.",
+      "The training compatibility check permits only explicitly scoped inference-entry-point changes. It does not authorize revised fitting or feature extraction under the old protocol.",
+      "Ordinary main-report generation retains its previous behavior of fitting and saving the legacy baseline; only the round2 experiment/export guarantees no mutation of the current legacy model during that command. Original released bytes remain frozen in baseline_release."
+    ],
+    "next_step": "Run the complete project suite after the integrated core rebuild and keep the paired experiment's original training protocol immutable.",
+    "tags": ["cache-integrity", "portable-model", "backward-compatibility", "reproducibility", "regression-tests"]
+  }
+]

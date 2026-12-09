@@ -1,0 +1,116 @@
+[
+  {
+    "actor": "Codex / integrated deep review",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Did the complete reconstruction, current exports, actual APIs and package agree after integration?",
+    "action": "Completed the full offline issuer rebuild, emitted the security reference snapshot, refreshed discovery and source reports, ran the full regression suite and isolated-wheel check, verified actual uncertain-period queries and current input hashes, and updated current reports.",
+    "outcome": "Final release: 70,874 issuer periods, 56,089 identity tickers, 94,705 discovery symbols, 375,718 historical evidence records and 352,861 exported events. The 19 accepted official FTD archives add 198,478 compact records and 7,339 new symbols against a refreshed baseline. All 371 tests pass; the release gate has zero errors and 140,322 explicit warning occurrences. All 6,010 actual undated period-start bulk queries abstain; 18 familiar company-name smoke checks pass without being treated as population accuracy. Source diagnostics match current file hashes and contain no stale-inventory mismatch.",
+    "status": "verified",
+    "source_urls": [
+      "https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data"
+    ],
+    "evidence": {
+      "recorded_at_utc": "2026-11-14T05:32:50+00:00",
+      "tests": {
+        "command": "python -m pytest -q",
+        "passed": 371,
+        "failed": 0,
+        "existing_deprecation_warnings": 3
+      },
+      "core_rebuild": {
+        "command": "python scripts/build_release.py",
+        "exit_code": 0
+      },
+      "quality": {
+        "passed": true,
+        "errors": 0,
+        "warning_occurrences": 140322
+      },
+      "release_counts": {
+        "identity": 70874,
+        "tickers": 56089,
+        "events": 352861,
+        "historical_evidence": 375718,
+        "quarantined_source_claims": 6256,
+        "security_events": 15,
+        "security_episodes": 9,
+        "discovery_symbols": 94705,
+        "identity_tickers": 56089,
+        "evidence_only_symbols": 38616,
+        "core_stock_periods": 26302
+      },
+      "source_diagnostics": {
+        "named_sources": 30,
+        "publisher_buckets": 17,
+        "stale_inventory_warnings": []
+      },
+      "ftd": {
+        "accepted_archives": 19,
+        "quarantined_archives": 1,
+        "accepted_daily_observations": 2245343,
+        "evidence_spans": 198478,
+        "tickers": 42085,
+        "cusips": 44751
+      },
+      "models": {
+        "held_out_pairs": 20604,
+        "validation_splits": 15,
+        "production_rejection_threshold_changed": false
+      },
+      "environment": {
+        "python": "3.12.10",
+        "pandas": "3.0.3",
+        "pyarrow": "24.0.0",
+        "numpy": "2.4.6",
+        "scikit-learn": "1.6.1",
+        "rapidfuzz": "3.14.6",
+        "matplotlib": "3.10.9",
+        "pypdf": "6.12.2"
+      },
+      "other_checks": [
+        "Offline wheel build and isolated install, including release-only security reference",
+        "Compilation of source and scripts",
+        "Two scientific figures visually inspected",
+        "Official SEC raw ZIP hashes verified",
+        "Current source input fingerprints retained"
+      ],
+      "limitations": [
+        "Internal invariants do not establish complete or historically correct market coverage.",
+        "The source and security layers retain unresolved uncertainty.",
+        "Name-pair labels are sampled and weak; the hard-case population has only 13 pairs.",
+        "Hosted GitHub Actions workflow has not been executed."
+      ],
+      "release_api_checks": {
+        "real_undated_bulk_queries": 6010,
+        "all_uncertain": true,
+        "familiar_smoke_cases_passed": 18,
+        "smoke_cases": 18,
+        "strict_scalar_json": true,
+        "reference_snapshot_semantically_matches_canonical": true,
+        "source_diagnostics_match_current_files": true
+      }
+    },
+    "artifacts": [
+      "docs/CONTINUATION_REVIEW.md",
+      "docs/RESULTS.md",
+      "docs/STATUS.md",
+      "docs/DATA_QUALITY.md",
+      "data/validation/deep_review_20261114.json",
+      "data/validation/deep_review_input_manifest_20261114.json",
+      "data/release/source_diagnostics.json",
+      "data/release/ftd_import_manifest.json",
+      "data/release/security_lifecycle.json",
+      "dist/deep-review-20261114/ticker_afterlife-0.1.0-py3-none-any.whl"
+    ],
+    "limitations": "Internal consistency, curated examples and sampled weak labels do not establish complete or historically correct coverage. Warning occurrences can overlap. The hosted workflow remains unexecuted; FTD observation dates are settlement dates, and security examples are bounded. The new FTD evidence is not used as supervised issuer-identity truth.",
+    "next_step": "Prioritize primary adjudication of unresolved dated-CUSIP leads and unseen security transitions while preserving uncertainty and independent holdouts.",
+    "contribution_file": "deep_review_final_validation_20261114.json",
+    "tags": [
+      "release",
+      "validation",
+      "integration",
+      "reproducibility"
+    ]
+  }
+]

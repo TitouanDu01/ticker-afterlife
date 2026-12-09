@@ -1,0 +1,64 @@
+{
+  "question": "Do saved V2 final outputs support the reported source-agreement, abstention, review and uncertainty results without rescoring or retuning?",
+  "action": "Independently recomputed all overall andby-era metrics from saved final query rows; checked proposed-CIK/NULL semantics, frozen test membership and fixed20assigned-case audit queues; reproduced the500paired-family bootstrap using aggregated family sums/counts andseed0. Read saved final tables/summary/decision after explicit post-final authorization. No model files loaded, prediction or fitting.",
+  "outcome": "All arithmetic matches. ML61/65source agreements versus59/65forbothrules; ML2wrong assignments+2abstentions versusrules6wrong+0abstentions. One NULLwin correctly rejects a missing reference,one rejects an available best-real-correct reference. Allselected policies acceptnone; all65rows REVIEW, sozero falseautoaccepts cannotestablish safety. Fixed20assigned audits detect0MLmismatches versus4rulemismatches. Paired descriptive interval[-3.0769,+10.6061]percentagepoints includeszero.",
+  "status": "verified",
+  "actor": "Codex / independent V2 saved-results arithmetic audit",
+  "event_date": "2026-11-15",
+  "record_origin": "live",
+  "source_urls": [],
+  "evidence": {
+    "audit": "data/validation/contextual_v2_saved_results_audit_20261115.json",
+    "input_sha256": {
+      "data/experiments/contextual_issuer_pilot_v2/summary.json": "9581a41c72991705632006e4ac7580c9019a55a18c9fed8082524449c02e7a57",
+      "data/experiments/contextual_issuer_pilot_v2/decision.json": "d79819c09ff23d629cf1004b32c37736a71e64968d64823e64cf8a8ddd04aec3",
+      "data/experiments/contextual_issuer_pilot_v2/queries.parquet": "411d777885c21a055f8ef5c5bb139719e2f6ca384bfcad239aa9405ce087af5b",
+      "data/experiments/contextual_issuer_pilot_v2/freeze.json": "418dde86a2a47e5c6aa862841c2a813f0995dea4a2fdf231e0087179c3c7d086",
+      "data/experiments/contextual_issuer_pilot_v2/final_contextual_ML.parquet": "4b506ac36d07fea4bba3f09c23993ac28261fa379a5809d3c7d1a988f786fde1",
+      "data/experiments/contextual_issuer_pilot_v2/final_same_K_rule.parquet": "3fd5dc68ff39c5198065a218205327f0d67456810e72812d8444bfe1e8612d14",
+      "data/experiments/contextual_issuer_pilot_v2/final_overall_rule.parquet": "10f2e973cfe247aee73b05489eba8ac5e157c4164781070e1e0df6a07cd12140"
+    },
+    "selected_ML_K": 30,
+    "selected_ML_C": 1.0,
+    "all_metrics_match_saved": true,
+    "all_by_era_metrics_match_saved": true,
+    "paired_family_bootstrap_matches_saved": true,
+    "paired_details": {
+      "groups": 40,
+      "resamples": 500,
+      "seed": 0,
+      "interval_percentage_points": [
+        -3.076923076923077,
+        10.606060606060606
+      ],
+      "includes_zero": true,
+      "ML_correct_rule_wrong": 3,
+      "ML_wrong_or_abstained_rule_correct": 1,
+      "net_additional_correct": 2
+    },
+    "model_files_opened": false,
+    "new_fits_or_predictions": 0,
+    "inputs_unchanged": true
+  },
+  "artifacts": [
+    "data/validation/contextual_v2_saved_results_audit_20261115.json"
+  ],
+  "limitations": [
+    "ML agrees with native source CIK on61/65 queries versus59/65 for both saved rules. This is+2net assignments on a small selected XASE cohort, not direct improvement over V1.",
+    "ML makes2wrong assigned source links and2abstentions; rules make6wrong links and0abstentions. Of the2NULLwins,one correctly rejects a missing reference andone rejects an available best-real-correct reference.",
+    "All65cases remain REVIEW for every method. Zero false autoaccepts is vacuous atzero acceptance coverage and doesnot demonstrate safe automation.",
+    "The fixed20assigned-case audit queue finds0MLsource disagreements versus4rule disagreements; improved audit yield isnot established.",
+    "The descriptive paired-family95% interval includeszero; no confirmed population improvement, legal identity accuracy or trading-return gain follows.",
+    "The earlier independent source-blind construction audit remains separate; arithmetic doesnot readjudicate native source labels."
+  ],
+  "next_step": "Integrator may append this contribution and cite it in the final report. Preserve the once-used final; no operational-adoption, legal-truth, improved-review-yield or population-gain claim.",
+  "tags": [
+    "contextual-v2",
+    "post-final-arithmetic",
+    "saved-predictions-only",
+    "abstention",
+    "no-autoaccept",
+    "no-retuning",
+    "uncertainty"
+  ]
+}

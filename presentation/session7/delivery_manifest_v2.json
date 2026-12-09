@@ -1,0 +1,52 @@
+{
+  "title": "Ticker Afterlife — Session 7, revised",
+  "revision": 2,
+  "page_id": "page_6461a7b826a88191b8abbe878bf3e9cc",
+  "artifact_ref": "artifact_external_5e4d5add-b066-4639-99c5-c23b770e1442",
+  "committed_state_version": 9,
+  "slides": 3,
+  "native_tables": 1,
+  "native_charts": 2,
+  "speech_words": [
+    85,
+    110,
+    133
+  ],
+  "target_seconds": [
+    50,
+    65,
+    65
+  ],
+  "delivery": "Saved Spaces presentation, downloadable/exportable as PPTX through its viewer. No separate PPTX copy created.",
+  "speech_file": "presentation/session7/Speech_EN_3min_v2.txt",
+  "lookup_verified": {
+    "ticker": "S",
+    "date": "2010-06-01",
+    "issuer_name": "Sprint  Corporation",
+    "cik": "101830",
+    "slide_display": "Sprint"
+  },
+  "chart_data": {
+    "false_matches": [
+      40,
+      27
+    ],
+    "missed_matches": [
+      100,
+      104
+    ],
+    "recall": [
+      0.5,
+      0.48
+    ]
+  },
+  "visual_review": "Rendered and inspected all three revised slides, including the editable lookup table and both native charts. Both count axes visibly start at zero. No clipping/overlap found.",
+  "source_and_model_changes": false,
+  "scope": "20508 historical in-scope US-listed issuer IDs, not currently trading company count. Source snapshot14November2026.",
+  "limitations": [
+    "Public project data URL is planned, not live.",
+    "SEC association benchmark labels do not prove legal/security identity. Candidate not adopted.",
+    "Speaking duration depends on rehearsal and pauses.",
+    "Course specification asks for5minutes/3slides; user explicitly requests3minutes. Three slides retained, optional extension/Q&A notes preserved."
+  ]
+}

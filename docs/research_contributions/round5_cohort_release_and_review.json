@@ -1,0 +1,152 @@
+[
+  {
+    "question": "Does the authorized round-five descriptive assessment preserve the simultaneously frozen train/validation/locked data and complete known-alias exclusions?",
+    "action": "Verified root authorization bound to candidate/model/protocol/cohort hashes, privately released the immediately persisted key without printing bytes, waited for model-owner completion, then ran the independent offline validator against byte-identical canonical released test JSON. No models, thresholds, rows, source bytes or cohort artifacts were changed.",
+    "outcome": "PASS:104bound artifact hashes and all3partitions verified, including every cached alias across2169selected known components. Newtraining1317pairs/600units,validation424/200,test428/200; prior/cross-unit/cross-cohort component and cached-alias overlaps remain zero. All273validation operating points were ineligible, so the preregistered LR/.5 fallback was assessed descriptively once. Final criterion failed: FP40to27 and precision.7143to.7805 improve, while recall.50to.48 falls and misses.59floor. No adoption or further search is authorized.",
+    "status": "verified",
+    "actor": "adjudicate_reuse_round2",
+    "event_date": "2026-11-14",
+    "source_urls": [],
+    "evidence": {
+      "root_authorization_sha256": "9787d6e7e435ea264bba30bcac0a1772b183f7fc8776cb5d3c25230fca03822b",
+      "candidate_freeze_sha256": "42376b4dd5285ae0f8f186d80607c20c540103c767e69d53d5e51a8628366be8",
+      "evaluation_protocol_sha256": "34676142a503e904f56a4c885da924f450e8033c01ab1c1f6a1c047d4809ed94",
+      "model_sha256": "1b7e062baf2e983497b14f4a855a571765078a334e46407fcaf80ee454f9b925",
+      "cohort_manifest_sha256": "cf68fbebf2f12e400700207cb930b66e7faa91c44154e29f2843cd32d4c2bded",
+      "released_plaintext_sha256": "ba7fddc484ea16e49fbe8e44049da2eb47740e6a1c8d093855a218df6d6f34c7",
+      "validator": {
+        "validated_at_utc": "2026-11-14T19:37:12.908818+00:00",
+        "passed": true,
+        "manifest_sha256": "cf68fbebf2f12e400700207cb930b66e7faa91c44154e29f2843cd32d4c2bded",
+        "bound_artifact_hashes_checked": 104,
+        "validated_partitions": {
+          "training": {
+            "rows": 1317,
+            "units": 600,
+            "companies": 1317,
+            "positive_pairs": 600,
+            "negative_pairs": 717,
+            "by_kind": {
+              "same_cik_former_name": 600,
+              "hash_random_distinct_filer": 600,
+              "near_first_core_token": 117
+            }
+          },
+          "validation": {
+            "rows": 424,
+            "units": 200,
+            "companies": 424,
+            "positive_pairs": 200,
+            "negative_pairs": 224,
+            "by_kind": {
+              "same_cik_former_name": 200,
+              "hash_random_distinct_filer": 200,
+              "near_first_core_token": 24
+            }
+          },
+          "locked_test": {
+            "rows": 428,
+            "units": 200,
+            "companies": 428,
+            "positive_pairs": 200,
+            "negative_pairs": 228,
+            "by_kind": {
+              "same_cik_former_name": 200,
+              "hash_random_distinct_filer": 200,
+              "near_first_core_token": 28
+            }
+          }
+        },
+        "all_cached_alias_checks": {
+          "component_reuse": 0,
+          "all_cached_alias_reuse": 0,
+          "old_alias_overlap": 0,
+          "all_component_aliases_checked": 2169,
+          "alias_key_counts_by_partition": {
+            "training": 7230,
+            "validation": 2153,
+            "locked_test": 2267
+          },
+          "alias_key_sha256_by_partition": {
+            "training": "0c0727e33fac83c8b9f135c975e36b84391f1f0bc00dc7a7694e87fcf6b71e7b",
+            "validation": "835ce7e1dc8ac008599d629f26e68ef1e484ffd422004126fbb2cacaab99d5a1",
+            "locked_test": "62fb9c01a96ad2e3d8294f7d8c2a7b094d6d581139ee66e8fdd99bdddff26c68"
+          }
+        },
+        "locked_rows_inspected": true,
+        "model_or_scores_read": false
+      },
+      "selection_status": "infeasible_validation_constraints_descriptive_fallback",
+      "final_criterion": {
+        "passed": false,
+        "candidate_fp": 27,
+        "baseline_fp": 40,
+        "candidate_recall": 0.48,
+        "baseline_recall": 0.5,
+        "absolute_recall_floor": 0.59,
+        "lower_fp": true,
+        "paired_recall_noloss": false,
+        "absolute_recall_at_least_059": false,
+        "full_coverage": true,
+        "rule": "Strictly fewer FP than frozen adapted LR on the SAME fresh test, recall no lower than that baseline and at least .59, full coverage"
+      },
+      "no_post_test_refit_selection_or_acquisition": true,
+      "recorded_at_utc": "2026-11-14T19:40:11.936035+00:00"
+    },
+    "artifacts": [
+      "data/experiments/round5_precision/key_release.json",
+      "data/experiments/round5_precision/final_released_cohort.json",
+      "data/experiments/round5_precision/cohort_validation_released.json",
+      "data/experiments/round5_precision/metrics.csv",
+      "data/experiments/round5_precision/final_unseal_completed.json"
+    ],
+    "limitations": [
+      "Cached SEC weak filer-name associations with historical-stock screening; no new primary-adjudicated legal-identity test.",
+      "Known CIK/component/all-cached-alias separation is not complete ultimate-parent, publisher or time independence.",
+      "Purposefully constructed pairs do not estimate market prevalence or calibrated identity probabilities.",
+      "Lower false matches/total errors cannot override a failed recall constraint or validation infeasibility."
+    ],
+    "next_step": "Publish the failed validation/final precision-recall criterion and descriptive fallback honestly, retain all prior results, and stop this bounded search. Routine replay uses saved arithmetic and source hashes only.",
+    "tags": [
+      "round5",
+      "authorized_release",
+      "cohort_validation",
+      "negative_result",
+      "no_adoption",
+      "no_retuning"
+    ]
+  },
+  {
+    "question": "Can the round-five publication/reconstruction checks misstate or incompletely verify their data and results?",
+    "action": "Read-only review of summarize_round5.py, validate_round5_release.py and round-five pipeline/evaluate/wheel changes, without opening locked rows before model-owner completion. Sent actionable findings to integrator; did not edit reviewed files.",
+    "outcome": "Identified component-versus-unit report wording (200units span428endpointCIKs), stale/missing latest_reports checkpoint after phaseall, a recall-retention heading contradicted by final recall decline, historical containment-plus-length checks weaker than exact addition multiset equality, and an unbound stage-source file read for the publication notice catalog. Also requested that no-retraining reproduction wording be limited to frozen research candidates because the pre-existing original baseline report still fits its model. Integrator correction/verification remains separate; no wheel inference mismatch found by static inspection.",
+    "status": "verified",
+    "actor": "adjudicate_reuse_round2",
+    "event_date": "2026-11-14",
+    "source_urls": [],
+    "evidence": {
+      "review_scope": "Static code and public saved schemas/metrics only; no hidden test reconstruction or model modification.",
+      "corrections_observed": "Source catalog grouping changed from url to source_url, and report now says200sampling units/428endpointCIKs. Other suggested safeguards were sent for integrator action.",
+      "recorded_at_utc": "2026-11-14T19:40:11.936035+00:00"
+    },
+    "artifacts": [
+      "scripts/summarize_round5.py",
+      "scripts/validate_round5_release.py",
+      "scripts/run_research_pipeline.py",
+      "scripts/evaluate.py",
+      "scripts/check_wheel_portability.py"
+    ],
+    "limitations": [
+      "Read-only review does not substitute for final source preservation, pipeline, rendering, tests or installed-wheel execution.",
+      "The multiset/stage-hash findings identify general verification gaps; they do not assert corruption in the current historical batch."
+    ],
+    "next_step": "Integrator implements justified corrections and regression checks, runs source-coherent reports/tests/wheel and records outcomes in its own contribution.",
+    "tags": [
+      "round5",
+      "read_only_review",
+      "publication",
+      "verification_gaps",
+      "precision_recall"
+    ]
+  }
+]

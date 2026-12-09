@@ -1,0 +1,29 @@
+[
+  {
+    "actor": "Codex / graph pilot release verification",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Did the completed graph experiment pass full regression checks while preserving the negative scientific result?",
+    "action": "Ran the full project pytest suite after the 30 focused graph/runner tests, verified the shared journal, rechecked saved-score replay after tests, checked report links and retained the failed preregistered joint criterion.",
+    "outcome": "Full project suite passes:769tests,18warnings,252.09seconds. Warnings concern existing Windows core-count discovery, pandas empty/all-NA concatenation in contextual_v2 and sklearn penalty deprecation in earlier ML tests. They do not change the graph result. The new graph/runner focused suite has30passing tests. Scientific result remains negative: no adoption; no model refit or retuning of the consumed815-node cohort.",
+    "status": "verified",
+    "evidence": {
+      "full_suite_command": "python -m pytest -q",
+      "passed": 769,
+      "failed": 0,
+      "warnings": 18,
+      "elapsed_seconds": 252.09,
+      "focused_tests_passed": 30,
+      "joint_scientific_gate": false
+    },
+    "artifacts": [
+      "data/experiments/graph_review_pilot_20261116/checks/verification.json",
+      "docs/GRAPH_ML_PILOT_20261116.md",
+      "docs/research_log.jsonl",
+      "docs/RESEARCH_JOURNAL.md"
+    ],
+    "limitations": ["Software regression success does not validate the source-derived CIK labels as legal truth or turn the failed scientific criterion into a positive result."],
+    "next_step": "Deliver the actual comparison and failed criterion; leave canonical resolver/models unchanged and replay saved scores for future reporting.",
+    "tags": ["full-regression", "769-tests", "negative-result-preserved", "no-adoption"]
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "question": "Were the independent round-five publication and verification findings addressed before final reporting?",
+  "action": "Read-only follow-up inspection after integrator reported corrections; no source, cohort, model or reviewed file edited.",
+  "outcome": "Confirmed code now accepts latest successful round5all/reports checkpoints, uses a neutral false-match/recall heading, rejects proposed/prior provenance overlap and checks the exact prior-plus-new document multiset, binds the staging proposal hash to both selected raw and preservation audits, reports200testunits spanning428endpointCIKs/components, and distinguishes frozen R4/R5 replay from existing legacy baseline fitting. These are static code observations; final regression/source/pipeline/render/wheel execution remains the integrator’s check.",
+  "status": "verified",
+  "actor": "adjudicate_reuse_round2",
+  "event_date": "2026-11-14",
+  "source_urls": [],
+  "evidence": {
+    "recorded_at_utc": "2026-11-14T19:41:30.627514+00:00",
+    "read_only": true,
+    "new_model_studies": 0,
+    "additional_source_acquisition": 0
+  },
+  "artifacts": [
+    "scripts/summarize_round5.py",
+    "scripts/validate_round5_release.py",
+    "scripts/evaluate.py",
+    "docs/research_contributions/round5_cohort_release_and_review.json"
+  ],
+  "limitations": [
+    "Static review does not establish final runtime success or complete historical/source truth.",
+    "Earlier finding entry describes the code as first reviewed; this follow-up records the subsequently observed fixes without rewriting history."
+  ],
+  "next_step": "Integrator completes its source-coherent pipeline, tests, publication rendering and installed-wheel checks, then reports the failed precision/recall criterion without adoption or further model search.",
+  "tags": [
+    "round5",
+    "review_followup",
+    "verification_safeguards",
+    "no_model_change"
+  ]
+}

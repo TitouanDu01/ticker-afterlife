@@ -1,0 +1,159 @@
+name: daily-update
+
+# Runs every day after the SEC and Nasdaq files are refreshed. The data state
+# (observation runs, events) lives in the "data-latest" release, not in git,
+# so the repository stays small. Monthly frozen copies go to "data-YYYY-MM".
+on:
+  schedule:
+    - cron: "30 12 * * *"     # 12:30 UTC daily (weekends too: events can be backdated)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -e ".[dev,research]"     # research tests import cryptography, lxml, tabulate
+
+      - name: Restore data state (encrypted) from the latest release
+        env:
+          STATE_PASSPHRASE: ${{ secrets.STATE_PASSPHRASE }}
+        run: |
+          # The repository is public: the full state (CUSIPs, vendor-derived rows) is only ever
+          # stored encrypted with the STATE_PASSPHRASE secret. Only a missing release may fall
+          # back to the encrypted bootstrap in bootstrap/; any other failure stops the job so a
+          # stale state is never published over the good one.
+          if [ -z "$STATE_PASSPHRASE" ]; then echo "STATE_PASSPHRASE secret missing"; exit 1; fi
+          dec() { openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:STATE_PASSPHRASE; }
+          if gh release view data-latest >/dev/null 2>&1 && \
+             gh release view data-latest --json assets -q '.assets[].name' | grep -qx state.tar.gz.enc; then
+            gh release download data-latest -p state.tar.gz.enc -D /tmp
+            dec < /tmp/state.tar.gz.enc | tar -xzf -
+            echo "restored state from release"
+          elif ls bootstrap/state.tar.gz.enc.part* >/dev/null 2>&1; then
+            cat bootstrap/state.tar.gz.enc.part* | dec | tar -xzf -
+            echo "no state in the release yet: restored the encrypted bootstrap"
+          else
+            echo "no state found"; exit 1
+          fi
+
+      - name: Tests
+        run: |
+          python -m pytest -q
+          python scripts/log_research.py verify
+
+      - name: Monthly refresh of SEC issuer profiles, former names, Form 25/15 history
+        continue-on-error: true
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          if [ -z "$SEC_USER_AGENT" ]; then echo "SEC_USER_AGENT secret missing"; exit 1; fi
+          if [ "$(date -u +%d)" = "01" ] || [ ! -f data/release/sec_issuers.parquet ]; then
+            curl -sSfL -A "$SEC_USER_AGENT" -o /tmp/submissions.zip \
+              https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip
+            python scripts/backfill_events.py --part sec --zip /tmp/submissions.zip
+            rm -f /tmp/submissions.zip
+          fi
+
+      - name: Update sources and rebuild
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+        run: python scripts/update_daily.py
+
+      - name: Validate release quality before publication
+        run: |
+          python scripts/build_universe.py
+          python scripts/build_security.py
+          python scripts/check_quality.py
+
+      - name: Machine-learning tables (permanent TAID) and site data
+        run: |
+          python scripts/export_public.py
+          python scripts/build_ml_export.py
+          python scripts/build_site.py
+
+      - name: Publish release assets
+        env:
+          STATE_PASSPHRASE: ${{ secrets.STATE_PASSPHRASE }}
+        run: |
+          # the workflow's own memory (full files, CUSIPs included) is published encrypted only
+          tar -czf - data/runs data/events data/state data/release | \
+            openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:STATE_PASSPHRASE > state.tar.gz.enc
+          gh release view data-latest >/dev/null 2>&1 || \
+            gh release create data-latest --title "Ticker Afterlife data (latest)" \
+              --notes "Updated daily by GitHub Actions. Start with stock_periods.csv.gz (one row per stock x ticker period, permanent TAID). No CUSIPs. state.tar.gz.enc is the workflow's encrypted memory. See DATA_TERMS.md."
+          python scripts/export_public.py
+          gh release upload data-latest state.tar.gz.enc \
+            data/public/identity.parquet data/public/identity.csv.gz \
+            data/public/nyse_nasdaq_stocks.parquet data/public/nyse_nasdaq_stocks.csv.gz \
+            data/public/tickers.parquet data/public/events.parquet \
+            data/public/universe.parquet data/public/universe.csv.gz \
+            data/public/quality_report.json \
+            data/public/security_events.parquet data/public/security_episodes.parquet \
+            data/public/security_lifecycle.json \
+            data/public/symbol_gap_exclusions.parquet \
+            data/public/ml/stocks.parquet data/public/ml/stocks.csv.gz \
+            data/public/ml/stock_periods.parquet data/public/ml/stock_periods.csv.gz \
+            data/public/ml/ticker_timeline.parquet data/public/ml/ticker_timeline.csv.gz \
+            site/data.json site/standalone.html \
+            data/state/last_update.json --clobber
+          # frozen monthly copy on the 1st (public files only, no internal state)
+          if [ "$(date -u +%d)" = "01" ]; then
+            tag="data-$(date -u +%Y-%m)"
+            gh release view "$tag" >/dev/null 2>&1 || \
+              gh release create "$tag" data/public/identity.parquet \
+                data/public/identity.csv.gz --title "Ticker Afterlife data $(date -u +%Y-%m)" \
+                --notes "Frozen monthly copy. See DATA_TERMS.md."
+          fi
+
+      - name: Commit status (keeps the schedule alive)
+        run: |
+          python scripts/write_status.py
+          git config user.name "ticker-afterlife-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/STATUS.md data/reference/taid_registry.csv   # TAIDs must never change: keep the registry in git
+          git diff --cached --quiet || git commit -m "chore: daily status $(date -u +%F)"
+          git push
+
+      - name: Prepare the site for GitHub Pages
+        run: |
+          mkdir -p _site
+          cp site/index.html site/data.json _site/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  pages:
+    # Settings -> Pages -> Source: "GitHub Actions" must be chosen once by the owner.
+    needs: update
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

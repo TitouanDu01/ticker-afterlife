@@ -1,0 +1,104 @@
+{
+  "question": "Can the42 remaining SEC symbol leads be resolved with primary issuer/security/venue evidence without turning scheduled actions or current metadata into historical trading truth?",
+  "action": "Reviewed all42 leads/31nativefilers; reused hashed native profiles and6prior filings; collected73bounded new primary/reference responses; parsed registered-security tables and own-fund listing statements; separated current observations, isolated dated symbol points, scheduled and completed listing claims; fixed explicit unit composition classification with regression tests.",
+  "outcome": "Staged39current associations (37known symbols plusTORXF/GLLD),64isolated primary symbol points and13document-level listing/action claims. KPTIQ,KNRXF,ABGC remain unresolved. No canonical ingestion or model fits/scores occurred.",
+  "status": "verified",
+  "actor": "Codex / quarantine round-two primary verification",
+  "event_date": "2026-11-15",
+  "source_urls": [
+    "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+    "https://www.nasdaqtrader.com/dynamic/symdir/otherlisted.txt",
+    "https://www.txse.com/press/texas-stock-exchange-celebrates-transfer-of-cullen-frost-s-primary-listing",
+    "https://www.txse.com/press/texas-stock-exchange-celebrates-transfer-of-texas-capital-s-primary-listing",
+    "https://www.sec.gov/Archives/edgar/data/927971/000121465926013956/i114262424b2.htm",
+    "https://www.sec.gov/Archives/edgar/data/1561540/000106299326005869/exhibit99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1982960/000149315226051607/ex99-1.htm"
+  ],
+  "evidence": {
+    "audited": 42,
+    "native_CIKs": 31,
+    "accepted_current": 39,
+    "new_symbols": [
+      "TORXF",
+      "GLLD"
+    ],
+    "unresolved": [
+      "KPTIQ",
+      "KNRXF",
+      "ABGC"
+    ],
+    "primary_observation_points": 64,
+    "symbols_with_primary_points": 39,
+    "primary_listing_action_claims": 13,
+    "accepted_security_types": {
+      "PFD": 21,
+      "WARRANT": 13,
+      "UNIT": 3,
+      "CS": 1,
+      "NOTE": 1
+    },
+    "accepted_venues": {
+      "NYSE American": 34,
+      "TXSE": 3,
+      "OTC": 1,
+      "NYSE Arca": 1
+    },
+    "directory_creation_line_original_timezone_unspecified": "File Creation Time: 1113202621:31||||||",
+    "download_receipts": 79,
+    "HTTP200": 77,
+    "downloaded_bytes": 84326179,
+    "same_SEC_family_not_independent_gold": true,
+    "canonical_mutations": 0,
+    "model_fits_scores": 0,
+    "accepted_unique_native_CIKs": 28,
+    "new_network_responses": 73,
+    "reused_original_primary_filings": 6,
+    "reused_native_profiles": 31,
+    "focused_tests_passed": 19,
+    "stage_invariants_passed": 11,
+    "same_publisher_note": "SECcurrentfeed/profile/filing routes are same-publisher provenance. Exchange listing claims do not supply independentCIK labels.",
+    "source_failures": [
+      "OCC60193direct403",
+      "EnergyTransferpreferred-distributionpage403"
+    ],
+    "completed_CFR_transfer_date": "2026-11-12",
+    "completed_TexasCapital_transfer_date": "2026-10-08",
+    "TexasCapital_transfer_publication_date": "2026-11-09",
+    "completed_TexasCapital_symbol_change_date": "2026-11-09",
+    "contrary_native_cover": "TexasCapital13NovemberSECcoverretainsTCBIPRB; rawclaimnotrewritten"
+  },
+  "artifacts": [
+    "scripts/verify_quarantine_round2_20261115.py",
+    "src/ticker_afterlife/quarantine_review.py",
+    "src/ticker_afterlife/sec_additions.py",
+    "tests/test_quarantine_review.py",
+    "data/validation/quarantine_round2_20261115/report.md",
+    "data/validation/quarantine_round2_20261115/transfer_manifest.json",
+    "data/validation/quarantine_round2_20261115/collection_manifest.json",
+    "data/validation/quarantine_round2_20261115/per42_audit.csv",
+    "data/validation/quarantine_round2_20261115/accepted_current_observations.csv",
+    "data/validation/quarantine_round2_20261115/primary_symbol_observation_points.csv",
+    "data/validation/quarantine_round2_20261115/dated_listing_observations.csv",
+    "data/validation/quarantine_round2_20261115/primary_listing_actions.csv",
+    "data/validation/quarantine_round2_20261115/unresolved_leads.csv"
+  ],
+  "limitations": [
+    "Current source observations are not exact first trading dates or full continuous historical intervals. All dated symbol rows are isolated points.",
+    "TORXFplannedNYSEmove17Novemberisfutureasof15November; do notbackdateNYSETXR. GLLD2023notesettlementdoesnotdateitsnewticker.",
+    "FcodeTXSEmeaningonlyscopedtoNovember2026sources; NYSETexasisdistinctM. GenericdirectorydocumentationomitsF.",
+    "CFRcalendar-dateexecutionhasprimaryexchangeevidence; issuer/exchangeoperationaltimingwordingdifferssointradaytimeunresolved. ETSeriesIexactcompletedOct5dateisnotforced.",
+    "KPTIQandKNRXFOTCassociationsremainunconfirmed; ABGCisprospectiveIPO. Two403responsesarepreservedaccessfailures.",
+    "Thirteenactionclaimsincludeoverlappingsourcesandproposals; noneautomaticallyingested. NativeCIKsourceagreementisnotindependentlegal/securitygold."
+  ],
+  "next_step": "Integrator can promote the39current rows and64separate primary observations through a guarded partial-source rebuild, retaining three unknowns and dated listing/action provenance. Preserve old500 observations and consumed ML experiments; fresh review-prioritization ML must use its own prospectively frozen protocol.",
+  "tags": [
+    "42-quarantine",
+    "primary-history",
+    "scheduled-vs-completed",
+    "TXSE",
+    "ETN-not-ETF",
+    "unit-classification",
+    "isolated-source-points",
+    "no-model-fitting"
+  ]
+}

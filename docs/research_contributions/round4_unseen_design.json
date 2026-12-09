@@ -1,0 +1,50 @@
+[
+  {
+    "actor": "Codex / unseen-company ML design",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Can the existing frozen models be tested on genuinely new stock-company issuers rather than new folds of the inspected benchmark?",
+    "action": "Froze the portable raw_v2 and lexical_v3 logistic models, the original20,604 pair population, SEC profiles/former names, stock-period eligibility and verified legal-transition references. Built conservative connected components from exact raw/core/sorted-core aliases and documented legal-CIK edges. Excluded every component touching any original endpoint CIK or endpoint-name alias, then assigned components deterministically to development versus encrypted locked test before computing any new-company model scores. Coordinated a separately primary-adjudicated cohort with a score-blind agent and reserved the first256 hash-ranked components per partition exclusively for that cohort.",
+    "outcome": "Original exclusions cover15,817 endpoint CIKs and55,770 alias keys, expanding to22,011 CIKs through known alias/legal components. A current-exchange-only pilot leaves only one CHS preferred-symbol candidate, so it cannot support a current common-stock-company cohort. That dead end and its original script/design remain frozen. Root approved a historical-stock-company screening amendment before any scores. The historical candidate pool contains8,147 operating issuers in7,981 components:4,883 development and3,264 locked-test candidates. Current exchange listing is not claimed; the primary subset additionally requires documentary historical listing/stock proof.",
+    "status": "implemented",
+    "source_urls": ["https://data.sec.gov/submissions/"],
+    "evidence": [
+      "Current-only design and failed feasibility result remain under data/experiments/round4_unseen/pool_design.json and pool_manifest.json; exact original script snapshot is registered_pool_protocol.py.",
+      "Historical pool design SHA256 dc701679b26d2de0892f9ebe1cf042773d64f613a71aeda220387f11b7cddcaa; scores_computed=false in the pool manifest.",
+      "Only portable logistic models have frozen deployable full-data artifacts. Previous boosting OOF scores are not presented as a model able to score new companies."
+    ],
+    "artifacts": ["scripts/prepare_unseen_ml_round4.py", "data/experiments/round4_unseen", "data/experiments/round4_unseen/pool_historical_stock/candidate_pool.csv", "data/experiments/round4_unseen/pool_historical_stock/excluded_ciks.csv", "data/experiments/round4_unseen/pool_historical_stock/family_components.parquet"],
+    "limitations": [
+      "The exclusion graph captures exact known aliases and documented legal edges, not complete all-time ultimate-parent relationships. Unknown family links remain possible.",
+      "The weak stock-company screen uses derived historical stock periods, not new independent common-stock verification. Debt/private/preferred-only primary candidates require rejection or separate explicit scope.",
+      "This is deliberate historical-domain composition change, not an independent time holdout. Cached SEC publisher/source conventions overlap the earlier research corpus even though model-training CIK/name rows do not."
+    ],
+    "next_step": "Complete score-blind primary collection, freeze primary labels/test cipher, register scoring/policy code before development inference, and authorize final-test unseal only after the development decision is immutable.",
+    "tags": ["round4", "Q024", "unseen-companies", "family-exclusions", "pre-score-design", "negative-feasibility-result"]
+  },
+  {
+    "actor": "Codex / unseen-company ML design",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Can one development-selected abstention policy improve decision quality without hidden test tuning or trivial rejection of positives?",
+    "action": "Before any new-company scores, declared six agreement-margin candidates m in0,.1,.2,.3,.4,.45 over two frozen logistic models. Acceptance requires equal .5 decisions and minimum absolute distance from .5 at least m. Minimize primary-development accepted error subject to at least60% overall coverage and50% coverage of each label on BOTH primary and weak development cohorts; ties prefer higher primary coverage then the smaller margin. Adopt only on strictly lower primary-development accepted error than full-decision lexical_v3; otherwise retain that baseline. Locked-test confirmation uses the same floors on both locked cohorts and strict primary accepted-error improvement, without reselection.",
+    "outcome": "Weak probes are frozen and partitioned without score access. Development has444 pairs in200 disjoint connected units/444 companies:200 current-former positives,200 hash-random negatives and44 same-first-core-token negatives. Encrypted locked test has429 pairs/200 units/429 companies, including200 positives,200 random negatives and29 available first-token negatives. No component is reused across connected units or primary/weak reservations. Research inference, cache replay, grouped uncertainty and once-only final authorization are implemented. Nine new regression tests pass, including an encrypted toy development/final/replay cycle proving one selection call, one final scoring pass, immutable policy and repeated-unseal rejection. Real development and final test have not been scored at this record.",
+    "status": "implemented",
+    "source_urls": [],
+    "evidence": [
+      "scripts/prepare_unseen_probe_round4.py freezes weak_development.parquet, weak_locked_test.fernet, primary_reserved_components.csv and weak_probe_manifest.json before scoring.",
+      "scripts/evaluate_ml_round4.py has develop/final/replay phases; replay is the default and never calls selection or input inference. Hash-bound root authorization and an exclusive unseal marker are required for final scoring; incomplete unseal cannot be reported as completed.",
+      "python -m pytest -q tests/test_ml_round4.py:9 passed. Earlier combined compatibility check passed43 tests before the added encrypted-cycle test.",
+      "cryptography was added only to the research dependency extra for reproducible sealing; base package imports do not require it."
+    ],
+    "artifacts": ["scripts/prepare_unseen_probe_round4.py", "src/ticker_afterlife/research_unseen.py", "scripts/evaluate_ml_round4.py", "tests/test_ml_round4.py", "pyproject.toml", "data/experiments/round4_unseen/weak_probe_manifest.json"],
+    "limitations": [
+      "Abstention leaves forced classifier predictions unchanged; a conditional accepted-error decrease is not classifier F1 improvement. Forced errors, rejected cases, accepted-errors/all-pairs and positive/negative coverage are all reported.",
+      "Primary case-control legal-filer labels and weak same-CIK name associations remain separate. Neither establishes calibrated deployment risk or population precision.",
+      "Connected-unit bootstrap intervals are descriptive; tiny samples and zero-error boundary degeneracy cannot certify a zero upper error risk.",
+      "The actual policy can be rejected or fail locked-test confirmation. No new feature search, classifier refit or test-driven threshold revision is authorized."
+    ],
+    "next_step": "Wait for the complete score-blind primary manifest, run development only, send decision/protocol/model/cohort hashes to root, then unseal once after authorization and retain negative results if any.",
+    "tags": ["selective-classification", "development-test-separation", "encrypted-test", "coverage-floors", "replay-integrity", "no-new-scores-yet"]
+  }
+]

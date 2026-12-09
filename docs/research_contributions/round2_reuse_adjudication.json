@@ -1,0 +1,58 @@
+{
+  "question": "Do the 13 hard same-ticker ML cases represent unrelated ticker reuse, legal continuity or corporate successors, and can their boundaries be corrected from primary sources?",
+  "action": "Inspected every hard_same_ticker OOF row, grouped reverse duplicates into eight transactions, cached successor/predecessor SEC submissions and primary filings plus exchange/issuer notices, separated legal and market clocks, and staged post-hoc adjudications and seven scoped reference proposals.",
+  "outcome": "All eight legal pairs (13 rows) are documented distinct predecessor/successor public entities with varying business continuity. Seven exact legal dates are staged for issuer-only corrections. GORO legal succession is verified but conflicting listing statements prevent an automatic ticker handoff or symbol-gap claim. This is diagnosis after observing model outputs, not independent model validation.",
+  "status": "verified",
+  "actor": "Codex reuse adjudication agent",
+  "event_date": "2026-11-14",
+  "record_origin": "live",
+  "source_urls": [
+    "https://www.sec.gov/Archives/edgar/data/2086841/000121390026071131/ea0295552-8k12b_cbak.htm",
+    "https://www.sec.gov/Archives/edgar/data/2119322/000143774926017527/desp20260512_8k12b.htm",
+    "https://www.sec.gov/Archives/edgar/data/2104052/000119312526251752/d258410d8k.htm",
+    "https://www.sec.gov/Archives/edgar/data/2115436/000119312526291990/d71068d8k12b.htm",
+    "https://www.sec.gov/Archives/edgar/data/2143673/000149315226034947/form8-k12b.htm",
+    "https://www.sec.gov/Archives/edgar/data/2126198/000110465926083106/tm2620278d1_8k12b.htm",
+    "https://www.sec.gov/Archives/edgar/data/2136387/000110465926100334/tm2623736d2_8k12b.htm",
+    "https://www.sec.gov/Archives/edgar/data/1515964/000110465926085075/tm2620533d1_8k12b.htm",
+    "https://www.sec.gov/Archives/edgar/data/876661/000087666126000593/ruleprovisionnotice.htm",
+    "https://www.sec.gov/Archives/edgar/data/1143313/000114331326000042/ruleprovisionnotice.htm",
+    "https://www.sec.gov/Archives/edgar/data/1515964/000110465926098876/goro-20260819xex99d2.htm"
+  ],
+  "evidence": {
+    "unique_transactions": 8,
+    "posthoc_rows": 13,
+    "distinct_legal_entity_pairs": 8,
+    "legal_transition_proposals": 7,
+    "primary_documents": 24,
+    "submissions_snapshots": 16,
+    "cached_bytes": 2244943,
+    "market_conflict": "GORO July 20 succession filing denies immediate listing, but August 13 notice says dual listing effective July 20.",
+    "checks": [
+      "40 raw source lengths and SHA-256 hashes verified",
+      "8 short source excerpts verified",
+      "7 proposed rows accepted by existing reference loader",
+      "1 focused regression test passed"
+    ]
+  },
+  "artifacts": [
+    "data/reference/proposals/2026-11-14_round2_reuse/adjudication_packet.json",
+    "data/reference/proposals/2026-11-14_round2_reuse/posthoc_case_rows.csv",
+    "data/reference/proposals/2026-11-14_round2_reuse/verified_issuer_transitions_proposed.csv",
+    "docs/ROUND2_REUSE_ADJUDICATION.md",
+    "scripts/validate_round2_reuse_adjudication.py",
+    "tests/test_round2_reuse_adjudication.py",
+    "data/reference/proposals/2026-11-14_round2_reuse/validation.json"
+  ],
+  "limitations": "Cases were selected after observing model outputs and include reverse duplicates. They are not independent held-out validation and must not enter training or threshold selection. Announced market dates are not observed trading starts. GORO disagreement is retained; no nonuse interval is proved. Registrant succession does not imply universal economic or security continuity.",
+  "next_step": "Integrator may merge the seven scoped legal-date references after inspecting the proposal and run resolver regression tests. Keep post-hoc labels outside ingestion/training. Seek dated exchange or actual trading confirmation before resolving the GORO market-clock conflict.",
+  "tags": [
+    "primary-source",
+    "ticker-reuse",
+    "legal-issuer",
+    "posthoc-diagnostic",
+    "do-not-train",
+    "contrary-evidence"
+  ],
+  "contribution_file": "round2_reuse_adjudication.json"
+}

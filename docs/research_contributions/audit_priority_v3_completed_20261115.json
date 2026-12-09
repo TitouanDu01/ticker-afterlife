@@ -1,0 +1,378 @@
+{
+  "actor": "Codex / registered audit-priority V3 experiment",
+  "event_date": "2026-11-15",
+  "status": "implemented",
+  "question": "Can a dedicated supervised reviewer improve source-disagreement discovery at a fixed record-check budget on untouched historical target families?",
+  "action": "After independent protocol review and explicit integrator authorizations, fitted exactly three registered reviewers, selected the tree and ambiguity comparator on DEV, and evaluated the locked final with all three predeclared baselines. Disclosed and preserved a first-attempt NumPy-evidence CSV export failure; performed one explicitly authorized exact deterministic recovery with score checkpoint first. Replayed saved arithmetic, rendered/visually inspected the graph and preserved all frozen code and prior finals.",
+  "outcome": "On 345 new historical underspecified queries in 239 families, the ML reviewer finds10of31source-CIK mismatches in20record checks, versus8for the DEV-selected ambiguity rule,9for low-confidence and8for composite conflict. Its queue spans14families. The primary two-record gain has a descriptive family-bootstrap interval[-1,+9], including zero; low-confidence has higher AP than ML. This is a modest source-check result without legal-error proof or operational adoption.",
+  "evidence": {
+    "cohort_counts": {
+      "development": {
+        "CIKs": 186,
+        "assigned": 242,
+        "by_era": {
+          "2003-2009": 168,
+          "2010-2016": 74
+        },
+        "candidate_coverage": 0.9214876033057852,
+        "families": 185,
+        "queries": 242,
+        "source_errors": 24,
+        "unassigned": 0
+      },
+      "purged_development": {
+        "CIKs": 35,
+        "assigned": 50,
+        "by_era": {
+          "2003-2009": 29,
+          "2010-2016": 21
+        },
+        "candidate_coverage": 1.0,
+        "families": 35,
+        "queries": 50,
+        "source_errors": 1,
+        "unassigned": 0
+      },
+      "purged_train": {
+        "CIKs": 273,
+        "assigned": 374,
+        "by_era": {
+          "2003-2009": 251,
+          "2010-2016": 123
+        },
+        "candidate_coverage": 0.9572192513368984,
+        "families": 273,
+        "queries": 374,
+        "source_errors": 23,
+        "unassigned": 0
+      },
+      "test": {
+        "CIKs": 242,
+        "assigned": 345,
+        "by_era": {
+          "2003-2009": 215,
+          "2010-2016": 130
+        },
+        "candidate_coverage": 0.9478260869565217,
+        "families": 239,
+        "queries": 345,
+        "unassigned": 0
+      },
+      "train": {
+        "CIKs": 405,
+        "assigned": 543,
+        "by_era": {
+          "2003-2009": 350,
+          "2010-2016": 193
+        },
+        "candidate_coverage": 0.9208103130755064,
+        "families": 404,
+        "queries": 543,
+        "source_errors": 58,
+        "unassigned": 0
+      }
+    },
+    "registered_reviewer_fits": 3,
+    "selected_reviewer": "TREE_D3_L10",
+    "selected_baseline": "ambiguity",
+    "DEV_options": [
+      {
+        "metrics": {
+          "all_queries": 242,
+          "assigned": 242,
+          "assigned_review_slots": 20,
+          "average_precision_assigned": 0.32794534116360663,
+          "candidate_coverage": 0.9214876033057852,
+          "distinct_families_reviewed": 18,
+          "mandatory_review_slots": 0,
+          "mandatory_unassigned": 0,
+          "random_expected_mismatches_same_mandatory_cost": 1.9834710743801653,
+          "review_budget": 20,
+          "source_mismatch_recall_at20": 0.2916666666666667,
+          "source_mismatches": 24,
+          "source_mismatches_found": 7,
+          "target_families": 185
+        },
+        "model": "model_LR_C0.1.json",
+        "option": "LR_C0.1",
+        "parity": 1.1102230246251565e-16
+      },
+      {
+        "metrics": {
+          "all_queries": 242,
+          "assigned": 242,
+          "assigned_review_slots": 20,
+          "average_precision_assigned": 0.2885070248213115,
+          "candidate_coverage": 0.9214876033057852,
+          "distinct_families_reviewed": 18,
+          "mandatory_review_slots": 0,
+          "mandatory_unassigned": 0,
+          "random_expected_mismatches_same_mandatory_cost": 1.9834710743801653,
+          "review_budget": 20,
+          "source_mismatch_recall_at20": 0.2916666666666667,
+          "source_mismatches": 24,
+          "source_mismatches_found": 7,
+          "target_families": 185
+        },
+        "model": "model_LR_C1.json",
+        "option": "LR_C1",
+        "parity": 1.1102230246251565e-16
+      },
+      {
+        "metrics": {
+          "all_queries": 242,
+          "assigned": 242,
+          "assigned_review_slots": 20,
+          "average_precision_assigned": 0.3303036090469246,
+          "candidate_coverage": 0.9214876033057852,
+          "distinct_families_reviewed": 17,
+          "mandatory_review_slots": 0,
+          "mandatory_unassigned": 0,
+          "random_expected_mismatches_same_mandatory_cost": 1.9834710743801653,
+          "review_budget": 20,
+          "source_mismatch_recall_at20": 0.4166666666666667,
+          "source_mismatches": 24,
+          "source_mismatches_found": 10,
+          "target_families": 185
+        },
+        "model": "model_TREE_D3_L10.json",
+        "option": "TREE_D3_L10",
+        "parity": 0.0
+      }
+    ],
+    "DEV_baselines": [
+      {
+        "metrics": {
+          "all_queries": 242,
+          "assigned": 242,
+          "assigned_review_slots": 20,
+          "average_precision_assigned": 0.37252004383555554,
+          "candidate_coverage": 0.9214876033057852,
+          "distinct_families_reviewed": 16,
+          "mandatory_review_slots": 0,
+          "mandatory_unassigned": 0,
+          "random_expected_mismatches_same_mandatory_cost": 1.9834710743801653,
+          "review_budget": 20,
+          "source_mismatch_recall_at20": 0.2916666666666667,
+          "source_mismatches": 24,
+          "source_mismatches_found": 7,
+          "target_families": 185
+        },
+        "name": "low_confidence"
+      },
+      {
+        "metrics": {
+          "all_queries": 242,
+          "assigned": 242,
+          "assigned_review_slots": 20,
+          "average_precision_assigned": 0.28862662041853854,
+          "candidate_coverage": 0.9214876033057852,
+          "distinct_families_reviewed": 16,
+          "mandatory_review_slots": 0,
+          "mandatory_unassigned": 0,
+          "random_expected_mismatches_same_mandatory_cost": 1.9834710743801653,
+          "review_budget": 20,
+          "source_mismatch_recall_at20": 0.375,
+          "source_mismatches": 24,
+          "source_mismatches_found": 9,
+          "target_families": 185
+        },
+        "name": "ambiguity"
+      },
+      {
+        "metrics": {
+          "all_queries": 242,
+          "assigned": 242,
+          "assigned_review_slots": 20,
+          "average_precision_assigned": 0.3000558475791263,
+          "candidate_coverage": 0.9214876033057852,
+          "distinct_families_reviewed": 18,
+          "mandatory_review_slots": 0,
+          "mandatory_unassigned": 0,
+          "random_expected_mismatches_same_mandatory_cost": 1.9834710743801653,
+          "review_budget": 20,
+          "source_mismatch_recall_at20": 0.20833333333333334,
+          "source_mismatches": 24,
+          "source_mismatches_found": 5,
+          "target_families": 185
+        },
+        "name": "composite_conflict"
+      }
+    ],
+    "final_metrics": {
+      "ambiguity": {
+        "all_queries": 345,
+        "assigned": 345,
+        "assigned_review_slots": 20,
+        "average_precision_assigned": 0.328313197214105,
+        "candidate_coverage": 0.9478260869565217,
+        "distinct_families_reviewed": 13,
+        "mandatory_review_slots": 0,
+        "mandatory_unassigned": 0,
+        "random_expected_mismatches_same_mandatory_cost": 1.7971014492753623,
+        "review_budget": 20,
+        "source_mismatch_recall_at20": 0.25806451612903225,
+        "source_mismatches": 31,
+        "source_mismatches_found": 8,
+        "target_families": 239
+      },
+      "composite_conflict": {
+        "all_queries": 345,
+        "assigned": 345,
+        "assigned_review_slots": 20,
+        "average_precision_assigned": 0.26022335819883896,
+        "candidate_coverage": 0.9478260869565217,
+        "distinct_families_reviewed": 15,
+        "mandatory_review_slots": 0,
+        "mandatory_unassigned": 0,
+        "random_expected_mismatches_same_mandatory_cost": 1.7971014492753623,
+        "review_budget": 20,
+        "source_mismatch_recall_at20": 0.25806451612903225,
+        "source_mismatches": 31,
+        "source_mismatches_found": 8,
+        "target_families": 239
+      },
+      "low_confidence": {
+        "all_queries": 345,
+        "assigned": 345,
+        "assigned_review_slots": 20,
+        "average_precision_assigned": 0.4294103207289285,
+        "candidate_coverage": 0.9478260869565217,
+        "distinct_families_reviewed": 16,
+        "mandatory_review_slots": 0,
+        "mandatory_unassigned": 0,
+        "random_expected_mismatches_same_mandatory_cost": 1.7971014492753623,
+        "review_budget": 20,
+        "source_mismatch_recall_at20": 0.2903225806451613,
+        "source_mismatches": 31,
+        "source_mismatches_found": 9,
+        "target_families": 239
+      },
+      "review_ML": {
+        "all_queries": 345,
+        "assigned": 345,
+        "assigned_review_slots": 20,
+        "average_precision_assigned": 0.37336393749621766,
+        "candidate_coverage": 0.9478260869565217,
+        "distinct_families_reviewed": 14,
+        "mandatory_review_slots": 0,
+        "mandatory_unassigned": 0,
+        "random_expected_mismatches_same_mandatory_cost": 1.7971014492753623,
+        "review_budget": 20,
+        "source_mismatch_recall_at20": 0.3225806451612903,
+        "source_mismatches": 31,
+        "source_mismatches_found": 10,
+        "target_families": 239
+      }
+    },
+    "paired_review_yield_difference": {
+      "descriptive95pct": [
+        -1.0,
+        9.0
+      ],
+      "family_resamples": 500,
+      "point": 2
+    },
+    "scope": "Native market stocks; type and venue blank; only 2003-2016 era rows. No CS/ADR/OTC or operating-company census inference.",
+    "review_budget_unit": "20 records; distinct families reported separately; mandatory unassigned reviews consume the same slots with no error credit. No unassigned rows occur in this final.",
+    "fixed_linker_fits": 0,
+    "frozen_name_pair_feature_inferences": 111964,
+    "final_prediction_attempts": 2,
+    "lost_prediction_attempts": 1,
+    "statistically_distinct_final_experiments": 1,
+    "refits_or_selection_changes_after_DEV": 0,
+    "no_outcomes_surfaced_before_recovery": true,
+    "recovery_prediction_receipt": {
+      "at": "2026-11-15T05:02:59.483781+00:00",
+      "completed_score_checkpoints": 1,
+      "decision_sha256": "4f6a2672ea7d5f8bb748110166be4db803b5491bbc7d486d141c3c6e66514c34",
+      "final_prediction_attempts": 2,
+      "freeze_sha256": "de9e96d93d64bf4187144f28936c0148cb39843cc3a8d72d311ac1bd3fc24fb3",
+      "lost_attempts": 1,
+      "model_or_option_changes": 0,
+      "model_sha256": "210e011f36963902f0295cf3bd26e5309e3d461d8cfd25d1b6d611d2a0f29ad3",
+      "reviewer_refits": 0,
+      "score_checkpoint_sha256": "d7c0ce2f5962cfc3324711db0357ec5a968f30602831092384a332aa7516a80e",
+      "score_vector_sha256": {
+        "ambiguity": "fe273b66ae830b10e66b00a872e007907fa58426c2e087bd58b9ec5c292d54d3",
+        "composite_conflict": "adc5666126deb18458eced9b7487c7dee1e488e28fea9e83cf0d4c749b38ec1a",
+        "low_confidence": "1982f8e940ac2b5e975f5232e07e7d00a7843c7de85022456e7745d3d718313e",
+        "review_ML": "b493ce6a7c4559cd8df7d3bd070811fc33b472d28606ec0a71e26697b7fdbc6b"
+      },
+      "statistically_distinct_final_experiments": 1,
+      "test_feature_matrix_sha256": "cc3e46d2410c01fbfbbaea2c88c2899d9e681cf6a95de8f85d4fcf04b81dd219",
+      "test_query_order_sha256": "c6fa519462d9a01ceec142e9a9f1092df7783bd09c5a2704363acbc332014fef",
+      "test_rows": 345
+    },
+    "hashes": {
+      "freeze.json": "de9e96d93d64bf4187144f28936c0148cb39843cc3a8d72d311ac1bd3fc24fb3",
+      "decision.json": "4f6a2672ea7d5f8bb748110166be4db803b5491bbc7d486d141c3c6e66514c34",
+      "model_TREE_D3_L10.json": "210e011f36963902f0295cf3bd26e5309e3d461d8cfd25d1b6d611d2a0f29ad3",
+      "summary.json": "f2a2a93f5a2839060054fda291c2ff35c6f66ded6b5de2e438d3e08ec20aab4b",
+      "completed.json": "e4f162dc209a8f2c3fcabe58a837239602816b0eb3c865bc78a315c950c02fe9",
+      "final_saved_scores.parquet": "d7c0ce2f5962cfc3324711db0357ec5a968f30602831092384a332aa7516a80e",
+      "recovery_started.json": "f2f45be9f1b05f07b412b52f9d051bef20d04a2c4e6aa1070b869100f24cea3c",
+      "recovery_prediction_receipt.json": "e15d9207dfd1e496e1de1b4d2e481540e342ce7ee2fec527a2dffab47e4693ce",
+      "recover_final_export.py": "e0605a4a34ceb3d6cc8647af52f1bb20a3b904d5f114ccec7f663059aaa5fc56",
+      "execution_recovery_addendum.md": "109fe034bba25e75e36ea3593d02ab86c510585de42836c29c705d33ff4a78a3",
+      "figures/audit_priority_v3_results.png": "eb40ab8e3f5dd277f81f6c6d5cc70b19a26cab64a3c8b12759635e1131b0dbfc"
+    },
+    "verification": {
+      "focused_tests_passed_without_fitting": 12,
+      "saved_replay_passed": true,
+      "replay_new_scores": 0,
+      "graph_visually_inspected": true,
+      "frozen_code_files_unchanged": 13,
+      "preserved_prior_files": 303,
+      "canonical_mutations_by_this_worker": 0
+    }
+  },
+  "source_urls": [
+    "https://massive.com/docs/rest/stocks/tickers/all-tickers",
+    "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+  ],
+  "artifacts": [
+    "src/ticker_afterlife/research_audit_priority_v3.py",
+    "scripts/evaluate_audit_priority_v3.py",
+    "scripts/report_audit_priority_v3.py",
+    "tests/test_audit_priority_v3.py",
+    "data\\experiments\\audit_priority_pilot_v3\\protocol.json",
+    "data\\experiments\\audit_priority_pilot_v3\\freeze.json",
+    "data\\experiments\\audit_priority_pilot_v3\\decision.json",
+    "data\\experiments\\audit_priority_pilot_v3\\summary.json",
+    "data\\experiments\\audit_priority_pilot_v3\\completed.json",
+    "data\\experiments\\audit_priority_pilot_v3\\final_saved_scores.parquet",
+    "data\\experiments\\audit_priority_pilot_v3\\final_queue_review_ML.csv",
+    "data\\experiments\\audit_priority_pilot_v3\\report.md",
+    "data\\experiments\\audit_priority_pilot_v3\\figures\\audit_priority_v3_results.png",
+    "data\\experiments\\audit_priority_pilot_v3\\execution_recovery_addendum.md",
+    "data\\experiments\\audit_priority_pilot_v3\\report_addendum_provenance.json",
+    "data\\experiments\\audit_priority_pilot_v3\\original_final_export_trace.txt",
+    "data\\experiments\\audit_priority_pilot_v3\\aborted_final_export_receipt.json",
+    "data\\experiments\\audit_priority_pilot_v3\\final_export_recovery_authorized.json",
+    "data\\experiments\\audit_priority_pilot_v3\\recovery_started.json",
+    "data\\experiments\\audit_priority_pilot_v3\\recovery_prediction_receipt.json",
+    "data\\experiments\\audit_priority_pilot_v3\\recover_final_export.py"
+  ],
+  "limitations": [
+    "Source-CIK disagreement is weaker than independent primary legal/security-error adjudication. Ten records found do not mean ten proven legal errors.",
+    "Twenty checked records cover14ML families, not20independentcompanies. Known cached alias/family closure does not prove complete ultimate-parent independence.",
+    "The gain interval includes zero, and low-confidence AP is higher than ML AP. No broad superiority or adoption is established.",
+    "The historical blank-type/venue population differs from consumed V1/V2 cohorts; their review yields are not before/after comparators.",
+    "Native vendor date lookups and current/former SEC names are retrospective context, not original publication or exchange-effective history.",
+    "The first final execution lost unsaved predictions at CSV export; recovery required a second identical computational prediction attempt. Both attempts and the authorization are retained rather than claiming a single computation.",
+    "Pending events, quarantined leads and evolving canonical updates were not automatic ML labels or additions to the frozen source inputs."
+  ],
+  "next_step": "Integrator may append preparation/completed records after final checks and publish the bounded source-check findings. Preserve this final and all model choices. Further improvements require new independent primary error labels and a newly registered untouched cohort; no retuning on these queues.",
+  "tags": [
+    "audit-priority-v3",
+    "supervised-error-review",
+    "source-heldout",
+    "fresh-target-families",
+    "fixed20recordbudget",
+    "modest-descriptive-gain",
+    "all-baselines",
+    "explicit-export-recovery",
+    "no-adoption"
+  ]
+}

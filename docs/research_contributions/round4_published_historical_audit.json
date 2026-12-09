@@ -1,0 +1,38 @@
+{
+  "question": "Does the actual published round-four historical evidence preserve all frozen prior facts and integrated primary claims after the second core completion?",
+  "actor": "Codex / independent published historical preservation audit",
+  "event_date": "2026-11-14",
+  "action": "Read-only comparison of published historical_evidence against the frozen round-four baseline and full document/NYSE inputs. Used row hashes solely to align candidates, then exact55-field equality and multiplicity checks. Reverified73 raw-source paths, source clocks, chronology flags and discovery novelty. Saved reproducible validator and separate published audit.",
+  "outcome": "PASS: published388751 rows preserve all387374 prior rows and contain all12666 document and367 NYSE input claims, including1319 new NASD and58 new NYSE UUID claims. No duplicate provenance keys or missing facts. Novelty remains209 symbols against95218. Both87-80 contradictory publication/schedule claims remain unchanged.",
+  "status": "verified",
+  "evidence": {
+    "published_rows": 388751,
+    "prior_rows_checked": 387374,
+    "prior_fields_checked": 55,
+    "document_input_rows": 12666,
+    "nyse_input_rows": 367,
+    "raw_paths_reverified": 73,
+    "distinct_raw_hashes": 68,
+    "new_nasd_rows": 1319,
+    "new_nyse_UUIDs": 58,
+    "novel_symbols": 209,
+    "input_hashes_unchanged": true
+  },
+  "artifacts": [
+    "data/validation/round4/published_historical_evidence_audit.json",
+    "data/validation/round4/audit_published_historical.py"
+  ],
+  "limitations": [
+    "This validates actual stored release preservation and provenance, not complete market history or primary-source factual truth.",
+    "NMS/exchange action claims retain evidence-only semantics, unknown publication where applicable, local query quarantine and incomplete coverage.",
+    "This independent audit did not open models, predictions, holdout or primary-cohort labels; primary-cohort work is separately controlled by the adjudicator."
+  ],
+  "next_step": "Integrator can cite the completed published audit and import this contribution once, while retaining limitations in final reports.",
+  "tags": [
+    "round4",
+    "published-release",
+    "historical-sources",
+    "read-only-audit",
+    "provenance"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "actor": "Codex / independent pre-score ownership check",
+  "event_date": "2026-11-14",
+  "question": "Can later acquisitions invalidate apparently unseen historical stock-company cases?",
+  "action": "Before any new-cohort scores, followed the adjudicator's four DEVELOPMENT-only acquisition leads to primary SEC filings. Opened the Quanta, Bioventus, Park Hotels and Cadence filings and checked all four acquirer CIKs against the frozen original benchmark endpoint list. Sent primary URLs to the adjudicator for exact target-chain matching and cache/locator review. Authorized a bounded extra20collector requests/12MiB for targeted verification/replacements, preserving original score-independent selection rules.",
+  "outcome": "Primary filings confirm Quanta/InfraSource completion on30August2007, Bioventus/Misonix on29October2021, Park/Chesapeake on18September2019, and Cadence/Quickturn inMay1999. Acquirer CIKs1050915,1665988,1617406 and813672 are all original benchmark endpoints. Exact endpoint/successor chains still require adjudicator matching, especially Misonix's2019 succession; a shared brand alone is insufficient. Known failed family guards must be excluded or distinctly flagged, not passed as independent because an earlier cover predates acquisition. The final primary count may fall below the planned24units; this is a source-feasibility amendment before scores, not model-driven case pruning.",
+  "status": "verified",
+  "source_urls": [
+    "https://www.sec.gov/Archives/edgar/data/1050915/000095012907004509/h49711e8vk.htm",
+    "https://www.sec.gov/Archives/edgar/data/1665988/000119312521313521/d248592d8k.htm",
+    "https://www.sec.gov/Archives/edgar/data/1617406/000119312519248373/d805733dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/813672/000109581101001886/f70468e10-k.txt"
+  ],
+  "artifacts": ["data/experiments/round4_unseen/pool_historical_stock/original_benchmark_ciks.csv"],
+  "limitations": ["Web-read primary records are distinct from downloaded, hash-authenticated adjudication cache copies.", "Acquisition completion alone does not establish the exact endpoint CIK chain or perpetual ownership; the packet must preserve dates and target entities.", "No final-test identities, rows, keys or model scores were accessed."],
+  "next_step": "Seal final eligible cohorts and their exact exclusions/counts before development scoring; use smaller cohorts if source independence cannot be established within the bounded extension.",
+  "tags": ["round4", "cold-start", "primary-sources", "family-leakage", "pre-score-amendment"]
+}

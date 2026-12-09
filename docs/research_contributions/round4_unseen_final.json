@@ -1,0 +1,33 @@
+{
+  "actor": "Codex / round-four frozen-model unseen-company experiment",
+  "event_date": "2026-11-14",
+  "question": "Do the two original name models and one development-only abstention proposal hold up on companies excluded from the original training CIKs, known families and cached aliases?",
+  "action": "Froze models, exclusion graph, historical-stock candidate pool, development/locked partitions and one finite agreement-margin family before scores. Preserved the current-only pool dead end. Primary-source attrition produced only seven strict development units (six positive, one negative), below the registered ten-unit and three-per-class feasibility minimum. The margin grid was therefore never evaluated, secondary cases were never substituted and the unchanged lexical baseline was retained. After root hash-bound authorization, executed exactly one locked unseal and saved primary/weak/secondary predictions, source-audit plaintext, metrics and descriptive whole-unit uncertainty outputs. Replayed cached outputs without refitting, predicting, decrypting or selecting again.",
+  "outcome": "Negative result: on ten strict primary pairs in seven units (nine positive, one negative), raw_v2 made eight errors and lexical_v3 nine; lexical missed all nine substantive same-filer rename pairs. On 429 weak pairs in 200 connected units, raw made 145 errors versus lexical159; F1 was0.440154 versus0.340249 and positive recall0.285 versus0.205. All200 random negative controls were correct for both, while29 shared-first-token negatives had raw2errors and lexical0; positive rename misses dominated. The retained decision kept full coverage and produced no measured abstention improvement. Separate secondary final data were seven negative-only pairs with zero errors for both; positive recall/F1/AUC/AP remain undefined. The original adaptive-benchmark improvement did not establish transferable historical-company performance.",
+  "status": "verified",
+  "evidence": {
+    "final_completed_utc": "2026-11-14T17:23:50+00:00",
+    "protocol_sha256": "a9e5448536c78df31b81b80ff5271ae9c577e46fb3f1734ba8fceec126bef671",
+    "decision_sha256": "9fd26739d17ebde85bf9984db64af64a84c1dc4f529660032dc67f7d82092db5",
+    "root_authorization_sha256": "730685f3d1c644b27a07a929ec9a215dc74452dafd5c6ce0ef17d85748bb1fbf",
+    "primary_manifest_sha256": "a624102c3c595d0b4102abc7a265798addbc567e77e6f210865623c57596cf0f",
+    "released_primary_plaintext_sha256": "125ff152fff56254c96d98e00053f506df62da5dbef1570bf3c2f8a9f42bfbae",
+    "strict_primary_development": {"units": 7, "pairs": 7, "positive_units": 6, "negative_units": 1, "grid_evaluated": false},
+    "strict_primary_final": {"units": 7, "pairs": 10, "positive_pairs": 9, "negative_pairs": 1, "raw_errors": 8, "lexical_errors": 9},
+    "weak_final": {"units": 200, "pairs": 429, "positive_pairs": 200, "negative_pairs": 229, "raw_errors": 145, "lexical_errors": 159, "raw_f1": 0.44015444015444, "lexical_f1": 0.340248962655602, "raw_auc": 0.781877729257642, "lexical_auc": 0.779366812227074, "raw_ap": 0.805105422501156, "lexical_ap": 0.805658298841256},
+    "secondary_final": {"units": 7, "pairs": 7, "positive_pairs": 0, "negative_pairs": 7, "raw_errors": 0, "lexical_errors": 0},
+    "regression_tests": "Fourteen round-four tests pass; new remediation tests separately exercise training isolation and saved-only replay without modifying this study."
+  },
+  "limitations": [
+    "The small source-feasible primary case-control sample is highly imbalanced; nine positives and one negative cannot establish population model ranking. AP0.988889 for lexical is a ranking statistic on that imbalanced sample, while its fixed0.5 decision misses every positive; AP is not precision or success.",
+    "Historical listed-stock scope was amended before scores after the current-only cold-company pool was infeasible. This is a deliberate domain/time-composition shift, not an independent future-time evaluation.",
+    "Known CIK/family-component and cached-alias exclusions reduce observed overlap without guaranteeing exhaustive all-time ultimate-parent independence. SEC publisher context remains shared.",
+    "The larger weak cohort uses SEC filer current/former-name associations and constructed negatives, not primary-adjudicated security/business continuity labels.",
+    "Secondary known-parent-linked cases remain separate and never rescue primary policy selection. Their negative-only final sample cannot estimate positive performance.",
+    "Original final predictions, models, policy and registered scorer remain unchanged. A separate development-only adaptation hypothesis requires a fresh untouched assessment, not reclassification of this failed test."
+  ],
+  "source_urls": ["https://data.sec.gov/submissions/CIK0000724621.json", "https://data.sec.gov/submissions/CIK0000927472.json", "https://data.sec.gov/submissions/CIK0000068480.json"],
+  "artifacts": ["data/experiments/round4_unseen/evaluation_protocol.json", "data/experiments/round4_unseen/chosen_policy_decision.json", "data/experiments/round4_unseen/final_unseal_completed.json", "data/experiments/round4_unseen/summary.json", "data/experiments/round4_unseen/unseen_metrics.csv", "data/experiments/round4_unseen/final_primary_scores.parquet", "data/experiments/round4_unseen/final_weak_scores.parquet", "data/experiments/round4_unseen/final_primary_adjudication.json", "data/experiments/round4_unseen/primary_documentary_error_examples.json", "data/experiments/round4_unseen/primary_cohort/primary_source_validation_released.json"],
+  "next_step": "Report the original failure and source-feasibility limits prominently. Complete only the separately registered one-candidate development-only adaptation on a fresh disjoint sealed metadata cohort; stop after that assessment regardless of result.",
+  "tags": ["round4", "unseen-companies", "negative-result", "source-feasibility", "no-test-tuning", "primary-versus-weak", "once-only-test"]
+}

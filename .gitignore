@@ -1,0 +1,39 @@
+# secrets
+config.local.json
+.env
+data/experiments/**/private/
+
+# downloaded snapshot cache (large, rebuilt by scripts/backfill_*.py)
+data/raw/
+
+# python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# build outputs (wheels, setuptools copies)
+build/
+dist/
+
+# public copies of release files (scripts/export_public.py)
+data/public/
+
+# generated site data (rebuilt daily, attached to the release)
+site/data.json
+site/standalone.html
+
+# large state and validation copies (state travels in the release tarball, not in git)
+data/state/finra_shvol_state.json
+data/validation/
+
+# third-party snapshots used as holdouts, and vendor-price panels (not ours to redistribute)
+data/holdouts/
+research/delisting/panel_monthly.parquet
+data/release/
+data/state/
+data/runs/
+data/events/
+data/experiments/
+state_passphrase.txt
+bootstrap/*.tmp

@@ -1,0 +1,22 @@
+{
+  "question": "Can round-five generic cohort validation mistake repeated group IDs across roles or overwrite partial frozen protocol bytes?",
+  "actor": "Codex / generic score-blind sampler code review",
+  "event_date": "2026-11-14",
+  "action": "Read only scripts/prepare_precision_cohorts_round5.py during spaced historical downloads; did not call selection/freezing or inspect any real cohort rows, models, labels or keys. Reported two pre-freeze issues to the independent adjudicator.",
+  "outcome": "Adjudicator fixed component/alias ownership to bind (role, evaluation_group), preventing identical group strings from bridging training/validation. Partial-freeze outputs now fail closed, preserving protocol/envelope bytes; adjudicator reports six focused synthetic tests passed before construction.",
+  "status": "corrected",
+  "artifacts": [
+    "scripts/prepare_precision_cohorts_round5.py"
+  ],
+  "limitations": [
+    "This was a generic code review, not validation of any real cohort or observation of model performance. Synthetic test completion was reported by the implementing adjudicator."
+  ],
+  "next_step": "Integrator/adjudicator own actual freeze validation; reviewer performs no real cohort inspection or further acquisition.",
+  "tags": [
+    "round5",
+    "read-only-code-review",
+    "cross-role-exclusion",
+    "partial-freeze",
+    "no-test-data-access"
+  ]
+}

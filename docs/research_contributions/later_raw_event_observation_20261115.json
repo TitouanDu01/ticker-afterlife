@@ -1,0 +1,32 @@
+{
+  "actor": "Codex / final snapshot boundary check",
+  "event_date": "2026-11-15",
+  "status": "verified",
+  "question": "Can further live workspace updates be preserved without confusing them with the completed fixed release?",
+  "action": "A final raw-file hash check observed another append after the completed validation pipeline. Preserved a second full raw snapshot and compared exact row sets with the archived baseline and first concurrent version. Refreshed the integration report and added a dated observation note to the current results/audit.",
+  "outcome": "The raw action file grew from 9,890 to 9,895 rows, five additional rows and no removals. At the recorded observation there are 158 pending actions relative to the 9,737-row archived raw baseline: 153 originally detected plus five later. Both versions are preserved. The live file was never overwritten, and the promoted 354,444-row event snapshot, 70,880 identity periods, 500 current associations, 42 unresolved ticker leads, consumed ML scores and completed 649-test result remain unchanged.",
+  "evidence": {
+    "later_observed_at_utc": "2026-11-15T04:12:05.643710+00:00",
+    "later_file_mtime_utc": "2026-11-15T04:06:09.287736+00:00",
+    "pipeline_finished_at_utc": "2026-11-15T04:05:50.113466+00:00",
+    "later_snapshot_sha256": "69fa7211eb5185ee972f97c9439d4a19893b7a4d77e9c5a513012b34e5c9b99e",
+    "initial_concurrent_snapshot_sha256": "1a59d75eb3b97a3eb78cbb981ad3213025561c10d6fdf89ade45f5c5314941ea",
+    "pending_at_observation": 158,
+    "new_since_first_concurrent_snapshot": 5,
+    "removed_rows": 0,
+    "model_fits_or_scores": 0,
+    "canonical_release_changes": 0
+  },
+  "artifacts": [
+    "data/validation/verified_sec_integration_20261115/latest_pending_raw_observation.json",
+    "data/validation/verified_sec_integration_20261115/concurrent_event_update/later_observed/manifest.json",
+    "data/validation/verified_sec_integration_20261115/concurrent_event_update/later_observed/change_pages.parquet",
+    "data/validation/verified_sec_integration_20261115/concurrent_event_update/later_observed/pending_vs_baseline.csv",
+    "docs/RESULTS.md",
+    "docs/VERIFIED_SEC_INTEGRATION_20261115.md",
+    "docs/AUDIT.md"
+  ],
+  "limitations": ["The producer is unattributed; file modification/retrieval clocks are not source-publication dates.", "Live inputs can continue changing. The release claims its explicitly validated snapshot, not every latest workspace input. Pending actions require separate verification and may affect future boundaries."],
+  "next_step": "Verify the separately preserved pending action claims in a new snapshot/version; do not silently fold them into this consumed release or refit its finals.",
+  "tags": ["post-validation-observation", "snapshot-boundary", "concurrent-input-preservation", "158-pending-actions", "no-release-mutation"]
+}

@@ -1,0 +1,108 @@
+[
+  {
+    "actor": "Codex / financial matching paper review",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Which published financial-database matching paper directly grounds the project's small supervised matching component?",
+    "action": "Read the publisher article and complete publisher PDF for Rodriguez-Lujan and Huerta's FASD study; checked the publication header, learned objective and temporal aggregation.",
+    "outcome": "Verified Irene Rodriguez-Lujan and Ramon Huerta, An Algorithm for Matching Heterogeneous Financial Databases: A Case Study for COMPUSTAT/CRSP and I/B/E/S Databases, Applied Economics and Finance 3(1), 161-172, 2016, DOI 10.11114/aef.v3i1.1164. The journal year is 2016: 2015 is receipt/acceptance. FASD combines schema matching, learned field/string/numeric distances, aggregation over intersecting timestamps, and an F-score-selected threshold using a genetic algorithm. This is directly relevant prior work, not evidence of Ticker Afterlife's novelty or performance.",
+    "status": "verified",
+    "source_urls": [
+      "https://redfame.com/journal/index.php/aef/article/view/1164",
+      "https://redfame.com/journal/index.php/aef/article/download/1164/1331"
+    ],
+    "evidence": {
+      "publication_header": "Publisher PDF page 161: available online February 1, 2016; received October 26, 2015; accepted November 12, 2015.",
+      "method_location": "Sections 2.1 and 2.2; page 163 lists the four company-distance levels and genetic optimization.",
+      "free_pdf": "Publisher PDF successfully retrieved and parsed, 12 pages.",
+      "code_availability": "No author-linked FASD implementation was verified in the inspected publisher page/PDF. This is not proof that none exists."
+    },
+    "artifacts": ["docs/research_contributions/academic_financial_papers_20261116.md"],
+    "limitations": [
+      "Its reported Compustat/CRSP-to-IBES performance concerns another task, attributes and labelled sample; it cannot be transferred to historical ticker legal-identity decisions.",
+      "The paper requires temporal observations and usable linked attributes. First/last observed dates are not authenticated legal lifetimes.",
+      "A full schema-matching and genetic-algorithm reproduction exceeds a small classroom addition."
+    ],
+    "next_step": "Cite FASD as domain-specific prior work. Explain the existing small similarity classifier as a simpler adaptation; only propose contextual/date features after separately verifying the source clocks.",
+    "tags": ["academic-papers", "financial-entity-matching", "FASD", "bibliography-correction", "no-performance-transfer"]
+  },
+  {
+    "actor": "Codex / financial matching paper review",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Does similarity encoding offer a reusable approach to noisy historical financial company names, with available R or Python software?",
+    "action": "Verified the SAFE institute record and author research page for Karapanagiotis and Liebald (2023); followed author-linked NeerMatch documentation and both source repositories, including license information.",
+    "outcome": "Verified Pantelis Karapanagiotis and Marius Liebald, Entity Matching with Similarity Encoding: A Supervised Learning Recommendation Framework for Linking (Big) Data, SAFE Working Paper 398, August 2023, DOI 10.2139/ssrn.4541376. It feeds edit-distance-based similarity representations to supervised neural matching and includes dirty historical financial firm data. Current author-linked Python and R NeerMatch repositories exist and indicate MIT licensing. Current software includes later neural-symbolic capabilities and is not a verified frozen reproduction of the 2023 experiment.",
+    "status": "verified",
+    "source_urls": [
+      "https://safe-frankfurt.de/publications/working-papers/details/publicationname/entity-matching-with-similarity-encoding-a-supervised-learning-recommendation-framework-for-linking-big-data.html",
+      "https://www.marius-liebald.de/papers/similarity.html",
+      "https://py-neer-match.pikappa.eu/",
+      "https://github.com/pi-kappa-devel/py-neer-match",
+      "https://github.com/pi-kappa-devel/r-neer-match"
+    ],
+    "evidence": {
+      "publication_status": "SAFE explicitly lists Working Paper No. 398, August 2023; author BibTeX agrees.",
+      "python_code": "Official documentation links pi-kappa-devel/py-neer-match, gives installation instructions and MIT license; current training uses TensorFlow/Keras.",
+      "r_code": "Author-linked pi-kappa-devel/r-neer-match repository includes R sources, package DESCRIPTION, tests/vignettes and MIT license indicators.",
+      "full_pdf_access": "Public EconStor PDF link located; this run received an Anubis access page. SSRN delivery request returned HTTP 403. No local full-paper download verified. Method claims here rely on the institute/author abstracts and official software documentation, not an unobserved full-text reading."
+    },
+    "artifacts": ["docs/research_contributions/academic_financial_papers_20261116.md"],
+    "limitations": [
+      "This is a working paper, not a verified peer-reviewed journal publication.",
+      "Code existence and licensing were checked; installation, API compatibility and published-result reproduction were not tested.",
+      "String distances avoid vocabulary lookup failures but cannot establish that a merger, rename or similarly named company has the same legal identity."
+    ],
+    "next_step": "Reuse the modest idea of several explicit similarity features with a supervised classifier. For an R lesson, glm or a small tree is simpler than adopting the entire current neural-symbolic framework.",
+    "tags": ["academic-papers", "similarity-encoding", "NeerMatch", "R", "MIT", "working-paper"]
+  },
+  {
+    "actor": "Codex / financial matching paper review",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "What is the smallest defensible paper-guided ML story given the experiments already completed?",
+    "action": "Compared the two papers with current RESULTS, OPEN_QUESTIONS Q024/Q029/Q030/Q043 and the prior financial-ML feasibility contribution; checked that existing experiments already use 38 lexical features and supervised classifiers.",
+    "outcome": "The existing similarity classifier already supplies the small ML component. The papers provide academic grounding, not a new fitted result. A future contextual ablation could ask whether independently documented date/venue context reduces false matches at a fixed recall requirement, but only after fresh labels and valid source clocks exist. A new name-only classifier or a fresh threshold sweep over consumed finals would repeat already tested ideas.",
+    "status": "planned",
+    "source_urls": [
+      "https://redfame.com/journal/index.php/aef/article/download/1164/1331",
+      "https://py-neer-match.pikappa.eu/"
+    ],
+    "evidence": {
+      "local_references": ["docs/RESULTS.md", "docs/OPEN_QUESTIONS.md", "docs/research_contributions/useful_financial_ml_proposal.json"],
+      "already_attempted": "Round five compares three fixed learners and validation thresholds on the same 38 name features; its joint false-match/recall criterion fails. Earlier active-review and lexical pilots also have material limits.",
+      "new_model_fits": 0,
+      "new_final_predictions": 0,
+      "production_changes": 0
+    },
+    "artifacts": ["docs/research_contributions/academic_financial_papers_20261116.md"],
+    "limitations": [
+      "Proposed context features have not been constructed or evaluated here.",
+      "Neither fitted model scores nor generated resolver identities are independent legal-identity labels.",
+      "Family separation, a fresh heldout publisher/time cohort and primary adjudication may leave too few cases; infeasibility must remain a reported result."
+    ],
+    "next_step": "Present one existing frozen classifier, rule baseline, confusion counts and failed criteria honestly. If an extension is needed, register one context ablation with training-only transformations, family separation, fresh adjudication, and precision/recall plus review coverage before scores.",
+    "tags": ["small-ML", "academic-grounding", "fresh-evaluation", "no-circular-labels", "no-new-fit"]
+  },
+  {
+    "actor": "Codex / financial matching paper review",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Which access failures and newer-paper leads remain unresolved after this literature search?",
+    "action": "Tried the university FASD mirror before following the working publisher PDF; tried EconStor and SSRN full text, raw GitHub package manifests, and an author-hosted 2026 paper page.",
+    "outcome": "The FASD university mirror timed out, but the publisher PDF succeeded. EconStor served an anti-bot page, SSRN returned 403 and raw.githubusercontent.com was disabled in this browsing route. Normal GitHub and official documentation confirmed current code and licenses. The author lists Hellberg, Karapanagiotis and Liebald (2026), It's a Match! Feature Optimization for Entity Matching in Economic History, as a working paper; its page exposed metadata but only a Loading paper placeholder to the text reader. It remains an unreviewed lead, not a fully assessed recommendation.",
+    "status": "partial",
+    "source_urls": [
+      "https://www.dit.unitn.it/~pavel/OM/articles/1164-6735-1-PB.pdf",
+      "https://www.econstor.eu/bitstream/10419/274537/1/185636643X.pdf",
+      "https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID4541376_code1661302.pdf?abstractid=4541376&mirid=1",
+      "https://www.marius-liebald.de/papers/neermatch.html",
+      "https://www.marius-liebald.de/"
+    ],
+    "evidence": "Access failures were route-specific. The 2026 author BibTeX names Erik Hellberg, Pantelis Karapanagiotis and Marius Liebald and labels the item Working Paper, year 2026. No full text was successfully read for that item.",
+    "artifacts": ["docs/research_contributions/academic_financial_papers_20261116.md"],
+    "limitations": ["A blocked request does not demonstrate that a paper or code is unavailable to a person using an ordinary browser.", "An author's short description alone does not verify the newer paper's evaluation design or detailed findings."],
+    "next_step": "Read the complete 2026 manuscript if later made accessible before relying on its experimental conclusions; keep its status separate from the verified 2016 paper and 2023 institutional record.",
+    "tags": ["dead-ends", "access-limitations", "new-paper-lead", "no-circumvention"]
+  }
+]

@@ -1,0 +1,48 @@
+[
+  {
+    "actor": "Codex / graph cohort audit",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Can a fresh real-record cohort support the proposed small-ML and graph experiment without reusing prior experiment endpoints?",
+    "action": "Read current instructions, registers, source review and consumed-experiment protocols. Expanded the latest V3 cached exclusions with all V3 native-query CIK/name endpoints and candidate CIKs, then recomputed raw/core/sorted-core SEC-name and known-family closure. Counted actual current/former-name groups without model scores or target-driven row selection.",
+    "outcome": "The final closure blocks46255CIKs and200472alias keys. The inherited historical-stock pool retains766CIKs/764known-family components and815actual literal-name nodes. Name counts are725singletons,33two-name and8three-name CIKs, implying57same-CIK pairs among331705possible unordered pairs. Only41CIKs have multiple names. This is a feasible small source-association fallback; no fresh independently adjudicated historical group gold was established.",
+    "status": "verified",
+    "evidence": [
+      "data/experiments/audit_priority_pilot_v3/score_blind_exclusion_cache.json begins with35544CIKs/155164alias keys but does not by itself include V3consumption.",
+      "data/experiments/audit_priority_pilot_v3/observations.parquet consulted only reference_cik/name; candidate_membership.parquet consulted only candidate_cik.",
+      "data/release/sec_issuers.parquet and sec_name_history.parquet supply actual source names; existing family_components.parquet supplies known-family separation.",
+      "Full exclusion closure converged after2iterations before any new model scoring."
+    ],
+    "artifacts": ["docs/research_contributions/graph_cohort_audit_20261116.md", "data/experiments/graph_review_pilot_20261116/input/feasibility.json", "data/experiments/graph_review_pilot_20261116/input/exclusion_manifest.json"],
+    "limitations": [
+      "Equal SEC CIK labels describe native source-name family association, not primary-adjudicated legal continuity or financial-security identity.",
+      "Historical-stock screening is inherited derived evidence and known family/alias closure may miss undocumented relations.",
+      "Small multi-name and three-name group counts limit transitive-graph inference. Broader unselected SEC eligibility counts must not be presented as the selected stock cohort."
+    ],
+    "next_step": "Freeze the integrator's all-pairs scoring and graph-policy protocol; retain all nodes and report false splits as well as false merges, without claiming population or point-in-time security accuracy.",
+    "tags": ["graph-pilot", "score-blind-preparation", "weak-labels", "issuer-exclusions"]
+  },
+  {
+    "actor": "Codex / graph cohort preparation",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Can the prospective graph inputs be made reproducible while preserving prior models, experiments and unavailable source clocks?",
+    "action": "Implemented and executed preparation-only scripts/prepare_graph_pilot_20261116.py. Saved all eligible source-name nodes, issuer metadata, consulted source-column snapshots and exclusion manifests. Captured source/script/protocol hashes and359prior experiment/model hashes; verified saved inputs, full issuer retention, uniqueness, exclusion membership, blank unavailable clocks and overwrite refusal.",
+    "outcome": "Prepared input/nodes.csv contains815unique(CIK,literal-name) nodes with opaque node IDs, weak labels, family metadata and attributed native former-name dates. Current-name validity, publication and retrieval dates remain unavailable/blank. No model fit, prediction, graph-edge selection, old experiment mutation or canonical identity change occurred. A concurrent protocol-file coordination stop was handled by allowing only protocol.json before preparation and checking its hash; input/scoring overwrite remains prohibited.",
+    "status": "implemented",
+    "evidence": [
+      "input/source/model/prior-experiment hash checks passed; all359protected prior artifacts remained unchanged.",
+      "Re-running the preparation script fails before writes with Refuse to overwrite existing graph pilot input directory.",
+      "Native former-name from/to metadata remain explicitly distinct from legal, listing and publication clocks.",
+      "Only consulted V3 endpoint columns were snapshotted; source_error and model scores were not copied."
+    ],
+    "artifacts": ["scripts/prepare_graph_pilot_20261116.py", "data/experiments/graph_review_pilot_20261116/input/nodes.csv", "data/experiments/graph_review_pilot_20261116/input/eligible_issuers.csv", "data/experiments/graph_review_pilot_20261116/input/exclusion_manifest.json", "docs/research_contributions/graph_cohort_audit_20261116.md"],
+    "limitations": [
+      "weak_cik_label/component_id/CIK-bearing source URLs/node hashes/provenance are excluded from model features and candidate-edge selection.",
+      "The SEC URL is a native source locator, not evidence of a new retrieval; this task performed local preparation only.",
+      "Saved labels and counts are preparation metadata, not measured ML results or evidence that graph checks help."
+    ],
+    "next_step": "Integrator validates the frozen preparation and performs the separately registered comparison; this worker does not append to the central journal.",
+    "tags": ["graph-pilot", "reproducibility", "source-clocks", "preservation"]
+  }
+]

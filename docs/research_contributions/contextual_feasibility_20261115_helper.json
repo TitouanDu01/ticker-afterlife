@@ -1,0 +1,130 @@
+{
+  "question": "Can independently sourced candidate histories support a fresh contextual issuer-assignment benchmark with the whole Massive publisher withheld?",
+  "action": "Audited native source genesis, quarantine policy, raw observation clocks and previous-study component/alias exclusions. Added a reusable score-blind helper, reconstructed prior reassignment components, counted mechanically capped real queries and independent exact-ticker candidate coverage. No new model or scoring was performed.",
+  "outcome": "The strict aggregate pool has 1,527 queries, 38,722 fresh SEC registry CIKs and 53,033 current/former name rows. Native SEC/10-K exact-ticker history contains 6,081 fresh ticker-CIK pairs, but supplies the correct CIK for only 241 queries and no candidates for 1,210. A separately registered independent registry-name retrieval stage is necessary. Quarantined archived SEC mappings and name-inferred identifier sources are excluded.",
+  "status": "verified",
+  "actor": "Codex / contextual feasibility helper",
+  "event_date": "2026-11-15",
+  "source_urls": [],
+  "evidence": {
+    "exclusions": {
+      "blocked_CIKs": 28399,
+      "blocked_alias_keys": 118339,
+      "prior_component_ids": 18801,
+      "closure_iterations": 2,
+      "reassignment": {
+        "selected_components": 3192,
+        "displayed_CIKs": 3484,
+        "whole_component_CIKs": 5053,
+        "reviewed_components": 11,
+        "reviewed_component_CIKs": 37,
+        "saved_component_hashes_reproduced": true,
+        "included": true
+      },
+      "reviewed_tickers": [
+        "CBAT",
+        "DMRC",
+        "GOOG",
+        "GOOGL",
+        "GORO",
+        "HTZ",
+        "HTZGQ",
+        "NVRI",
+        "REAX",
+        "S",
+        "UROY",
+        "XOM",
+        "XPRO"
+      ],
+      "scope": "Known cached CIK/alias-family closure, not a complete ultimate-parent map"
+    },
+    "catalog": {
+      "fresh_registry_CIKs": 38722,
+      "fresh_registry_name_rows": 53033,
+      "fresh_native_claims": 14904,
+      "fresh_ticker_CIK_pairs": 6081,
+      "by_source": {
+        "tenk_item5": 12547,
+        "sec_daily": 2357
+      }
+    },
+    "query_aggregates": {
+      "queries": 1527,
+      "target_CIKs": 837,
+      "no_exact_ticker_candidates": 1210,
+      "correct_CIK_in_exact_candidates": 241,
+      "two_or_more_exact_candidates": 25,
+      "CIKs_with_competing_exact_candidates": 14
+    },
+    "by_era": {
+      "2003-2009": {
+        "queries": 218,
+        "target_CIKs": 218,
+        "no_exact_ticker_candidates": 171,
+        "correct_CIK_in_exact_candidates": 35,
+        "two_or_more_exact_candidates": 6,
+        "CIKs_with_competing_exact_candidates": 6
+      },
+      "2010-2016": {
+        "queries": 291,
+        "target_CIKs": 291,
+        "no_exact_ticker_candidates": 236,
+        "correct_CIK_in_exact_candidates": 36,
+        "two_or_more_exact_candidates": 8,
+        "CIKs_with_competing_exact_candidates": 8
+      },
+      "2017-2021": {
+        "queries": 575,
+        "target_CIKs": 575,
+        "no_exact_ticker_candidates": 450,
+        "correct_CIK_in_exact_candidates": 96,
+        "two_or_more_exact_candidates": 7,
+        "CIKs_with_competing_exact_candidates": 7
+      },
+      "2022-2026": {
+        "queries": 443,
+        "target_CIKs": 443,
+        "no_exact_ticker_candidates": 353,
+        "correct_CIK_in_exact_candidates": 74,
+        "two_or_more_exact_candidates": 4,
+        "CIKs_with_competing_exact_candidates": 4
+      }
+    },
+    "date_point_validation": {
+      "SEC_metadata_groups_checked": 12467,
+      "tenk_soft_year_claims_checked": 39313,
+      "actual_SEC_points_preserved": true,
+      "tenk_fake_exact_points": 0,
+      "passed": true
+    },
+    "new_models_fitted": 0,
+    "new_predictions": 0,
+    "new_query_cohorts_saved": 0,
+    "experiment_frozen": false
+  },
+  "artifacts": [
+    "scripts/audit_contextual_feasibility.py",
+    "data/validation/contextual_feasibility_20261115.json"
+  ],
+  "limitations": [
+    "Exact ticker candidate coverage is weak; name-based registry retrieval is proposed but not scored here.",
+    "SEC registry current/former names are retrospective maintained aliases, not contemporaneous stock or publication proof.",
+    "10-K report-year clocks are soft and document ticker extraction can be wrong; own-filer CIK does not prove every mention describes its equity.",
+    "SEC snapshot envelopes are observations, not continuous ownership intervals.",
+    "Complete parent-family exclusions are not established; Massive is wholly absent from candidate identities and aliases.",
+    "Native historical vendor fields are retrospectively maintained, not established contemporaneously published records.",
+    "Massive is used for query observations and conservative exclusion-only closure, never candidate names/identity/date claims.",
+    "Registry candidates are source-reported filers, not necessarily independently verified listed stock companies."
+  ],
+  "next_step": "Integrator should freeze one fresh candidate-generation/scoring protocol before fitting, preserve missing-candidate cases in all-query metrics, use actual SEC date points and report-year uncertainty, and keep all earlier final evaluations immutable.",
+  "tags": [
+    "contextual-issuer-assignment",
+    "score-blind-feasibility",
+    "source-heldout",
+    "native-CIK",
+    "quarantine",
+    "date-clocks",
+    "no-fit",
+    "known-family-exclusions"
+  ]
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "actor": "Codex / round-three independent source integration audit",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Does the frozen NASD/NYSE integration preserve prior evidence and all provenance while respecting action/publication clocks and bounded query limits?",
+    "action": "Compared the exact frozen source unions and release inputs, independently checked NYSE raw JSON records and local date/symbol quarantines, verified all raw hashes, reproduced discovery novelty, and called historical.build_evidence read-only during the active core rebuild. Appended only the two requested NASD/NYSE sections to SOURCE_REVIEW and wrote a separate audit.",
+    "outcome": "The in-memory builder returns exactly 387,374 evidence rows: all 385,713 prior baseline rows plus 1,352 NASD and 309 NYSE claims. No prior full-field signature is missing. The document release input is the exact union of 9,995 old and 1,352 new claims (11,347); NYSE input exactly matches its 309-row proposal. There are no duplicate document provenance keys or accepted NYSE UUIDs. Actual symbol novelty is the same 215-symbol union against 95,003; NYSE adds no symbols.",
+    "status": "verified",
+    "source_urls": [
+      "https://www.finra.org/rules-guidance/notices/91-85",
+      "https://www.finra.org/rules-guidance/notices/84-56",
+      "https://www.nyse.com/api/nyseservice/v1/corpax/?action_date__gte=2020-10-01&action_date__lte=2020-11-30&page=1&page_size=100",
+      "https://www.nyse.com/api/nyseservice/v1/corpax/?action_date__gte=2026-07-01&action_date__lte=2026-07-31&page=1&page_size=100"
+    ],
+    "evidence": {
+      "raw_file_paths_checked": 45,
+      "distinct_raw_hashes": 41,
+      "NYSE_raw_rows_accounted_for": 465,
+      "NYSE_accepted": 309,
+      "NYSE_quarantined_complex_symbols": 153,
+      "NYSE_quarantined_null_date_rows": 3,
+      "NYSE_2020_accepted": 180,
+      "NYSE_2026_accepted": 129,
+      "NYSE_2009_accepted": 0,
+      "new_nasd_claims": 1352,
+      "expected_in_memory_evidence": 387374,
+      "missing_full_baseline_rows": 0,
+      "novel_union_symbols": 215
+    },
+    "artifacts": [
+      "data\\validation\\round3\\source_integration_audit.json",
+      "docs/SOURCE_REVIEW.md",
+      "data/raw/continuation/2026-11-14-round3-historical/source_validation.json",
+      "data/raw/continuation/2026-11-14-round3-nyse/manifest.json"
+    ],
+    "limitations": "This is an in-memory source-integration check during the active core build, not a claim that the new core release has finished. NYSE action dates are asserted market-action days; all 309 publication dates remain unknown and updated_at is not publication. The same null-date MYND UUID leaks into all three query ranges. The 2020 sample stops at three pages/300 raw rows despite server count410; neither that count nor terminal July pagination proves complete history. A naive string comparison exposed only numeric page normalization (1 to 1.0); one-to-one UUID comparison confirmed every other NYSE field exact and numeric pages unchanged. No source/package fix was needed or performed.",
+    "next_step": "Complete the active core rebuild and final release gate; retain source-family, security-type, publication/action-clock, rights and completeness limits in reports. A future data dictionary may explicitly document numeric metadata string normalization.",
+    "tags": [
+      "round3",
+      "independent-audit",
+      "source-integration",
+      "raw-hashes",
+      "provenance",
+      "NYSE",
+      "NASD",
+      "bounded-coverage",
+      "clock-semantics"
+    ]
+  }
+]

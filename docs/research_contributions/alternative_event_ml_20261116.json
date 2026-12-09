@@ -1,0 +1,47 @@
+[
+  {
+    "actor": "Codex / alternative corporate-event ML literature review",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Is there academic prior art for learning organizational-change evidence rather than matching company names?",
+    "action": "Read the JaCorpTrack ACL primary publication record/PDF text and inspected its authors' public repository and dataset licence statement.",
+    "outcome": "Verified Sawada et al., JaCorpTrack, EMNLP Industry2025, DOI10.18653/v1/2025.emnlp-industry.177. It models organizational changes with company roles before/after and event dates. The Japanese corpus makes its schema/method relevant but not a ready English US ticker training set. Proposed small adaptation is a TFIDF/logit English evidence classifier, not full neural event-table filling.",
+    "status": "verified",
+    "source_urls": ["https://aclanthology.org/2025.emnlp-industry.177/", "https://aclanthology.org/2025.emnlp-industry.177.pdf", "https://github.com/naist-nlp/JaCorpTrack"],
+    "evidence": ["ACL publisher metadata and organizational-change schema were checked.", "Repository exposes dataset/original, metadata.csv and src, with dataset PDL1.0/EDINET licence statement."],
+    "artifacts": ["docs/research_contributions/alternative_event_ml_20261116.md"],
+    "limitations": ["Japanese data do not validate English SEC/exchange extraction.", "No dataset/model was downloaded or executed; code licence scope not fully established."],
+    "next_step": "If selected, freeze a small English event-evidence task and manual reference labels, with document/issuer-family separation before training.",
+    "tags": ["academic-paper", "event-extraction", "organizational-change", "alternative-ml"]
+  },
+  {
+    "actor": "Codex / alternative corporate-event ML literature review",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Are there human-labelled English financial-event resources for a small classifier?",
+    "action": "Read primary TradeTheEvent ACL PDF and SENTiVENT publisher text, then checked authors' repositories/current dataset card and licence notice.",
+    "outcome": "TradeTheEvent (Zhou,Ma,Liu2021) has ELEVEN types and9721English annotated articles, including acquisition and stock/reverse-split announcements, but no ticker-change/delisting classes. SENTiVENT (Jacobs,Hoste2022,online2021) supplies English company-event annotations with modality/negation; author release preserves288documents and228/30/30train/dev/test membership. These support event classification and factuality-aware triage, not historical ticker/legal identity truth.",
+    "status": "verified",
+    "source_urls": ["https://aclanthology.org/2021.findings-acl.186/", "https://aclanthology.org/2021.findings-acl.186.pdf", "https://github.com/Zhihan1996/TradeTheEvent", "https://link.springer.com/article/10.1007/s10579-021-09562-4", "https://huggingface.co/datasets/GillesJacobs/sentivent", "https://huggingface.co/datasets/GillesJacobs/sentivent/blob/main/LICENSE"],
+    "evidence": ["Full TradeTheEvent paper corrected an initial unverified17-type lead to11types; no17-type claim is retained as a verified result.", "TradeTheEvent original random80/20split is not an issuer-disjoint temporal validation.", "SENTiVENT current licence distinguishes original CC BY4 materials, Apache2software and excluded third-party news rights."],
+    "artifacts": ["docs/research_contributions/alternative_event_ml_20261116.md"],
+    "limitations": ["No task-specific ticker-change or legal-delisting gold labels were verified in these corpora.", "TradeTheEvent root licence was not visible and a data-subdirectory request was blocked.", "A source announcement or a textual factuality label does not prove trading/legal execution."],
+    "next_step": "Prefer a declared small public-event reproduction or annotate fresh English notices; compare a fixed keyword rule and TFIDF linear model using macroF1 and class-specific precision/recall.",
+    "tags": ["english-data", "event-classification", "SENTiVENT", "TradeTheEvent", "label-scope"]
+  },
+  {
+    "actor": "Codex / alternative corporate-event ML literature review",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Which corporate-event ML directions remain only proposed or blocked?",
+    "action": "Separated a tiny evidence/status classifier proposal from full argument/date extraction, reviewed a direct2026 SEC8K preprint lead and Chinese event-extraction alternatives, and checked local source-review notes.",
+    "outcome": "Recommend a bounded identity-relevant-event classifier or proposed/asserted-completed statement classifier. Local notices/filings are available starting documents, not independent labels. The direct SEC8K2026preprint is a useful lead, but arXiv access was blocked and free availability of its Massive-linked dataset was not established. Doc2EDAG's Chinese schema is not a ready US solution. No predictor was trained and no good-result promise is made.",
+    "status": "planned",
+    "source_urls": ["https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7087858", "https://arxiv.org/abs/2607.08346", "https://aclanthology.org/D19-1032/"],
+    "evidence": ["Current project docs already preserve different legal/trading/publication/retrieval clocks and distinguish announced actions from execution.", "The user requested other ideas; this task remains literature/feasibility work, not authorization to claim new measured performance."],
+    "artifacts": ["docs/research_contributions/alternative_event_ml_20261116.md"],
+    "limitations": ["Fresh independent labels, per-class minimums and domain transfer are feasibility gates.", "FinBERT sentiment is not a substitute for event labels; parser-labelled training rows are weak supervision."],
+    "next_step": "Select one narrow event or statement-status task and freeze source/issuer/document-separated development/final evaluation before fitting.",
+    "tags": ["prospective-design", "event-status", "access-limitations", "small-ml"]
+  }
+]

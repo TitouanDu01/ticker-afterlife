@@ -1,0 +1,142 @@
+{
+  "status": "completed_contextual_pilot_plus_earlier_reassignment_and_prospective_directions",
+  "review_date": "2026-11-15",
+  "class_recommendation_after_access_reply": {
+    "access_reply": "User reports no WRDS/CRSP access.",
+    "selected_task": "Retrospective contextual issuer assignment followed by a review signal for a financial CSV.",
+    "input": "Ticker, attested observation date/interval, company name and market/security type.",
+    "output": "Ranked candidate issuers, explanatory source/context signals, and an unresolved/review status where evidence is insufficient. Scores are rankings, not calibrated identity probabilities.",
+    "supervision": "Explicit CIK from a wholly withheld source family, hidden as a model input. Rebuild candidates, date windows and features without that entire publisher. Existing resolver outputs and compiled name-linked CIKs cannot become ground truth.",
+    "baseline": "Strongest deterministic ticker/date/name rule on exactly the same candidate sets and queries, versus a small contextual logistic or forest scorer.",
+    "measures": "Candidate recall@k over all eligible queries, rank-one agreement with source-reported CIK, coverage and unresolved cases. Actual incorrect legal/security links and errors found per20reviews require a new primary-adjudicated subset.",
+    "freshness": "Exclude prior final cases and known company/family/alias groups; freeze a new cohort before scoring. Aggregate pool bounds are not proof of eligible size or independent candidate coverage.",
+    "first_gate": "Complete score-blind alias/stock/date/source/candidate-coverage feasibility checks before promising a sample size or fitting models."
+  },
+  "financial_question": "Do incorrect historical ticker joins change the conclusions of a financial ML model?",
+  "classroom_pitch": "I want to test whether a financial model's apparent performance comes from genuine market information or from incorrect historical ticker joins.",
+  "experiment": {
+    "target": "High volatility over the next20trading days, calculated using an independently identified security's returns. Freeze the threshold before scores.",
+    "models": [
+      "regularized logistic regression",
+      "one small fixed random forest"
+    ],
+    "features": [
+      "past volatility",
+      "momentum",
+      "drawdown",
+      "volume change where available"
+    ],
+    "comparison": "Same learner with ticker-only links versus independently checked ticker/date/security links, plus a transparent past-volatility persistence baseline.",
+    "controls": "Identical reference target labels, observation keys, model specifications and time partitions. Account for missing/uncertain inputs rather than deleting hard cases. Fit imputation/scaling only on training.",
+    "split": "Earlier training, later validation, later locked test. Purge overlapping20-day target windows. Freeze actual calendar ranges/universe after coverage review and before any predictive scores.",
+    "outputs": [
+      "mislinked and unavailable observations",
+      "forecast errors and PR/ROC measures",
+      "changes in risk ranking",
+      "affected-case and full-sample results",
+      "one before/after identity-history plot"
+    ],
+    "no_manufactured_effect": "A correction may improve, worsen or leave scores unchanged. Do not fabricate daily returns across long trading gaps or equate splits/crashes with identity changes. An event-enriched sample cannot estimate population prevalence.",
+    "data_gate": "Deferred extension. No local OHLCV/return table found and user reports no WRDS/CRSP access. Price-coverage envelopes are metadata. A future permitted source must have stable security identifiers and delisted coverage. CIK alone cannot separate classes/reissues.",
+    "scope": "Retrospective input-quality audit, not proof of live tradability or historical information availability."
+  },
+  "no_price_alternative": {
+    "question": "With20human checks, how many incorrect historical joins can ML identify?",
+    "target": "New independently primary-adjudicated erroneous issuer assignments, not current confidence/risk scores or model disagreements.",
+    "features": [
+      "publisher disagreement",
+      "evidence age",
+      "uncertain date-window width",
+      "venue/security-type contradictions",
+      "name similarities"
+    ],
+    "comparison": "Random review, current deterministic rules, learned ranking.",
+    "measures": "Errors found at fixed budget, recall of erroneous joins, accepted-case error and coverage. Deferred cases remain unresolved. Fresh groups and a separate untouched test are needed; new primary labels are not yet collected.",
+    "distinction": "Expected-error prioritization differs from active-learning uncertainty. Uncertain cases are not automatically errors. Assess an active-learning loop on a separate fixed evaluation set."
+  },
+  "existing_source_alternative": {
+    "task": "Rank candidate CIKs for a ticker/name/date/venue record.",
+    "label": "Explicit CIK from an entire withheld publisher family; rebuild candidates/history without that family and omit identifiers from features.",
+    "limits": "Nominal source counts precede prior-evaluation exclusions. Source association is not legal/security truth. Compare against a strong name-plus-date deterministic baseline."
+  },
+  "forbidden_shortcuts": [
+    "Predicting collision_risk_score with the inputs of that explicit formula.",
+    "Treating reused/n_companies successor heuristics as independently observed economic truth.",
+    "Treating name-linked CIKs in compiled OpenFIGI files as source-supplied labels.",
+    "Using FTD/RegSHO evidence as stock prices.",
+    "Selecting models or thresholds on a final test."
+  ],
+  "primary_sources": [
+    {
+      "title": "The Delisting Bias in CRSP Data",
+      "year": 1997,
+      "url": "https://doi.org/10.1111/j.1540-6261.1997.tb03818.x",
+      "use": "Financial data-bias motivation, not a direct ticker-reuse replication."
+    },
+    {
+      "title": "Linking Temporal Records",
+      "year": 2011,
+      "url": "https://www.vldb.org/pvldb/vol4/p956-li.pdf",
+      "use": "Time-aware linkage. Its clustering results are not replicated here."
+    },
+    {
+      "title": "JEL: Applying End-to-End Neural Entity Linking in JPMorgan Chase",
+      "venue": "IAAI-21; arXiv submitted2024",
+      "url": "https://arxiv.org/abs/2411.02695",
+      "use": "Financial entity-linking application; public availability of the enterprise dataset is not established."
+    },
+    {
+      "title": "Disambiguation of Company names via Deep Recurrent Networks",
+      "journal_year": 2024,
+      "url": "https://arxiv.org/html/2303.05391v2",
+      "use": "Matching and active learning. Linked code URL returned404 during review, so no turnkey public replication is promised."
+    },
+    {
+      "title": "PERMNO and PERMCO documentation",
+      "url": "https://indexes.morningstar.com/research-data-products/permno",
+      "use": "Permanent identifiers and licensed institutional data access."
+    }
+  ],
+  "previous_user_requested_extension": {
+    "question": "Predict whether/when a ticker is reused, or its company goes bankrupt.",
+    "completed_pilot": "Fixed discrete-quarter competing-risk logistic hazard of first observed vendor-roster return with a different native CIK; not verified exchange reuse.",
+    "report": "docs/TICKER_REASSIGNMENT_ML_PILOT.md",
+    "experiment": "data/experiments/reassignment_pilot_v1",
+    "test": {
+      "origins": 1887,
+      "known": 1883,
+      "different_CIK_events": 49,
+      "unresolved": 4,
+      "average_precision": 0.03664786498829449,
+      "roc_auc": 0.5198017047604211,
+      "brier": 0.0266573481327665,
+      "top189_found": 7
+    },
+    "decision": "Keep as research prototype. Better than historical training-frequency rules, but weak ranking, AP gain interval includes zero, all-zero Brier slightly lower. No operational adoption or test-based retuning.",
+    "bankruptcy": "ECL metadata downloaded/audited; dated labels but no text or financial predictors. No bankruptcy classifier trained. See docs/BANKRUPTCY_ML_FEASIBILITY.md.",
+    "slides": "Existing saved slide deck unchanged; the report supplies an honest short English explanation and a graph for a later requested revision."
+  },
+  "latest_user_requested_extension": {
+    "task": "Before a backtest, rank candidate issuers and identify historical links worth checking.",
+    "status": "completed_frozen_source_association_pilot",
+    "report": "docs/CONTEXTUAL_ISSUER_ML_PILOT.md",
+    "experiment": "data/experiments/contextual_issuer_pilot_v1",
+    "test": {
+      "queries": 293,
+      "target_groups": 166,
+      "ML_source_agreements": 238,
+      "rule_source_agreements": 233,
+      "ML_agreement": 0.8122866894197952,
+      "rule_agreement": 0.7952218430034129,
+      "missing_reference_candidates": 55,
+      "ML_top20_source_disagreements": 20,
+      "rule_top20_source_disagreements": 20,
+      "source_supported": 37,
+      "supported_source_disagreements": 0,
+      "REVIEW": 256
+    },
+    "interpretation": "More directly useful for TickerAfterlife than reuse forecasting. Small measured gain against the registered five-weight fuzzy comparator, no audit-yield advantage over that rule, no proof over stronger deterministic rules, no legal-identity/calibration/backtest gain claim.",
+    "scope": "Whole Massive publisher held out from catalogue; fresh SEC-alias catalogue and unseen target families. Familiar distractors may remain. Vendor security types are not independently verified operating-company scope.",
+    "final_use": "Consumed final; do not tune or retrain on its outputs. Existing saved slide deck unchanged during this test."
+  }
+}

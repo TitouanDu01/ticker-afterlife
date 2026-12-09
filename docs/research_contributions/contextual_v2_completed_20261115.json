@@ -1,0 +1,53 @@
+{
+  "actor": "Codex / contextual V2 registered experiment",
+  "event_date": "2026-11-15",
+  "status": "implemented",
+  "question": "Does a fixed contextual issuer ranker with distinct-issuer retrieval and explicit unknown abstention outperform a stronger normalized-name rule on untouched XASE target families?",
+  "action": "After independent preparation audit and integrator authorizations, fitted exactly the four registered K/C options on training, selected the model/baselines/review policies on development, then executed one final batch. Replayed saved arithmetic without fitting or rescoring, generated the saved-data report/graph, visually checked the graph, and preserved the worse audit-ranking result and all-REVIEW policy. No frozen code, inputs, old models or prior finals were edited.",
+  "outcome": "On 65 untouched XASE queries in 40 target groups, ML agrees with the heldout source CIK on 61 rows (93.85%) versus 59 (90.77%) for both the strong same-K and overall DEV-selected normalized-name rules. Wrong assignments fall from six to two, with two abstentions. One abstention correctly rejects an absent reference, while one rejects a best real candidate that would have matched the source. The two-row gain has a descriptive family-bootstrap interval crossing zero. Source-mismatch audit ranking is worse for ML: zero of 20 versus four for the rule, also worse on DEV. No threshold passed the registered development requirements, so all 65 rows remain REVIEW and there is no operational adoption.",
+  "evidence": {
+    "cohort": {"scope": "Prospectively registered XASE-only external-exchange stress study", "train_queries": 240, "train_groups": 132, "development_queries": 107, "development_groups": 56, "test_queries": 65, "test_groups": 40, "train_whole_query_purges": 54, "development_whole_query_purges": 12, "test_rows_removed": 0},
+    "candidate_coverage": {"train_both_K": 0.9708333333333333, "development_both_K": 0.9252336448598131, "test_both_K": 0.9846153846153847},
+    "development": {"real_fits": 4, "finite_K": [10, 30], "finite_C": [0.1, 1.0], "selected_K": 30, "selected_C": 1.0, "ML_correct": 95, "ML_wrong_assigned": 7, "ML_abstained": 5, "ML_rejected_best_real_correct": 3, "same_K_rule_correct": 92, "same_K_rule_wrong_assigned": 15, "ML_audit_mismatches_at20": 1, "rule_audit_mismatches_at20": 7, "all_policies_accept_none": true},
+    "final": {"one_batch": true, "all_queries": 65, "ML_correct": 61, "ML_wrong_assigned": 2, "ML_abstained": 2, "ML_correct_unknown_abstentions": 1, "ML_rejected_best_real_correct": 1, "same_K_rule_correct": 59, "same_K_rule_wrong_assigned": 6, "overall_rule_correct": 59, "overall_rule_wrong_assigned": 6, "ML_audit_mismatches_at20": 0, "rule_audit_mismatches_at20": 4, "all_methods_REVIEW": 65, "all_methods_autoaccept": 0},
+    "paired_same_K_difference": {"point": 0.03076923076923077, "descriptive_95pct": [-0.03076923076923077, 0.10606060606060606], "bootstrap_family_resamples": 500, "unit": "fractional agreement difference; multiply by 100 for percentage points"},
+    "freeze_sha256": "418dde86a2a47e5c6aa862841c2a813f0995dea4a2fdf231e0087179c3c7d086",
+    "decision_sha256": "d79819c09ff23d629cf1004b32c37736a71e64968d64823e64cf8a8ddd04aec3",
+    "selected_model_sha256": "5caac74b7449af0b7994a31a307d8d746db31a9712c57a57da2a43e6e4756d3f",
+    "summary_sha256": "9581a41c72991705632006e4ac7580c9019a55a18c9fed8082524449c02e7a57",
+    "completed_sha256": "b5074df2be2fc2ff368c5fcec360428c73006855a860784595e6cf8a749e19ff",
+    "graph_sha256": "c7f8723308f7a35850ad59f0f65e0bede14824962b9109a3b817352630ce3b28",
+    "recipe_provenance_sha256": "f78d1cf3dc038b5f9c4f96b9dfb2280aad00a19707c1347b4dc2ffefdf7a0e44",
+    "verification": {"new_focused_tests_passed": 12, "saved_replay_passed": true, "replay_fits": 0, "replay_new_scores": 0, "graph_visually_inspected": true, "portable_selected_model_max_error": 1.1102230246251565e-16, "frozen_code_files_unchanged": 12, "prior_experiment_files_unchanged": 257, "new_target_overlap_V1": 0},
+    "reporting_note": "The frozen report driver remains byte-identical. A separate saved-data development_review_addendum.md records DEV audit regression, all-REVIEW and rejected correct links. The unfrozen report includes that addendum and clarifies percentage-point units; report_addendum_provenance.json describes reproduction."
+  },
+  "source_urls": [
+    "https://massive.com/docs/rest/stocks/tickers/all-tickers",
+    "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+  ],
+  "artifacts": [
+    "data/experiments/contextual_issuer_pilot_v2/protocol.json",
+    "data/experiments/contextual_issuer_pilot_v2/freeze.json",
+    "data/experiments/contextual_issuer_pilot_v2/decision.json",
+    "data/experiments/contextual_issuer_pilot_v2/model_K30_C1.json",
+    "data/experiments/contextual_issuer_pilot_v2/summary.json",
+    "data/experiments/contextual_issuer_pilot_v2/completed.json",
+    "data/experiments/contextual_issuer_pilot_v2/final_contextual_ML.parquet",
+    "data/experiments/contextual_issuer_pilot_v2/report.md",
+    "data/experiments/contextual_issuer_pilot_v2/development_review_addendum.md",
+    "data/experiments/contextual_issuer_pilot_v2/report_addendum_provenance.json",
+    "data/experiments/contextual_issuer_pilot_v2/figures/contextual_v2_results.png",
+    "data/experiments/contextual_issuer_pilot_v2/score_blind_venue_recipe_provenance.json"
+  ],
+  "limitations": [
+    "The 65-query, 40-group final is small; the paired descriptive interval includes zero. Two additional source agreements do not prove general ML superiority.",
+    "This is a new XASE cohort because the old NYSE/Nasdaq fresh pool was exhausted. V1 versus V2 accuracy is not an apples-to-apples before/after comparison.",
+    "The reference is vendor-native CIK, not independently adjudicated legal issuer or security identity. No financial returns or backtest benefit were measured.",
+    "Source-mismatch audit prioritization regressed on both DEV and final; improved identity ranking did not improve this review objective.",
+    "All methods automatically accept zero rows. Zero false automatic acceptances cannot be interpreted as a safety guarantee or successful deployment.",
+    "NULL abstention rejects one otherwise correct final link, and three otherwise correct DEV links. All abstentions count as incorrect for issuer agreement.",
+    "Current SEC aliases and retrospective native observations do not establish investor-time knowledge, listing lifetimes or complete ultimate-parent independence."
+  ],
+  "next_step": "Integrator may append the preparation and completed contributions after the source-integration pipeline passes and publish the bounded results/report. Preserve all model choices and this final. Any further learning needs a new preregistered untouched cohort and independent primary identity/error labels; do not retune on these results.",
+  "tags": ["contextual-ML-v2", "XASE", "registered-four-fits", "once-only-final", "modest-source-agreement-gain", "audit-ranking-regression", "NULL-abstention", "all-REVIEW", "no-adoption"]
+}

@@ -1,0 +1,52 @@
+{
+  "question": "Can one fixed remediation fit on prior weak development labels be assessed on an untouched set of historical-company metadata associations?",
+  "action": "Prepared one score-blind fresh200-unit locked cohort from original frozen locked_test component hash rank, excluding the entire512-component primary reservation, all873priorweakDEV/TEST components and every cached alias in their known closure. Source acquisition remained closed. Registered the fixed weakDEV-only logistic/scaler/threshold contract and one-assessment criterion before new model calls.",
+  "outcome": "Fresh frozen433pairs/200connectedunits/433endpointCIKs:200same-filer metadata associations,200hash-random different-filer negatives,33available first-normalized-token negatives. All16,199 excluded known components/23,531CIKs and97,187alias keys are hash-bound;73already-cached primary SEC registries supplement prior alias exclusions. No fresh identities/labels shared with model developer/root before authorization. A lost background key response required transparent envelope repair before model registration/fit: original failed bundle preserved and identical original full plaintext SHA recovered/proved; only encryption changed, never rows or sampling.",
+  "status": "verified",
+  "actor": "adjudicate_reuse_round2",
+  "event_date": "2026-11-14",
+  "source_urls": [],
+  "evidence": {
+    "usable_cohort_manifest_sha256": "5f30c86fe6052056adde0eb6dad0c869f1a239d82af521bfe00ddf9e007c1d08",
+    "fresh_protocol_sha256": "18a97a598590a1ef52be877a42d5bd98432a3a9afba87cff5d374bff3fb82dc9",
+    "unchanged_original_full_plaintext_sha256": "c81936f09b51897b5ffb6fe7a8f34ea6c14716d550487be57d9388e56ac840bf",
+    "original_failed_manifest_sha256": "d078f362e90b827699e505739c9a2f008c0587b8b706c3061340bef647826fd9",
+    "replacement_cipher_sha256": "febe0125eeea60331539d1407d9e0dae9924abfd809a9254627f09d80719599f",
+    "hash_validation": "92bound input/output artifacts passed; default verifier does not decrypt or inspect fresh rows. Four synthetic sampling/exclusion/alias/reuse/partition regression tests passed.",
+    "fixed_model_contract": "Only444priorweakDEV rows; unchanged38lexical features; StandardScaler on those rows only; L2logisticC1/lbfgs/max_iter2000/random_state0; fixed0.5; exactlyone candidate.",
+    "prespecified_success": "Strictly fewer fresh forced errors than BOTH old frozen models and positive recall no lower than old lexical_v3; no further model/threshold/cohort search regardless outcome.",
+    "recorded_at_utc": "2026-11-14T17:46:31.649407+00:00"
+  },
+  "artifacts": [
+    "scripts/prepare_fresh_unseen_round4.py",
+    "scripts/recover_fresh_envelope_round4.py",
+    "tests/test_fresh_cohort_round4.py",
+    "data/experiments/round4_remediation/fresh_protocol.json",
+    "data/experiments/round4_remediation/fresh_cohort_manifest.json",
+    "data/experiments/round4_remediation/fresh_locked_test.fernet",
+    "data/experiments/round4_remediation/excluded_prior_components.csv",
+    "data/experiments/round4_remediation/excluded_prior_alias_keys.json",
+    "data/experiments/round4_remediation/envelope_recovery.json",
+    "data/experiments/round4_remediation/failed_key_capture_envelope",
+    "data/experiments/round4_remediation/fresh_source_validation.json"
+  ],
+  "limitations": [
+    "Metadata-weak SEC filer-name associations, not newly document-adjudicated legal identity or unchanged business/security.",
+    "Historical-stock screening, not current listing or random population coverage.",
+    "Known CIK/alias-component separation does not ensure complete ultimate-parent independence.",
+    "Same cached SEC publisher and historical-time conventions remain; blinding is procedural because deterministic public inputs exist.",
+    "The remediation design follows prior observed failure; the new cohort remains untouched and all original failed results remain reported.",
+    "The first key-bearing background result was lost due orchestration; recovery is recorded rather than hidden. Exact original plaintext digest was proved before reuse."
+  ],
+  "next_step": "ML agent registers and freezes the one candidate from prior444weakDEV rows, root verifies model/protocol/cohort hashes and authorizes one final unseal, then adjudicator releases retained key privately. No resampling or post-test tuning.",
+  "tags": [
+    "round4",
+    "remediation",
+    "fresh_holdout",
+    "weak_labels",
+    "offline",
+    "score_blind",
+    "recovery",
+    "no_acquisition"
+  ]
+}

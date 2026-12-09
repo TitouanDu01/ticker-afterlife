@@ -1,0 +1,115 @@
+{
+  "audited_utc_date": "2026-11-15",
+  "purpose": "Read-only factual messaging and proposed narrative review. No presentation/session or source/model edits.",
+  "delivered_material_read": [
+    "presentation/session7/Speech_EN_3min_v2.txt",
+    "presentation/session7/delivery_manifest_v2.json",
+    "docs/STATUS.md",
+    "docs/RESULTS.md",
+    "docs/DATA_QUALITY.md",
+    "docs/TICKER_REASSIGNMENT_ML_PILOT.md",
+    "docs/RESEARCH_JOURNAL.md"
+  ],
+  "verified_facts": [
+    {
+      "claim": "Facebook, Inc. changed its corporate name to Meta Platforms, Inc. on 28 October 2021.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680121000071/fb-20211028.htm",
+      "limit": "The original 2021 filing proposed a future MVRS ticker. That prospective plan does not establish the eventual actual ticker/date."
+    },
+    {
+      "claim": "FB changed to META for Class A common stock on 9 June 2022.",
+      "url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2022-125",
+      "corroboration": "https://www.sec.gov/Archives/edgar/data/1326801/000132680123000052/meta-12312022x10kars.htm"
+    },
+    {
+      "claim": "OpenFIGI provides a free public identifier-mapping API; unlisted/delisted equities can be included. It is incorrect to claim all useful identifier mapping is paid or only current companies are available free.",
+      "url": "https://www.openfigi.com/api/documentation"
+    },
+    {
+      "claim": "FIGIs identify financial instruments and have share-class/composite/venue distinctions. They are not simply issuer CIKs.",
+      "url": "https://www.openfigi.com/about/allocation-rules"
+    },
+    {
+      "claim": "CRSP PERMNO identifies a security and PERMCO a company. These established identifiers are prior infrastructure, not a Ticker Afterlife invention.",
+      "url": "https://www.crsp.org/wp-content/uploads/2023/09/CUPL3.86_Guide.pdf"
+    },
+    {
+      "claim": "CRSP research products are delivered to institutional and other licensees. Ticker Afterlife should be presented as a scoped accessible prototype, not an equivalent comprehensive replacement.",
+      "url": "https://indexes.morningstar.com/research-data-products/permno"
+    },
+    {
+      "claim": "A CIK identifies an SEC filer, not a unique security or share class.",
+      "url": "https://www.sec.gov/search-filings/cik-lookup"
+    }
+  ],
+  "local_scope": {
+    "in_scope_unique_CIKs": 17081,
+    "in_scope_issuer_IDs_including_unresolved_placeholders": 20508,
+    "periods": 26310,
+    "broad_discovery_symbols_not_firm_count": 95543,
+    "interpretation": "US-listed equities on NYSE/Nasdaq including historical and delisted issuers, not exclusively US-domiciled businesses or current-listed firms."
+  },
+  "messaging_guards": [
+    "The strange-model-results opening is an illustrative scenario, not a measured downstream backtest result.",
+    "FB/META is one issuer with a name/symbol change; it is not reuse by a different issuer.",
+    "A literal old-FB/current-META key merge may drop or split records. The ticker change does not itself create an economic return or price jump, and some providers already handle changes.",
+    "Reuse of the same ticker by different issuers is a separate way to contaminate financial joins.",
+    "Free tools already exist. The contribution is dated multi-source evidence, practical lookup and uncertainty, not the invention of permanent identifiers.",
+    "Coverage is incomplete and reconstructed retrospectively; no complete historical market master or investor-time knowledge guarantee.",
+    "Code and documentation can be proposed for public sharing. The live project-data URL and online schedule remain deployment plans.",
+    "Licensed Massive/vendor raw files cannot be described as freely redistributable. Public releases require permitted subsets, links and licensing checks.",
+    "Current FB2015 resolver smoke output has a later Meta display label, though its CIK is1326801. Use the official timeline as illustration rather than fabricating a historical-name API response.",
+    "The new forecast is a different vendor-CIK FIRST return over eight quarters, not confirmed unrelated-company reuse or bankruptcy.",
+    "Latest pilot ranking is weak:7of49 target events in top189 cases; no reliable operational forecasting claim.",
+    "Disclose AI assistance with research, code and design."
+  ],
+  "proposed_slides": [
+    {
+      "title": "A hidden join error",
+      "keywords": [
+        "FB and META",
+        "28 OCT 2021 corporate name",
+        "9 JUN 2022 ticker",
+        "Missing history",
+        "Reused symbols"
+      ],
+      "speech": "Imagine you are a young researcher building a model on Nasdaq stocks. Your code runs, but some results look strange. Before changing the algorithm, check the join.\n\nA familiar example is Facebook. The company changed its name in October 2021, but its stock changed from FB to META in June 2022. If you match old FB rows only against today's META ticker, you can lose part of the history. Other tickers even move between different companies.\n\nThese are data-linking errors. They can affect which prices, news and company accounts your model combines.",
+      "target_seconds": 50
+    },
+    {
+      "title": "Ticker Afterlife",
+      "keywords": [
+        "Ticker + date",
+        "Historical issuer",
+        "US listings",
+        "NYSE and Nasdaq",
+        "17,081 CIK-linked historical issuers",
+        "Daily workflow",
+        "Public sharing planned"
+      ],
+      "speech": "Ticker Afterlife is my answer: enter a ticker and a date to trace its historical issuer, with sources and uncertainty.\n\nThe scope is US-listed equities on the NYSE and Nasdaq, including delisted issuers. The current table links over seventeen thousand historical issuers to SEC identifiers.\n\nHistorical coverage is incomplete.\n\nThe difficulty is deciding what a source proves. A rename, a reorganisation and a new security are different events. Their dates can disagree.\n\nCollection and validation scripts exist, with a daily online schedule planned. I plan to share the Python package, documentation and permitted data through a public URL. Licensed vendor files will stay restricted.\n\nFree tools such as OpenFIGI already provide identifier mapping. CRSP gives licensed researchers permanent identifiers. I want students without that access to have a practical starting point.\n\nMy contribution is assembling dated evidence into a usable research check.",
+      "target_seconds": 75
+    },
+    {
+      "title": "Predicting the first return",
+      "keywords": [
+        "Eight quarters",
+        "Separate issuer groups",
+        "Later test dates",
+        "7 of49 events",
+        "Top189cases",
+        "Research prototype",
+        "AI assistance disclosed"
+      ],
+      "speech": "The small ML exercise asks whether a symbol's first observed return after an absence will carry a different recorded issuer identifier over eight quarters.\n\nA logistic model uses features from earlier dated vendor rosters, with separate issuer groups and later years for testing.\n\nThese rosters are reconstructed retrospectively.\n\nThe first result is weak: its top 189 cases contain only seven of the 49 target events. I retain it as a research prototype rather than a reliable forecast.\n\nAI assisted research, coding and slide design. I will document that use and the project's limitations.\n\nThe practical goal comes first: before trusting a backtest, check which company each row describes.",
+      "target_seconds": 55
+    }
+  ],
+  "speech_word_counts": [
+    92,
+    142,
+    108
+  ],
+  "speech_total_words": 342,
+  "speaking_limit": "Three minutes is the user's requested target. The supplied course file specifies3slides/five minutes. Keep3slides and optional extension/Q&A, with rehearsal for actual timing."
+}

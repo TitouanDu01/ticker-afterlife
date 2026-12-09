@@ -1,0 +1,192 @@
+{
+  "question": "Why did six unrelated ticker/CIK scope classifications change during reconstruction despite unchanged source facts, and can venue metadata be stabilized without changing ownership timelines?",
+  "action": "Independently fingerprinted all native run rows for the six exact ticker/CIK pairs across baseline and candidate; reproduced default-sort equal-key reversal after adding unrelated rows; inspected latest actual nonblank venue observation endpoints. Coordinated an exchange-only post-finalization follow-up using the existing effective-CIK filter and explicit sidecar provenance.",
+  "outcome": "All six source-row fingerprints are unchanged. Actual last-observed venue clocks selectAAII/MCEL/UCBH OTC andHOFF/NVIV/DMPI NASDAQ. Synthetic widening of ownership support must not date venue observations. RegSHO CIKs in compiled runs are name-linked; Massive supplies native vendorCIK fields. Neither establishes an executed venue lifetime or independent legal identity. No canonical/model/source-code edits were made by this investigation.",
+  "status": "verified",
+  "actor": "Codex / independent observed-venue clock review",
+  "event_date": "2026-11-15",
+  "source_urls": [],
+  "evidence": {
+    "six_pair_source_fingerprints_identical": true,
+    "selected_observation_clocks": [
+      {
+        "ticker": "AAII",
+        "cik": "1013243",
+        "native_last_seen": "2005-05-10",
+        "selected_group": "OTC",
+        "raw_exchange_values": [
+          "OTC"
+        ],
+        "source_rows_at_latest": [
+          {
+            "source": "regsho",
+            "first_seen": "2005-04-26",
+            "last_seen": "2005-05-10",
+            "exchange": "OTC"
+          }
+        ],
+        "CIK_link_basis": "compiled/name-linked RegSHO association on existing identity CIK",
+        "observation_not_execution": true
+      },
+      {
+        "ticker": "DMPI",
+        "cik": "1498382",
+        "native_last_seen": "2020-07-02",
+        "selected_group": "NASDAQ",
+        "raw_exchange_values": [
+          "XNAS"
+        ],
+        "source_rows_at_latest": [
+          {
+            "source": "massive_hist",
+            "first_seen": "2019-07-02",
+            "last_seen": "2020-07-02",
+            "exchange": "XNAS"
+          }
+        ],
+        "CIK_link_basis": "native vendor CIK; source historical lookup metadata",
+        "observation_not_execution": true
+      },
+      {
+        "ticker": "HOFF",
+        "cik": "1051431",
+        "native_last_seen": "2006-07-20",
+        "selected_group": "NASDAQ",
+        "raw_exchange_values": [
+          "NASDAQ"
+        ],
+        "source_rows_at_latest": [
+          {
+            "source": "regsho",
+            "first_seen": "2006-07-11",
+            "last_seen": "2006-07-20",
+            "exchange": "NASDAQ"
+          }
+        ],
+        "CIK_link_basis": "compiled/name-linked RegSHO association on existing identity CIK",
+        "observation_not_execution": true
+      },
+      {
+        "ticker": "MCEL",
+        "cik": "1114872",
+        "native_last_seen": "2008-07-24",
+        "selected_group": "OTC",
+        "raw_exchange_values": [
+          "OTC"
+        ],
+        "source_rows_at_latest": [
+          {
+            "source": "regsho",
+            "first_seen": "2008-06-25",
+            "last_seen": "2008-07-24",
+            "exchange": "OTC"
+          }
+        ],
+        "CIK_link_basis": "compiled/name-linked RegSHO association on existing identity CIK",
+        "observation_not_execution": true
+      },
+      {
+        "ticker": "NVIV",
+        "cik": "1292519",
+        "native_last_seen": "2024-01-02",
+        "selected_group": "NASDAQ",
+        "raw_exchange_values": [
+          "XNAS"
+        ],
+        "source_rows_at_latest": [
+          {
+            "source": "massive_hist",
+            "first_seen": "2022-04-04",
+            "last_seen": "2024-01-02",
+            "exchange": "XNAS"
+          }
+        ],
+        "CIK_link_basis": "native vendor CIK; source historical lookup metadata",
+        "observation_not_execution": true
+      },
+      {
+        "ticker": "UCBH",
+        "cik": "1061580",
+        "native_last_seen": "2009-11-18",
+        "selected_group": "OTC",
+        "raw_exchange_values": [
+          "OTC"
+        ],
+        "source_rows_at_latest": [
+          {
+            "source": "regsho",
+            "first_seen": "2009-11-17",
+            "last_seen": "2009-11-18",
+            "exchange": "OTC"
+          }
+        ],
+        "CIK_link_basis": "compiled/name-linked RegSHO association on existing identity CIK",
+        "observation_not_execution": true
+      }
+    ],
+    "sort_instability_reproduced": {
+      "original_rows": 10,
+      "added_unrelated_rows": 3,
+      "original_end_values": [
+        0,
+        1,
+        0,
+        0,
+        2,
+        2,
+        1,
+        2,
+        0,
+        1
+      ],
+      "target_original_positions": [
+        4,
+        5
+      ],
+      "target_input_order": [
+        "NASDAQ",
+        "OTC"
+      ],
+      "default_sorted_order_before": [
+        "NASDAQ",
+        "OTC"
+      ],
+      "default_sorted_order_after": [
+        "OTC",
+        "NASDAQ"
+      ],
+      "stable_mergesort_target_order_before": [
+        "NASDAQ",
+        "OTC"
+      ],
+      "stable_mergesort_target_order_after": [
+        "NASDAQ",
+        "OTC"
+      ]
+    },
+    "canonical_writes": 0,
+    "model_calls": 0,
+    "policy_note": "Initial baseline-venue retention was proposed as a conservative fallback. Once original source clocks were traced, latest raw observation dates could order all six cases; arbitrary baseline retention was unnecessary. Full global meta-sort replacement is avoided because it also selects names/FIGIs/types and may affect identity processing."
+  },
+  "artifacts": [
+    "data/validation/continuation_round2_20261115/exchange_only_readonly_evidence.json",
+    "data/validation/continuation_round2_20261115/exchange_only_native_run_rows.csv",
+    "data/validation/continuation_round2_20261115/exchange_only_expected_native_clock_choices.csv"
+  ],
+  "limitations": [
+    "Venue observation endpoints are source/list/lookup clocks, not authenticated listing or delisting execution dates.",
+    "RegSHO ticker/name/date/venue records do not carry native SEC CIKs; the compiled CIK link remains an existing name-based association.",
+    "A whole ownership period may span different venues. Latest-observed metadata and derived scope do not establish daily historical venue coverage.",
+    "Equal-date conflicting canonical venues should remain ambiguous. Source changes must invalidate the bounded six-pair contract rather than silently retain old decisions."
+  ],
+  "next_step": "Integrator may apply and verify a narrowly fingerprinted venue-only follow-up, preserving original promotion receipts and all dates/CIKs/names/model fields. Regenerate only exchange-derived scope/exports and check effective output hashes before publication.",
+  "tags": [
+    "native-observation-clock",
+    "synthetic-window-is-not-venue-date",
+    "metadata-only",
+    "six-pair-fingerprint",
+    "RegSHO-CIK-caveat",
+    "stable-sort-demonstration",
+    "no-new-inference"
+  ]
+}

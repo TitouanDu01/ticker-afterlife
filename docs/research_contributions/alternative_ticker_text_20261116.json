@@ -1,0 +1,47 @@
+[
+  {
+    "actor": "Codex / alternative ticker-text literature review",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Is there an academic ML task directly about ticker ambiguity that differs from the failed company-name pair matcher?",
+    "action": "Searched primary academic and author-university sources for cashtag collision classification, checked the Evans et al2019 bibliographic record and methodological abstract, and attempted the institutional PDF and publisher article.",
+    "outcome": "Verified Evans, Owda, Crockett and Fernandez Vilas2019, A methodology for the resolution of cashtag collisions on Twitter – A natural language processing & data fusion approach, Expert Systems with Applications127:353–369. It learns exchange-specific tweet association using count vectors with/without company-context corpora. A small dated-context ticker mention classifier is a plausible different prediction task. The original labelled corpus and author code were not verified open.",
+    "status": "verified",
+    "source_urls": ["https://www.aaup.edu/about-university/faculty-members/majdi-owda/publications/methodology-resolution-cashtag-collisions", "https://www.sciencedirect.com/science/article/pii/S0957417419301812", "https://e-space.mmu.ac.uk/622767/8/1-s2.0-S0957417419301812-main.pdf"],
+    "evidence": ["Author university record supplies authors, journal, volume127, pages353–369 and count-vector/company-corpus method.", "Institutional PDF redirected to an inaccessible handle; publisher request returned403. Indexed abstract was readable; a full replication was not reviewed."],
+    "artifacts": ["docs/research_contributions/alternative_ticker_text_20261116.md"],
+    "limitations": ["The original study covers LSE Twitter collisions, not verified US historical ticker ownership.", "A new local target needs manually labelled permitted context; new labels and candidate/date coverage are feasibility gates."],
+    "next_step": "If selected, freeze a new document/issuer/time-separated context corpus and compare a ticker dictionary/rule against one TFIDF-logit or SVM, keeping retrieval misses and abstentions visible.",
+    "tags": ["alternative-ml", "ticker-disambiguation", "cashtags", "primary-literature"]
+  },
+  {
+    "actor": "Codex / alternative ticker-text literature review",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Can historical OCR entity-recognition research ground a useful small model for collecting older ticker evidence?",
+    "action": "Read the primary HIPE2022 extended overview and official benchmark/data/evaluation resources; distinguished its historical NER labels from securities labels.",
+    "outcome": "Verified Ehrmann, Romanello, Najem-Meyer, Doucet and Clematide2022, Extended Overview of HIPE-2022: Named Entity Recognition and Linking in Multilingual Historical Documents, CLEF2022 working notes. Historical OCR row/token recognition is a prospective adaptation: detect ticker-bearing rows versus headers/other financial text using a small text/shape classifier. HIPE provides methodological precedent and public resources, not ready ticker labels.",
+    "status": "planned",
+    "source_urls": ["https://ceur-ws.org/Vol-3180/paper-83.pdf", "https://github.com/hipe-eval/HIPE-2022-data", "https://github.com/hipe-eval/HIPE-2022-eval"],
+    "evidence": ["The primary paper describes noisy historical NER/linking and transfer across document types, languages and periods.", "Its neural baseline uses XLM-R; a small CRF/logit would be an adaptation, not an exact reproduction."],
+    "artifacts": ["docs/research_contributions/alternative_ticker_text_20261116.md"],
+    "limitations": ["No model or local annotations were produced.", "Public HIPE entity tags are not ticker, security-type or legal-issuer labels.", "Existing parser claims cannot be recycled as independent extraction gold truth."],
+    "next_step": "Annotate original scan rows against page images, include headers/options/warrants as negatives, and freeze whole publication/page/year holdouts before evaluating against the existing parser.",
+    "tags": ["alternative-ml", "historical-ocr", "ticker-extraction", "hipe"]
+  },
+  {
+    "actor": "Codex / alternative ticker-text literature review",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Do FiNER-ORD or FinEntity provide ready public historical ticker/CIK identity labels?",
+    "action": "Read current primary FiNER-ORDv2 text and author repository, and FinEntity's EMNLP paper/repository; checked actual tag sets, release sizes and version dates rather than relying on secondary dataset descriptions.",
+    "outcome": "FiNER-ORDv2 is a2024 arXiv version (first2023) by Shah, Gullapalli, Vithani, Galarnyk and Chava. It releases201 annotated English news articles with PER/LOC/ORG/O tags and code/data under stated CC BY-NC4.0. FinEntityEMNLP2023 ends with979paragraphs/2131entity-sentiment labels, not its4000-sequence initial pool. Neither supplies historical ticker ownership or CIK labels. A small issuer-mention extractor is feasible as a separate upstream component; FinEntity sentiment does not validate ticker disambiguation.",
+    "status": "verified",
+    "source_urls": ["https://arxiv.org/abs/2302.11157", "https://arxiv.org/html/2302.11157v2", "https://github.com/gtfintechlab/FiNER-ORD", "https://aclanthology.org/2023.emnlp-main.956/", "https://github.com/yixuantt/FinEntity"],
+    "evidence": ["FiNER-ORD author paper reports135train/24validation/42test articles and separate organization-span labels, not ticker/entity IDs.", "FinEntity final sample is979paragraphs containing2131sentiment-labelled entities; its release states ODC-BY."],
+    "artifacts": ["docs/research_contributions/alternative_ticker_text_20261116.md"],
+    "limitations": ["FiNER-ORD peer-reviewed acceptance was not verified; current author citation is2024 preprint.", "Financial-news NER performance cannot be assumed to transfer to old OCR/notices or legal-identity resolution.", "No package installation, training or accuracy test was performed."],
+    "next_step": "If a ready-data teaching module is preferred, compare a dictionary with a small organization-span classifier on the author split and report a separately annotated historical-domain transfer test; keep extraction and identity accuracy separate.",
+    "tags": ["alternative-ml", "financial-ner", "finentity", "dataset-label-audit", "version-correction"]
+  }
+]

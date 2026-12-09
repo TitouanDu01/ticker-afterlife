@@ -1,0 +1,42 @@
+{
+  "actor": "Codex / no-price class ML direction",
+  "event_date": "2026-11-15",
+  "question": "Which useful ML task should the class project pursue after the user confirmed no WRDS/CRSP access?",
+  "action": "Selected a contextual issuer-assignment/review experiment from the prior feasibility comparison. Defined independent-source labels, full publisher exclusion, strong rule baseline and all-query candidate coverage. Ran only an aggregate metadata exclusion count, with no fitting or predictions.",
+  "outcome": "Recommend a model that ranks candidate issuers for ticker/date/name/venue records and signals which financial CSV links need review. It uses existing identity metadata rather than unavailable returns. Rank agreement with source CIK can be assessed first; real legal/security error claims and review-budget gains require new primary adjudication. Price-dependent risk forecasting remains a deferred extension.",
+  "status": "planned",
+  "evidence": {
+    "user_access_reply": "No WRDS/CRSP access",
+    "score_blind_upper_bounds": {
+      "Massive_rows": 11755,
+      "Massive_CIKs": 4782,
+      "SEC_rows": 2992,
+      "SEC_CIKs": 1802
+    },
+    "bound_meaning": "Outside original closure and known component exclusions representable in the frozen pool, including round-five participants. Complete aliases/additional registries, stock/date quality and independent candidate coverage remain unchecked. These are not promised fresh sample sizes.",
+    "new_cohorts_created": 0,
+    "new_models_fitted": 0,
+    "new_predictions": 0,
+    "production_or_slide_changes": false
+  },
+  "source_urls": [
+    "https://arxiv.org/abs/2411.02695",
+    "https://www.vldb.org/pvldb/vol4/p956-li.pdf",
+    "https://arxiv.org/html/2303.05391v2"
+  ],
+  "artifacts": [
+    "presentation/session7/ml_extension_proposal.json",
+    "presentation/session7/source_assignment_feasibility_bounds.json",
+    "docs/IDEAS.md",
+    "docs/SOURCE_REVIEW.md"
+  ],
+  "limitations": [
+    "The benchmark feasibility gate is incomplete. No performance or improvement is established.",
+    "Source-reported CIK agreement is not legal or security truth; ambiguous windows are soft context, not exact lifetimes.",
+    "The whole heldout publisher must be excluded from candidate construction, not just its name column. Candidate-generation failures count in all-query metrics.",
+    "Unknown/deferred cases remain unresolved. Existing confidence, collision-risk, reused flags and compiled name associations cannot supply independent gold.",
+    "Expected error ranking differs from active-learning uncertainty and requires primary error labels before claiming useful review yield."
+  ],
+  "next_step": "Finish a score-blind feasibility audit and freeze one fresh source/group-split protocol before fitting a small contextual model. Collect a separate primary subset for genuine error and review-yield evaluation. Preserve every previous final test.",
+  "tags": ["ML-proposal", "no-WRDS", "financial-data-audit", "contextual-entity-linking", "source-heldout", "feasibility-only"]
+}

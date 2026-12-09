@@ -1,0 +1,530 @@
+[
+  {
+    "question": "Which complete public Adanos reference tables are actually available, and do they provide historical identities rather than only current aliases?",
+    "action": "Pinned a public GitHub commit and downloaded a bounded complete-table subset, schemas, licensing/quality records and relevant generator code. Verified all payloads against immutable Git blob SHA1 and SHA256, parsed every selected CSV, audited geography/identifiers/date clocks and compared exact current reported CIK associations read-only.",
+    "outcome": "Collected71 files/196868676bytes, including28 complete CSV tables. Core63611, compatibility65708, full venue97757, aliases129143/corealiases126002. Canonical lifecycle infrastructure exists, but collected event/status evidence is2026 observation history: legacy events have0effective dates and all91710canonical event dates equal observation timestamps. Seven closed canonical listing lifecycles are present. Source-specific licensing and failing upstream stable/complete/trust profiles prevent blanket completeness/redistribution claims. Reserved as external holdout; no ingestion or ML use.",
+    "status": "verified",
+    "actor": "Codex / Adanos external-reference collection",
+    "event_date": "2026-11-15",
+    "source_urls": [
+      "https://github.com/adanos-software/free-ticker-database/tree/1865e9405069262e72a23f9c37b830470c51973f",
+      "https://raw.githubusercontent.com/adanos-software/free-ticker-database/1865e9405069262e72a23f9c37b830470c51973f/docs/CANONICAL_V4.md",
+      "https://raw.githubusercontent.com/adanos-software/free-ticker-database/1865e9405069262e72a23f9c37b830470c51973f/docs/SOURCE_LICENSING.md"
+    ],
+    "evidence": {
+      "commit": "1865e9405069262e72a23f9c37b830470c51973f",
+      "commit_utc": "2026-11-14T18:53:03Z",
+      "files_downloaded": 71,
+      "downloaded_bytes": 196868676,
+      "all_downloads_HTTP200": true,
+      "all_git_blobs_verified": true,
+      "CSV_audit": {
+        "complete_tables": 28,
+        "aggregate_rows_across_overlapping_tables": 1724871,
+        "all_consistent_row_width": true
+      },
+      "table_rows": {
+        "data/aliases.csv": 129143,
+        "data/canonical_v4/coverage_contracts.csv": 136,
+        "data/canonical_v4/identifier_assertions.csv": 168733,
+        "data/canonical_v4/instruments.csv": 75329,
+        "data/canonical_v4/issuers.csv": 75329,
+        "data/canonical_v4/listing_events.csv": 91710,
+        "data/canonical_v4/listings.csv": 97764,
+        "data/canonical_v4/sources.csv": 147,
+        "data/canonical_v4/venues.csv": 87,
+        "data/core_aliases.csv": 126002,
+        "data/core_listings.csv": 63611,
+        "data/coverage_expansion_listings.csv": 19650,
+        "data/cross_listings.csv": 43013,
+        "data/history/daily_listing_summary.csv": 87,
+        "data/history/latest_snapshot.csv": 97757,
+        "data/history/listing_events.csv": 99088,
+        "data/history/listing_status_history.csv": 114152,
+        "data/identifiers.csv": 65708,
+        "data/identifiers_extended.csv": 97757,
+        "data/instrument_scopes.csv": 97757,
+        "data/listing_index.csv": 97757,
+        "data/listings.csv": 97757,
+        "data/masterfiles/commercial_source_options.csv": 6,
+        "data/masterfiles/exchange_scope_decisions.csv": 38,
+        "data/masterfiles/financialdata_isin_supplemental_listings.csv": 557,
+        "data/masterfiles/symbol_mapping_overrides.csv": 0,
+        "data/masterfiles/venue_mic_mapping.csv": 88,
+        "data/tickers.csv": 65708
+      },
+      "date_audit": {
+        "data/history/listing_events.csv": {
+          "rows": 99088,
+          "event_type": {
+            "listed": 49917,
+            "taxonomy_changed": 22125,
+            "not_observed": 11417,
+            "renamed": 8964,
+            "country_changed": 3591,
+            "identifier_changed": 2567,
+            "identifier_removed": 444,
+            "reclassified": 55,
+            "delisted": 7,
+            "symbol_changed": 1
+          },
+          "evidence_status": {
+            "observed_unverified": 39230,
+            "": 34754,
+            "reviewed": 24330,
+            "verified": 485,
+            "official": 289
+          },
+          "effective_at": {
+            "nonblank": 0,
+            "min": null,
+            "max": null,
+            "year_counts": {}
+          },
+          "observed_at": {
+            "nonblank": 99088,
+            "min": "2026-04-04T13:59:38Z",
+            "max": "2026-11-14T18:28:56Z",
+            "year_counts": {
+              "2026": 99088
+            }
+          },
+          "effective_equals_observed_rows": 0
+        },
+        "data/history/listing_status_history.csv": {
+          "rows": 114152,
+          "status": {
+            "active": 114115,
+            "delisted": 37
+          },
+          "evidence_status": {
+            "observed_unverified": 114115,
+            "official": 37
+          },
+          "effective_at": {
+            "nonblank": 0,
+            "min": null,
+            "max": null,
+            "year_counts": {}
+          },
+          "first_observed_at": {
+            "nonblank": 114152,
+            "min": "2026-04-02T07:11:51Z",
+            "max": "2026-11-14T13:34:12Z",
+            "year_counts": {
+              "2026": 114152
+            }
+          },
+          "last_observed_at": {
+            "nonblank": 114152,
+            "min": "2026-04-05T11:19:08Z",
+            "max": "2026-11-14T13:34:12Z",
+            "year_counts": {
+              "2026": 114152
+            }
+          }
+        },
+        "data/canonical_v4/listing_events.csv": {
+          "rows": 91710,
+          "event_type": {
+            "listed": 49094,
+            "taxonomy_changed": 22093,
+            "renamed": 8830,
+            "not_observed": 5084,
+            "country_changed": 3563,
+            "identifier_changed": 2547,
+            "identifier_removed": 437,
+            "reclassified": 55,
+            "delisted": 7
+          },
+          "evidence_status": {
+            "observed_unverified": 66664,
+            "reviewed": 24279,
+            "verified": 483,
+            "official": 284
+          },
+          "effective_at": {
+            "nonblank": 91710,
+            "min": "2026-04-04T13:59:38Z",
+            "max": "2026-11-14T13:34:12Z",
+            "year_counts": {
+              "2026": 91710
+            }
+          },
+          "observed_at": {
+            "nonblank": 91710,
+            "min": "2026-04-04T13:59:38Z",
+            "max": "2026-11-14T13:34:12Z",
+            "year_counts": {
+              "2026": 91710
+            }
+          },
+          "effective_equals_observed_rows": 91710
+        },
+        "data/canonical_v4/listings.csv": {
+          "rows": 97764,
+          "status": {
+            "active": 97757,
+            "delisted": 7
+          },
+          "valid_from": {
+            "nonblank": 97764,
+            "min": "2026-04-02T07:11:51Z",
+            "max": "2026-11-14T13:34:12Z",
+            "year_counts": {
+              "2026": 97764
+            }
+          },
+          "valid_to": {
+            "nonblank": 7,
+            "min": "2026-09-08T09:30:19Z",
+            "max": "2026-10-19T14:58:37Z",
+            "year_counts": {
+              "2026": 7
+            }
+          }
+        },
+        "data/canonical_v4/instruments.csv": {
+          "rows": 75329,
+          "status": {
+            "active": 75322,
+            "historical": 7
+          },
+          "valid_from": {
+            "nonblank": 75329,
+            "min": "2026-04-02T07:11:51Z",
+            "max": "2026-11-14T13:34:12Z",
+            "year_counts": {
+              "2026": 75329
+            }
+          },
+          "valid_to": {
+            "nonblank": 7,
+            "min": "2026-09-08T09:30:19Z",
+            "max": "2026-10-19T14:58:37Z",
+            "year_counts": {
+              "2026": 7
+            }
+          }
+        },
+        "data/canonical_v4/identifier_assertions.csv": {
+          "rows": 168733,
+          "scheme": {
+            "ISIN": 73992,
+            "FIGI": 64867,
+            "LEI": 17613,
+            "CIK": 7885,
+            "WKN": 4376
+          },
+          "adjudication_status": {
+            "accepted": 123734,
+            "provisional": 38196,
+            "quarantined_identity_conflict": 6803
+          },
+          "valid_from": {
+            "nonblank": 168733,
+            "min": "2026-04-02T07:11:51Z",
+            "max": "2026-11-14T13:34:12Z",
+            "year_counts": {
+              "2026": 168733
+            }
+          },
+          "valid_to": {
+            "nonblank": 0,
+            "min": null,
+            "max": null,
+            "year_counts": {}
+          }
+        }
+      },
+      "licensing": {
+        "repository_license": "MIT",
+        "repository_license_file": "snapshot/LICENSE",
+        "scope": "Repository code/original material; upstream data rights remain source-specific, not blanket MIT",
+        "source_policy_file": "snapshot/docs/SOURCE_LICENSING.md",
+        "source_status_counts_declared_by_upstream": {
+          "review_required": 128,
+          "verified_restricted": 9,
+          "verified_open": 1
+        },
+        "independent_legal_adjudication": false
+      },
+      "local_exact_CIK_comparison": {
+        "Adanos_eligible_rows": 5431,
+        "local_active_in_scope_rows_with_CIK": 5607,
+        "counts": {
+          "same_reported_CIK": 5145,
+          "no_local_active_association": 286
+        },
+        "local_input": "data/release/identity.parquet",
+        "local_input_sha256": "95419a6eddf23574dcdfc7f005878c21041e828c3e276189531b9528f672ee11",
+        "local_input_unchanged": true,
+        "meaning": "Shared-publisher descriptive overlap, not independent legal/security accuracy"
+      },
+      "new_model_fits": 0,
+      "canonical_rows_written": 0,
+      "upstream_code_executed": false
+    },
+    "artifacts": [
+      "data/holdouts/external_security_masters/2026-11-15/adanos/collection_manifest.json",
+      "data/holdouts/external_security_masters/2026-11-15/adanos/report.md",
+      "data/holdouts/external_security_masters/2026-11-15/adanos/audit_summary.json"
+    ],
+    "limitations": [
+      "This is a bounded197MBsubset, not all1070repository files;241uncollected CSV tables are inventoried.",
+      "Current venue/symbol keys and natural-language aliases are not permanent or historically dated issuer identities.",
+      "Observation timestamps substituted into canonical effective/validity fields do not establish actual exchange/legal dates.",
+      "MIT for repository code/original material does not override upstream source rights; source-license statuses were recorded, not independently legally adjudicated.",
+      "Current reported-CIK overlap shares SEC source lineage and is not independent accuracy or coverage ground truth.",
+      "Issuer IDs are conservative instrument-scoped placeholders; source rows and overlapping tables are not independent companies."
+    ],
+    "next_step": "Integrator should append this contribution and link the reserved subset in the alternatives index. Keep source-specific terms and date-clock distinctions explicit; register any future comparator experiment separately and obtain independently checked historical cases before accuracy or novelty claims.",
+    "tags": [
+      "external-reference",
+      "Adanos",
+      "pinned-commit",
+      "actual-download",
+      "complete-selected-tables",
+      "history-clock-audit",
+      "licensing",
+      "holdout-only",
+      "no-ingestion",
+      "no-fit"
+    ]
+  },
+  {
+    "actor": "Codex / public QuantConnect collection",
+    "event_date": "2026-11-15",
+    "status": "verified",
+    "question": "Which QuantConnect historical symbology resources can actually be obtained publicly without purchase or an account?",
+    "action": "Pinned the official LEAN repository commit, downloaded every public US-equity map/factor sample CSV plus primary documentation, license, inventories and native readers; checked date/field semantics and Git blob/checksum integrity. Saved an external holdout manifest and report without ingestion or model work.",
+    "outcome": "Obtained 26 map files / 66 rows / 33 distinct mapped-symbol strings and 22 factor files / 897 rows, totaling 25,606 CSV bytes. This is a small older sample fixture, not the advertised 27,500-equity production master. Free cloud access and separately priced local internal-use access are documented; no account, login, purchase or production dataset download occurred.",
+    "evidence": {
+      "commit": "82d26047e95a89b53c9cbe02b67efaa3c4455ed9",
+      "commit_author_date": "2026-11-13T21:23:58Z",
+      "map_files": 26,
+      "map_rows": 66,
+      "distinct_mapped_symbols": 33,
+      "factor_files": 22,
+      "factor_rows": 897,
+      "CSV_bytes": 25606,
+      "git_blob_mismatches": 0,
+      "successful_raw_payloads_rechecked_with_stdlib_TLS": 56,
+      "all_stdlib_raw_payload_hashes_match": true,
+      "map_sentinel_rows": 18,
+      "factor_sentinel_rows": 22,
+      "latest_non_sentinel_map_date": "2021-01-20",
+      "latest_non_sentinel_factor_date": "2021-03-24",
+      "missing_exchange_map_rows": 6,
+      "CIK_or_issuer_fields": false,
+      "malformed_dates": 0,
+      "nonfinite_factor_cells": 0,
+      "provider_advertised_cloud_access": "Free",
+      "provider_advertised_on_premise_access": "USD 600/year for internal use, observed 2026-11-15",
+      "license": "Repository root Apache-2.0 retained; CSVs have no individual notice; separately licensed production access is not covered by this collection.",
+      "failed_attempt": "Data/README.md returned 404; actual Data/readme.md was then downloaded, with the first failed response retained.",
+      "transport": "Initial concurrent requests-library acquisitions emitted TLS warnings even with verify=True requested. Every successful raw repository payload was independently re-fetched via stdlib urllib and ssl.create_default_context requiring certificates and hostname checks; all hashes matched. Official HTML pages were also reacquired through this path. Both initial and verification receipts remain in the manifest.",
+      "ML_fits": 0,
+      "new_scores": 0,
+      "canonical_mutations": 0,
+      "central_journal_appended": false
+    },
+    "source_urls": [
+      "https://www.quantconnect.com/data/quantconnect-us-equity-security-master",
+      "https://www.quantconnect.com/docs/v2/writing-algorithms/datasets/quantconnect/us-equity-security-master",
+      "https://github.com/QuantConnect/Lean/tree/82d26047e95a89b53c9cbe02b67efaa3c4455ed9/Data/equity/usa/map_files",
+      "https://github.com/QuantConnect/Lean/tree/82d26047e95a89b53c9cbe02b67efaa3c4455ed9/Data/equity/usa/factor_files",
+      "https://github.com/QuantConnect/Lean/blob/82d26047e95a89b53c9cbe02b67efaa3c4455ed9/LICENSE"
+    ],
+    "artifacts": [
+      "data/holdouts/external_security_masters/2026-11-15/quantconnect/collection_manifest.json",
+      "data/holdouts/external_security_masters/2026-11-15/quantconnect/audit.json",
+      "data/holdouts/external_security_masters/2026-11-15/quantconnect/report.md",
+      "data/holdouts/external_security_masters/2026-11-15/quantconnect/data/map_files",
+      "data/holdouts/external_security_masters/2026-11-15/quantconnect/data/factor_files"
+    ],
+    "limitations": [
+      "Only the two public sample directories were collected. The full advertised master and underlying prices were not downloaded.",
+      "Sample end dates are stale and 20501231 is a sentinel; file dates do not prove legal event or publication clocks.",
+      "33 symbol strings and 26 filename series do not mean 33 independent companies. The files lack native issuer identifiers.",
+      "A repository license and public cloud availability do not establish open redistribution of the separately offered production dataset.",
+      "This external resource is preserved outside training and ingestion and is not a fresh untouched model evaluation set."
+    ],
+    "next_step": "Integrator can append this contribution and inventory these samples alongside other external sources. Use only a separately authorized, newly reserved protocol for any future source comparison; keep full-product access distinct from public fixtures.",
+    "tags": [
+      "external-security-master",
+      "QuantConnect",
+      "LEAN",
+      "public-samples",
+      "source-audit",
+      "holdout",
+      "no-ingestion",
+      "no-ML-changes"
+    ]
+  },
+  {
+    "question": "Which additional security-master comparators actually provide public downloadable data or only documentation/demos, and what are their access, provenance and reuse limits?",
+    "action": "Browsed official SymbologyData, CRSP/Morningstar, WRDS and New York Fed pages; saved bounded public responses and five small local HTML extracts with URL/UTC/status/byte/SHA manifests; parsed row counts and checked every saved payload hash. No accounts/login/purchases, canonical ingestion, fits or evaluations. Then independently re-fetched four requested source files using standard-library urllib with explicit certificate/hostname verification, retaining the original warning record and comparing byte hashes/content parity.",
+    "outcome": "Collected21payload/extract files (4099111bytes): NYFed native1495dated RSSD-PERMCO links and correction/method docs; actual WRDS CRSP demo24rows/2securities rather than advertised48/4; SymbologyData oneissuer with4intervals/4securities/7events; official CRSP guides/product documentation. FullCRSPsamples remain request/licence based; WRDS terms redirect to login; SymbologyData operator/licence/bulkAPI not established from bounded public pages. No source is treated as independent ground truth. AllfourverifiedHTTPSre-fetches succeeded: three originals match exactly; WRDS has identical24rowdata/visibletext despite a different fullHTML hash; its verifiedHTML is preserved separately and the cause of allHTML differences is not established.",
+    "status": "verified",
+    "actor": "Codex / public external-master access and provenance collection",
+    "event_date": "2026-11-15",
+    "record_origin": "live",
+    "source_urls": [
+      "https://symbologydata.com/",
+      "https://symbologydata.com/sitemap.xml",
+      "https://symbologydata.com/robots.txt",
+      "https://symbologydata.com/search?q=META",
+      "https://www.newyorkfed.org/research/banking_research/crsp-frb",
+      "https://www.newyorkfed.org/medialibrary/media/research/banking_research/data/crsp_20240930v2.csv",
+      "https://www.newyorkfed.org/medialibrary/media/research/banking_research/data/permco-rssdtruedocumentation_093024.pdf",
+      "https://www.newyorkfed.org/medialibrary/media/research/banking_research/data/crsp_20240930_revised_links.pdf",
+      "https://www.newyorkfed.org/privacy/termsofuse",
+      "https://www.crsp.org/wp-content/uploads/2023/09/CRSP_Sample_Data_and_Software_Guide.pdf",
+      "https://www.crsp.org/wp-content/uploads/2023/08/CRSP10-User-Guide.pdf",
+      "https://indexes.morningstar.com/research-data-products/crsp-us-stock-databases",
+      "https://wrds-www.wharton.upenn.edu/demo/crsp/result/",
+      "https://wrds-www.wharton.upenn.edu/demo/crsp/data/",
+      "https://wrds-www.wharton.upenn.edu/pages/support/getting-started/wrds-policies/wrds-terms-use/"
+    ],
+    "evidence": {
+      "folder": "data/holdouts/external_security_masters/2026-11-15/other_public_masters",
+      "manifest": "data/holdouts/external_security_masters/2026-11-15/other_public_masters/collection_manifest.json",
+      "payload_files": 21,
+      "payload_bytes": 4099111,
+      "NYFed_links": 1495,
+      "NYFed_RSSD_IDs": 1492,
+      "NYFed_PERMCOs": 1450,
+      "NYFed_end_date_corrections_in_2026_notice": 49,
+      "WRDS_demo_actual_rows": 24,
+      "WRDS_demo_advertised_rows": 48,
+      "WRDS_demo_actual_securities": 2,
+      "Symbology_META_intervals": 4,
+      "Symbology_META_securities": 4,
+      "Symbology_META_events": 7,
+      "sitemap_URLs_not_mappings": 13598,
+      "all_payload_hashes_verified": true,
+      "logins_or_accounts": 0,
+      "models_or_benchmarks_run": 0,
+      "NYFed_date_format": "YYYYMMDD",
+      "NYFed_date_parse_failures": 0,
+      "NYFed_reversed_intervals": 0,
+      "verified_https_retrievals": 4,
+      "verified_https_byte_identical_originals": 3,
+      "WRDS_same_static_data_after_verified_refetch": true,
+      "WRDS_HTML_difference_only_hidden_CSRF_values": false
+    },
+    "artifacts": [
+      "data/holdouts/external_security_masters/2026-11-15/other_public_masters/collection_manifest.json",
+      "data/holdouts/external_security_masters/2026-11-15/other_public_masters/report.md",
+      "data/holdouts/external_security_masters/2026-11-15/other_public_masters/nyfed_crsp_20240930v2.csv",
+      "data/holdouts/external_security_masters/2026-11-15/other_public_masters/wrds_crsp_demo_24rows_derived.csv",
+      "data/holdouts/external_security_masters/2026-11-15/other_public_masters/symbology_META_intervals_derived.csv"
+    ],
+    "limitations": [
+      "NYFed link table is bank-focused company-level data, lacks ticker/CIK/PERMNO, and includes vendor-derived methods plus documented revisions; no direct universal ticker benchmark.",
+      "CRSP full database and underlying requested sample files not downloaded. Public documentation/demo availability does not grant blanket redistribution rights.",
+      "WRDS complete terms were inaccessible without login, which was not attempted.",
+      "SymbologyData legal operator, licence and public bulk/API export were not established; shared SEC upstream and sampled page claims are not independent truth.",
+      "Sitemap URLs are discovery metadata, not verified issuer or mapping counts.",
+      "NYFed dates describe company-level identifier links, not ticker or security lifetimes; endpoint inclusivity was not independently established.",
+      "Initial requests warnings are preserved. Verified urllib TLS re-fetch closes that limitation for the four requested content sources only; other initial documentation was not re-fetched. TLS verification does not establish historical correctness or reuse rights."
+    ],
+    "next_step": "Integrator may append this contribution. Keep these files isolated from canonical sources and consumed finals; resolve reuse rights and an independent bank identifier bridge before registering any new evaluation.",
+    "tags": [
+      "external-security-masters",
+      "public-downloads",
+      "access-audit",
+      "CRSP",
+      "WRDS",
+      "NYFed",
+      "SymbologyData",
+      "holdout",
+      "no-model-fit",
+      "licensing"
+    ]
+  },
+  {
+    "actor": "Codex / external reference collection integration",
+    "event_date": "2026-11-15",
+    "status": "implemented",
+    "question": "Can the available existing security-master data actually be collected and compared, rather than merely linked?",
+    "action": "Downloaded complete current SEC ticker feeds, fixed 200-symbol unauthenticated OpenFIGI mapping observations and primary Massive documentation/access probe. Integrated separate pinned Adanos and LEAN collections and public NYFed/CRSP/Symbology samples. Added source-clock/access reports, a unified byte inventory, a resumable collector and independent receipt/preservation audit. Reserved every external source from canonical ingestion and completed ML tests.",
+    "outcome": "Public data and samples are staged with provenance. SEC supplies10404listing rows/7997CIKs;542symbols and544native ticker-CIK pairs are absent from canonical metadata and saved as review leads. OpenFIGI returns199rows from195of200queries, including4multi-result queries. No new Massive history is accessible without authentication (HTTP401). Other contributions document actual Adanos, LEAN and bank/demo data and their limitations. All607tests pass;330guarded earlier release/experiment/run files remain byte-identical. No new model fit, final scoring, canonical database expansion or slide change is claimed.",
+    "evidence": {
+      "SEC_rows": 10404,
+      "SEC_CIKs": 7997,
+      "SEC_symbols_outside_canonical": 542,
+      "SEC_ticker_CIK_pairs_outside_all_canonical_periods": 544,
+      "OpenFIGI_fixed_queries": 200,
+      "OpenFIGI_queries_with_results": 195,
+      "OpenFIGI_mapping_rows": 199,
+      "OpenFIGI_multi_result_queries": 4,
+      "OpenFIGI_no_result_queries": 5,
+      "OpenFIGI_native_CIK": false,
+      "Massive_unauthenticated_HTTP_status": 401,
+      "full_test_suite": {
+        "passed": 607,
+        "failures": 0,
+        "existing_SciPy_deprecation_warnings": 20
+      },
+      "guarded_earlier_files": 330,
+      "initial_validation_correction": "First generic receipt audit interpreted Adanos upstream data/... paths as local project data/... paths. Saved its failed output, corrected source-specific snapshot path resolution and reran the audit successfully. No raw bytes needed correction."
+    },
+    "source_urls": [
+      "https://www.sec.gov/files/company_tickers.json",
+      "https://www.sec.gov/files/company_tickers_exchange.json",
+      "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "https://www.openfigi.com/api/documentation",
+      "https://api.openfigi.com/v3/mapping",
+      "https://www.openfigi.com/docs/terms-of-service",
+      "https://massive.com/docs/rest/stocks/tickers/all-tickers",
+      "https://massive.com/docs/rest/stocks/tickers/ticker-overview",
+      "https://massive.com/knowledge-base/article/does-massive-have-a-downloadable-security-master"
+    ],
+    "artifacts": [
+      "scripts/collect_external_reference.py",
+      "scripts/audit_external_references.py",
+      "docs/EXTERNAL_DATA_COLLECTION.md",
+      "data/holdouts/external_security_masters/2026-11-15/README.md",
+      "data/holdouts/external_security_masters/2026-11-15/all_files_inventory.json",
+      "data/holdouts/external_security_masters/2026-11-15/validation.json",
+      "data/holdouts/external_security_masters/2026-11-15/validation_initial_manifest_path_failure.json",
+      "data/holdouts/external_security_masters/2026-11-15/sec_openfigi_massive/collection_manifest.json",
+      "data/holdouts/external_security_masters/2026-11-15/sec_openfigi_massive/protocol.json",
+      "data/holdouts/external_security_masters/2026-11-15/sec_openfigi_massive/audit.json",
+      "data/holdouts/external_security_masters/2026-11-15/sec_openfigi_massive/sec_listing_observations.csv",
+      "data/holdouts/external_security_masters/2026-11-15/sec_openfigi_massive/sec_tickers_outside_canonical.csv",
+      "data/holdouts/external_security_masters/2026-11-15/sec_openfigi_massive/sec_ticker_CIK_pairs_outside_canonical.csv",
+      "data/holdouts/external_security_masters/2026-11-15/sec_openfigi_massive/openfigi_mapping_observations.csv",
+      "data/holdouts/external_security_masters/2026-11-15/sec_openfigi_massive/openfigi_query_outcomes.csv",
+      "data/validation/external_reference_collection_tests.xml",
+      "docs/SOURCE_REVIEW.md",
+      "docs/OPEN_QUESTIONS.md",
+      "docs/IDEAS.md",
+      "docs/STATUS.md",
+      "README.md"
+    ],
+    "limitations": [
+      "Current observations, name aliases, segment endpoints, filing dates and exchange-effective actions have different meanings. No reference row is backdated to earlier history.",
+      "The OpenFIGI200symbol sample is bounded and has multiple/no-result cases. Native FIGIs are not native CIKs or verified issuer links.",
+      "External staging is not proof of new unseen-company ML holdouts or independence. Several providers share SEC upstream information. No data collection is reported as an ML improvement.",
+      "Full CRSP history and the QuantConnect production master were not downloaded. Massive authentication remains required. Adanos upstream rights vary; repository code licence does not license every input.",
+      "SHA256 and passing tests establish integrity/regression checks, not temporal identity truth, comprehensive coverage or legal reuse certification."
+    ],
+    "next_step": "Review the542SEC symbol leads and source-specific terms before canonical ingestion. Register fresh historical-company cases, primary labels, candidate-retrieval rules and source/date exclusions before using richer references in a new ML experiment. Preserve all consumed final results.",
+    "tags": [
+      "actual-downloads",
+      "external-reference-stage",
+      "SEC",
+      "OpenFIGI",
+      "Adanos",
+      "QuantConnect",
+      "NYFed",
+      "access-audit",
+      "source-clocks",
+      "no-retraining",
+      "preservation"
+    ]
+  }
+]

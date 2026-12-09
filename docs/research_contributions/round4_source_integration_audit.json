@@ -1,0 +1,51 @@
+[
+  {
+    "actor": "Codex / round-four read-only source integration audit",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Does the fourth frozen historical-source integration preserve all prior claims, original source clocks and exact novelty without reading the unseen ML holdout?",
+    "action": "Independently verified the exact document and NYSE unions, all prior NYSE fields and new UUIDs, eight raw NYSE pages, local date/symbol quarantine and raw source hashes. Called historical.build_evidence read-only and compared every normalized prior field and multiplicity using hashes solely for row alignment followed by explicit field equality. Preserved the 87-80 source chronology flag. Appended only the two requested round-four sections to SOURCE_REVIEW and wrote a separate audit/contribution. No ML holdout directory or new-company label file was opened.",
+    "outcome": "The in-memory builder contains exactly 388,751 rows: all 387,374 prior rows plus 1,319 NASD claims and 58 new NYSE UUIDs. No prior fact or source provenance key is lost or duplicated. The document input is the exact 12,666-row union; NYSE expands from 309 to 367 UUID claims with all old309 fields preserved. Actual acquisition novelty remains exactly 209 symbols against the frozen95,218 baseline; NYSE adds no discovery symbols.",
+    "status": "verified",
+    "source_urls": [
+      "https://www.finra.org/rules-guidance/notices/87-80",
+      "https://www.finra.org/rules-guidance/notices/86-78",
+      "https://www.nyse.com/api/nyseservice/v1/corpax/?action_date__gte=2020-10-01&action_date__lte=2020-11-30&page=4&page_size=100",
+      "https://www.nyse.com/api/nyseservice/v1/corpax/?action_date__gte=2020-10-01&action_date__lte=2020-11-30&page=5&page_size=100"
+    ],
+    "evidence": {
+      "prior_rows_full_fields_checked": 387374,
+      "expected_and_actual_in_memory_rows": 388751,
+      "new_nasd_claims": 1319,
+      "new_nyse_UUIDs": 58,
+      "combined_document_claims": 12666,
+      "combined_nyse_claims": 367,
+      "raw_paths_verified": 73,
+      "distinct_raw_hashes": 68,
+      "nyse_raw_rows": 575,
+      "nyse_accepted": 367,
+      "nyse_quarantined": 208,
+      "nyse_complex_symbol_quarantine": 205,
+      "nyse_null_date_quarantine": 3,
+      "novel_union_symbols": 209,
+      "chronology_flag_rows_preserved": 2
+    },
+    "artifacts": [
+      "data\\validation\\round4\\source_integration_audit.json",
+      "docs/SOURCE_REVIEW.md",
+      "data/raw/continuation/2026-11-14-round4-historical/source_validation.json",
+      "data/raw/continuation/2026-11-14-round4-nyse/manifest.json"
+    ],
+    "limitations": "This validates frozen inputs and the in-memory evidence builder while the core rebuild is active, not the completed exported-core gate. All five cached 2020 pages now total the service-reported410 raw rows and yield238 accepted claims; that is bounded pagination completion, not all historical NYSE actions or an atomic snapshot across copied/new acquisitions. The same null-date MYND UUID still leaks into all three query ranges. All367 publication dates remain unknown, and updates are not publication. Notice87-80 still asserts publication1987-12-30 while scheduling two additions for1987-12-01; neither printed date was changed. Existing page/observation-count integer versus string .0 normalization preserves numeric metadata and all other factual fields. Source primary status does not independently authenticate execution, legal identity or historical knowledge availability.",
+    "next_step": "Finish the active core rebuild and final exported-table gate; retain source chronology, publication/action-clock, quarantine, rights, instrument-type and coverage limits in current reports. Keep all new ML holdout labels inaccessible to source collection and tuning.",
+    "tags": [
+      "round4",
+      "read-only-audit",
+      "source-integration",
+      "provenance",
+      "clock-semantics",
+      "pagination-completion",
+      "holdout-separation"
+    ]
+  }
+]

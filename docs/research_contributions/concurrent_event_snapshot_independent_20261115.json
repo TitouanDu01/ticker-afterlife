@@ -1,0 +1,156 @@
+{
+  "question": "Can the candidate remain scientifically coherent after a concurrent153row external event append without repeating the full issuer reconstruction?",
+  "action": "Read-only review of archived/runtime/source hashes, append-only event differences and executed build ordering. Independently loaded the archived baseline event stores and reserialized normalized events using the release Parquet contract; checked exactcandidate hash parity, archived mixed-table binding, unchanged identity/ticker outputs and all8registered start constraints. No fullbuild, models, prediction or production-file mutation.",
+  "outcome": "Reviewed snapshot repair passes all12checks. Reconciled candidate events exactly match independent archived-baseline serialization (354444rows), while the original354597row mixed table remains archived against its completed receipt. Identity70880/tickers56096are byte-unchanged; all7observed-coverage floors and FBMay18pass, withno baseline ticker removed. The newer live change_pages file is153append-only symbol-change rows at exactSHA1a59d75..., retained pending separately. These events can enter boundary indexes, so no claim ofzerofutureeffect or latest-all-workspace ingestion is made.",
+  "status": "verified",
+  "actor": "Codex / independent concurrent-event snapshot reconciliation review",
+  "event_date": "2026-11-15",
+  "record_origin": "live",
+  "source_urls": [],
+  "evidence": {
+    "review": "data/validation/verified_sec_integration_20261115/event_snapshot_independent_review.json",
+    "checks": {
+      "raw_append_only_153": true,
+      "all_added_symbol_changes": true,
+      "only_live_event_file_changed": true,
+      "old_event_hash_matches_initial_runtime_receipt": true,
+      "reconciled_candidate_parquet_exact_serialized_SHA_matches_baseline_load_all": true,
+      "archived_original_mixed_events_bound_to_original_completed_receipt": true,
+      "identity_unchanged_from_pre_reconciliation_completed_receipt": true,
+      "tickers_unchanged_from_pre_reconciliation_completed_receipt": true,
+      "all8start_constraints_pass": true,
+      "no_baseline_tickers_removed": true,
+      "new_live_raw_hash_matches_reconciliation_receipt": true,
+      "quality_errors_zero_recorded": true
+    },
+    "counts": {
+      "baseline_raw_change_pages_rows": 9737,
+      "live_raw_change_pages_rows": 9890,
+      "added_records": 153,
+      "removed_records": 0,
+      "baseline_normalized_all_event_rows": 354444,
+      "archived_mixed_event_rows": 354597,
+      "identity_rows": 70880,
+      "ticker_rows": 56096,
+      "new_source_index_insertions_not_independent_facts": 306,
+      "affected_raw_symbols": 292,
+      "affected_symbols_present_in_candidate": 206
+    },
+    "snapshot_hashes": {
+      "baseline_change_pages": "0d8f4ceffeedce0e77f92d7721c866024a96775949884674401991fd4a96bec1",
+      "pending_live_change_pages": "1a59d75eb3b97a3eb78cbb981ad3213025561c10d6fdf89ade45f5c5314941ea",
+      "independently_serialized_archived_normalized_events": "46d5bc3cae01cfa2562b731f4f8cbfcd5a9ab347265ac93b557c93699925a16b",
+      "reconciled_candidate_events": "46d5bc3cae01cfa2562b731f4f8cbfcd5a9ab347265ac93b557c93699925a16b",
+      "archived_mixed_events": "98ef475fd84e5bc2903ed2e179ac47d7ecd8852b92bbe29a553a6e2e95824e47",
+      "unchanged_candidate_identity": "161018e0ff13b5a9eeb87976a54c9503a439fcc8d8033587f9dc83cbdc411084",
+      "unchanged_candidate_tickers": "1b039e05b4fd5aafea7f56e74cde84d2b14da2bdafa0696302ffe5245b495077",
+      "executed_build_code": "0fb773e1f3894262f876814a63fb7726c3660ee37e9b47ecae476af9ff91b34b"
+    },
+    "all8floors": [
+      {
+        "ticker": "FB",
+        "cik": "1326801",
+        "kind": "primary_first_trading_day",
+        "registered_date": "2012-05-18",
+        "candidate_start_dates": [
+          "2012-05-18"
+        ],
+        "passes": true
+      },
+      {
+        "ticker": "QUIT",
+        "cik": "949858",
+        "kind": "primary_filing_observation_start",
+        "registered_date": "2026-11-10",
+        "candidate_start_dates": [
+          "2026-11-10"
+        ],
+        "passes": true
+      },
+      {
+        "ticker": "XGPU",
+        "cik": "1812727",
+        "kind": "current_observation_only",
+        "registered_date": "2026-11-15",
+        "candidate_start_dates": [
+          "2026-11-15"
+        ],
+        "passes": true
+      },
+      {
+        "ticker": "CRMN",
+        "cik": "2031009",
+        "kind": "primary_filing_observation_start",
+        "registered_date": "2026-11-12",
+        "candidate_start_dates": [
+          "2026-11-12"
+        ],
+        "passes": true
+      },
+      {
+        "ticker": "LOB.PRB",
+        "cik": "1462120",
+        "kind": "primary_filing_observation_start",
+        "registered_date": "2026-11-12",
+        "candidate_start_dates": [
+          "2026-11-12"
+        ],
+        "passes": true
+      },
+      {
+        "ticker": "LOVIW",
+        "cik": "2115191",
+        "kind": "primary_filing_observation_start",
+        "registered_date": "2026-09-30",
+        "candidate_start_dates": [
+          "2026-09-30"
+        ],
+        "passes": true
+      },
+      {
+        "ticker": "SCQCR",
+        "cik": "2131303",
+        "kind": "primary_filing_observation_start",
+        "registered_date": "2026-11-03",
+        "candidate_start_dates": [
+          "2026-11-03"
+        ],
+        "passes": true
+      },
+      {
+        "ticker": "SCQCW",
+        "cik": "2131303",
+        "kind": "primary_filing_observation_start",
+        "registered_date": "2026-11-03",
+        "candidate_start_dates": [
+          "2026-11-03"
+        ],
+        "passes": true
+      }
+    ],
+    "execution_timing_limit": "Progress log has no internal per-line timestamps. Exact execution-time bound relies on the integrator tool observation plus code ordering and filesystem metadata, not log timestamp reconstruction.",
+    "production_writes": 0,
+    "full_builds_or_model_calls": 0
+  },
+  "artifacts": [
+    "data/validation/verified_sec_integration_20261115/event_snapshot_independent_review.json",
+    "data/validation/verified_sec_integration_20261115/event_snapshot_reconciliation.json",
+    "data/validation/verified_sec_integration_20261115/event_snapshot_reconciliation_before/events.parquet"
+  ],
+  "limitations": [
+    "Untimestamped progress log cannot alone establish exactreadtime; timing relies on recorded integrator tool observation before the external modification, executedcode order and filesystem metadata.",
+    "153pending rows haveunknown external origin and are not independently primary-adjudicated or integrated into this identity snapshot.",
+    "306source-level index insertions are not independent confirmations;206affected symbols appear in the candidate, and future boundary effects are not ruled out.",
+    "Observed-coverage floors do not establish first trading dates; only the narrow FB first-trading constraint has that source meaning."
+  ],
+  "next_step": "Integrator may append this contribution and promote only the explicit archived-event snapshot after remaining checks. Keep the newer live event source at the exactwhitelistedhash, neveroverwrite it fromcandidateevents, and stop on any further unexpected input change.",
+  "tags": [
+    "concurrent-update",
+    "snapshot-consistency",
+    "independent-review",
+    "promotion-guard",
+    "pending-events",
+    "no-full-rebuild",
+    "start-constraints"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "rows_train": 207777,
+  "rows_test": 106236,
+  "symbols": 5477,
+  "base_rate_exit_test": 0.008010467261568583,
+  "base_rate_distress_test": 0.00022591212018524794,
+  "base_rate_naive_test": 0.0014966677962272676,
+  "naive_positives_that_are_not_exits": 0.039023828709566,
+  "exits_missed_by_naive": 0.347353608005629,
+  "exit": {
+    "gbm_auc": 0.592575441165394,
+    "gbm_pr_auc": 0.06441430707129456,
+    "logit_auc": 0.6106178526088133,
+    "price_only_auc": 0.519792304273843,
+    "top_decile_hit": 0.021837349397590362,
+    "base_rate": 0.008010467261568583,
+    "placebo_auc": 0.4893024162369895,
+    "trained_on_naive_auc": 0.5739084941025652,
+    "importance": {
+      "id_age": 1871,
+      "ldv63": 1595,
+      "lclose": 1547,
+      "vol63": 1165,
+      "panel_age": 1083,
+      "dv_trend": 1070,
+      "ret252": 958,
+      "dd252": 859,
+      "ret126": 663,
+      "ret21": 476,
+      "nyse": 311,
+      "days63": 273,
+      "sub1_63": 129
+    }
+  },
+  "distress": {
+    "gbm_auc": 0.9142709078697949,
+    "gbm_pr_auc": 0.0030891354773714664,
+    "logit_auc": 0.9245098639199589,
+    "price_only_auc": 0.9322514562070827,
+    "top_decile_hit": 0.0013177710843373493,
+    "base_rate": 0.00022591212018524794,
+    "placebo_auc": 0.5855517738108688,
+    "trained_on_naive_auc": 0.5942588094251748,
+    "importance": {
+      "id_age": 1982,
+      "ldv63": 1461,
+      "panel_age": 1275,
+      "dv_trend": 1141,
+      "lclose": 1046,
+      "vol63": 954,
+      "ret126": 872,
+      "dd252": 859,
+      "ret252": 788,
+      "ret21": 703,
+      "sub1_63": 445,
+      "days63": 272,
+      "nyse": 202
+    }
+  }
+}

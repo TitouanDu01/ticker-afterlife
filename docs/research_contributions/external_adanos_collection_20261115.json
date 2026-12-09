@@ -1,0 +1,293 @@
+{
+  "question": "Which complete public Adanos reference tables are actually available, and do they provide historical identities rather than only current aliases?",
+  "action": "Pinned a public GitHub commit and downloaded a bounded complete-table subset, schemas, licensing/quality records and relevant generator code. Verified all payloads against immutable Git blob SHA1 and SHA256, parsed every selected CSV, audited geography/identifiers/date clocks and compared exact current reported CIK associations read-only.",
+  "outcome": "Collected 71 files / 196,868,676 bytes, including 28 complete CSV tables. Actual rows: core 63,611; compatibility tickers 65,708; full venue listings 97,757; aliases 129,143; core aliases 126,002. Canonical lifecycle infrastructure exists, but collected event/status evidence is 2026 observation history: legacy events have no effective dates and all 91,710 canonical event dates equal observation timestamps. Seven closed canonical listing lifecycles are present. Source-specific licensing and failing upstream stable/complete/trust profiles prevent blanket completeness or redistribution claims. Reserved as an external holdout, with no ingestion or ML use.",
+  "status": "verified",
+  "actor": "Codex / Adanos external-reference collection",
+  "event_date": "2026-11-15",
+  "source_urls": [
+    "https://github.com/adanos-software/free-ticker-database/tree/1865e9405069262e72a23f9c37b830470c51973f",
+    "https://raw.githubusercontent.com/adanos-software/free-ticker-database/1865e9405069262e72a23f9c37b830470c51973f/docs/CANONICAL_V4.md",
+    "https://raw.githubusercontent.com/adanos-software/free-ticker-database/1865e9405069262e72a23f9c37b830470c51973f/docs/SOURCE_LICENSING.md"
+  ],
+  "evidence": {
+    "commit": "1865e9405069262e72a23f9c37b830470c51973f",
+    "commit_utc": "2026-11-14T18:53:03Z",
+    "files_downloaded": 71,
+    "downloaded_bytes": 196868676,
+    "all_downloads_HTTP200": true,
+    "all_git_blobs_verified": true,
+    "CSV_audit": {
+      "complete_tables": 28,
+      "aggregate_rows_across_overlapping_tables": 1724871,
+      "all_consistent_row_width": true
+    },
+    "table_rows": {
+      "data/aliases.csv": 129143,
+      "data/canonical_v4/coverage_contracts.csv": 136,
+      "data/canonical_v4/identifier_assertions.csv": 168733,
+      "data/canonical_v4/instruments.csv": 75329,
+      "data/canonical_v4/issuers.csv": 75329,
+      "data/canonical_v4/listing_events.csv": 91710,
+      "data/canonical_v4/listings.csv": 97764,
+      "data/canonical_v4/sources.csv": 147,
+      "data/canonical_v4/venues.csv": 87,
+      "data/core_aliases.csv": 126002,
+      "data/core_listings.csv": 63611,
+      "data/coverage_expansion_listings.csv": 19650,
+      "data/cross_listings.csv": 43013,
+      "data/history/daily_listing_summary.csv": 87,
+      "data/history/latest_snapshot.csv": 97757,
+      "data/history/listing_events.csv": 99088,
+      "data/history/listing_status_history.csv": 114152,
+      "data/identifiers.csv": 65708,
+      "data/identifiers_extended.csv": 97757,
+      "data/instrument_scopes.csv": 97757,
+      "data/listing_index.csv": 97757,
+      "data/listings.csv": 97757,
+      "data/masterfiles/commercial_source_options.csv": 6,
+      "data/masterfiles/exchange_scope_decisions.csv": 38,
+      "data/masterfiles/financialdata_isin_supplemental_listings.csv": 557,
+      "data/masterfiles/symbol_mapping_overrides.csv": 0,
+      "data/masterfiles/venue_mic_mapping.csv": 88,
+      "data/tickers.csv": 65708
+    },
+    "date_audit": {
+      "data/history/listing_events.csv": {
+        "rows": 99088,
+        "event_type": {
+          "listed": 49917,
+          "taxonomy_changed": 22125,
+          "not_observed": 11417,
+          "renamed": 8964,
+          "country_changed": 3591,
+          "identifier_changed": 2567,
+          "identifier_removed": 444,
+          "reclassified": 55,
+          "delisted": 7,
+          "symbol_changed": 1
+        },
+        "evidence_status": {
+          "observed_unverified": 39230,
+          "": 34754,
+          "reviewed": 24330,
+          "verified": 485,
+          "official": 289
+        },
+        "effective_at": {
+          "nonblank": 0,
+          "min": null,
+          "max": null,
+          "year_counts": {}
+        },
+        "observed_at": {
+          "nonblank": 99088,
+          "min": "2026-04-04T13:59:38Z",
+          "max": "2026-11-14T18:28:56Z",
+          "year_counts": {
+            "2026": 99088
+          }
+        },
+        "effective_equals_observed_rows": 0
+      },
+      "data/history/listing_status_history.csv": {
+        "rows": 114152,
+        "status": {
+          "active": 114115,
+          "delisted": 37
+        },
+        "evidence_status": {
+          "observed_unverified": 114115,
+          "official": 37
+        },
+        "effective_at": {
+          "nonblank": 0,
+          "min": null,
+          "max": null,
+          "year_counts": {}
+        },
+        "first_observed_at": {
+          "nonblank": 114152,
+          "min": "2026-04-02T07:11:51Z",
+          "max": "2026-11-14T13:34:12Z",
+          "year_counts": {
+            "2026": 114152
+          }
+        },
+        "last_observed_at": {
+          "nonblank": 114152,
+          "min": "2026-04-05T11:19:08Z",
+          "max": "2026-11-14T13:34:12Z",
+          "year_counts": {
+            "2026": 114152
+          }
+        }
+      },
+      "data/canonical_v4/listing_events.csv": {
+        "rows": 91710,
+        "event_type": {
+          "listed": 49094,
+          "taxonomy_changed": 22093,
+          "renamed": 8830,
+          "not_observed": 5084,
+          "country_changed": 3563,
+          "identifier_changed": 2547,
+          "identifier_removed": 437,
+          "reclassified": 55,
+          "delisted": 7
+        },
+        "evidence_status": {
+          "observed_unverified": 66664,
+          "reviewed": 24279,
+          "verified": 483,
+          "official": 284
+        },
+        "effective_at": {
+          "nonblank": 91710,
+          "min": "2026-04-04T13:59:38Z",
+          "max": "2026-11-14T13:34:12Z",
+          "year_counts": {
+            "2026": 91710
+          }
+        },
+        "observed_at": {
+          "nonblank": 91710,
+          "min": "2026-04-04T13:59:38Z",
+          "max": "2026-11-14T13:34:12Z",
+          "year_counts": {
+            "2026": 91710
+          }
+        },
+        "effective_equals_observed_rows": 91710
+      },
+      "data/canonical_v4/listings.csv": {
+        "rows": 97764,
+        "status": {
+          "active": 97757,
+          "delisted": 7
+        },
+        "valid_from": {
+          "nonblank": 97764,
+          "min": "2026-04-02T07:11:51Z",
+          "max": "2026-11-14T13:34:12Z",
+          "year_counts": {
+            "2026": 97764
+          }
+        },
+        "valid_to": {
+          "nonblank": 7,
+          "min": "2026-09-08T09:30:19Z",
+          "max": "2026-10-19T14:58:37Z",
+          "year_counts": {
+            "2026": 7
+          }
+        }
+      },
+      "data/canonical_v4/instruments.csv": {
+        "rows": 75329,
+        "status": {
+          "active": 75322,
+          "historical": 7
+        },
+        "valid_from": {
+          "nonblank": 75329,
+          "min": "2026-04-02T07:11:51Z",
+          "max": "2026-11-14T13:34:12Z",
+          "year_counts": {
+            "2026": 75329
+          }
+        },
+        "valid_to": {
+          "nonblank": 7,
+          "min": "2026-09-08T09:30:19Z",
+          "max": "2026-10-19T14:58:37Z",
+          "year_counts": {
+            "2026": 7
+          }
+        }
+      },
+      "data/canonical_v4/identifier_assertions.csv": {
+        "rows": 168733,
+        "scheme": {
+          "ISIN": 73992,
+          "FIGI": 64867,
+          "LEI": 17613,
+          "CIK": 7885,
+          "WKN": 4376
+        },
+        "adjudication_status": {
+          "accepted": 123734,
+          "provisional": 38196,
+          "quarantined_identity_conflict": 6803
+        },
+        "valid_from": {
+          "nonblank": 168733,
+          "min": "2026-04-02T07:11:51Z",
+          "max": "2026-11-14T13:34:12Z",
+          "year_counts": {
+            "2026": 168733
+          }
+        },
+        "valid_to": {
+          "nonblank": 0,
+          "min": null,
+          "max": null,
+          "year_counts": {}
+        }
+      }
+    },
+    "licensing": {
+      "repository_license": "MIT",
+      "repository_license_file": "snapshot/LICENSE",
+      "scope": "Repository code/original material; upstream data rights remain source-specific, not blanket MIT",
+      "source_policy_file": "snapshot/docs/SOURCE_LICENSING.md",
+      "source_status_counts_declared_by_upstream": {
+        "review_required": 128,
+        "verified_restricted": 9,
+        "verified_open": 1
+      },
+      "independent_legal_adjudication": false
+    },
+    "local_exact_CIK_comparison": {
+      "Adanos_eligible_rows": 5431,
+      "local_active_in_scope_rows_with_CIK": 5607,
+      "counts": {
+        "same_reported_CIK": 5145,
+        "no_local_active_association": 286
+      },
+      "local_input": "data/release/identity.parquet",
+      "local_input_sha256": "95419a6eddf23574dcdfc7f005878c21041e828c3e276189531b9528f672ee11",
+      "local_input_unchanged": true,
+      "meaning": "Shared-publisher descriptive overlap, not independent legal/security accuracy"
+    },
+    "new_model_fits": 0,
+    "canonical_rows_written": 0,
+    "upstream_code_executed": false
+  },
+  "artifacts": [
+    "data/holdouts/external_security_masters/2026-11-15/adanos/collection_manifest.json",
+    "data/holdouts/external_security_masters/2026-11-15/adanos/report.md",
+    "data/holdouts/external_security_masters/2026-11-15/adanos/audit_summary.json"
+  ],
+  "limitations": [
+    "This is a bounded 197 MB subset, not all 1,070 repository files; 241 uncollected CSV tables are inventoried.",
+    "Current venue/symbol keys and natural-language aliases are not permanent or historically dated issuer identities.",
+    "Observation timestamps substituted into canonical effective/validity fields do not establish actual exchange/legal dates.",
+    "MIT for repository code/original material does not override upstream source rights; source-license statuses were recorded, not independently legally adjudicated.",
+    "Current reported-CIK overlap shares SEC source lineage and is not independent accuracy or coverage ground truth.",
+    "Issuer IDs are conservative instrument-scoped placeholders; source rows and overlapping tables are not independent companies."
+  ],
+  "next_step": "Integrator should append this contribution and link the reserved subset in the alternatives index. Keep source-specific terms and date-clock distinctions explicit; register any future comparator experiment separately and obtain independently checked historical cases before accuracy or novelty claims.",
+  "tags": [
+    "external-reference",
+    "Adanos",
+    "pinned-commit",
+    "actual-download",
+    "complete-selected-tables",
+    "history-clock-audit",
+    "licensing",
+    "holdout-only",
+    "no-ingestion",
+    "no-fit"
+  ]
+}

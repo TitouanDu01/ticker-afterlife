@@ -1,0 +1,33 @@
+{
+  "question": "Can release quality retain publication evidence while making numeric action-date quarantine visible and rejecting silent date guesses?",
+  "actor": "Codex / round-five action-date quality invariant",
+  "event_date": "2026-11-14",
+  "action": "Added a warning for historical evidence with effective_date_basis=quarantined_numeric_date_order and an error if its announced action date is filled. The audit preserves input publication fields and includes up to five ticker/document/date examples. Added focused null/blank, bounded-example, nonblank-error and nonmutation regressions. Only quality.py and test_quality.py changed; frozen source, collectors and registered ML code were untouched.",
+  "outcome": "All 44 quality tests pass. A synthetic release harness using the frozen 1,827-row source proposal passes with exactly 82 quarantine warnings, zero errors and five limited examples; the proposal SHA remains unchanged. Valid publication observations remain available while a date inserted under the quarantine flag fails the audit.",
+  "status": "implemented",
+  "evidence": {
+    "quality_tests_passed": 44,
+    "staged_publication_rows": 1827,
+    "quarantined_action_dates_warned": 82,
+    "synthetic_harness_errors": 0,
+    "limited_examples": 5,
+    "source_proposal_unchanged": true
+  },
+  "artifacts": [
+    "src/ticker_afterlife/quality.py",
+    "tests/test_quality.py",
+    "data/raw/continuation/2026-11-14-round5-historical/proposed_historical_evidence.parquet"
+  ],
+  "limitations": [
+    "The staged-data harness is not the completed published-release quality run; the fresh reports phase owns that verification.",
+    "A warning establishes retained uncertainty, not a repaired date or authenticated action execution."
+  ],
+  "next_step": "Run fresh quality/report imports after the active core finishes so the release reports include the 82 action-date warnings. Import this separate contribution once; no journal append by this worker.",
+  "tags": [
+    "round5",
+    "quality-invariant",
+    "date-quarantine",
+    "no-guessed-action-date",
+    "publication-evidence"
+  ]
+}

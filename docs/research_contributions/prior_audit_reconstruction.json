@@ -1,0 +1,621 @@
+[
+  {
+    "question": "What is the project actually trying to reconstruct?",
+    "action": "Defined ticker-by-issuer periods and a weaker historical evidence layer.",
+    "outcome": "A ticker is a reusable label. The target is attributed historical identity, with uncertainty; a complete free CRSP replacement has not been demonstrated.",
+    "status": "verified",
+    "source_urls": [],
+    "artifacts": [
+      "README.md",
+      "docs/METHOD.md"
+    ],
+    "limitations": "Issuer, security and exchange identity are different.",
+    "tags": [
+      "scope",
+      "story"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Did the starting reports accurately describe the current dataset?",
+    "action": "Compared Parquet tables with the published status document.",
+    "outcome": "The actual baseline had 41,469 identity periods, 34,895 identity tickers, 274,270 events and 74,091 evidence rows. STATUS.md still reported much smaller earlier counts.",
+    "status": "corrected",
+    "source_urls": [],
+    "artifacts": [
+      "data/state/audit_baseline_20261112.json",
+      "docs/AUDIT.md"
+    ],
+    "limitations": "",
+    "tags": [
+      "baseline",
+      "reporting"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Can passing unit tests conceal substantial real-data inconsistencies?",
+    "action": "Ran the starting tests and a new full-release invariant audit.",
+    "outcome": "All 35 starting tests passed, but the real-data audit found 1,126 invariant error occurrences, including 490 CIK/issuer mismatches, 498 duplicate events, malformed dates and symbol spelling errors.",
+    "status": "verified",
+    "source_urls": [],
+    "artifacts": [
+      "docs/AUDIT.md",
+      "src/ticker_afterlife/quality.py"
+    ],
+    "limitations": "Error occurrences are not counts of independently wrong companies.",
+    "tags": [
+      "quality",
+      "negative-result"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Are name-filled CIKs reflected in issuer IDs and ticker summaries?",
+    "action": "Reviewed name enrichment and summary calculation order.",
+    "outcome": "Found 490 rows with CIK populated but issuer_id still NAME:/FIGI:. Updated IDs and recomputed summary/confidence after enrichment.",
+    "status": "implemented",
+    "source_urls": [],
+    "artifacts": [
+      "src/ticker_afterlife/build.py",
+      "tests/test_identity_review.py"
+    ],
+    "limitations": "",
+    "tags": [
+      "identity",
+      "bug"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Do event handlers close the correct historical periods?",
+    "action": "Tested recent activity, matured delistings, pending effective dates and coarse dates.",
+    "outcome": "Fixed ignored matured events and fabricated present-day closure of future events; coarse dates no longer become exact pins.",
+    "status": "implemented",
+    "source_urls": [],
+    "artifacts": [
+      "src/ticker_afterlife/build.py",
+      "tests/test_build.py"
+    ],
+    "limitations": "Exchange delisting still needs venue-scoped interpretation.",
+    "tags": [
+      "dates",
+      "events"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Can vendor price history start/end dates be used as listing and delisting dates?",
+    "action": "Reviewed Tiingo date semantics and event usage.",
+    "outcome": "No. Retyped price coverage facts and excluded them from exact boundary pinning.",
+    "status": "corrected",
+    "source_urls": [
+      "https://apimedia.tiingo.com/docs/tiingo/daily/supported_tickers.zip"
+    ],
+    "artifacts": [
+      "src/ticker_afterlife/sources/extra.py",
+      "data/release/tiingo_coverage.parquet"
+    ],
+    "limitations": "A missing price series is not proof that trading ceased.",
+    "tags": [
+      "dead-end",
+      "date-semantics"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Are FINRA calendarDay and effective date interchangeable?",
+    "action": "Checked FINRA documentation and source normalization.",
+    "outcome": "They are different. Added effective-date parsing, provenance, pagination, correction replay and explicit query checkpoints; 34,430 legacy records remained unconfirmed until refetched.",
+    "status": "corrected",
+    "source_urls": [
+      "https://developer.finra.org/docs"
+    ],
+    "artifacts": [
+      "src/ticker_afterlife/sources/finra.py",
+      "scripts/backfill_events.py"
+    ],
+    "limitations": "No effective date can be recovered from the old stored announcement date alone.",
+    "tags": [
+      "dates",
+      "finra"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Do multiple mirrored files represent independent confirmations?",
+    "action": "Reviewed SEC archives, Massive daily/history and Nasdaq/RR provenance.",
+    "outcome": "No. Collapsed known mirrors into publisher families for voting/confidence while retaining file-origin source counts.",
+    "status": "implemented",
+    "source_urls": [],
+    "artifacts": [
+      "src/ticker_afterlife/build.py"
+    ],
+    "limitations": "Different vendors can still share upstream data; observation count is not an independent sample count.",
+    "tags": [
+      "provenance",
+      "confidence"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Does the API handle ambiguity and updated release files consistently?",
+    "action": "Compared resolve with audit and exercised release cache replacement.",
+    "outcome": "Corrected overlap uncertainty, stale cache behavior, date/CIK normalization and visible quality flags.",
+    "status": "implemented",
+    "source_urls": [],
+    "artifacts": [
+      "src/ticker_afterlife/api.py",
+      "tests/test_api_review.py"
+    ],
+    "limitations": "One reconstructed candidate is not a guarantee of historical truth.",
+    "tags": [
+      "api",
+      "uncertainty"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Was the original name-model cross-validation free of identity leakage?",
+    "action": "Examined both names in negative pairs and threshold selection.",
+    "outcome": "No. Second-endpoint issuers crossed training/test folds. Added both-endpoint exclusion and fixed preselected thresholds.",
+    "status": "corrected",
+    "source_urls": [],
+    "artifacts": [
+      "src/ticker_afterlife/ml.py",
+      "docs/RESULTS.md"
+    ],
+    "limitations": "Weak labels can still be wrong when different CIKs are reorganizations of one business.",
+    "tags": [
+      "ml",
+      "leakage"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Did the leakage fix leave another evaluation problem?",
+    "action": "Examined which pairs received held-out predictions.",
+    "outcome": "Yes. All same-issuer positives were eligible, but most cross-fold negatives were omitted. Only 54.39% of real pairs were scored, with shifted class prevalence.",
+    "status": "open",
+    "source_urls": [],
+    "artifacts": [
+      "docs/RESULTS.md",
+      "docs/AUDIT.md"
+    ],
+    "limitations": "Subset precision is not deployment or population precision.",
+    "tags": [
+      "ml",
+      "selection-bias",
+      "next-experiment"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Is there a new freely downloadable delisted-symbol inventory?",
+    "action": "Retrieved Kibot combined and vendor-delisted instrument rosters through web text extraction.",
+    "outcome": "Collected 40,368 equity/ETF records across overlapping rosters, 26,210 canonical symbols, and 13,784 vendor-delisted records; excluded futures, FX and indexes.",
+    "status": "verified",
+    "source_urls": [
+      "https://www.kibot.com/files/2/all.txt",
+      "https://www.kibot.com/files/2/alldelisted.txt"
+    ],
+    "artifacts": [
+      "data/release/supplemental_inventory.parquet",
+      "data/release/supplemental_manifest.json"
+    ],
+    "limitations": "Whitespace-normalized extraction is not a byte-identical publisher download; archive starts are not listing dates.",
+    "tags": [
+      "acquisition",
+      "kibot"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Does a vendor-delisted flag necessarily contradict a current symbol?",
+    "action": "Compared Kibot flags with identity periods.",
+    "outcome": "Found 200 overlapping current symbols and 11,279 blank names in inventory records. Did not overwrite status automatically.",
+    "status": "verified",
+    "source_urls": [],
+    "artifacts": [
+      "docs/AUDIT.md",
+      "data/release/universe.parquet"
+    ],
+    "limitations": "Ticker reuse, different security lines or continued OTC trading can explain the overlap.",
+    "tags": [
+      "status",
+      "review-queue"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Can this environment download all public URLs directly?",
+    "action": "Tried bounded Python HTTPS requests and a browser fallback.",
+    "outcome": "Direct requests failed DNS/ConnectionError for several hosts; some TinyFish text extraction worked. A CSI browser fallback stalled and returned an error without a file.",
+    "status": "blocked",
+    "source_urls": [
+      "https://apps.csidata.com/factsheets.php?format=csv&type=stock",
+      "https://www.kibot.com/files/2/alldelisted.txt"
+    ],
+    "artifacts": [
+      "docs/SOURCE_REVIEW.md"
+    ],
+    "limitations": "This is an environment/access failure, not evidence the underlying data does not exist.",
+    "tags": [
+      "dead-end",
+      "access"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Does a new free Massive key reproduce the entire cached 2003+ reference history?",
+    "action": "Checked the current official endpoint entitlement table.",
+    "outcome": "No. The All Tickers documentation listed two years for free Basic, with deeper reference history on eligible paid plans. Corrected the earlier free-backfill promise.",
+    "status": "corrected",
+    "source_urls": [
+      "https://massive.com/docs/rest/stocks/tickers/all-tickers"
+    ],
+    "artifacts": [
+      "README.md",
+      "docs/SOURCE_REVIEW.md"
+    ],
+    "limitations": "History entitlement varies by endpoint and can change; no purchase made.",
+    "tags": [
+      "access",
+      "massive",
+      "assumption"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Could Alpha Vantage supply active and delisted listings?",
+    "action": "Verified LISTING_STATUS documentation, tried the public demo response and implemented an optional collector.",
+    "outcome": "Endpoint was verified; demo returned no usable bulk CSV. Added a tested personal-key collector, with no live rows collected in the prior audit.",
+    "status": "partial",
+    "source_urls": [
+      "https://www.alphavantage.co/documentation/#listing-status"
+    ],
+    "artifacts": [
+      "src/ticker_afterlife/sources/alphavantage.py",
+      "scripts/backfill_alphavantage.py"
+    ],
+    "limitations": "Collector readiness is not actual data acquisition; no issuer identifier supplied.",
+    "tags": [
+      "alpha-vantage",
+      "access"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Can SEC fails-to-deliver files add ticker/name/CUSIP evidence?",
+    "action": "Verified SEC archives from February 2004 and implemented ZIP/text parsers with validation.",
+    "outcome": "A high-value dated observation source was verified and the collector tested, but direct SEC downloads were blocked during the first audit.",
+    "status": "partial",
+    "source_urls": [
+      "https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data"
+    ],
+    "artifacts": [
+      "src/ticker_afterlife/sources/ftd.py",
+      "scripts/backfill_ftd.py"
+    ],
+    "limitations": "Sparse settlement observations do not prove continuous identity or delisting; publication is delayed.",
+    "tags": [
+      "sec",
+      "ftd",
+      "acquisition"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Should another delisted-equity repository be merged into the build?",
+    "action": "Checked YLiu95/delisted-equity-data provenance.",
+    "outcome": "Much of the US subset derives from royelee, already used for evaluation. Rejected ingestion to avoid contaminating the holdout.",
+    "status": "rejected",
+    "source_urls": [
+      "https://github.com/YLiu95/delisted-equity-data"
+    ],
+    "artifacts": [
+      "docs/SOURCE_REVIEW.md"
+    ],
+    "limitations": "Repository existence and headline counts do not establish independent new evidence.",
+    "tags": [
+      "dead-end",
+      "holdout",
+      "provenance"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Does a repository advertising 36,000 delisted symbols provide that dataset freely?",
+    "action": "Checked BlackFalconData's repository contents.",
+    "outcome": "It advertised a separate service rather than providing a verified free bulk file. Did not treat the headline as acquired data.",
+    "status": "rejected",
+    "source_urls": [
+      "https://github.com/BlackFalconData-org/delisted-stocks-list"
+    ],
+    "artifacts": [
+      "docs/SOURCE_REVIEW.md"
+    ],
+    "limitations": "This rejects the observed repository as a bulk-data source, not all services by that publisher.",
+    "tags": [
+      "dead-end",
+      "source-verification"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Are 1970s-1990s symbols in the Berkeley Options Database equity tickers?",
+    "action": "Checked actual examples and field definitions in the guide.",
+    "outcome": "Examples such as Cisco CYQ and Intel INQ are option roots; dates describe option listings. Rejected automatic equity ingestion.",
+    "status": "rejected",
+    "source_urls": [
+      "https://web.mit.edu/junpan/Public/bod-guide.pdf"
+    ],
+    "artifacts": [
+      "docs/SOURCE_REVIEW.md"
+    ],
+    "limitations": "Names can be archival clues but option roots are not stock ticker identities.",
+    "tags": [
+      "dead-end",
+      "options",
+      "date-semantics"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Can repeated FRASER OCR text be treated as company listings?",
+    "action": "Inspected archived price-table text and first-pass aggregation.",
+    "outcome": "No. Recurring headings and publication footers passed naive recurrence filters. Added conservative noise filtering, full-name keys and candidate-only identifier links.",
+    "status": "corrected",
+    "source_urls": [],
+    "artifacts": [
+      "src/ticker_afterlife/sources/fraser_quality.py",
+      "scripts/build_fraser.py"
+    ],
+    "limitations": "Accepted OCR is still unverified archival name evidence; it supplies no automatic ticker mapping.",
+    "tags": [
+      "fraser",
+      "ocr",
+      "negative-result"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Will the first full-archive implementation fit in available memory?",
+    "action": "Ran FRASER concatenation alongside identity reconstruction and inspected failures.",
+    "outcome": "The naive approach exhausted memory. Replaced the OCR aggregation with streaming counters and batched Arrow-backed finalizer assignments.",
+    "status": "failed",
+    "source_urls": [],
+    "artifacts": [
+      "scripts/build_fraser.py",
+      "src/ticker_afterlife/build.py"
+    ],
+    "limitations": "Failure was implementation/resource-related, not a source absence.",
+    "tags": [
+      "dead-end",
+      "performance",
+      "experiment"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Is ticker normalization idempotent?",
+    "action": "Ran the release gate after normalization and examined two remaining failures.",
+    "outcome": "IMH preferred symbols changed spelling only on a second normalization pass. Collapsing separators before suffix interpretation corrected the bug.",
+    "status": "corrected",
+    "source_urls": [],
+    "artifacts": [
+      "src/ticker_afterlife/symbols.py",
+      "tests/test_source_review.py"
+    ],
+    "limitations": "",
+    "tags": [
+      "symbols",
+      "regression"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "What did the first complete rebuilt release actually contain?",
+    "action": "Rebuilt stored observations, exported the union inventory and ran tests/invariants.",
+    "outcome": "Prior audit finished with 43,187 periods, 35,592 identity tickers, 114,450 evidence rows, 273,705 events and 64,531 discovery symbols. All 168 tests passed and the invariant gate had zero errors.",
+    "status": "verified",
+    "source_urls": [],
+    "artifacts": [
+      "docs/STATUS.md",
+      "docs/DATA_QUALITY.md",
+      "docs/AUDIT.md"
+    ],
+    "limitations": "These are the prior audit's results, not automatically current after continuation.",
+    "tags": [
+      "milestone",
+      "metrics"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Do 18 passing gold cases establish database accuracy?",
+    "action": "Compared smoke tests, outside reference agreement and heuristic flags.",
+    "outcome": "No. The 18 cases are small familiar examples; reference agreement is not population truth. Disclosed 164 filing-heuristic periods and thousands of undated/unconfirmed facts.",
+    "status": "verified",
+    "source_urls": [],
+    "artifacts": [
+      "docs/RESULTS.md",
+      "docs/AUDIT.md"
+    ],
+    "limitations": "Passing internal invariants cannot rule out semantically stale source mappings.",
+    "tags": [
+      "validation",
+      "limits"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Can first and last EDGAR filings define legal CIK lifetime?",
+    "action": "Compared the relinking screen with SEC CIK documentation.",
+    "outcome": "No. CIKs are permanent/non-expiring and paper filings exist. Marked affected periods as heuristic with confidence capped at 0.60, while noting the rule still needs verified transition evidence.",
+    "status": "corrected",
+    "source_urls": [
+      "https://www.sec.gov/submit-filings/filer-support-resources/how-do-i-guides/understand-utilize-edgar-cik-cik-confirmation-code-ccc"
+    ],
+    "artifacts": [
+      "src/ticker_afterlife/build.py",
+      "docs/AUDIT.md"
+    ],
+    "limitations": "The initial flagging covered some inferred spans but requires checking both sides of a synthetic boundary.",
+    "tags": [
+      "cik",
+      "assumption",
+      "uncertainty"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Should seven cached 2017-2018 SEC snapshots be restored as authoritative history?",
+    "action": "Recompiled the existing cached archive snapshots into issuer claims.",
+    "outcome": "The prior audit restored these snapshots and increased coverage. This was a provisional source-trust decision, not independently verified temporal accuracy.",
+    "status": "implemented",
+    "source_urls": [],
+    "artifacts": [
+      "data/runs/wb_sec_company_tickers.parquet",
+      "docs/AUDIT.md"
+    ],
+    "limitations": "Continuation subsequently found stale Google/Hertz mappings; preserve this decision so its correction remains visible.",
+    "tags": [
+      "archive",
+      "decision",
+      "to-be-corrected"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  },
+  {
+    "question": "Can project progress be narrated without inventing a neat success story?",
+    "action": "User requested a shared record of questions, dead ends, ideas and advances, including Claude.",
+    "outcome": "Created append-only structured research records, a rendered journal, and shared AGENTS.md/CLAUDE.md instructions. Prior events are explicitly retrospective.",
+    "status": "implemented",
+    "source_urls": [],
+    "artifacts": [
+      "src/ticker_afterlife/research_log.py",
+      "scripts/log_research.py",
+      "AGENTS.md",
+      "CLAUDE.md"
+    ],
+    "limitations": "Repository instructions support Claude collaboration but do not prove another Claude session has read them.",
+    "tags": [
+      "journal",
+      "collaboration"
+    ],
+    "actor": "Codex / prior audit",
+    "event_date": "2026-11-12",
+    "record_origin": "retrospective",
+    "evidence": "Reconstructed from saved AUDIT.md, SOURCE_REVIEW.md, RESULTS.md, STATUS.md and prior tool outcomes.",
+    "next_step": ""
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "question": "Does the CSI stock master contain accessible retired-symbol metadata, despite a premium delisted-price service?",
+    "action": "Opened the publisher factsheet directory and followed its NYSE stock link; then extracted the rendered HTML with TinyFish.",
+    "outcome": "Ordinary web extraction showed only navigation, but rendered HTML exposed 100 records and a total of 17,159. Many records had blank active flags, and an exact public CSV link was present. The initial empty extraction was a tool/format dead end, not evidence that the source lacked data.",
+    "status": "verified",
+    "source_urls": ["https://apps.csidata.com/FactsheetListing.aspx", "https://apps.csidata.com/factsheets.php?exchangeid=NYSE&format=html&type=stock"],
+    "evidence": ["data/raw/continuation/csi/nyse_page1_extracted.html"],
+    "next_step": "Follow publisher-linked CSV and verify full row counts and dates."
+  },
+  {
+    "question": "Can the complete public NYSE, Nasdaq+OTC and AMEX metadata rosters be collected without a paid account?",
+    "action": "Fetched the exact publisher-linked CSV URLs with TinyFish text extraction, preserved extracted CSVs locally, and recorded hashes/transport metadata.",
+    "outcome": "Retrieved 17,159 NYSE, 39,648 NASDAQ+OTC, and 1,870 AMEX vendor records, totaling 58,677. These are three vendor legacy-exchange buckets, not an exhaustive current US exchange roster. Prior CSV-access failures were overcome through a successful public extraction route; the reason earlier attempts failed is not established.",
+    "status": "verified",
+    "source_urls": ["https://apps.csidata.com/factsheets.php?type=stock&format=csv&exchangeid=NYSE", "https://apps.csidata.com/factsheets.php?type=stock&format=csv&exchangeid=NASDAQ", "https://apps.csidata.com/factsheets.php?type=stock&format=csv&exchangeid=AMEX"],
+    "evidence": ["data/raw/continuation/csi/nyse_extracted.csv", "data/raw/continuation/csi/nasdaq_extracted.csv", "data/raw/continuation/csi/amex_extracted.csv", "data/release/csi_evidence.manifest.json"],
+    "next_step": "Use as attributed vendor inventory, preserve raw spellings, and review unsupported preferred-share symbols."
+  },
+  {
+    "question": "Can CSI StartDate and EndDate be interpreted as dates when the attached ticker belonged to the attached company?",
+    "action": "Compared CSI's SITC series start with a dated primary exchange corporate-action notice and CSI's own explanation of factsheet start dates.",
+    "outcome": "CSI attaches SITC to a series starting 1993-02-02, whereas MIAX documents DDR to SITC effective 2018-10-12. CSI describes factsheet start dates as series starts. Therefore these fields cannot establish historical ticker-use intervals. The safe evidence export leaves identity dates blank and preserves vendor raw dates separately.",
+    "status": "rejected",
+    "source_urls": ["https://www.miaxglobal.com/alerts/2018/10/11/miax-options-and-miax-pearl-corporate-action-alert-ddr-corporation-ddr-name-and-0", "https://www.csidata.com/techjournal/csinews/200502/page01.html"],
+    "evidence": ["data/raw/continuation/csi/nyse_manifest.json", "src/ticker_afterlife/sources/csi.py", "tests/test_csi.py"],
+    "next_step": "Recover actual rename boundaries from independently dated actions rather than coverage metadata."
+  },
+  {
+    "question": "Are valid ISO date strings necessarily historically plausible?",
+    "action": "Inspected the oldest vendor dates and checked the two NYSE Ares Acquisition Corporation II records against the issuer's SEC filing.",
+    "outcome": "AACT and AACT.UN have CSI StartDate 1925-09-24. The issuer's 8-K reports an IPO consummated 2023-04-25. These dates pass ISO and ordering checks but are unsafe historical evidence. The two records are retained as undated inventory with extreme-date review flags, not silently corrected to a guessed year.",
+    "status": "verified",
+    "source_urls": ["https://www.sec.gov/Archives/edgar/data/1853138/000119312523131030/d505240d8k.htm"],
+    "evidence": ["data/raw/continuation/csi/nyse_manifest.json", "tests/test_csi.py"],
+    "next_step": "Develop a corroboration-based historical date plausibility audit using verified corporate actions and IPO evidence."
+  },
+  {
+    "question": "Can vendor-local IDs help preserve ticker reuse without pretending they are CIKs or globally permanent security identifiers?",
+    "action": "Compared multiple CSI records carrying the same DPS symbol.",
+    "outcome": "CSI 1001 names Dr Pepper/7up; CSI 15382 names Dawson Production Services. The adapter preserves both as CSI-prefixed vendor-local records with no guessed CIK or exact ticker interval. Vendor ID permanence itself remains unverified.",
+    "status": "verified",
+    "source_urls": ["https://apps.csidata.com/factsheets.php?type=stock&format=csv&exchangeid=NYSE"],
+    "evidence": ["data/raw/continuation/csi/nyse_manifest.json", "tests/test_csi.py"],
+    "next_step": "Use local vendor-ID links as a separate graph layer, corroborated before identity promotion."
+  },
+  {
+    "question": "How much safe inventory evidence does this source add, and which rows require review?",
+    "action": "Implemented a strict CSV adapter and complete-three-roster publication command, with offline regression tests and explicit row quarantine.",
+    "outcome": "Eight tests passed. Initial validated export contains 56,524 vendor records, 49,932 canonical symbols, 39,598 vendor-inactive flags and 13,605 symbols absent the then-current 64,531-symbol universe. Quarantined 2,153 records, chiefly unsupported plus-format symbols and six non-US/non-equity current-scope rows. Inactive flags are unconfirmed vendor claims, not verified delistings. All canonical identity date/CIK fields are blank.",
+    "status": "verified",
+    "source_urls": ["https://apps.csidata.com/FactsheetListing.aspx"],
+    "evidence": ["src/ticker_afterlife/sources/csi.py", "scripts/backfill_csi.py", "tests/test_csi.py", "data/release/csi_evidence.parquet", "data/release/csi_evidence.manifest.json", "data/raw/quarantine/csi_inventory.parquet"],
+    "next_step": "Parent should add the evidence file to historical aggregation and compare universe counts without changing identity periods."
+  },
+  {
+    "question": "Does public metadata access establish permission to redistribute the complete vendor roster?",
+    "action": "Read the publisher directory's access and copyright statements without accepting terms or creating an account.",
+    "outcome": "The directory distinguishes premium delisted price service from public factsheet links and carries an all-rights-reserved notice. No clear general redistribution grant for the full metadata roster was verified. This is an unresolved permission question, not a claim that reuse is prohibited.",
+    "status": "open",
+    "source_urls": ["https://apps.csidata.com/FactsheetListing.aspx"],
+    "evidence": ["docs/SOURCE_REVIEW.md"],
+    "next_step": "Keep existing project publication restrictions; confirm the applicable metadata terms before any public bulk redistribution."
+  }
+]

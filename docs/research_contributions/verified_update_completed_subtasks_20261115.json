@@ -1,0 +1,701 @@
+[
+  {
+    "question": "Which of 542 raw SEC symbol leads can be verified as current issuer observations, and which are spelling variants, stale references, prospective listings or unresolved securities?",
+    "action": "Retrieved 276 native submissions profiles for all 542 leads, two official current directories and 20 bounded primary filings. Implemented pure verification/classification helpers, staged every per-row result with hashes, preserved conflicts, and separately adjudicated seven new current associations with nine filing-day observation points. Kept canonical integration to the root worker.",
+    "outcome": "530 of 542 raw symbols already exist after project canonicalization. Native/current verification accepts 493 associations and quarantines 49. Primary filings plus the current directory resolve seven of 12 genuinely new symbols, producing 500 combined current observations and 42 unresolved leads. New accepted symbols are QUIT, XGPU, CRMN, LOVIW, SCQCR, SCQCW and LOB.PRB; these include three common-share names and four other securities. 276 native profiles and 237 former names are staged. No IPO/start date or exact trading execution is inferred.",
+    "status": "verified",
+    "actor": "Codex / SEC additions verification",
+    "event_date": "2026-11-15",
+    "source_urls": [
+      "https://data.sec.gov/submissions/",
+      "https://www.nasdaqtrader.com/dynamic/symdir/nasdaqlisted.txt",
+      "https://www.nasdaqtrader.com/dynamic/symdir/otherlisted.txt",
+      "https://www.sec.gov/Archives/edgar/data/1462120/000146212026000075/lob-20261104.htm",
+      "https://www.sec.gov/Archives/edgar/data/1462120/000146212026000081/lob-20261109.htm",
+      "https://www.sec.gov/Archives/edgar/data/1503802/000119312526444164/d141618d8k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1503802/000119312526448516/d122780d8k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1561540/000106299326005869/form6k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1812727/000149315226048229/form8-k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1812727/000149315226050810/form8-k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1982960/000149315226048803/form6-k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1982960/000149315226051607/form6-k.htm",
+      "https://www.sec.gov/Archives/edgar/data/2031009/000121390026118516/ea0312035-6k_skyline.htm",
+      "https://www.sec.gov/Archives/edgar/data/2031009/000121390026118491/ea0311820-6k_skyline.htm",
+      "https://www.sec.gov/Archives/edgar/data/2115191/000121390026105260/ea0306958-8k_live6.htm",
+      "https://www.sec.gov/Archives/edgar/data/2115191/000121390026118124/ea0311750-8k_live6.htm",
+      "https://www.sec.gov/Archives/edgar/data/2131303/000118518526005145/spac8k110226.htm",
+      "https://www.sec.gov/Archives/edgar/data/2131303/000118518526005247/spac8k110626.htm",
+      "https://www.sec.gov/Archives/edgar/data/2162540/000119312526455481/d338869ds1.htm",
+      "https://www.sec.gov/Archives/edgar/data/927971/000119312526393059/d538647d6k.htm",
+      "https://www.sec.gov/Archives/edgar/data/927971/000119312526426817/d166655d6k.htm",
+      "https://www.sec.gov/Archives/edgar/data/949858/000119312526410781/achv-20261001.htm",
+      "https://www.sec.gov/Archives/edgar/data/949858/000119312526455404/achv-20261110.htm"
+    ],
+    "evidence": {
+      "base_summary": {
+        "input_rows": 542,
+        "native_profile_requests": 276,
+        "valid_native_profiles": 276,
+        "native_former_names": 237,
+        "accepted_current_associations": 493,
+        "quarantined": 49,
+        "reasons": {
+          "native_SEC_profile_confirms_current_ticker_CIK": 493,
+          "official_directory_exchange_conflict": 28,
+          "ticker_not_in_current_native_profile": 20,
+          "current_native_exchange_disagrees_with_feed": 1
+        },
+        "security_type_hints": {
+          "PFD": 322,
+          "WARRANT": 78,
+          "RIGHT": 34,
+          "CS": 21,
+          "": 17,
+          "NOTE": 16,
+          "UNIT": 4,
+          "ADRC": 1
+        },
+        "scope_status": {
+          "known_other_security": 454,
+          "NYSE_Nasdaq_stock_name_hint": 22,
+          "unknown_security_class": 17
+        },
+        "existing_canonical_symbols_after_normalization": 530,
+        "genuinely_new_canonical_symbols": 12,
+        "accepted_genuinely_new_symbols": 0,
+        "directory_audit": [
+          {
+            "source": "nasdaqlisted",
+            "http_status": 200,
+            "parsed_rows": 5604,
+            "printed_creation_line": "File Creation Time: 1113202621:31|||||||"
+          },
+          {
+            "source": "otherlisted",
+            "http_status": 200,
+            "parsed_rows": 7682,
+            "printed_creation_line": "File Creation Time: 1113202621:31||||||"
+          }
+        ],
+        "local_identity_sha256": "95419a6eddf23574dcdfc7f005878c21041e828c3e276189531b9528f672ee11",
+        "local_identity_unchanged": true,
+        "current_clock_only": true,
+        "same_SEC_publisher_not_independent_gold": true,
+        "model_fits": 0,
+        "canonical_data_writes": 0
+      },
+      "independent_checks": {
+        "source_receipts_checked": 298,
+        "all_HTTP200_and_SHA256_match": true,
+        "initial_request_start_minimum_gap_seconds": 0.335506,
+        "initial_max_request_starts_in_one_second": 3,
+        "primary_observation_points_checked": 9,
+        "all_primary_points_equal_native_filing_date": true,
+        "primary_current_rows_checked": 7,
+        "all_current_points_retrieved_20261115": true,
+        "base_transfer_rows": 493,
+        "primary_extension_current_rows": 7,
+        "combined_current_rows": 500,
+        "unresolved_leads_after_primary": 42,
+        "raw_source_bytes": 50609292,
+        "model_fits": 0,
+        "canonical_writes_by_this_task": 0
+      },
+      "primary_transfer": {
+        "created_at_utc": "2026-11-15T02:36:11.104822+00:00",
+        "base_transfer_unchanged": true,
+        "accepted_current_rows": 7,
+        "accepted_primary_observation_points": 9,
+        "accepted_current_symbols": [
+          "CRMN",
+          "LOB.PRB",
+          "LOVIW",
+          "QUIT",
+          "SCQCR",
+          "SCQCW",
+          "XGPU"
+        ],
+        "unresolved_symbols": [
+          "ABGC",
+          "GLLD",
+          "KNRXF",
+          "KPTIQ",
+          "TORXF"
+        ],
+        "files": [
+          {
+            "path": "accepted_primary_current.csv",
+            "rows": 7,
+            "bytes": 5936,
+            "sha256": "f32b7ac3e56d954bce5a1bfbe0a52fc1fb8c019dac14bf65dc7d5d94004b264e"
+          },
+          {
+            "path": "primary_symbol_observation_points.csv",
+            "rows": 9,
+            "bytes": 5307,
+            "sha256": "cd755b2b8c9b802e986ff9d69262a108f9e3ecaaeea1f04d56c5b28abad7f34f"
+          },
+          {
+            "path": "primary12_adjudication_matrix.csv",
+            "rows": 12,
+            "bytes": 4672,
+            "sha256": "da3ee67a101033a4ac66f8197c6c39d11bafe01a700a7c97560a2c10083def38"
+          }
+        ]
+      },
+      "focused_tests_passed": 13,
+      "initial_validation_corrections": [
+        "Native null venue entries remain unknown rather than rejecting an entire issuer profile.",
+        "A focused ADR/depositary-share test caught rule ordering and was fixed before final transfer."
+      ],
+      "private_headers_saved": false,
+      "new_models_fitted": 0,
+      "canonical_data_writes_by_worker": 0
+    },
+    "artifacts": [
+      "scripts/verify_sec_additions_20261115.py",
+      "src/ticker_afterlife/sec_additions.py",
+      "tests/test_sec_additions.py",
+      "data/validation/sec_additions_20261115/collection_manifest.json",
+      "data/validation/sec_additions_20261115/transfer_manifest.json",
+      "data/validation/sec_additions_20261115/primary_adjudication_transfer.json",
+      "data/validation/sec_additions_20261115/per542_audit.csv",
+      "data/validation/sec_additions_20261115/accepted_current_observations.csv",
+      "data/validation/sec_additions_20261115/accepted_primary_current.csv",
+      "data/validation/sec_additions_20261115/primary_symbol_observation_points.csv",
+      "data/validation/sec_additions_20261115/primary12_adjudication_matrix.csv",
+      "data/validation/sec_additions_20261115/verification_report.md",
+      "data/validation/sec_additions_20261115/independent_verification_checks.json"
+    ],
+    "limitations": [
+      "Native SEC submissions and ticker feeds share a publisher and are not independent legal/security gold.",
+      "Directory classifications are printed-name/flag hints, not a complete independently adjudicated common-stock scope.",
+      "The nine primary dates are filing observations; no continuous history, IPO date or actual exchange first print is established.",
+      "XGPU remains current-only despite an earlier intended date; CRMN announced effect is not execution verification.",
+      "Five genuinely new leads and 42 total leads remain unresolved after bounded follow-up.",
+      "The 493-row subset is a partial source, not a complete daily snapshot. The full 10,404-row feed remains reserved."
+    ],
+    "next_step": "Root should integrate only explicitly selected current/point observations with SEC-family weighting, retain partial-source semantics and all quarantines, preserve frozen earlier models/tests and register any new ML experiment separately.",
+    "tags": [
+      "SEC-verification",
+      "542leads",
+      "native-CIK",
+      "canonical-spellings",
+      "primary-filings",
+      "current-observation",
+      "partial-source",
+      "security-types",
+      "no-backdating",
+      "no-fit"
+    ]
+  },
+  {
+    "actor": "Codex / contextual V2 preparation",
+    "event_date": "2026-11-15",
+    "status": "partial",
+    "question": "Can broader independent SEC names and distinct-issuer retrieval improve source-heldout issuer matching on genuinely untouched target companies?",
+    "action": "Inspected the immutable V1 protocol, exclusions and structural candidate failures. Attempted a stricter fresh same-scope pool, then prospectively registered a separately approved XASE-only stress study after the original pool was exhausted. Implemented new ranking, explicit NULL abstention, strong normalized-name baselines, finite four-option development and hash-gated stages. Copied archived preintegration SEC inputs and accepted staged additions, prepared all new cases without fitting, ran focused tests and verified the freeze.",
+    "outcome": "The old NYSE/Nasdaq query scope has zero untouched target families after excluding all consumed V1 query/candidate CIKs and aliases. A prospectively approved XASE-only scope has 478 actual issuer-era queries from 261 CIKs. After whole-query candidate-family purges, 240 train, 107 development and 65 test queries remain, with 54 train and 12 development queries retained as purged records. All 65 test queries remain. Preparation meets registered minimums; no learner was fitted or scored. Development and final stages require separate integrator authorizations.",
+    "evidence": {
+      "initial_same_scope_fresh_queries": 0,
+      "V1_consumed_query_CIKs": 837,
+      "V1_consumed_query_or_candidate_CIKs": 1838,
+      "structural_diagnosis_not_new_prediction": {
+        "V1_final_missing_reference_candidates": 55,
+        "reference_CIK_in_full_SEC_catalogue": 49,
+        "reference_CIK_absent_full_SEC_catalogue": 6
+      },
+      "score_blind_other_venues": {
+        "XASE": {
+          "queries": 478,
+          "CIKs": 261
+        },
+        "ARCX": {
+          "queries": 6,
+          "CIKs": 4
+        },
+        "BATS": {
+          "queries": 3,
+          "CIKs": 3
+        },
+        "explicit_OTC": {
+          "queries": 0
+        }
+      },
+      "selected_scope": "XASE ONLY, prospectively approved; no ARCX/BATS/empty-venue or OTC substitution",
+      "frozen_train": {
+        "queries": 240,
+        "groups": 132,
+        "K10_real_pairs": 3815,
+        "K30_real_pairs": 11399,
+        "candidate_coverage_both_K": 0.9708333333333333
+      },
+      "frozen_development": {
+        "queries": 107,
+        "groups": 56,
+        "K10_real_pairs": 1690,
+        "K30_real_pairs": 5099,
+        "candidate_coverage_both_K": 0.9252336448598131
+      },
+      "frozen_test": {
+        "queries": 65,
+        "groups": 40,
+        "K10_real_pairs": 1004,
+        "K30_real_pairs": 3050,
+        "candidate_coverage_both_K": 0.9846153846153847
+      },
+      "whole_query_purges": {
+        "train": 54,
+        "development": 12,
+        "test": 0
+      },
+      "independent_catalogue": {
+        "alias_rows": 97476,
+        "claim_rows": 51810,
+        "source_family": "SEC only"
+      },
+      "accepted_SEC_additions": {
+        "observations": 493,
+        "native_profiles": 276,
+        "former_names": 237,
+        "quarantined_leads_excluded": 49,
+        "not_542_new_firms": true
+      },
+      "freshness": {
+        "blocked_CIKs": 30366,
+        "blocked_alias_keys": 128475,
+        "new_target_CIK_overlap_V1": 0,
+        "scope": "known cached alias/family closure, not complete ultimate-parent independence"
+      },
+      "freeze_sha256": "418dde86a2a47e5c6aa862841c2a813f0995dea4a2fdf231e0087179c3c7d086",
+      "integrity": {
+        "frozen_source_paths": 229,
+        "prior_experiment_files_verified_unchanged": 257,
+        "new_focused_tests_passed": 12,
+        "real_fits": 0,
+        "real_predictive_scores": 0
+      },
+      "maximum_registered_fits": 4,
+      "finite_grid": {
+        "K": [
+          10,
+          30
+        ],
+        "C": [
+          0.1,
+          1.0
+        ]
+      },
+      "null_interpretation": "NULL is abstention and is NEVER counted as a correct issuer assignment, including when no reference candidate exists. Correct unknown rejections and rejected possible correct links are separate metrics.",
+      "authorization": "No development_authorized.json or final_authorized.json was created by this worker. Each stage checks matching freeze/decision hashes."
+    },
+    "source_urls": [
+      "https://massive.com/docs/rest/stocks/tickers/all-tickers",
+      "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+    ],
+    "artifacts": [
+      "src/ticker_afterlife/research_contextual_v2.py",
+      "scripts/evaluate_contextual_v2.py",
+      "scripts/report_contextual_v2.py",
+      "tests/test_contextual_v2.py",
+      "data/experiments/contextual_issuer_pilot_v2/venue_feasibility.json",
+      "data/experiments/contextual_issuer_pilot_v2/input_snapshot",
+      "data/experiments/contextual_issuer_pilot_v2/protocol.json",
+      "data/experiments/contextual_issuer_pilot_v2/freeze.json",
+      "data/experiments/contextual_issuer_pilot_v2/cohort_counts.json",
+      "data/experiments/contextual_issuer_pilot_v2/report.md"
+    ],
+    "limitations": [
+      "Prepared candidate coverage is not predictive model performance. There are no new ML results yet.",
+      "XASE is a new exchange scope, not a replacement sample from the exhausted NYSE/Nasdaq universe. Comparing the two cohort accuracies would confound scope with implementation.",
+      "Only 65 untouched test queries in 40 target groups remain; uncertainty and eras must be reported.",
+      "Current SEC names and former-name records are reconstructed retrospectively, not investor-time information or proof of stock listing validity.",
+      "The reference is source-reported CIK, not independently adjudicated legal/security identity. Vendor CS/ADRC labels do not prove operating-company scope.",
+      "Familiar distractors can occur. Whole-query purges protect reserved target families; ultimate-parent independence is not established.",
+      "No expected gain, production adoption, calibrated probability or financial backtest improvement is promised."
+    ],
+    "next_step": "Integrator independently reviews the frozen preparation and code, then may authorize exactly the four development fits. Freeze the DEV-only model/baseline/policy decisions and review them before authorizing one final score batch. Preserve the immutable V1 and reassignment finals.",
+    "tags": [
+      "contextual-ML-v2",
+      "XASE",
+      "new-targets",
+      "same-scope-exhaustion",
+      "source-heldout",
+      "NULL-abstention",
+      "finite-registration",
+      "prepare-only",
+      "no-fit-yet"
+    ]
+  },
+  {
+    "question": "Does the separately registered V2 XASE source-association experiment preserve native labels, unseen target families, gold-independent blocking and isolated train/development/test preparation?",
+    "action": "Reviewed V2 code and protocol before fitting. Independently verified frozen source/code/preparation hashes,221priorV1raw-source anchors and baseline catalogue bytes; checked every native raw query tuple/CIK/date and every pair label, reconstructed all known alias/family component hashes and whole-query purges, verified all1838V1query/candidateCIK exclusions and expanded alias closure, rebuilt20bounded K10/K30 candidate rosters/features and checked all NULL rows for both registered K options. All478XASEqueries exactly match the registered source-blind pool. No model,DEV or final-score artifacts opened; no fits or predictions. Independently rebuilt the complete487row score-blind venue pool from96raw vendor files and the executed hash/stratification recipe; every native field/order/hash matches.",
+    "outcome": "Preparation audit passes:478native XASE queries/261CIKs,22421real pairs and66956component assignments havezero mismatches. No consumedV1 target or alias overlap. Train240queries/132groups,DEV107/56,TEST65/40;54train and12DEVqueries are purged whole, withzero protected candidate endpoints remaining andall65testqueries retained.20bounded retrieval/featurechecks pass; all57features are finite. Both K10/K30 have478correctly constructed NULL hypotheses; each query has exactlyone positive source-association label. NULL is an abstention, never a correct issuer assignment.",
+    "status": "verified",
+    "actor": "Codex / independent V2 preparation and anti-leak audit",
+    "event_date": "2026-11-15",
+    "record_origin": "live",
+    "source_urls": [
+      "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "https://massive.com/docs/rest/stocks/tickers/all-tickers"
+    ],
+    "evidence": {
+      "audit": "data/validation/contextual_v2_independent_preparation_20261115.json",
+      "freeze_sha256": "418dde86a2a47e5c6aa862841c2a813f0995dea4a2fdf231e0087179c3c7d086",
+      "source_files_checked": 229,
+      "code_files_checked": 12,
+      "prepared_artifacts_checked": 11,
+      "prior_V1_raw_source_anchors": 221,
+      "raw_source_anchor_mismatches": 0,
+      "native_queries_checked": 478,
+      "real_pair_labels_checked": 22421,
+      "known_component_CIKs_checked": 66956,
+      "V1_consumed_CIKs_blocked": 1838,
+      "expanded_blocked_CIKs": 30366,
+      "expanded_alias_keys": 128475,
+      "protected_endpoint_leaks": 0,
+      "bounded_retrieval_feature_pairs": 20,
+      "NULL_checks_per_K": 478,
+      "feature_dimensions": 57,
+      "all_features_finite": true,
+      "registered_pool_selection": {
+        "frozen_pool_rows": 487,
+        "registered_XASE_pool_rows": 478,
+        "prepared_queries": 478,
+        "every_XASE_pool_query_retained_before_partition_purges": true,
+        "query_values_order_and_hashes_match_frozen_pool": true,
+        "pool_hash_recipe": "Pending exact source-generation recipe; no V1-prefix assumption used for verification."
+      },
+      "auditor_fits": 0,
+      "auditor_predictions": 0,
+      "model_DEV_final_score_files_opened": false,
+      "old_score_files_opened": false,
+      "preserved_score_files_not_rehashed_per_instruction": 257,
+      "audit_bookkeeping_note": "An optional first hash check assumed the V1 prefix and stopped before saving. After the worker supplied the executed V2 recipe, an independent full raw-metadata rebuild reproduced every pool field/order/hash exactly. No experiment data/code changed.",
+      "independent_raw_pool_reconstruction": {
+        "verified_at_utc": "2026-11-15T02:55:40.219909+00:00",
+        "raw_files": 96,
+        "frozen_pool_rows": 487,
+        "independently_rebuilt_pool_rows": 487,
+        "all_pool_native_fields_order_and_hashes_identical": true,
+        "prepared_query_hash_mismatches": 0,
+        "recipe": "SHA256(context-v2-venue-audit|CIK|ticker|date|name|primary_exchange); sorted native files, fixed CS/ADRC/bare1–5letter/CIK/alias exclusions; lowest SHA perCIK/era/venue. Preparation selects XASE and expanded exclusions before cap1200.",
+        "pool_is_rebuilt_not_just_read": true
+      }
+    },
+    "artifacts": [
+      "data/validation/contextual_v2_independent_preparation_20261115.json",
+      "data/experiments/contextual_issuer_pilot_v2/freeze.json",
+      "data/experiments/contextual_issuer_pilot_v2/protocol.json"
+    ],
+    "limitations": [
+      "Prepared-source hashes are checked against prior V1 raw anchors; snapshot profiles match archived preintegration baseline. This supports unchanged inputs but does not prove every initial code import time.",
+      "Twenty pair/retrieval checks do not reconstruct all fuzzy candidates; every native query label, real pair label, split, purge and NULL construction is checked.",
+      "Native Massive CS/ADRC labels are not independently adjudicated legal/security truth or operating-company eligibility. No post-outcome fund filtering.",
+      "Known CIK/name-family closure is not complete ultimate-parent independence; catalogue distractors can be familiar.",
+      "The XASE cohort differs from V1 NYSE/Nasdaq, so it cannot establish direct V1-to-V2 accuracy improvement.",
+      "Original earlier name/reassignment exclusion seeds remain registered cache inputs; every V1 participant, expanded family/alias closure and full raw-metadata pool reconstruction is independently checked without score access."
+    ],
+    "next_step": "Integrator may append this contribution and authorize the registered four-option development stage. Inspect DEV decision separately before one final batch; preserve source-CIK scope, all misses/abstentions and all consumed V1 results.",
+    "tags": [
+      "contextual-v2",
+      "XASE-stress",
+      "independent-preparation-audit",
+      "no-score-access",
+      "unseen-target-families",
+      "NULL-abstention",
+      "publisher-heldout",
+      "no-fit"
+    ]
+  },
+  {
+    "actor": "Codex / contextual V2 registered experiment",
+    "event_date": "2026-11-15",
+    "status": "implemented",
+    "question": "Does a fixed contextual issuer ranker with distinct-issuer retrieval and explicit unknown abstention outperform a stronger normalized-name rule on untouched XASE target families?",
+    "action": "After independent preparation audit and integrator authorizations, fitted exactly the four registered K/C options on training, selected the model/baselines/review policies on development, then executed one final batch. Replayed saved arithmetic without fitting or rescoring, generated the saved-data report/graph, visually checked the graph, and preserved the worse audit-ranking result and all-REVIEW policy. No frozen code, inputs, old models or prior finals were edited.",
+    "outcome": "On 65 untouched XASE queries in 40 target groups, ML agrees with the heldout source CIK on 61 rows (93.85%) versus 59 (90.77%) for both the strong same-K and overall DEV-selected normalized-name rules. Wrong assignments fall from six to two, with two abstentions. One abstention correctly rejects an absent reference, while one rejects a best real candidate that would have matched the source. The two-row gain has a descriptive family-bootstrap interval crossing zero. Source-mismatch audit ranking is worse for ML: zero of 20 versus four for the rule, also worse on DEV. No threshold passed the registered development requirements, so all 65 rows remain REVIEW and there is no operational adoption.",
+    "evidence": {
+      "cohort": {
+        "scope": "Prospectively registered XASE-only external-exchange stress study",
+        "train_queries": 240,
+        "train_groups": 132,
+        "development_queries": 107,
+        "development_groups": 56,
+        "test_queries": 65,
+        "test_groups": 40,
+        "train_whole_query_purges": 54,
+        "development_whole_query_purges": 12,
+        "test_rows_removed": 0
+      },
+      "candidate_coverage": {
+        "train_both_K": 0.9708333333333333,
+        "development_both_K": 0.9252336448598131,
+        "test_both_K": 0.9846153846153847
+      },
+      "development": {
+        "real_fits": 4,
+        "finite_K": [
+          10,
+          30
+        ],
+        "finite_C": [
+          0.1,
+          1.0
+        ],
+        "selected_K": 30,
+        "selected_C": 1.0,
+        "ML_correct": 95,
+        "ML_wrong_assigned": 7,
+        "ML_abstained": 5,
+        "ML_rejected_best_real_correct": 3,
+        "same_K_rule_correct": 92,
+        "same_K_rule_wrong_assigned": 15,
+        "ML_audit_mismatches_at20": 1,
+        "rule_audit_mismatches_at20": 7,
+        "all_policies_accept_none": true
+      },
+      "final": {
+        "one_batch": true,
+        "all_queries": 65,
+        "ML_correct": 61,
+        "ML_wrong_assigned": 2,
+        "ML_abstained": 2,
+        "ML_correct_unknown_abstentions": 1,
+        "ML_rejected_best_real_correct": 1,
+        "same_K_rule_correct": 59,
+        "same_K_rule_wrong_assigned": 6,
+        "overall_rule_correct": 59,
+        "overall_rule_wrong_assigned": 6,
+        "ML_audit_mismatches_at20": 0,
+        "rule_audit_mismatches_at20": 4,
+        "all_methods_REVIEW": 65,
+        "all_methods_autoaccept": 0
+      },
+      "paired_same_K_difference": {
+        "point": 0.03076923076923077,
+        "descriptive_95pct": [
+          -0.03076923076923077,
+          0.10606060606060606
+        ],
+        "bootstrap_family_resamples": 500,
+        "unit": "fractional agreement difference; multiply by 100 for percentage points"
+      },
+      "freeze_sha256": "418dde86a2a47e5c6aa862841c2a813f0995dea4a2fdf231e0087179c3c7d086",
+      "decision_sha256": "d79819c09ff23d629cf1004b32c37736a71e64968d64823e64cf8a8ddd04aec3",
+      "selected_model_sha256": "5caac74b7449af0b7994a31a307d8d746db31a9712c57a57da2a43e6e4756d3f",
+      "summary_sha256": "9581a41c72991705632006e4ac7580c9019a55a18c9fed8082524449c02e7a57",
+      "completed_sha256": "b5074df2be2fc2ff368c5fcec360428c73006855a860784595e6cf8a749e19ff",
+      "graph_sha256": "c7f8723308f7a35850ad59f0f65e0bede14824962b9109a3b817352630ce3b28",
+      "recipe_provenance_sha256": "f78d1cf3dc038b5f9c4f96b9dfb2280aad00a19707c1347b4dc2ffefdf7a0e44",
+      "verification": {
+        "new_focused_tests_passed": 12,
+        "saved_replay_passed": true,
+        "replay_fits": 0,
+        "replay_new_scores": 0,
+        "graph_visually_inspected": true,
+        "portable_selected_model_max_error": 1.1102230246251565e-16,
+        "frozen_code_files_unchanged": 12,
+        "prior_experiment_files_unchanged": 257,
+        "new_target_overlap_V1": 0
+      },
+      "reporting_note": "The frozen report driver remains byte-identical. A separate saved-data development_review_addendum.md records DEV audit regression, all-REVIEW and rejected correct links. The unfrozen report includes that addendum and clarifies percentage-point units; report_addendum_provenance.json describes reproduction."
+    },
+    "source_urls": [
+      "https://massive.com/docs/rest/stocks/tickers/all-tickers",
+      "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+    ],
+    "artifacts": [
+      "data/experiments/contextual_issuer_pilot_v2/protocol.json",
+      "data/experiments/contextual_issuer_pilot_v2/freeze.json",
+      "data/experiments/contextual_issuer_pilot_v2/decision.json",
+      "data/experiments/contextual_issuer_pilot_v2/model_K30_C1.json",
+      "data/experiments/contextual_issuer_pilot_v2/summary.json",
+      "data/experiments/contextual_issuer_pilot_v2/completed.json",
+      "data/experiments/contextual_issuer_pilot_v2/final_contextual_ML.parquet",
+      "data/experiments/contextual_issuer_pilot_v2/report.md",
+      "data/experiments/contextual_issuer_pilot_v2/development_review_addendum.md",
+      "data/experiments/contextual_issuer_pilot_v2/report_addendum_provenance.json",
+      "data/experiments/contextual_issuer_pilot_v2/figures/contextual_v2_results.png",
+      "data/experiments/contextual_issuer_pilot_v2/score_blind_venue_recipe_provenance.json"
+    ],
+    "limitations": [
+      "The 65-query, 40-group final is small; the paired descriptive interval includes zero. Two additional source agreements do not prove general ML superiority.",
+      "This is a new XASE cohort because the old NYSE/Nasdaq fresh pool was exhausted. V1 versus V2 accuracy is not an apples-to-apples before/after comparison.",
+      "The reference is vendor-native CIK, not independently adjudicated legal issuer or security identity. No financial returns or backtest benefit were measured.",
+      "Source-mismatch audit prioritization regressed on both DEV and final; improved identity ranking did not improve this review objective.",
+      "All methods automatically accept zero rows. Zero false automatic acceptances cannot be interpreted as a safety guarantee or successful deployment.",
+      "NULL abstention rejects one otherwise correct final link, and three otherwise correct DEV links. All abstentions count as incorrect for issuer agreement.",
+      "Current SEC aliases and retrospective native observations do not establish investor-time knowledge, listing lifetimes or complete ultimate-parent independence."
+    ],
+    "next_step": "Integrator may append the preparation and completed contributions after the source-integration pipeline passes and publish the bounded results/report. Preserve all model choices and this final. Any further learning needs a new preregistered untouched cohort and independent primary identity/error labels; do not retune on these results.",
+    "tags": [
+      "contextual-ML-v2",
+      "XASE",
+      "registered-four-fits",
+      "once-only-final",
+      "modest-source-agreement-gain",
+      "audit-ranking-regression",
+      "NULL-abstention",
+      "all-REVIEW",
+      "no-adoption"
+    ]
+  },
+  {
+    "question": "Do saved V2 final outputs support the reported source-agreement, abstention, review and uncertainty results without rescoring or retuning?",
+    "action": "Independently recomputed all overall andby-era metrics from saved final query rows; checked proposed-CIK/NULL semantics, frozen test membership and fixed20assigned-case audit queues; reproduced the500paired-family bootstrap using aggregated family sums/counts andseed0. Read saved final tables/summary/decision after explicit post-final authorization. No model files loaded, prediction or fitting.",
+    "outcome": "All arithmetic matches. ML61/65source agreements versus59/65forbothrules; ML2wrong assignments+2abstentions versusrules6wrong+0abstentions. One NULLwin correctly rejects a missing reference,one rejects an available best-real-correct reference. Allselected policies acceptnone; all65rows REVIEW, sozero falseautoaccepts cannotestablish safety. Fixed20assigned audits detect0MLmismatches versus4rulemismatches. Paired descriptive interval[-3.0769,+10.6061]percentagepoints includeszero.",
+    "status": "verified",
+    "actor": "Codex / independent V2 saved-results arithmetic audit",
+    "event_date": "2026-11-15",
+    "record_origin": "live",
+    "source_urls": [],
+    "evidence": {
+      "audit": "data/validation/contextual_v2_saved_results_audit_20261115.json",
+      "input_sha256": {
+        "data/experiments/contextual_issuer_pilot_v2/summary.json": "9581a41c72991705632006e4ac7580c9019a55a18c9fed8082524449c02e7a57",
+        "data/experiments/contextual_issuer_pilot_v2/decision.json": "d79819c09ff23d629cf1004b32c37736a71e64968d64823e64cf8a8ddd04aec3",
+        "data/experiments/contextual_issuer_pilot_v2/queries.parquet": "411d777885c21a055f8ef5c5bb139719e2f6ca384bfcad239aa9405ce087af5b",
+        "data/experiments/contextual_issuer_pilot_v2/freeze.json": "418dde86a2a47e5c6aa862841c2a813f0995dea4a2fdf231e0087179c3c7d086",
+        "data/experiments/contextual_issuer_pilot_v2/final_contextual_ML.parquet": "4b506ac36d07fea4bba3f09c23993ac28261fa379a5809d3c7d1a988f786fde1",
+        "data/experiments/contextual_issuer_pilot_v2/final_same_K_rule.parquet": "3fd5dc68ff39c5198065a218205327f0d67456810e72812d8444bfe1e8612d14",
+        "data/experiments/contextual_issuer_pilot_v2/final_overall_rule.parquet": "10f2e973cfe247aee73b05489eba8ac5e157c4164781070e1e0df6a07cd12140"
+      },
+      "selected_ML_K": 30,
+      "selected_ML_C": 1.0,
+      "all_metrics_match_saved": true,
+      "all_by_era_metrics_match_saved": true,
+      "paired_family_bootstrap_matches_saved": true,
+      "paired_details": {
+        "groups": 40,
+        "resamples": 500,
+        "seed": 0,
+        "interval_percentage_points": [
+          -3.076923076923077,
+          10.606060606060606
+        ],
+        "includes_zero": true,
+        "ML_correct_rule_wrong": 3,
+        "ML_wrong_or_abstained_rule_correct": 1,
+        "net_additional_correct": 2
+      },
+      "model_files_opened": false,
+      "new_fits_or_predictions": 0,
+      "inputs_unchanged": true
+    },
+    "artifacts": [
+      "data/validation/contextual_v2_saved_results_audit_20261115.json"
+    ],
+    "limitations": [
+      "ML agrees with native source CIK on61/65 queries versus59/65 for both saved rules. This is+2net assignments on a small selected XASE cohort, not direct improvement over V1.",
+      "ML makes2wrong assigned source links and2abstentions; rules make6wrong links and0abstentions. Of the2NULLwins,one correctly rejects a missing reference andone rejects an available best-real-correct reference.",
+      "All65cases remain REVIEW for every method. Zero false autoaccepts is vacuous atzero acceptance coverage and doesnot demonstrate safe automation.",
+      "The fixed20assigned-case audit queue finds0MLsource disagreements versus4rule disagreements; improved audit yield isnot established.",
+      "The descriptive paired-family95% interval includeszero; no confirmed population improvement, legal identity accuracy or trading-return gain follows.",
+      "The earlier independent source-blind construction audit remains separate; arithmetic doesnot readjudicate native source labels."
+    ],
+    "next_step": "Integrator may append this contribution and cite it in the final report. Preserve the once-used final; no operational-adoption, legal-truth, improved-review-yield or population-gain claim.",
+    "tags": [
+      "contextual-v2",
+      "post-final-arithmetic",
+      "saved-predictions-only",
+      "abstention",
+      "no-autoaccept",
+      "no-retuning",
+      "uncertainty"
+    ]
+  },
+  {
+    "question": "Does the post-launch helper patch excluding undated OpenFIGI claims change the current candidate coverage-floor outcome?",
+    "action": "Independently inspected all baseline OpenFIGI claims for QUIT/XGPU and their candidate native SEC observations. Called only the pure upstream trim_undated_claims on these targeted rows, and checked the archived/executed versus current trim-function AST. No full claim loading, build, model or production modification.",
+    "outcome": "Baseline source runs contain one undated QUIT/949858 row and one XGPU/1812727 row even though neither appears in baseline canonical identity. Each is removed by the unchanged trim rule because actual dated same-CIK SEC observations are present; every native row survives. The later helper filter therefore has no effect for these two actual post-trim inputs. Final all-seven floor and FB checks remain required before promotion.",
+    "status": "verified",
+    "actor": "Codex / independent coverage-floor helper branch review",
+    "event_date": "2026-11-15",
+    "record_origin": "live",
+    "source_urls": [],
+    "evidence": {
+      "audit": "data/validation/start_constraints_trim_independent_20261115.json",
+      "checks": {
+        "QUIT": {
+          "cik": "949858",
+          "baseline_undated_rows": 1,
+          "dated_native_SEC_rows": 2,
+          "undated_rows_after_trim": 0,
+          "all_same_CIK_dated_native_rows_preserved": true,
+          "raw_baseline_openfigi_claims": [
+            {
+              "ticker": "QUIT",
+              "cik": "949858",
+              "source": "openfigi_last",
+              "first_seen": "2025-10-06",
+              "last_seen": "2026-10-06"
+            }
+          ],
+          "new_native_claims": [
+            {
+              "ticker": "QUIT",
+              "cik": "949858",
+              "source": "sec_verified_additions",
+              "first_seen": "2026-11-15",
+              "last_seen": "2026-11-15"
+            },
+            {
+              "ticker": "QUIT",
+              "cik": "949858",
+              "source": "sec_primary_additions",
+              "first_seen": "2026-11-10",
+              "last_seen": "2026-11-10"
+            }
+          ]
+        },
+        "XGPU": {
+          "cik": "1812727",
+          "baseline_undated_rows": 1,
+          "dated_native_SEC_rows": 1,
+          "undated_rows_after_trim": 0,
+          "all_same_CIK_dated_native_rows_preserved": true,
+          "raw_baseline_openfigi_claims": [
+            {
+              "ticker": "XGPU",
+              "cik": "1812727",
+              "source": "openfigi_last",
+              "first_seen": "2025-10-23",
+              "last_seen": "2026-10-23"
+            }
+          ],
+          "new_native_claims": [
+            {
+              "ticker": "XGPU",
+              "cik": "1812727",
+              "source": "sec_verified_additions",
+              "first_seen": "2026-11-15",
+              "last_seen": "2026-11-15"
+            }
+          ]
+        }
+      },
+      "executed_and_current_trim_AST_identical": true,
+      "helper_executed_sha256": "55a28be9df1e437f4e4e1ff41a565168618acd2a45c1d53df54774557932ce0b",
+      "helper_current_sha256": "6b3d57f8eb1b83aa526b19ce46814e81f69c953ad14795423847b46b656e3fa6",
+      "model_or_full_build_calls": 0
+    },
+    "artifacts": [
+      "data/validation/start_constraints_trim_independent_20261115.json"
+    ],
+    "limitations": [
+      "This verifies the specific upstream filter path, not the final candidate tables. All seven coverage floors and FB May18 must still be checked after candidate completion.",
+      "Dated native filing/current observations constrain observed coverage; they are not proof of exact first trading dates.",
+      "No claim that baseline source files lacked the symbols; the distinction between source runs and canonical identity is preserved."
+    ],
+    "next_step": "After candidate completion, integrator must assert all seven observed-coverage starts and primary FB May18 before promotion; preserve executed-helper provenance and this source-versus-identity clarification.",
+    "tags": [
+      "candidate-integration",
+      "independent-branch-audit",
+      "undated-claims",
+      "start-constraints",
+      "no-build",
+      "no-model-fit"
+    ]
+  }
+]

@@ -1,0 +1,44 @@
+TICKER AFTERLIFE — EXACT ENGLISH SPEECH
+Target: about three minutes at a calm speaking pace.
+[Pause.] is a delivery cue, not spoken text.
+
+Slide 1 — 0:00–0:50 — Usefulness
+
+Imagine building a stock model with twenty years of prices. You merge the data using the ticker. Nothing crashes.
+
+But what does S identify? [Pause.]
+
+In these database snapshots, it identifies Sears in two thousand four, Sprint in twenty ten, and SentinelOne in twenty twenty-four.
+
+Joining them would mix different businesses in a backtest. The same problem affects links between prices, news and company accounts.
+
+Ticker Afterlife reconstructs which issuer used a ticker on a given date, with uncertainty flags when the evidence is incomplete.
+
+
+Slide 2 — 0:50–1:55 — Scope and difficulty
+
+Here is the object: enter a ticker and a date, and the package returns the issuer.
+
+The scope is US-listed common stocks and ADRs on the New York Stock Exchange and Nasdaq, including delisted firms: roughly twenty thousand five hundred historical issuers.
+
+The difficult part is deciding what each source actually proves. A company can rename or reorganise. Publication, legal and trading dates can differ, and historical records have gaps. I preserve the evidence and flag uncertainty.
+
+A daily collection and validation workflow is implemented. Users will get CSV files and a Python package, with dated snapshots. The public release URL still needs deployment and a review of sharing permissions.
+
+
+Slide 3 — 1:55–3:00 — ML and interest
+
+The ML exercise asks whether two names refer to the same company in SEC records.
+
+I use name-similarity features and logistic regression, keeping known company groups separate between training and testing.
+
+The experiment uses one thousand seven hundred and sixty-one training pairs and four hundred and twenty-eight unseen test pairs.
+
+False matches fall from forty to twenty-seven, but missed matches rise from one hundred to one hundred and four. Recall therefore falls from fifty to forty-eight percent. I do not adopt the candidate.
+
+The interesting challenge is recovering old names without mixing different firms. Metadata labels alone do not prove legal identity.
+
+AI assisted the research, code and design. I remain responsible for understanding the work.
+
+My goal is a simple check before any backtest: are these observations really about the same company?
+

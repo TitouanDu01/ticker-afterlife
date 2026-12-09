@@ -1,0 +1,31 @@
+{
+  "actor": "Codex / root validation clarification",
+  "event_date": "2026-11-14",
+  "record_origin": "live",
+  "question": "Which public entry points did the installed-wheel smoke actually exercise?",
+  "action": "Reviewed the portable-wheel validation scope and corrected the current report wording. Bound pytest/wheel inputs to the selected successful run and added source/release artifact hash rechecks.",
+  "outcome": "The wheel smoke exercises resolve, security_history, assess_security and audit_security, plus a GORO episode and standalone lexical research inference. It does not exercise every exported public function. Research scores are compared within tolerance1e-12, rather than a claimed universal bit-for-bit guarantee. All other evidence in the prior implementation entry remains unchanged.",
+  "status": "corrected",
+  "supersedes": [
+    "R000149"
+  ],
+  "evidence": [
+    "scripts/check_wheel_portability.py enumerates the actual API calls and tolerance.",
+    "scripts/summarize_round3.py now reads selected-run validation files and checks current source/release hashes."
+  ],
+  "artifacts": [
+    "scripts/check_wheel_portability.py",
+    "scripts/summarize_round3.py",
+    "scripts/run_research_pipeline.py"
+  ],
+  "limitations": [
+    "This clarifies validation scope; it is not new empirical historical or population-accuracy evidence."
+  ],
+  "next_step": "Complete the active core/reports pipeline and retain precise validation wording in final artifacts.",
+  "source_urls": [],
+  "tags": [
+    "validation-scope",
+    "correction",
+    "round3"
+  ]
+}

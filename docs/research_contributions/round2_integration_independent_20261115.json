@@ -1,0 +1,49 @@
+{
+  "question": "Can the isolated round-two integration preserve immutable inputs and consumed experiments while admitting only bounded primary observations and verified action dates?",
+  "action": "Independently reviewed the root driver, event normalization, family voting, all414 archived input hashes, transfer/native-document hashes, precise pending-source quarantine, source clocks and guarded promotion. Found early current-ticker back-projection; at integrator request implemented a narrow primary_symbol_transition lower-bound kind and15 meaningful parameterized regression cases. Integrator stopped the initial unpromoted candidate, preserved the old prepared receipt, added two bound action observations/floors and restarted. Captured50 Python code files after restart and explicitly recorded timing/attestation, then bound the omitted immutable release/state read inputs.",
+  "outcome": "All28 preparation/policy checks pass. Exactly2044 StockAnalysis claims plus58 exact pending EOD claims become unconfirmed and produce no boundary-index entries;7793 other change_pages rows retain event type.44 primary actions remain exact and source-byte-bound, without issuer voting.39accepted/3unresolved current leads and64 filing-point receipts reconcile. FullSECdaily state and archived profiles remain unchanged; repeated SEC routes are one publisher vote. CLFD/796505 and TBI/768899 now receive strict primary transition floors plus two exact action observations before reconstruction. Final quality,12floor results and candidate counts remain required before promotion.",
+  "status": "verified",
+  "actor": "Codex / independent round-two integration review and targeted boundary guard",
+  "event_date": "2026-11-15",
+  "source_urls": [
+    "https://investor.trueblue.com/sec-filings/all-sec-filings/content/0001104659-07-089827/0001104659-07-089827.pdf",
+    "https://ir.seeclearfield.com/sec-filings/all-sec-filings/content/0001157523-08-010045/0001157523-08-010045.pdf"
+  ],
+  "evidence": {
+    "preparation_policy_checks_passed": 28,
+    "total_checks": 28,
+    "focused_constraint_event_fiche_tests_passed": 34,
+    "new_transition_guard_parameterized_cases": 15,
+    "archived_input_files": 414,
+    "captured_code_files": 50,
+    "prepared_sha256": "ef2a480b45d493e811a429ac7503a6ddceb45f55f6095284f0d98d3bd1c158f7",
+    "independent_review_sha256": "c2519af7c06e2d74d565e78ec72150eceb19c100dddf1ecd445ecde21d35d5ee",
+    "model_fits_predictions_or_new_score_reads": 0,
+    "canonical_writes_by_reviewer": 0
+  },
+  "artifacts": [
+    "src/ticker_afterlife/start_constraints.py",
+    "tests/test_primary_symbol_transition_constraints.py",
+    "data/validation/continuation_round2_20261115/independent_review.json",
+    "data/validation/continuation_round2_20261115/executed_code_inputs.json",
+    "data/validation/continuation_round2_20261115/code_snapshot",
+    "data/validation/continuation_round2_20261115/prepared_before_primary_transition_floors.json"
+  ],
+  "limitations": [
+    "The code snapshot is post-launch and tied to the integrator statement that it matches the restarted process; it is not a fabricated pre-launch timestamp.",
+    "The independent review establishes preparation, provenance and policy behavior, not completed candidate quality or complete historical accuracy.",
+    "A mutable name-to-CIK cache may be extended by the builder and is separated from immutable primary source inputs.",
+    "CIKs identify filers; event routes do not create additional issuer votes or certify immutable security identity.",
+    "Promotion still requires passing quality, all12date floors, the exact expected new-symbol set and unchanged immutable inputs/old experiments."
+  ],
+  "next_step": "Finish the restarted isolated reconstruction, compare final outputs to the registered floors and quality guards, preserve raw concurrent stores, then promote only guarded outputs and rerun publication/tests.",
+  "tags": [
+    "independent-review",
+    "source-clock-policy",
+    "primary-transition-floor",
+    "immutable-inputs",
+    "SEC-family-vote",
+    "no-raw-overwrite",
+    "no-model-fit"
+  ]
+}

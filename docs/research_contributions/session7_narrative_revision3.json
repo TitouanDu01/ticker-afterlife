@@ -1,0 +1,71 @@
+{
+  "actor": "Codex / session-seven narrative presentation",
+  "event_date": "2026-11-15",
+  "status": "implemented",
+  "question": "How can a three-minute class presentation explain Ticker Afterlife through the story of a youngML researcher discovering stock-identity errors?",
+  "action": "Reworked the existing saved three-slide deck in place, retaining its slideIDs, conceptualbackground and palette. Distinguished FB/METAcontinuity from reusedS snapshots; verifiedprimaryMeta/OpenFIGI/CRSPclaims, current scope, two real APIlookups and saved lifecycleMLnumbers. Added a316word exact Englishspeech synchronized to speaker notes, a native lookup table and a native zero-based7/42eventchart. Rendered and visuallychecked allslides and verified exact notes/chartdata. No new fits or data ingestion.",
+  "outcome": "The deck now motivates dated issuer checks beforeML, explains the substantial work of reconciling scattered sources and conflicting dates, answers scope/update/sharing questions, and gives an honestly weak MLpilot. It presents a free documented public-source release as a goal, with current coverage incomplete and deployment pending. It does not claim onlypaid mappings exist, universal immutable companyIDs, completehistory, or measuredfinancialreturn improvements.",
+  "evidence": {
+    "page_id": "page_6461a7b826a88191b8abbe878bf3e9cc",
+    "artifact_ref": "artifact_external_8140decf-6dd8-4911-a649-0d045d7072a7",
+    "state_version": 12,
+    "slide_count": 3,
+    "speech_words": [
+      97,
+      108,
+      111
+    ],
+    "target_seconds": [
+      60,
+      60,
+      60
+    ],
+    "native_tables": 1,
+    "native_charts": 1,
+    "chart_values": [
+      7,
+      42
+    ],
+    "priority_count": 189,
+    "priority_non_events": 182,
+    "notes_exact": true,
+    "all_slides_visually_reviewed": true,
+    "data_model_changes": false,
+    "real_lookup_names": [
+      "Sprint",
+      "SentinelOne"
+    ],
+    "historical_scope_count": 20508
+  },
+  "source_urls": [
+    "https://investor.atmeta.com/investor-news/press-release-details/2022/Meta-Platforms-Inc.-to-Change-Ticker-Symbol-to-META-on-June-9/default.aspx",
+    "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2022-125",
+    "https://www.openfigi.com/api/overview",
+    "https://www.openfigi.com/about/overview",
+    "https://indexes.morningstar.com/research-data-products/permno"
+  ],
+  "artifacts": [
+    "presentation/session7/delivery_manifest_v3.json",
+    "presentation/session7/revision3_narrative.json",
+    "presentation/session7/Speech_EN_3min_v3.txt",
+    "presentation/session7/narrative_fact_check_20261115.json"
+  ],
+  "limitations": [
+    "The opening is hypothetical; a ticker rename does not itself create a price jump and some vendors already handle changes correctly.",
+    "20508counts stored historicalissuerIDs, notverifiedindependentcompanies. Publication and historicalcoverage remainlimited.",
+    "FreeOpenFIGIandSECtools exist. Current researchinputs include separatevendor terms, so a free public-source release cannotmean blanketredistribution ofeverycachedfile.",
+    "CIKchanges caninclude reorganizations. The pilot found7of49events in189priorities, leaving182non-events, and isnotadopted.",
+    "The user asks3minutes whilecourse specifies5minutes/3slides; core followsdirectrequest and optionalQ&Aremainsinnotes."
+  ],
+  "next_step": "Rehearse the316word Englishcore withopeningpause and thethree timinglandmarks. ExportPPTXthroughsaveddeckviewer. Keep thepublic-release goal and limitedMLresults explicit in class.",
+  "tags": [
+    "session7",
+    "narrative-presentation",
+    "young-researcher",
+    "historical-identities",
+    "free-prior-art",
+    "scope",
+    "exact-English-speech",
+    "PowerPoint-export"
+  ]
+}

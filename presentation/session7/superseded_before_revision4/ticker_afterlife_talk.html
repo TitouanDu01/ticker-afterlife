@@ -1,0 +1,471 @@
+<meta charset="utf-8">
+<title>Ticker Afterlife</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a dark station hall; each slide is a lit split-flap board floating in 3D, tilting toward the pointer. */
+:root {
+  --hall: #0B1424;        /* hall background, deep night blue */
+  --hall-2: #12203A;      /* raised panels */
+  --flap: #1A2233;        /* flap tile */
+  --flap-edge: #0A0F19;   /* hinge line */
+  --chalk: #EEE8DA;       /* flap letters, warm white */
+  --amber: #F2B13C;       /* signal amber, the one accent */
+  --steel: #8FA3BF;       /* secondary text */
+  --mist: #5B6E8A;        /* faint lines */
+  --go: #7FD1A8;          /* "yes" lamp */
+  --stop: #E8705B;        /* "no" lamp */
+  --display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --text: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', Consolas, 'Courier New', monospace;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body {
+  background: var(--hall); color: var(--chalk); font-family: var(--text); font-size: 16px;
+  overflow: hidden; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+#field { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.glow { position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 40%), rgba(242,177,60,0.10), transparent 60%),
+              radial-gradient(1200px 700px at 50% 120%, rgba(30,60,110,0.55), transparent 70%); }
+.grain { position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: .06; mix-blend-mode: overlay;
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.6) 0 1px, transparent 1px 3px); }
+
+.stage { position: relative; z-index: 3; height: 100%; perspective: 1600px; }
+.slide { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  padding-block: 72px 96px; opacity: 0; pointer-events: none; transform: translateZ(-300px) rotateY(18deg);
+  transition: opacity .7s ease, transform .9s cubic-bezier(.2,.7,.1,1); }
+.slide.is-on { opacity: 1; pointer-events: auto; transform: none; }
+.slide.is-past { transform: translateZ(-300px) rotateY(-18deg); }
+.rig { width: min(1240px, 100%); transform-style: preserve-3d; transition: transform .25s ease-out;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); display: flex; flex-direction: column; gap: 28px; }
+.layer { transform: translateZ(calc(var(--z, 0) * 1px)); transform-style: preserve-3d; }
+
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .28em; text-transform: uppercase; color: var(--amber); display: flex; gap: 14px; align-items: center; }
+.eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--amber); }
+h1, h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: .01em; line-height: .92; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(48px, 7.4vw, 112px); }
+h2 { font-size: clamp(40px, 5.6vw, 84px); }
+h1 em, h2 em { font-style: normal; color: var(--amber); }
+.lede { font-size: clamp(16px, 1.45vw, 20px); line-height: 1.55; color: var(--steel); max-width: 62ch; margin: 0; }
+
+/* ---------- split-flap board ---------- */
+.board { background: linear-gradient(180deg, #16243D, #0E192C); border-radius: 18px; padding: 22px 26px 26px;
+  box-shadow: 0 40px 80px -30px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.06), 0 0 0 1px rgba(143,163,191,.12);
+  position: relative; overflow: hidden; }
+.board::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(500px circle at var(--lx, 30%) var(--ly, 0%), rgba(255,255,255,.08), transparent 55%); }
+.board-head { display: flex; gap: 18px; font-family: var(--mono); font-size: 12px; letter-spacing: .22em; color: var(--mist); text-transform: uppercase; margin-bottom: 14px; }
+.board-head .live { margin-left: auto; color: var(--amber); display: flex; align-items: center; gap: 8px; }
+.board-head .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 12px var(--amber); animation: blink 1.6s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+.flaprow { display: flex; gap: 5px; flex-wrap: nowrap; }
+.cell { --h: var(--cell-h, 64px); position: relative; width: calc(var(--h) * .68); height: var(--h); perspective: 300px; flex: none; }
+.half, .flap { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; background: var(--flap); backface-visibility: hidden; }
+.half.top, .flap.ftop { top: 0; border-radius: 5px 5px 0 0; transform-origin: 50% 100%; background: linear-gradient(180deg, #222C40, var(--flap)); }
+.half.bottom, .flap.fbot { bottom: 0; border-radius: 0 0 5px 5px; transform-origin: 50% 0%; background: linear-gradient(180deg, #151C2A, #1C2536); }
+.half span, .flap span { position: absolute; left: 0; right: 0; height: var(--h); line-height: var(--h); text-align: center;
+  font-family: var(--display); font-weight: 700; font-size: calc(var(--h) * .74); color: var(--chalk); }
+.half.bottom span, .flap.fbot span { top: calc(var(--h) / -2); }
+.cell::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--flap-edge); z-index: 5; }
+.flap.ftop { z-index: 3; }
+.flap.fbot { z-index: 4; transform: rotateX(90deg); }
+.cell.flip .ftop { animation: fallTop var(--t, 70ms) ease-in forwards; }
+.cell.flip .fbot { animation: fallBot var(--t, 70ms) ease-out var(--t, 70ms) forwards; }
+@keyframes fallTop { to { transform: rotateX(-90deg); } }
+@keyframes fallBot { from { transform: rotateX(90deg); } to { transform: rotateX(0deg); } }
+.cell.amber span { color: var(--amber); }
+.cell.gap { width: calc(var(--h) * .3); }
+.cell.gap .half, .cell.gap .flap, .cell.gap::after { display: none; }
+
+/* ---------- slide 1 ---------- */
+.s1-top { display: grid; grid-template-columns: auto 1fr; gap: 34px; align-items: end; }
+.giant { font-family: var(--display); font-weight: 900; font-size: clamp(140px, 19vw, 280px); line-height: .78; color: var(--amber);
+  text-shadow: 0 1px 0 #c4882a, 0 2px 0 #b07a24, 0 3px 0 #9c6c1f, 0 4px 0 #87601b, 0 22px 40px rgba(0,0,0,.6); }
+.lives { display: flex; gap: 10px; flex-wrap: wrap; }
+.life { font-family: var(--mono); font-size: 13px; letter-spacing: .1em; padding: 8px 14px; border-radius: 999px; color: var(--steel);
+  border: 1px solid rgba(143,163,191,.25); transition: all .4s ease; }
+.life.is-now { color: var(--hall); background: var(--amber); border-color: var(--amber); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.ticket { background: var(--hall-2); border-radius: 14px; padding: 20px 24px; position: relative; overflow: hidden;
+  box-shadow: 0 24px 40px -24px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.05); }
+.ticket .k { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--amber); margin: 0 0 8px; }
+.ticket .v { font-size: clamp(16px, 1.5vw, 20px); line-height: 1.45; margin: 0; }
+.ticket .v b { color: var(--amber); font-weight: 600; }
+.ticket::before { content: ""; position: absolute; right: -18px; top: 50%; width: 36px; height: 36px; border-radius: 50%; background: var(--hall); transform: translateY(-50%); }
+.code { font-family: var(--mono); font-size: 13px; color: var(--steel); background: rgba(0,0,0,.25); padding: 2px 7px; border-radius: 5px; }
+
+/* ---------- slide 2 ---------- */
+.s2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 36px; align-items: start; }
+.cmp { width: 100%; border-collapse: separate; border-spacing: 0 6px; font-size: 15px; }
+.cmp th { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--mist); text-align: left; padding: 0 12px 4px; }
+.cmp td { background: rgba(26,34,51,.85); padding: 12px; }
+.cmp td:first-child { border-radius: 10px 0 0 10px; font-weight: 600; }
+.cmp td:last-child { border-radius: 0 10px 10px 0; }
+.cmp tr.ours td { background: rgba(242,177,60,.14); }
+.cmp tr.ours td:first-child { color: var(--amber); }
+.lamp { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 13px; color: var(--chalk); }
+.lamp::before { content: ""; width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.lamp.y::before { background: var(--go); box-shadow: 0 0 10px var(--go); }
+.lamp.n::before { background: var(--stop); box-shadow: 0 0 10px var(--stop); }
+.lamp small { color: var(--steel); font-size: 12px; }
+.stack { position: relative; height: 300px; transform-style: preserve-3d; }
+.doc { position: absolute; left: 0; right: 0; margin: auto; width: 82%; border-radius: 12px; padding: 16px 18px;
+  background: linear-gradient(160deg, #E9E2D1, #D7CDB6); color: #243049; box-shadow: 0 30px 50px -25px rgba(0,0,0,.85);
+  transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2,.7,.1,1); }
+.doc .yr { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; color: #7A5418; text-transform: uppercase; }
+.doc .nm { font-family: var(--display); font-weight: 800; font-size: 26px; text-transform: uppercase; line-height: 1; margin-top: 4px; }
+.doc .ln { margin-top: 10px; height: 6px; border-radius: 3px; background: repeating-linear-gradient(90deg, rgba(36,48,73,.35) 0 38px, transparent 38px 46px); }
+.doc:nth-child(1) { top: 0;   transform: translateZ(-120px) rotateZ(-7deg); }
+.doc:nth-child(2) { top: 56px; transform: translateZ(-60px) rotateZ(4deg); }
+.doc:nth-child(3) { top: 112px; transform: translateZ(0) rotateZ(-3deg); }
+.doc:nth-child(4) { top: 168px; transform: translateZ(60px) rotateZ(2deg); }
+.stack:hover .doc:nth-child(1) { transform: translateZ(-120px) translateX(-30px) rotateZ(-12deg); }
+.stack:hover .doc:nth-child(4) { transform: translateZ(90px) translateX(20px) rotateZ(5deg); }
+.funnel { font-family: var(--mono); font-size: 13px; color: var(--steel); line-height: 1.6; margin: 0; }
+.funnel b { color: var(--amber); font-weight: 600; }
+.tape { overflow: hidden; border-radius: 12px; background: var(--amber); color: var(--hall); position: relative;
+  box-shadow: 0 20px 40px -22px rgba(242,177,60,.6); }
+.tape-track { display: flex; gap: 0; width: max-content; animation: tape 26s linear infinite; }
+.tape span { font-family: var(--mono); font-weight: 600; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; padding: 13px 0; white-space: nowrap; }
+.tape span i { font-style: normal; opacity: .55; padding: 0 18px; }
+@keyframes tape { to { transform: translateX(-50%); } }
+
+/* ---------- slide 3 ---------- */
+.s3 { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; }
+.freed { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.status { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; padding: 7px 12px; border-radius: 6px; background: var(--stop); color: var(--hall); font-weight: 600; }
+.when { position: relative; margin-top: 8px; width: 100%; }
+.axis { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--mist); padding-top: 10px; }
+.axis span { font-family: var(--mono); font-size: 12px; color: var(--steel); letter-spacing: .08em; }
+.puck { position: absolute; top: -8px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 18px var(--amber);
+  animation: roam 6s cubic-bezier(.6,0,.3,1) infinite alternate; }
+@keyframes roam { 0% { left: 0; } 35% { left: 30%; } 70% { left: 58%; } 100% { left: calc(100% - 14px); } }
+.feats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; transform-style: preserve-3d; }
+.feat { background: var(--hall-2); border-radius: 14px; padding: 18px 20px; transform-style: preserve-3d; transition: transform .35s ease, box-shadow .35s ease;
+  box-shadow: 0 20px 34px -24px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.05); }
+.feat:hover { transform: translateZ(40px); box-shadow: 0 30px 50px -20px rgba(0,0,0,.9), inset 0 0 0 1px rgba(242,177,60,.5); }
+.feat .k { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--amber); margin: 0 0 6px; }
+.feat .v { margin: 0; font-size: 17px; line-height: 1.4; }
+.models { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { font-family: var(--mono); font-size: 13px; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(143,163,191,.3); color: var(--chalk); }
+.chip.hot { background: var(--amber); color: var(--hall); border-color: var(--amber); font-weight: 600; }
+.only { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(22px, 2.2vw, 30px); letter-spacing: .02em; margin: 0; }
+.only em { font-style: normal; color: var(--amber); }
+
+/* ---------- chrome ---------- */
+.nav { position: fixed; z-index: 10; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: center; gap: 10px; background: rgba(11,20,36,.7); backdrop-filter: blur(10px);
+  border: 1px solid rgba(143,163,191,.18); padding: 8px 10px; border-radius: 999px; }
+.nav button { background: transparent; border: 0; color: var(--chalk); font-family: var(--mono); font-size: 13px; cursor: pointer; padding: 6px 12px; border-radius: 999px; }
+.nav button:hover { background: rgba(255,255,255,.07); }
+.nav button:focus-visible, .dot:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.dot { width: 9px; height: 9px; padding: 0 !important; border-radius: 50%; background: var(--mist) !important; }
+.dot[aria-current="true"] { background: var(--amber) !important; width: 26px; }
+.count { font-family: var(--mono); font-size: 12px; color: var(--steel); padding: 0 6px; }
+.notes { position: fixed; z-index: 11; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  width: min(420px, calc(100% - 32px)); max-height: 55vh; overflow: auto; background: rgba(18,32,58,.96); border: 1px solid rgba(242,177,60,.35);
+  border-radius: 14px; padding: 18px 20px; font-size: 15px; line-height: 1.6; color: var(--chalk); box-shadow: 0 30px 60px -20px rgba(0,0,0,.8); }
+.notes h3 { margin: 0 0 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--amber); font-weight: 600; }
+.notes p { margin: 0 0 10px; }
+.hint { position: fixed; z-index: 10; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(26px + env(safe-area-inset-bottom, 0px)); font-family: var(--mono); font-size: 11px; color: var(--mist); letter-spacing: .1em; }
+
+@media (max-width: 860px) {
+  body { overflow: auto; }
+  .stage { height: auto; perspective: none; }
+  .slide { position: relative; inset: auto; opacity: 1; transform: none !important; pointer-events: auto; padding-block: 48px; min-height: 100vh; }
+  .rig { transform: none !important; }
+  .s1-top, .s2, .s3, .pair, .feats { grid-template-columns: 1fr; }
+  .cell { --cell-h: 40px !important; }
+  .flaprow { flex-wrap: wrap; row-gap: 5px; }
+  .nav, .hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide, .rig, .doc, .feat { transition: none; }
+  .tape-track, .puck, .board-head .live::before { animation: none; }
+}
+</style>
+
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<main class="stage" id="stage">
+
+  <!-- 1 · the problem -->
+  <section class="slide is-on" id="problem" aria-label="Slide 1, the problem">
+    <div class="rig">
+      <div class="layer" style="--z:30"><p class="eyebrow">Ticker Afterlife · the problem</p></div>
+      <div class="s1-top layer" style="--z:60">
+        <div class="giant" aria-hidden="true">S</div>
+        <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+          <h1>One ticker,<br><em>three lives</em></h1>
+          <div class="lives" id="lives">
+            <span class="life" data-i="0">1980s–2005 · Sears</span>
+            <span class="life" data-i="1">2005–2020 · Sprint</span>
+            <span class="life" data-i="2">2021–today · SentinelOne</span>
+          </div>
+        </div>
+      </div>
+      <div class="board layer" style="--z:90" role="img" aria-label="A split-flap board: ticker S shows Sears, then Sprint, then SentinelOne">
+        <div class="board-head"><span>Ticker</span><span>Company holding the symbol</span><span class="live">NYSE</span></div>
+        <div class="flaprow" id="board1" style="--cell-h:clamp(40px,5.2vw,70px)"></div>
+      </div>
+      <div class="pair layer" style="--z:50">
+        <div class="ticket"><p class="k">Ask Yahoo Finance for “S”</p><p class="v">You get <b>SentinelOne, from 2021</b>. Sears and Sprint are gone. Checked with <span class="code">yfinance</span>.</p></div>
+        <div class="ticket"><p class="k">Train a model on that</p><p class="v">Dead companies vanish: <b>survivorship bias</b>. The test looks better than real life.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · the database -->
+  <section class="slide" id="database" aria-label="Slide 2, the database">
+    <div class="rig">
+      <div class="layer" style="--z:30"><p class="eyebrow">Existing solutions · my database</p></div>
+      <h2 class="layer" style="--z:60">Full history. <em>Free.</em> Every day.</h2>
+      <div class="s2">
+        <div class="board layer" style="--z:80">
+          <table class="cmp">
+            <thead><tr><th>Source</th><th>Full history</th><th>Free &amp; open</th><th>Daily</th></tr></thead>
+            <tbody>
+              <tr><td>CRSP (WRDS)</td><td><span class="lamp y">Yes <small>1925</small></span></td><td><span class="lamp n">No <small>paid</small></span></td><td><span class="lamp n">No</span></td></tr>
+              <tr><td>Bloomberg, FactSet</td><td><span class="lamp y">Yes</span></td><td><span class="lamp n">No <small>closed</small></span></td><td><span class="lamp y">Yes</span></td></tr>
+              <tr><td>Yahoo, free sites</td><td><span class="lamp n">No <small>today only</small></span></td><td><span class="lamp y">Yes</span></td><td><span class="lamp y">Yes</span></td></tr>
+              <tr class="ours"><td>Ticker Afterlife</td><td><span class="lamp y">Yes <small>1980</small></span></td><td><span class="lamp y">Yes</span></td><td><span class="lamp y">Yes</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="layer" style="--z:110;display:flex;flex-direction:column;gap:16px">
+          <div class="stack" aria-label="Free sources stacked: SEC microfiche, exchange fact books, archived symbol lists, SEC and exchange files">
+            <div class="doc"><div class="yr">1974–1992</div><div class="nm">SEC microfiche</div><div class="ln"></div></div>
+            <div class="doc"><div class="yr">1979–1996</div><div class="nm">Exchange fact books</div><div class="ln"></div></div>
+            <div class="doc"><div class="yr">1987–2004</div><div class="nm">Archived symbol lists</div><div class="ln"></div></div>
+            <div class="doc"><div class="yr">1993–today</div><div class="nm">SEC &amp; exchange files</div><div class="ln"></div></div>
+          </div>
+          <p class="funnel">Each source says only: <b>this symbol, this company, this day.</b><br>The program compares them and keeps the real matches.</p>
+        </div>
+      </div>
+      <div class="tape layer" style="--z:70" aria-label="Every day: read the new SEC and exchange files, rebuild, check, publish">
+        <div class="tape-track" id="tape"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · the ML question -->
+  <section class="slide" id="model" aria-label="Slide 3, the machine learning question">
+    <div class="rig">
+      <div class="layer" style="--z:30"><p class="eyebrow">The machine learning question</p></div>
+      <h2 class="layer" style="--z:60">A ticker is freed. <em>Who takes it, and when?</em></h2>
+      <div class="s3">
+        <div class="freed board layer" style="--z:100">
+          <span class="status">Example · just freed</span>
+          <div class="flaprow" id="board3" style="--cell-h:clamp(54px,7vw,96px)"></div>
+          <div class="when" aria-label="Possible answers: 1 month, 1 year, 10 years, never">
+            <div class="puck"></div>
+            <div class="axis"><span>1 month</span><span>1 year</span><span>10 years</span><span>never</span></div>
+          </div>
+        </div>
+        <div class="layer" style="--z:70;display:flex;flex-direction:column;gap:18px;min-width:0">
+          <div class="feats">
+            <div class="feat"><p class="k">Length</p><p class="v">2 letters, or 5?</p></div>
+            <div class="feat"><p class="k">Word</p><p class="v">Is it a real English word?</p></div>
+            <div class="feat"><p class="k">History</p><p class="v">How many owners before?</p></div>
+            <div class="feat"><p class="k">Why freed</p><p class="v">The company died, or changed its name?</p></div>
+          </div>
+          <div class="models"><span class="chip">Survival analysis</span><span class="chip">Cox model</span><span class="chip">Random survival forest</span><span class="chip hot">Train on the past, test on the future</span></div>
+          <p class="only">Only this database can answer: <em>it knows every past owner.</em></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="nav" aria-label="Slides">
+  <button id="prev" aria-label="Previous slide">←</button>
+  <button class="dot" data-go="0" aria-label="Slide 1"></button>
+  <button class="dot" data-go="1" aria-label="Slide 2"></button>
+  <button class="dot" data-go="2" aria-label="Slide 3"></button>
+  <span class="count" id="count">1 / 3</span>
+  <button id="next" aria-label="Next slide">→</button>
+  <button id="notesBtn" aria-pressed="false">Notes</button>
+</nav>
+<p class="hint">← → to move · N for notes</p>
+
+<aside class="notes" id="notes" hidden aria-live="polite"></aside>
+
+<script>
+(() => {
+  const NOTES = [
+    ["Hello, nice to meet you.", "My project is about stock tickers. I know, it sounds boring. But it hides a real problem.",
+     "Look at this letter: S. For many years, S was Sears. Then S was Sprint. Today, S is SentinelOne. Same letter. Three different companies.",
+     "If you ask Yahoo Finance for the history of S, you get SentinelOne, starting in 2021. Sears and Sprint are gone. I checked it with the yfinance package.",
+     "Now imagine you train a machine learning model on this kind of data. All the companies that died are missing. Only the survivors stay. This is called survivorship bias. Your model looks very good in the test, but the test is wrong: in real life, many companies fail."],
+    ["So, what exists today?", "The best history is CRSP, used by researchers. It is very good, but it is paid. Bloomberg and FactSet also have it, but they are expensive, and you are not allowed to copy the data. Yahoo Finance and other free sites are free, but they only show the tickers of today.",
+     "So nobody gives a full history for free. This is the strength of my database: it has the history, back to 1980, and it is free and open for everyone. The scope is all stocks on the NYSE and the NASDAQ, including the dead ones.",
+     "How did I build the history? There is no single free source, so I collected many small ones: old SEC filings, old exchange books, old symbol lists from archived web pages. Each one says: this symbol, this company, this day. My program compares them and keeps only the real matches.",
+     "After that, the easy part: every day, an automatic job reads the new files from the SEC and the exchanges, updates the table, checks it, and publishes it. So the database stays up to date without me."],
+    ["Now the machine learning part.", "When a company leaves the market, its ticker becomes free. My question is: will another company take it? And when?",
+     "A ticker like ZOOM: will it come back in one month, in ten years, or never?",
+     "This is a “time until an event” problem, so I use survival models: a classic Cox model, and a random survival forest.",
+     "The inputs are simple. How long is the ticker? Is it a real English word? How many companies had it before? And why was it freed: the company died, or just changed its name?",
+     "I train on the past and I test on the future, so the model cannot cheat.",
+     "And only my database can answer this, because it knows every past owner of every ticker. Thank you."]
+  ];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const slides = [...document.querySelectorAll('.slide')];
+  const ids = slides.map(s => s.id);
+  let cur = 0;
+
+  /* ---------- split-flap ---------- */
+  const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  function makeCell(ch, amber) {
+    const c = document.createElement('div');
+    c.className = 'cell' + (ch === '_' ? ' gap' : '') + (amber ? ' amber' : '');
+    c.innerHTML = '<div class="half top"><span></span></div><div class="half bottom"><span></span></div><div class="flap ftop"><span></span></div><div class="flap fbot"><span></span></div>';
+    c.dataset.ch = ' ';
+    setStatic(c, ch === '_' ? ' ' : ch);
+    return c;
+  }
+  function setStatic(c, ch) {
+    c.dataset.ch = ch;
+    c.querySelectorAll('span').forEach(s => s.textContent = ch);
+  }
+  function flipTo(c, target, steps, delay) {
+    if (c.classList.contains('gap')) return;
+    if (reduce) { setStatic(c, target); return; }
+    const seq = [];
+    for (let i = 0; i < steps; i++) seq.push(GLYPHS[(Math.random() * GLYPHS.length) | 0]);
+    seq.push(target);
+    let k = 0;
+    const step = () => {
+      const from = c.dataset.ch, to = seq[k++];
+      const [top, bot, ftop, fbot] = c.querySelectorAll('span');
+      top.textContent = to; bot.textContent = from; ftop.textContent = from; fbot.textContent = to;
+      c.classList.remove('flip'); void c.offsetWidth; c.classList.add('flip');
+      setTimeout(() => {
+        bot.textContent = to; c.dataset.ch = to; c.classList.remove('flip');
+        if (k < seq.length) step();
+      }, 150);
+    };
+    setTimeout(step, delay);
+  }
+  function board(el, width, amberCols) {
+    el.innerHTML = '';
+    const cells = [];
+    for (let i = 0; i < width; i++) { const c = makeCell(i === 1 ? '_' : ' ', amberCols.includes(i)); el.appendChild(c); cells.push(c); }
+    return cells;
+  }
+  function show(cells, text) {
+    const padded = text.padEnd(cells.length, ' ').slice(0, cells.length);
+    cells.forEach((c, i) => {
+      if (c.classList.contains('gap')) return;
+      const t = padded[i];
+      if (c.dataset.ch !== t) flipTo(c, t, 2 + ((Math.random() * 4) | 0), i * 45);
+    });
+  }
+
+  const b1 = board(document.getElementById('board1'), 14, [0]);
+  const LIVES = ['S SEARS', 'S SPRINT', 'S SENTINELONE'];
+  const lifeChips = [...document.querySelectorAll('.life')];
+  let lifeIdx = -1, lifeTimer = null;
+  function nextLife() {
+    lifeIdx = (lifeIdx + 1) % LIVES.length;
+    show(b1, LIVES[lifeIdx]);
+    lifeChips.forEach((ch, i) => ch.classList.toggle('is-now', i === lifeIdx));
+  }
+  const b3 = board(document.getElementById('board3'), 4, []);
+  b3.forEach(c => c.classList.remove('gap'));
+  b3.forEach(c => setStatic(c, ' '));
+
+  /* ---------- ticker tape ---------- */
+  const tapeText = ['Every day', 'read new SEC filings', 'read exchange files', 'rebuild the table', 'run the checks', 'publish'];
+  const tape = document.getElementById('tape');
+  const one = tapeText.map(t => t + '<i>▸</i>').join('');
+  tape.innerHTML = '<span>' + one + one + '</span><span>' + one + one + '</span>';
+
+  /* ---------- navigation ---------- */
+  const dots = [...document.querySelectorAll('.dot')];
+  const notes = document.getElementById('notes');
+  const notesBtn = document.getElementById('notesBtn');
+  function renderNotes() {
+    notes.innerHTML = '<h3>Speaker notes · slide ' + (cur + 1) + '</h3>' + NOTES[cur].map(p => '<p>' + p + '</p>').join('');
+  }
+  function go(i, fromHash) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => { s.classList.toggle('is-on', k === cur); s.classList.toggle('is-past', k < cur); s.setAttribute('aria-hidden', k === cur ? 'false' : 'true'); });
+    dots.forEach((d, k) => d.setAttribute('aria-current', k === cur ? 'true' : 'false'));
+    document.getElementById('count').textContent = (cur + 1) + ' / ' + slides.length;
+    renderNotes();
+    clearInterval(lifeTimer);
+    if (cur === 0) { nextLife(); lifeTimer = setInterval(nextLife, 3400); }
+    if (cur === 2) { b3.forEach(c => setStatic(c, ' ')); setTimeout(() => show(b3, 'ZOOM'), 350); }
+    if (!fromHash && location.hash.slice(1) !== ids[cur]) history.replaceState(null, '', '#' + ids[cur]);
+  }
+  document.getElementById('prev').onclick = () => go(cur - 1);
+  document.getElementById('next').onclick = () => go(cur + 1);
+  dots.forEach(d => d.onclick = () => go(+d.dataset.go));
+  function toggleNotes() { notes.hidden = !notes.hidden; notesBtn.setAttribute('aria-pressed', String(!notes.hidden)); }
+  notesBtn.onclick = toggleNotes;
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'n' || e.key === 'N') toggleNotes();
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length - 1);
+  });
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 60) go(cur + (dx < 0 ? 1 : -1)); tx = null; });
+  addEventListener('hashchange', () => { const k = ids.indexOf(location.hash.slice(1)); if (k >= 0 && k !== cur) go(k, true); });
+
+  /* ---------- pointer: tilt, light, parallax ---------- */
+  const root = document.documentElement;
+  let mx = .5, my = .4, sx = .5, sy = .4;
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth; my = e.clientY / innerHeight; }, { passive: true });
+  function tick() {
+    sx += (mx - sx) * .08; sy += (my - sy) * .08;
+    root.style.setProperty('--mx', (sx * 100) + '%'); root.style.setProperty('--my', (sy * 100) + '%');
+    if (!reduce && innerWidth > 860) {
+      const rig = slides[cur].querySelector('.rig');
+      rig.style.setProperty('--ry', ((sx - .5) * 10).toFixed(2) + 'deg');
+      rig.style.setProperty('--rx', ((.5 - sy) * 7).toFixed(2) + 'deg');
+      slides[cur].querySelectorAll('.board').forEach(b => { b.style.setProperty('--lx', (sx * 100) + '%'); b.style.setProperty('--ly', (sy * 100 - 20) + '%'); });
+    }
+    drawField();
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- background: tickers drifting in depth ---------- */
+  const cv = document.getElementById('field'), cx = cv.getContext('2d');
+  const SYMS = ['S', 'GE', 'F', 'IBM', 'MOB', 'XOM', 'ZOOM', 'ZM', 'AA', 'T', 'GOOG', 'CMB', 'JPM', 'TWTR', 'EA', 'BALL', 'ROOT', 'TYC', 'HAVT', 'MSFT', 'FB', 'META', 'KO', 'X', 'C'];
+  let W = 0, H = 0, dpr = 1, stars = [];
+  function resize() {
+    dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = Array.from({ length: Math.round(Math.min(70, W / 22)) }, () => spawn(Math.random()));
+  }
+  function spawn(z) { return { x: (Math.random() - .5) * 2.4, y: (Math.random() - .5) * 1.6, z: z || 1, s: SYMS[(Math.random() * SYMS.length) | 0] }; }
+  function drawField() {
+    cx.clearRect(0, 0, W, H);
+    const ox = (sx - .5) * 80, oy = (sy - .5) * 50;
+    for (const p of stars) {
+      if (!reduce) p.z -= .0016;
+      if (p.z <= .05) Object.assign(p, spawn(1));
+      const k = 1 / p.z, px = W / 2 + p.x * W * .35 * k - ox * (1 - p.z), py = H / 2 + p.y * H * .35 * k - oy * (1 - p.z);
+      if (px < -100 || px > W + 100 || py < -60 || py > H + 60) { Object.assign(p, spawn(1)); continue; }
+      const size = 10 + (1 - p.z) * 26, a = Math.min(.35, (1 - p.z) * .45);
+      cx.font = '600 ' + size.toFixed(1) + 'px "IBM Plex Mono", monospace';
+      cx.fillStyle = p.s === 'S' ? 'rgba(242,177,60,' + (a + .1).toFixed(3) + ')' : 'rgba(143,163,191,' + a.toFixed(3) + ')';
+      cx.fillText(p.s, px, py);
+    }
+  }
+  addEventListener('resize', resize);
+  resize();
+  const start = ids.indexOf(location.hash.slice(1));
+  go(start >= 0 ? start : 0, true);
+  requestAnimationFrame(tick);
+})();
+</script>

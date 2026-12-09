@@ -1,0 +1,102 @@
+[
+  {
+    "actor": "Codex / round-three lexical ML experiment",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Does one generic character/token multiset and initialism representation block improve the raw_v2 name matcher under the same bounded evaluation?",
+    "action": "Declared one ten-feature lexical_v3 block and a model-specific criterion before fitting: strictly higher primary F1 AND fewer primary errors than raw_v2. Registered the exact feature formulas, unchanged learner settings, fixed thresholds/margins, input/implementation/dependency hashes and environment in design.json before candidate fitting. Used the same frozen 20,604 pair population and 15 issuer-fold-pair splits, with all 13 original hard_same_ticker rows excluded from every training fit. No additional candidate, hyperparameter search, adjudication labels, absolute issuer identifiers, learned vocabulary or corpus IDF was used. Kept the implementation isolated from ml.py and the production resolver.",
+    "outcome": "On 20,591 primary non-diagnostic weak-label pairs, logistic errors decreased 884 to 776, F1 0.94655 to 0.95291, AUC 0.98780 to 0.98880 and average precision 0.97561 to 0.97862. It corrected 150 prior errors and introduced 42. Boosting errors decreased 647 to 608, F1 0.96027 to 0.96264 and AUC 0.98839 to 0.98859, correcting 94 errors while introducing 55. Both passed the predeclared primary criterion. The lexical logistic model was exported as a versioned research artifact with its own strict predictor; the resolver and previous research artifacts remain unchanged.",
+    "status": "verified",
+    "source_urls": [
+      "https://users.cecs.anu.edu.au/~christen/publications/mcd2006.pdf",
+      "https://www.cs.cmu.edu/~wcohen/postscript/ijcai-ws-2003.pdf"
+    ],
+    "evidence": [
+      "data/experiments/round3_ml/design.json records registered_before_candidate_fitting=true and the registration time 2026-11-14T14:26:46+00:00. The file was created by the runner before invoking candidate.evaluate().",
+      "The block comprises raw/core character bigram/trigram multiset Dice (four), raw/core token-multiset Dice and containment (four), and core initialism-name match plus multi-token initials equality (two). Existing raw_v2 features are retained unchanged as a prefix.",
+      "All per-kind primary error counts improve: logistic positive 308 to 283, near-first-token negatives 532 to 464, random negatives 44 to 29; boosting 316 to 303, 310 to 290 and 21 to 15.",
+      "Executed python scripts/evaluate_ml_round3.py to fit the one registered candidate with two CPU threads, then reran it using verified cached predictions and coefficients with unchanged results."
+    ],
+    "artifacts": [
+      "src/ticker_afterlife/research_lexical.py",
+      "scripts/evaluate_ml_round3.py",
+      "data/experiments/round3_ml/design.json",
+      "data/experiments/round3_ml/reference_raw_v2",
+      "data/experiments/round3_ml/oof_lexical_v3.parquet",
+      "data/experiments/round3_ml/validation_lexical_v3.json",
+      "data/experiments/round3_ml/artifact_manifest.json",
+      "data/experiments/round3_ml/metrics.csv",
+      "data/experiments/round3_ml/paired_error_changes.csv",
+      "data/experiments/round3_ml/changed_primary_pairs.csv",
+      "data/experiments/round3_ml/summary.json",
+      "data/release/name_model_lexical_v3.json"
+    ],
+    "limitations": [
+      "The benchmark has been inspected and revisited across rounds. This is adaptive research on the same sampled weak-label population, not a fresh independent generalization estimate.",
+      "The primary criterion was fixed-threshold F1 and error count. Passing it does not mean all ranking, calibration, diagnostic or coverage measures improve.",
+      "Issuer-disjoint does not establish corporate-family, time or source independence. Rows share issuers and training sets overlap; no naive independent-pair/fold significance claim is made.",
+      "Name matching does not establish legal-filer continuity, historical security identity, first trading dates or deployment precision."
+    ],
+    "next_step": "Evaluate the frozen representation on newly collected, independently adjudicated corporate families, source conventions and dates; do not select another feature block using the original 13 cases.",
+    "tags": ["round3", "Q024", "machine-learning", "lexical-v3", "paired-ablation", "adaptive-benchmark-reuse"]
+  },
+  {
+    "actor": "Codex / round-three lexical ML experiment",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Which negative results and tradeoffs remain after the primary F1/error improvement?",
+    "action": "Retained all metrics and changed-error rows, reported original 13-row post-hoc diagnostics separately and computed the previously fixed rejection margins with positive/negative class coverage. Added explicit negative findings to the discussion and main report helper without altering the registered candidate, implementation, thresholds or fitting script.",
+    "outcome": "Boosting average precision decreased from 0.96261 to 0.95679 despite improved F1 and error count. Its 13-case post-hoc weak-label disagreements increased from 3 to 4 (one corrected and two newly wrong); logistic changed from 6 to 5. At fixed margin 0.45, logistic accepted weak-label error fell 0.011573 to 0.010943, but overall coverage slightly decreased 0.839250 to 0.838813 and positive-class coverage decreased 0.855194 to 0.844007. Boosting primary coverage/error changed 0.929144/0.017405 to 0.932640/0.016611. No threshold was selected from these curves.",
+    "status": "verified",
+    "source_urls": [],
+    "evidence": [
+      "risk_coverage.csv retains the same seven fixed margins, all pair kinds, primary-only overall coverage, accepted error and class-specific coverage.",
+      "The main report helper explicitly says boosting average precision decreases and records post-hoc errors 3 to 4; a smoke check verified those actual values plus the adaptive-reuse limitation.",
+      "No further candidate or model tuning was attempted after observing these tradeoffs."
+    ],
+    "artifacts": [
+      "data/experiments/round3_ml/risk_coverage.csv",
+      "data/experiments/round3_ml/REPORT.md",
+      "data/experiments/round3_ml/DISCUSSION.md",
+      "data/experiments/round3_ml/feature_comparison.png",
+      "scripts/evaluate.py"
+    ],
+    "limitations": ["Accepted error is disagreement with sampled weak labels. Scores remain uncalibrated; these rejection curves are not deployment safety guarantees. Only 13 post-hoc diagnostic rows exist and are not an independent test set."],
+    "next_step": "Keep both gains and negative findings visible in the integrated class presentation and require independent adjudicated data for calibration or deployment decisions.",
+    "tags": ["negative-results", "average-precision", "post-hoc", "risk-coverage", "class-coverage"]
+  },
+  {
+    "actor": "Codex / round-three lexical ML experiment",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Can the new representation and portable predictor be reproduced without breaking the earlier experiment or allowing diagnostic leakage?",
+    "action": "Added semantic bag-multiplicity/empty-name/symmetry tests, captured both learners' training rows to verify global diagnostic and endpoint-issuer exclusion, compared portable JSON predictions against independently fitted sklearn predictions, tested malformed schema/vector/finite-value rejection, checked primary-only selection logic and candidate cache schema/population rejection. Added a report-order test and made the old report unit test explicitly isolate the new optional helper. Reviewed the generated figure and reran the cached command. Did not execute the main report or mutate source inputs/round-two artifacts.",
+    "outcome": "35 relevant tests passed, with four existing sklearn/SciPy optimizer deprecation warnings. Portable predictions match sklearn to absolute tolerance 1e-12 on the test fixture. The artifact has 38 features, trains on 20,591 non-diagnostic pairs and uses ticker_afterlife.research_lexical.predict. Cached regeneration verifies reference and candidate hashes, names, weak labels, folds, schema and exclusion counts. Main report ordering is latest lexical experiment, prior raw_v2 experiment, then original baseline; actual-score smoke checks passed.",
+    "status": "verified",
+    "source_urls": [],
+    "evidence": [
+      "python -m pytest -q tests/test_ml_round3.py tests/test_ml_round2.py tests/test_ml_round2_integrity.py tests/test_evaluation_continuation.py tests/test_selective.py: 35 passed.",
+      "python scripts/evaluate_ml_round3.py: Reusing verified lexical_v3 held-out predictions; same metrics and primary decisions.",
+      "Visual inspection verified readable axes, labels, baseline/candidate legend and explicit repeated-benchmark limitation in feature_comparison.png."
+    ],
+    "artifacts": ["tests/test_ml_round3.py", "tests/test_ml_round2_integrity.py", "src/ticker_afterlife/research_lexical.py", "scripts/evaluate_ml_round3.py", "scripts/evaluate.py"],
+    "limitations": ["The integrator still needs to run the full project suite, wheel check and main reports after the round-three source freeze. The new module is a research API; ml.predict and production resolver behavior are unchanged."],
+    "next_step": "Integrator should include the stable module/script in its freeze, rerun complete checks and regenerate RESULTS.md using the new helper before importing this contribution.",
+    "tags": ["portable-model", "leakage-tests", "reproducibility", "reporting", "backward-compatibility"]
+  },
+  {
+    "actor": "Codex / round-three lexical ML experiment",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Which primary academic sources support the chosen comparison ideas, and were full papers actually retained?",
+    "action": "Read author/institution-hosted copies of Christen's 2006 name-comparison paper and Cohen, Ravikumar and Fienberg's 2003 entity-name comparison paper through the research browser. Attempted bounded local PDF downloads and recorded actual outcomes, URLs, retrieval details, size and SHA256 where available.",
+    "outcome": "Christen section 3.2 describes q-gram overlap normalized by minimum/average/maximum counts; its personal-name experiments report no universally best method. Cohen and colleagues compare character, token and hybrid entity-name similarities, motivating combined comparison inputs. This project adapts those generic ideas and does not replicate their data, corpus-weighted algorithms or empirical results. The 427,615-byte CMU author PDF was retained with SHA256 3a1735cc9d325993874cf859a68b1061c7b08c63a0c05126a3236896e2cdb00a. The ANU local download timed out, despite browser-readable paper content; the failure remains in the manifest.",
+    "status": "partial",
+    "source_urls": ["https://users.cecs.anu.edu.au/~christen/publications/mcd2006.pdf", "https://www.cs.cmu.edu/~wcohen/postscript/ijcai-ws-2003.pdf"],
+    "evidence": ["data/experiments/round3_ml/references/manifest.json distinguishes downloaded_primary_author_copy from download_failed/ReadTimeout."],
+    "artifacts": ["data/experiments/round3_ml/references/manifest.json", "data/experiments/round3_ml/references/cohen_ravikumar_fienberg2003.pdf", "data/experiments/round3_ml/REPORT.md"],
+    "limitations": ["Containment and initialism remain this project's generic feature design, not a paper-proven issuer identity method. Public author access is not an affirmative redistribution license."],
+    "next_step": "Retain source attribution and actual acquisition outcomes; obtain an additional stable author/repository copy of Christen if offline full-text access is needed.",
+    "tags": ["academic-sources", "primary-research", "q-grams", "document-acquisition", "failed-download"]
+  }
+]

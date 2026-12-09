@@ -1,0 +1,31 @@
+[
+  {
+    "actor": "Codex / graph diagnostic implementation",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Can a small label-blind graph diagnostic quantify the potential damage of accepted matching edges without imposing one record per source?",
+    "action": "Independently implemented deterministic bridge-impact, confidence, impact-times-one-minus-score, graph-only and optional edge-betweenness queues. Used iterative bridge traversal and kept truth labels outside the ranking API.",
+    "outcome": "The new research-only module ranks accepted undirected equivalence proposals by their original-graph impact or confidence. No production identity records or fitted matchers are changed. Graph ranking is heuristic, not newly trained ML.",
+    "status": "implemented",
+    "source_urls": ["https://openproceedings.org/2025/conf/edbt/paper-10.pdf"],
+    "evidence": ["Bridge impact is s*(n-s), counting all separated record pairs rather than claiming all are errors.", "Queues are static and deterministic; no group-size cap tied to source count is used.", "Truth mapping is supplied only to closure_metrics, never rank_review_edges."],
+    "artifacts": ["src/ticker_afterlife/research_graph_review.py", "docs/research_contributions/graph_method_20261116.md"],
+    "limitations": ["This is GraLMatch-inspired graph review, not its complete algorithm or a new learned model.", "A correct historical rename can also form a high-impact bridge.", "All queue impacts refer to one edge removed from the original graph, not an iteratively rebuilt queue.", "No real data or test labels were scored by this worker."],
+    "next_step": "Root integrates the frozen real-data experiment and compares errors found and closure tradeoffs at a fixed review budget.",
+    "tags": ["graph-review", "implementation", "label-blind-ranking", "gralmatch"]
+  },
+  {
+    "actor": "Codex / graph diagnostic implementation",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "question": "Do graph closure metrics reveal false splits and unknown-label attrition as carefully as false merges?",
+    "action": "Implemented combinatorial all-known-pair TP/FP/FN/TN accounting, component purity/impurity, split-group counts, direct-edge precision, coverage and unknown-path reporting; validated against brute-force pairwise oracles and deep-graph fixtures.",
+    "outcome": "Sixteen focused tests passed. The tests demonstrate both a useful false-bridge removal and a harmful true-bridge removal, and preserve unknown-node path effects without assigning truth to unknown records. Undefined precision/recall denominators return null-compatible None.",
+    "status": "verified",
+    "evidence": ["python -m pytest -q tests/test_research_graph_review.py:16 passed.", "Thirty seeded small random graph fixtures reproduce explicit pair confusion and single-edge-removal impacts.", "A2500-node chain passes without recursive DFS.", "All-isolate predictions retain false-negative pairs despite perfect cluster purity."],
+    "artifacts": ["src/ticker_afterlife/research_graph_review.py", "tests/test_research_graph_review.py", "docs/research_contributions/graph_method_20261116.md"],
+    "limitations": ["Synthetic software tests do not measure real financial-history accuracy or calibration.", "Group labels must independently represent the chosen issuer/security equivalence target; the metric cannot repair misdefined labels."],
+    "next_step": "Retain the full confusion, coverage and unknown-label accounting in the experimental report.",
+    "tags": ["graph-closure", "unit-tests", "false-splits", "unknown-labels"]
+  }
+]

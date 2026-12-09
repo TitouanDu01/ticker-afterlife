@@ -1,0 +1,43 @@
+{
+  "actor": "Codex / separately registered weak-development remediation",
+  "event_date": "2026-11-14",
+  "question": "Can one fixed development-only adaptation reduce errors on a completely fresh, disjoint historical-company weak-label sample after the first unseen study failed?",
+  "action": "Kept every original round-four model, decision, final prediction and registered scorer unchanged. Predeclared one candidate: unchanged38stateless lexical_v3 features, training-only StandardScaler, L2 LogisticRegression C=1, lbfgs, max_iter=2000, random_state=0, threshold0.5; fit ONLY the frozen444weak-development pairs. Independent worker froze and encrypted200fresh connected units excluding the original benchmark closure, all512primary-reserved components, all873prior weakDEV/TEST components and all cached aliases. Registered code, numerical environment,99input hashes, objective and sealed cohort before the only real fit; fixed a RapidFuzz/SciPy environment-guard omission identified by independent code review before registration. Root reviewed the candidate freeze and authorized one fresh unseal. Executed final exactly once, preserved full original plaintext, then verified saved-only replay. No refit, threshold/feature search or further assessment followed.",
+  "outcome": "The predeclared weak-label criterion passed: the adapted model made125/433errors versus148raw_v2 and160oldlexical_v3, improving F1 to0.653740 from0.430769/0.349593 and positive recall to0.590 from0.280/0.215. The practical tradeoff is substantial: false positives increased to43 from4/3, precision fell to0.732919 from0.933333/0.934783, while false negatives fell to82 from144/157. AUC and AP improved on this fresh constructed sample. All methods used full coverage and the same fixed0.5threshold. This supports a bounded research adaptation finding, not automatic production deployment or a repair of the original failed primary legal-identity test.",
+  "status": "verified",
+  "evidence": {
+    "registration_utc": "2026-11-14T17:47:19+00:00",
+    "candidate_freeze_utc": "2026-11-14T17:47:20+00:00",
+    "final_completed_utc": "2026-11-14T17:51:32+00:00",
+    "protocol_sha256": "e352dca7c8afd32f9950e7a5d2d33be2f6f022c9e422a25c642ce7ae330e74c2",
+    "candidate_freeze_sha256": "e37caf18aadb1600f6c22f852b317b889f6209344b0c96f1383ff53d7d500ff9",
+    "model_sha256": "32631914ed4ff2f2dbd7561ffeb11afe1c4635438898d7bee078f0b8e971b0bf",
+    "training_sha256": "ba7aeb6a9feb27e4f0547ae7592652472c93ceb3b6e078c9ab599673c47697e3",
+    "fresh_manifest_sha256": "5f30c86fe6052056adde0eb6dad0c869f1a239d82af521bfe00ddf9e007c1d08",
+    "root_authorization_sha256": "d361dda12afc050995c3e39de135e3c03dd0fc7ac95307338a533346851a5c01",
+    "fresh_plaintext_sha256": "c81936f09b51897b5ffb6fe7a8f34ea6c14716d550487be57d9388e56ac840bf",
+    "artifact_manifest_sha256": "34fe473af22d98e2bd1cbc44b81707c5c06ecc12954462d1132956901d1e0706",
+    "training": {"pairs": 444, "units": 200, "positives": 200, "negatives": 244, "solver_iterations": 44, "portable_max_abs_difference": 3.3306690738754696e-16},
+    "fresh": {"pairs": 433, "units": 200, "endpoint_filers": 433, "positives": 200, "negatives": 233, "near_negative_pairs": 33},
+    "criterion": "Strictly fewer fresh forced errors than BOTH frozen old models and positive recall no lower than frozen lexical_v3; passed without changing criterion",
+    "candidate_metrics": {"errors": 125, "error_rate": 0.28868360277136257, "precision": 0.7329192546583851, "recall": 0.59, "f1": 0.6537396121883656, "auc": 0.7542703862660944, "average_precision": 0.7751844383366389, "false_positives": 43, "false_negatives": 82},
+    "raw_metrics": {"errors": 148, "precision": 0.9333333333333333, "recall": 0.28, "f1": 0.4307692307692308, "auc": 0.7421673819742489, "average_precision": 0.7525925137320723, "false_positives": 4, "false_negatives": 144},
+    "old_lexical_metrics": {"errors": 160, "precision": 0.9347826086956522, "recall": 0.215, "f1": 0.34959349593495936, "auc": 0.719206008583691, "average_precision": 0.7431773801227923, "false_positives": 3, "false_negatives": 157},
+    "paired_error_effects": {"candidate_minus_raw": {"point": -0.053117782909930744, "descriptive_lower": -0.09513314088382885, "descriptive_upper": -0.011547344110854505}, "candidate_minus_old_lexical": {"point": -0.08083140877598155, "descriptive_lower": -0.1221268664658741, "descriptive_upper": -0.04155623477670749}, "method": "1000paired whole-connected-unit resamples, seed20261114; descriptive95percentile intervals"},
+    "kind_error_pattern": {"rename_positives200": {"raw": 144, "old_lexical": 157, "adapted": 82}, "random_negatives200": {"raw": 3, "old_lexical": 2, "adapted": 40}, "first_token_negatives33": {"raw": 1, "old_lexical": 1, "adapted": 3}},
+    "validation": "Twenty focused synthetic regression tests pass; original round-four plus remediation tests34passed. Saved-only final replay passed without fitting/predicting/decrypting/selecting. Independent sampler validator verified92bound artifacts before fit and after authorized release, including all433row/source/exclusion/name/component/unit checks and byte-identical original plaintext. Separate envelope audit verified all4failed old outputs and86original input hashes preserved. Generated scientific figure visually inspected; minor legend overlap retained in immutable artifact and disclosed to report integrator."
+  },
+  "limitations": [
+    "The hypothesis was developed after the first released test exposed weakness. This is a separate follow-up study, never the original preregistration or a replacement for its negative results.",
+    "Fresh labels are cached SEC filer current/former-name associations and constructed distinct-filer controls, not newly adjudicated legal reorganization/security identity. The adapted model has not been assessed on a new primary-adjudicated cohort.",
+    "Known components/CIKs/all cached aliases are disjoint, but unknown historical parent links and shared publisher/time conventions remain possible. Deterministic data blinding is procedural; developers did not reconstruct fresh rows before authorization.",
+    "Changing training domain, sample size and standardization together is a fixed adaptation recipe, not evidence that a new representation outperforms the old representation. The38feature set is unchanged.",
+    "Large precision/false-positive regression matters for erroneous financial joins; lower total sample errors and better F1 do not establish acceptable production risk.",
+    "The433pairs share200connected units and purposeful positive/negative sampling. Whole-unit uncertainty intervals are descriptive and do not establish population rates or calibrated probabilities.",
+    "One candidate and one fresh assessment only. Existing production heuristics, original frozen research weights and original test results remain separate and unchanged."
+  ],
+  "source_urls": [],
+  "artifacts": ["scripts/evaluate_ml_remediation_round4.py", "src/ticker_afterlife/research_remediation.py", "tests/test_ml_remediation_round4.py", "data/experiments/round4_remediation/evaluation_protocol.json", "data/experiments/round4_remediation/candidate_freeze.json", "data/experiments/round4_remediation/name_model_lexical_v3_weakdev_v1.json", "data/experiments/round4_remediation/training_diagnostics.json", "data/experiments/round4_remediation/root_final_authorization.json", "data/experiments/round4_remediation/fresh_cohort_manifest.json", "data/experiments/round4_remediation/fresh_released_adjudication.json", "data/experiments/round4_remediation/fresh_source_validation_released.json", "data/experiments/round4_remediation/envelope_archive_validation.json", "data/experiments/round4_remediation/fresh_scores.parquet", "data/experiments/round4_remediation/metrics.csv", "data/experiments/round4_remediation/by_kind.csv", "data/experiments/round4_remediation/summary.json", "data/experiments/round4_remediation/artifact_manifest.json", "data/experiments/round4_remediation/final_unseal_completed.json", "docs/figures/round4_remediation_fresh_test.png"],
+  "next_step": "Stop this bounded experiment. Integrator publishes original negative study and separate adaptation findings together, keeps the precision regression and absence of new primary proof prominent, and reruns routine reports using saved-only replay. Any later model/threshold selection needs a new registered study and untouched cohort.",
+  "tags": ["round4", "separate-remediation", "fresh-heldout-companies", "development-only-training", "one-candidate", "false-positive-regression", "portable-model", "no-production-promotion"]
+}

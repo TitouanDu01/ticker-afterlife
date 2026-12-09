@@ -1,0 +1,73 @@
+[
+  {
+    "question": "Is there a directly relevant academic paper for a small ML extension beyond another name-similarity classifier?",
+    "action": "Verified GraLMatch against the EDBT proceedings, author preprint and author code, and inspected the graph-cleanup assumptions.",
+    "outcome": "GraLMatch studies company and financial-security matching across asynchronously updated providers. It motivates evaluating erroneous transitive group merges. Its cleanup is heuristic; the learned component is the pair matcher. The maximum-group-size rule assumes at most one record per source and cannot be applied directly to repeated historical observations.",
+    "status": "verified",
+    "source_urls": [
+      "https://openproceedings.org/2025/conf/edbt/paper-10.pdf",
+      "https://www.openproceedings.org/html/pages/2025_edbt.html",
+      "https://arxiv.org/abs/2406.15015",
+      "https://github.com/FernandoDeMeer/GraLMatch"
+    ],
+    "evidence": ["docs/research_contributions/academic_small_ml_20261116.md: verified shortlist and bounded experiment"],
+    "next_step": "Use a time-sliced issuer-only graph audit before considering any automatic graph cleanup; retain separate security and acquisition relations.",
+    "actor": "Codex academic small-ML review",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "tags": ["literature", "entity-resolution", "graph", "prospective-experiment"]
+  },
+  {
+    "question": "Which accessible papers supply a credible small classical model and an optional modern entity-matching comparator?",
+    "action": "Verified IBM's Fast Record Linkage for Company Entities and Ditto using primary author/publisher pages and free PDFs; checked Ditto's author repository.",
+    "outcome": "The IBM paper uses a two-label CRF for short-name extraction, rather than making all matching ML-based. Ditto fine-tunes a pretrained transformer on serialized record pairs and supplies Apache-2.0 code. IBM family-level names are not legal-issuer truth; Ditto's benchmark scores are not transferable project accuracy. No IBM author implementation was verified.",
+    "status": "verified",
+    "source_urls": [
+      "https://research.ibm.com/publications/fast-record-linkage-for-company-entities",
+      "https://arxiv.org/pdf/1907.08667",
+      "https://www.vldb.org/pvldb/vol14/p50-li.pdf",
+      "https://arxiv.org/abs/2004.00584",
+      "https://github.com/megagonlabs/ditto"
+    ],
+    "evidence": ["docs/research_contributions/academic_small_ml_20261116.md: verified shortlist"],
+    "next_step": "Prefer reusing the project's existing small pair classifier; reserve CRF retrieval or Ditto for separately registered later experiments with suitable independent labels.",
+    "actor": "Codex academic small-ML review",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "tags": ["literature", "small-ml", "company-matching", "ditto"]
+  },
+  {
+    "question": "Can an existing public matching benchmark serve as independently verified financial-history labels?",
+    "action": "Checked WDC Products and GraLMatch's description of its released versus licensed datasets.",
+    "outcome": "Rejected WDC Products as financial training truth because its entities are products. GraLMatch's original vendor records cannot be openly distributed; its synthetic company/security benchmarks can demonstrate mechanics but do not independently establish real ticker histories. This bounded review did not verify a public temporal ticker/security gold benchmark.",
+    "status": "rejected",
+    "source_urls": [
+      "https://webdatacommons.org/largescaleproductcorpus/wdc-products/index.html",
+      "https://arxiv.org/html/2406.15015v1",
+      "https://github.com/FernandoDeMeer/GraLMatch"
+    ],
+    "evidence": ["docs/research_contributions/academic_small_ml_20261116.md: scope and benchmark limitations"],
+    "next_step": "Use such benchmarks only as external software demonstrations; collect independent primary-source identity/effective-date evidence for project validation.",
+    "actor": "Codex academic small-ML review",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "tags": ["dead-end", "benchmark", "label-quality", "synthetic-data"]
+  },
+  {
+    "question": "How can the teacher-facing ML extension be evaluated without repeating the project's consumed lexical benchmarks?",
+    "action": "Designed a prospective 2-by-2 comparison of strongest frozen rule versus existing small ML scorer, each with and without frozen graph diagnostics/cleanup.",
+    "outcome": "The proposed experiment measures pair quality and false merged groups at equal accepted-link coverage on newly labeled time-sliced issuer groups. All issuer-family/alias closures must be split before fitting, candidate misses stay in the denominator, and graph cleanup itself is not described as ML. No experiment was run and no gain is claimed.",
+    "status": "planned",
+    "source_urls": ["https://openproceedings.org/2025/conf/edbt/paper-10.pdf"],
+    "evidence": [
+      "docs/OPEN_QUESTIONS.md: Q024, Q029, Q030, Q033, Q036",
+      "docs/RESULTS.md",
+      "docs/research_contributions/academic_small_ml_20261116.md: recommended bounded experiment"
+    ],
+    "next_step": "First determine whether fresh independent group labels and multiple source records exist. Otherwise deliver only a descriptive graph audit and the already completed ML evidence.",
+    "actor": "Codex academic small-ML review",
+    "event_date": "2026-11-16",
+    "record_origin": "live",
+    "tags": ["experiment-design", "heldout-validation", "no-new-model", "graph"]
+  }
+]

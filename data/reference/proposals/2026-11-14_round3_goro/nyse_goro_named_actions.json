@@ -1,0 +1,24 @@
+[
+  {
+    "action_date": "2026-07-20",
+    "action_status": "Effective before the Open",
+    "action_type": "New Listing",
+    "issue_symbol": "GORO",
+    "issuer_name": "Goldgroup Mining Inc.",
+    "updated_at": "2026-07-17T16:55:44.826871-04:00",
+    "market_event": "60a2f58c-f96d-4074-bee1-2c5539b35c89",
+    "source_id": "nyse_corpax_20260717_20260722",
+    "source_locator": "results[7]"
+  },
+  {
+    "action_date": "2026-07-20",
+    "action_status": "Effective before the Open",
+    "action_type": "Suspend",
+    "issue_symbol": "GORO",
+    "issuer_name": "Gold Resource Corporation",
+    "updated_at": "2026-07-17T16:55:44.826871-04:00",
+    "market_event": "c7efe0f0-fe13-41cf-9839-1b240ca5d3d6",
+    "source_id": "nyse_corpax_20260717_20260722",
+    "source_locator": "results[8]"
+  }
+]

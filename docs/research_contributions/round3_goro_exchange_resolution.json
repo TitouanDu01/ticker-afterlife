@@ -1,0 +1,63 @@
+{
+  "question": "Q023: Can independent primary exchange facts resolve the contradictory GORO successor first-session statements?",
+  "action": "Read the round2 packet and current registers, acquired the signed exchange CERT and issuer Form 8-A, discovered the public NYSE corporate-action endpoint from its live component, obtained the two named effective July 20 actions, and corroborated executions from four official NYSE American daily files. Acquired dated class-identifier disclosures and filing metadata, retained the contrary paragraph, and staged separate legal-clock and security-clock proposals.",
+  "outcome": "Direct exchange evidence adjudicates Goldgroup CIK 1515964 first NYSE American GORO session as July 20 before-open listing, with actual same-day venue execution corroboration. Old GoldResource suspension is separately named. July 17 remains the legal after-close merger date; registration is not trading. The contrary succession listing paragraph is preserved as contradicted by direct exchange facts. Proposed full security JSON adds five events and two bounded sessions without altering existing facts or asserting a weekend gap.",
+  "status": "verified",
+  "actor": "Codex GORO primary adjudication agent",
+  "event_date": "2026-11-14",
+  "record_origin": "live",
+  "source_urls": [
+    "https://www.nyse.com/api/nyseservice/v1/corpax/?action_date__gte=2026-07-17&action_date__lte=2026-07-22&page=1&page_size=100",
+    "https://ftp.nyse.com/ShortData/Amexshvol/Amexshvol2026/Amexshvol202607/Amexshvol20260720.txt",
+    "https://www.sec.gov/Archives/edgar/data/1515964/000114331326000040/GORO.pdf",
+    "https://www.sec.gov/Archives/edgar/data/1515964/000110465926084673/tm2620533d9_8a12b.htm",
+    "https://www.sec.gov/Archives/edgar/data/1143313/000114331326000042/ruleprovisionnotice.htm",
+    "https://www.sec.gov/Archives/edgar/data/1515964/000110465926085075/tm2620533d1_8k12b.htm",
+    "https://www.sec.gov/Archives/edgar/data/1515964/000110465926085075/tm2620533d1_ex99-94.htm",
+    "https://www.sec.gov/Archives/edgar/data/1160791/000201238326002510/primary_doc.xml"
+  ],
+  "evidence": {
+    "named_exchange_actions": 2,
+    "first_successor_session": "2026-07-20",
+    "same_day_NYSEAmerican_total_venue_executions": 572162,
+    "exact_first_print_time": null,
+    "legal_effective_date": "2026-07-17",
+    "legal_date_basis": "corporate_effective_date_end_of_day_not_trading_start",
+    "source_files_hashed": 27,
+    "new_acquisition_files": 19,
+    "new_cached_bytes": 1903865,
+    "query_rows_returned": 24,
+    "dated_query_rows_in_window": 23,
+    "undated_row_retained": 1,
+    "proposed_security_events": 20,
+    "proposed_security_episodes": 11,
+    "proposed_local_lines": 7,
+    "validation_command": "python scripts/validate_round3_goro.py",
+    "validation_result": "passed"
+  },
+  "artifacts": [
+    "docs/ROUND3_GORO_ADJUDICATION.md",
+    "scripts/validate_round3_goro.py",
+    "data/reference/proposals/2026-11-14_round3_goro/adjudication_packet.json",
+    "data/reference/proposals/2026-11-14_round3_goro/verified_issuer_transitions_proposed.csv",
+    "data/reference/proposals/2026-11-14_round3_goro/security_lifecycle_round3.json",
+    "data/reference/proposals/2026-11-14_round3_goro/validation.json"
+  ],
+  "limitations": "This is an inspected post-hoc case, never training, tuning or an independent holdout. Symbol-only execution records have no issuer ID or CUSIP; attribution uses the named exchange pair and CIK-specific CERT/Form 8-A. Exact first print and original publication dates for the API/execution files remain unknown. Dated class CUSIPs are not asserted as trade-level identifiers. No explanation or correction of the contradictory filing paragraph was found; all source claims remain preserved. Proposed references are not themselves a completed release rebuild.",
+  "next_step": "Integrator should review and merge the July 17 legal row and full security proposal, preserve the July 20 market-clock distinction and unknown-publication metadata, test actual rebuilt scalar/bulk queries and security dates, and update Q023 with this evidence.",
+  "updates_question": "Q023",
+  "supersedes_partial_finding": {
+    "entry": "R000121",
+    "scope": "GORO first-session uncertainty is resolved by newly acquired exchange evidence; other seven transaction findings and the earlier research history remain valid."
+  },
+  "tags": [
+    "Q023",
+    "primary-exchange",
+    "first-trading-session",
+    "legal-vs-market-clock",
+    "security-conversion",
+    "contrary-evidence",
+    "posthoc-not-training"
+  ],
+  "contribution_file": "round3_goro_exchange_resolution.json"
+}

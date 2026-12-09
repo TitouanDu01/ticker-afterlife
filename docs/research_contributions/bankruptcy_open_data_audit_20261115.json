@@ -1,0 +1,311 @@
+{
+  "actor": "Codex / bankruptcy open-data feasibility audit",
+  "event_date": "2026-11-15",
+  "question": "Can Ticker Afterlife support a genuine prospective bankruptcy ML exercise without WRDS/CRSP access?",
+  "action": "Read primary papers, author repositories, actual downloaded author CSVs, and official SEC/BRD definitions. Audited schema, labels, horizons, eligibility, duplicate records, source access and stated licenses. No training or performance evaluation.",
+  "outcome": "A public ECL metadata file supplies identifiable CIK-level dated bankruptcy labels without WRDS, so a separate future text-only/SEC-accounting pilot is feasible after feature acquisition and eligibility/as-of audits. The American accounting file is rejected for a direct 12-month issuer-linked task because anonymous firms carry repeated eventual-status labels with no event dates. No bankruptcy model is currently trained or validated.",
+  "status": "partial",
+  "datasets": {
+    "ECL": {
+      "repository": "https://github.com/henriarnoUG/ECL",
+      "download_url": "https://cloud.ilabt.imec.be/index.php/s/TFGZgF3EyS4jsz2/download",
+      "local_file": "C:\\Users\\barou\\OneDrive\\Bureau\\EMLYON\\Machine learning with R\\ticker_afterlife\\data\\raw\\feasibility\\2026-11-15-ecl-author\\ECL.csv",
+      "bytes": 26692348,
+      "sha256": "bde2184a88e3130e1dec7e06b2e04072c23adced0ef36f323e3bdd600a5d1608",
+      "access": "HTTP 200 public author share, no login or WRDS needed. Complete multimodal numerical data are not shared because Compustat requires paid access.",
+      "license": "No explicit data license found in downloaded README, public-share page, repository root or GitHub license metadata. Paper license is not a dataset redistribution license. Keep raw metadata outside public release until rights are resolved.",
+      "metadata_audit": {
+        "rows": 170139,
+        "columns": [
+          "Unnamed: 0",
+          "cik",
+          "company",
+          "period_of_report",
+          "gvkey",
+          "datadate",
+          "filename",
+          "can_label",
+          "qualified",
+          "label",
+          "bankruptcy_prediction_split",
+          "bankruptcy_date_1",
+          "bankruptcy_date_2",
+          "bankruptcy_date_3",
+          "filing_date"
+        ],
+        "ciks": 18582,
+        "companies": 24706,
+        "gvkeys": 18687,
+        "missing_cik": 0,
+        "duplicated_cik_filename": 12,
+        "first_filing_date": "1993-11-29 00:00:00",
+        "last_filing_date": "2023-05-12 00:00:00",
+        "label_value_counts": {
+          "False": 169470,
+          "True": 669
+        },
+        "can_label_counts": {
+          "True": 170139
+        },
+        "qualified_counts": {
+          "Yes": 84652,
+          "No": 76004,
+          "out-of-period": 9220,
+          "unknown": 263
+        },
+        "split_counts": {
+          "out-of-scope": 85487,
+          "train": 66363,
+          "test": 18289
+        },
+        "columns_with_bankruptcy_dates": {
+          "bankruptcy_date_1": 8760,
+          "bankruptcy_date_2": 747,
+          "bankruptcy_date_3": 58
+        }
+      },
+      "horizon_audit": {
+        "eligible_rows": 84652,
+        "eligible_CIKs": 9143,
+        "eligible_positive_rows": 662,
+        "eligible_positive_CIKs": 628,
+        "eligible_duplicate_cik_filename_rows": 0,
+        "positive_days_to_event_min": 1.0,
+        "positive_days_to_event_max": 365.0,
+        "row_labels_different_from_0_lt_delta_le_365": 5,
+        "row_labels_different_from_0_lt_delta_le_366": 6,
+        "eligible_cik_overlap_train_test": 3024,
+        "event_date_range": [
+          "1980-09-04 00:00:00",
+          "2022-12-11 00:00:00"
+        ],
+        "positive_same_day_event_rows": 5,
+        "positive_days_to_event_including_same_day_min": 0.0,
+        "eligible_filing_date_range": [
+          "1993-11-29 00:00:00",
+          "2021-12-29 00:00:00"
+        ],
+        "row_labels_different_from_0_le_delta_le_365": 0
+      },
+      "interpretation": [
+        "Use qualified=Yes (84,652 rows / 9,143 CIKs / 662 positive filings / 628 positive CIKs), not all 170,139 metadata rows or can_label=True, which is true on every row.",
+        "All eligible supplied labels match an inclusive 0 <= bankruptcy_date - filing_date <= 365 day window over any of the three bankruptcy dates. Five positive rows occur on the filing date itself; these require exclusion or timestamp verification for a strict early-warning claim.",
+        "Supplied train is the full pre-2016 train plus validation cohort (66,363 rows / 540 positives); supplied test is 18,289 rows / 122 positives. Paper development split can be reconstructed from filing dates, but is not stored as a third category.",
+        "3,024 CIKs occur in both author train and test. This measures future filings, not wholly unseen companies. There are 12 duplicate CIK+filename rows overall and zero in qualified=Yes.",
+        "The metadata contains CIK, legal name, filing_date, period_of_report, filename/accession, gvkey/datadate, bankruptcy event dates and labels, but no accounting predictors or disclosure text.",
+        "Original public corpus is advertised as original_corpus.zip, 13,840,986,241 bytes. Its share page was read; the corpus ZIP was not downloaded.",
+        "Source-version discrepancy: ACL November 2023 PDF, printed page 13, visually prints 1,000,000 1980 dollars (https://aclanthology.org/2023.finnlp-2.2.pdf#page=3). The later arXiv v1 dated 23 January 2024, Section 2.2 (https://arxiv.org/html/2401.12652v1#S2.SS2), prints 100,000,000, agreeing with official BRD protocols. The earlier PDF was downloaded and its page rendered/visually checked; this is not an inferred discrepancy in the current arXiv version. Preserve and audit supplied qualification; do not extend negative labels to all microcaps."
+      ],
+      "ACL_source_version_verification": {
+        "url": "https://aclanthology.org/2023.finnlp-2.2.pdf",
+        "local_pdf": "C:\\Users\\barou\\OneDrive\\Bureau\\EMLYON\\Machine learning with R\\ticker_afterlife\\data\\raw\\feasibility\\2026-11-15-ecl-author\\ECL_2023_ACL.pdf",
+        "bytes": 387209,
+        "sha256": "ed9d2a4323694daa81a329f5f3cca7fb9832d98f0f8348e5553a0a9d67e09292",
+        "printed_page": 13,
+        "physical_page_index": 2,
+        "visual_threshold": "1,000,000",
+        "current_arxiv_threshold": "100,000,000",
+        "current_arxiv_url": "https://arxiv.org/html/2401.12652v1#S2.SS2"
+      }
+    },
+    "American_bankruptcy_dataset": {
+      "repository": "https://github.com/sowide/bankruptcy_dataset",
+      "download_url": "https://raw.githubusercontent.com/sowide/bankruptcy_dataset/main/american_bankruptcy_dataset.csv",
+      "local_file": "C:\\Users\\barou\\OneDrive\\Bureau\\EMLYON\\Machine learning with R\\ticker_afterlife\\data\\raw\\feasibility\\2026-11-15-us-bankruptcy-author\\american_bankruptcy_dataset.csv",
+      "bytes": 12395824,
+      "sha256": "d64ed85ae786d75113455ae238feb24015d19716c10ec1de3a90a52eddc7b04a",
+      "license": "Author repository includes a CC BY 4.0 license. README explicitly refuses release of non-anonymous identities because of the upstream data license. Do not infer rights to recover identities or redistribute proprietary upstream data.",
+      "audit": {
+        "rows": 78682,
+        "columns": [
+          "company_name",
+          "fyear",
+          "status_label",
+          "X1",
+          "X2",
+          "X3",
+          "X4",
+          "X5",
+          "X6",
+          "X7",
+          "X8",
+          "X9",
+          "X10",
+          "X11",
+          "X12",
+          "X13",
+          "X14",
+          "X15",
+          "X16",
+          "X17",
+          "X18",
+          "Division",
+          "MajorGroup"
+        ],
+        "companies": 8971,
+        "year_range": [
+          1999,
+          2018
+        ],
+        "row_labels": {
+          "alive": 73462,
+          "failed": 5220
+        },
+        "company_label_counts": {
+          "alive": 8362,
+          "failed": 609
+        },
+        "companies_with_changing_labels": 0,
+        "missing_cells": 0,
+        "duplicated_company_years": 0,
+        "numeric_features": 19,
+        "failure_label_all_history": {
+          "failed_rows": 5220,
+          "failed_companies": 609,
+          "earliest_failed_row_year": 1999,
+          "failed_companies_with_multiple_years": 599,
+          "failed_observation_span_max": 19,
+          "example_anonymous_firm_rows": [
+            {
+              "company_name": "C_6",
+              "status_label": "failed",
+              "fyear": 1999.0
+            },
+            {
+              "company_name": "C_6",
+              "status_label": "failed",
+              "fyear": 2000.0
+            },
+            {
+              "company_name": "C_6",
+              "status_label": "failed",
+              "fyear": 2001.0
+            },
+            {
+              "company_name": "C_6",
+              "status_label": "failed",
+              "fyear": 2002.0
+            },
+            {
+              "company_name": "C_6",
+              "status_label": "failed",
+              "fyear": 2003.0
+            },
+            {
+              "company_name": "C_6",
+              "status_label": "failed",
+              "fyear": 2004.0
+            },
+            {
+              "company_name": "C_6",
+              "status_label": "failed",
+              "fyear": 2005.0
+            },
+            {
+              "company_name": "C_6",
+              "status_label": "failed",
+              "fyear": 2006.0
+            },
+            {
+              "company_name": "C_6",
+              "status_label": "failed",
+              "fyear": 2007.0
+            },
+            {
+              "company_name": "C_6",
+              "status_label": "failed",
+              "fyear": 2008.0
+            },
+            {
+              "company_name": "C_6",
+              "status_label": "failed",
+              "fyear": 2009.0
+            },
+            {
+              "company_name": "C_6",
+              "status_label": "failed",
+              "fyear": 2010.0
+            }
+          ]
+        }
+      },
+      "rejection_reasons": [
+        "Actual downloaded file has 8,971 anonymous company IDs, while author README/paper describe 8,262. The 78,682 row count agrees.",
+        "All rows for a firm repeat one alive/failed label. 609 failed firms account for 5,220 failed firm-years; 599 failed firms have multiple observations and the maximum historical span is 19 years.",
+        "There are 18 X accounting columns, an industry Division and MajorGroup, but no CIK, issuer name, filing-publication date or bankruptcy-event date.",
+        "Last observed fiscal year is not a verified petition date. A derived terminal-year label would be a proxy and cannot support a genuine 12-month early-warning or Ticker Afterlife join claim."
+      ]
+    }
+  },
+  "primary_sources": [
+    {
+      "title": "Shumway (2001), Forecasting Bankruptcy More Accurately: A Simple Hazard Model",
+      "url": "https://doi.org/10.1086/209665",
+      "author_pdf": "https://www.tylergshumway.org/Shumway-ForecastingBankruptcyAccurately-2001.pdf",
+      "method": "Discrete-time hazard model over repeated firm-years. Combines accounting ratios with size, past stock returns and idiosyncratic return volatility; a market-data-free extension cannot be claimed as an exact replication."
+    },
+    {
+      "title": "Campbell, Hilscher and Szilagyi (2008), In Search of Distress Risk",
+      "url": "https://doi.org/10.1111/j.1540-6261.2008.01416.x",
+      "author_pdf": "https://campbell.scholars.harvard.edu/sites/g/files/omnuum5881/files/campbell/files/campbellhilscherszilagyi_jf2008.pdf",
+      "method": "Monthly dynamic logit using accounting and market variables. KRIS bankruptcy/failure events, Compustat and CRSP. Bankruptcy and broader failure are distinct targets; full replication requires unavailable source data."
+    },
+    {
+      "title": "Arno et al. (2022), Next-Year Bankruptcy Prediction from Textual Data: Benchmark and Baselines",
+      "url": "https://aclanthology.org/2022.finnlp-1.25/",
+      "pdf": "https://aclanthology.org/2022.finnlp-1.25.pdf"
+    },
+    {
+      "title": "Arno et al. (2023), From Numbers to Words: Multi-Modal Bankruptcy Prediction Using the ECL Dataset",
+      "url": "https://aclanthology.org/2023.finnlp-2.2/",
+      "pdf": "https://aclanthology.org/2023.finnlp-2.2.pdf"
+    },
+    {
+      "title": "Lombardo et al. (2022), Machine Learning for Bankruptcy Prediction in the American Stock Market: Dataset and Benchmarks",
+      "url": "https://www.mdpi.com/1999-5903/14/8/244"
+    },
+    {
+      "title": "SEC Form 8-K, Item 1.03",
+      "url": "https://www.sec.gov/about/form8-k.pdf",
+      "limitation": "Item 1.03 includes receivership, parent-company proceedings and plan confirmations, not only the initial bankruptcy petition. Filing date is not necessarily legal event date."
+    },
+    {
+      "title": "Official Florida-UCLA-LoPucki BRD protocols",
+      "url": "https://lopucki.law.ufl.edu/documentation/BRD_protocols.pdf",
+      "limitation": "Large public Chapter 7/11 debtor-group universe with at least $100 million assets in 1980 dollars. Updated through 2022, not a current all-company negative-label source."
+    },
+    {
+      "title": "Official BRD user manual",
+      "url": "https://lopucki.law.ufl.edu/documentation/users-manual.pdf",
+      "limitation": "Abbreviated WebBRD public, full Cases table licensed. Public page availability does not imply unrestricted database redistribution."
+    },
+    {
+      "title": "Arno et al., later arXiv version 2401.12652v1 (23 January 2024), Section 2.2",
+      "url": "https://arxiv.org/html/2401.12652v1#S2.SS2",
+      "verified_detail": "Prints 100,000,000 1980 dollars, matching BRD protocols; earlier ACL November 2023 PDF printed page 13 visually prints 1,000,000."
+    }
+  ],
+  "future_pilot": {
+    "target": "First independently dated Chapter 7/11 petition in days 1 through 365 after a public 10-K filing; define repeat bankruptcies and parent/subsidiary scope before cohort creation.",
+    "features": "Retrieve the exact pre-event filing text (e.g. Item 7) by accession and CIK; optionally original-filing SEC XBRL book accounting ratios. Never use labels, event dates, qualified status, company identifiers, future ticker history, current companyfacts restatements or later amendments as predictors.",
+    "models": "Prevalence and fixed disclosure-keyword baselines, regularized TF-IDF logistic model; accounting-only model if properly dated SEC facts acquired. No promise of improvement over the baselines.",
+    "split": "Freeze a chronological development/test design with a 365-day label-maturity embargo, plus a separate CIK-disjoint final subset for genuinely unseen companies. Group corporate aliases/parents, prevent filing or source duplication, and exclude prior identity final-test cases from development.",
+    "metrics": "Average precision / precision-recall, calibration and Brier score, recall at a fixed review budget, warning lead time, and issuer-clustered uncertainty. Report false alerts and a baseline; never use raw accuracy as the primary statistic in this rare-event task.",
+    "financial_claim_limit": "A risk watchlist, not return forecasting, trading profit or bankruptcy certainty. No return/backtest result can be computed from this metadata."
+  },
+  "verification": {
+    "fits": 0,
+    "model_scores": 0,
+    "canonical_database_mutations": 0,
+    "huge_corpus_downloads": 0,
+    "new_final_cohorts": 0,
+    "audit_only": true,
+    "ACL_threshold_visual_check": true
+  },
+  "artifacts": [
+    "data\\raw\\feasibility\\2026-11-15-ecl-author",
+    "data\\raw\\feasibility\\2026-11-15-us-bankruptcy-author",
+    "docs/BANKRUPTCY_ML_FEASIBILITY.md"
+  ],
+  "next_step": "Keep the already-authorized ticker-reuse experiment as the current concrete ML deliverable. For bankruptcy, resolve metadata/text reuse terms, retrieve a bounded accession-verified historical predictor sample, audit dates and eligibility, then preregister and implement a separate pilot."
+}

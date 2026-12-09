@@ -1,0 +1,154 @@
+[
+  {
+    "actor": "Codex / round-four historical sources",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Can twenty additional primary NASD notices extend the historical evidence without repeating prior documents or contaminating the unseen ML test?",
+    "action": "Read journal through R000151 and the mandatory registers/source review. Reused one verified discovery index, fetched five official year-index pages for 1985-1988 and 1994, then acquired twenty actual candidate notices at thirty-second spacing. Excluded twenty-eight prior accepted/rejected/reviewed IDs and skipped the mailing inventory. Cached raw bytes, hashes, acquisition timestamps, source row locators and quarantines in a separate round-four stage. Used no SEC new-company labels or held-out identity datasets.",
+    "outcome": "All twenty new notices contain accepted primary NMS tables and none hit a host block. The frozen proposal contains 1,319 claims for 1,167 symbols, including exactly 209 new symbols against the frozen 95,218-symbol baseline. Nineteen distinct publication days span 1985-11-12 to 1994-12-01; four documents were selected from each of five years. No OUT, build, canonical reference, event, CIK or model-label input was mutated by this worker.",
+    "status": "verified",
+    "source_urls": [
+      "https://www.finra.org/rules-guidance/notices/85-88",
+      "https://www.finra.org/rules-guidance/notices/86-86",
+      "https://www.finra.org/rules-guidance/notices/87-86",
+      "https://www.finra.org/rules-guidance/notices/88-102",
+      "https://www.finra.org/rules-guidance/notices/94-100",
+      "https://www.finra.org/rules-guidance/notices/85-83",
+      "https://www.finra.org/rules-guidance/notices/86-84",
+      "https://www.finra.org/rules-guidance/notices/87-80",
+      "https://www.finra.org/rules-guidance/notices/88-94",
+      "https://www.finra.org/rules-guidance/notices/94-91",
+      "https://www.finra.org/rules-guidance/notices/85-78",
+      "https://www.finra.org/rules-guidance/notices/86-78",
+      "https://www.finra.org/rules-guidance/notices/87-81",
+      "https://www.finra.org/rules-guidance/notices/88-79",
+      "https://www.finra.org/rules-guidance/notices/94-87",
+      "https://www.finra.org/rules-guidance/notices/85-76",
+      "https://www.finra.org/rules-guidance/notices/86-75",
+      "https://www.finra.org/rules-guidance/notices/87-74",
+      "https://www.finra.org/rules-guidance/notices/88-71",
+      "https://www.finra.org/rules-guidance/notices/94-77"
+    ],
+    "evidence": {
+      "accepted_claims": 1319,
+      "unique_symbols": 1167,
+      "net_new_symbols": 209,
+      "baseline_unique_symbols": 95218,
+      "baseline_sha256": "cc92401f5e052eee70ed168ccd73e0c333930a34ea35085af71c05edf593b115",
+      "new_notice_documents": 20,
+      "new_index_pages": 5,
+      "newly_downloaded_raw_bytes": 2974934,
+      "total_manifested_bytes_including_reused_index": 3149378,
+      "claims_by_type": {
+        "nms_designation_deletion_claim": 394,
+        "reported_nms_designation_claim": 349,
+        "announced_symbol_or_name_change": 276,
+        "prospective_nms_designation_claim": 208,
+        "pending_nms_designation_claim": 92
+      },
+      "date_facts": {
+        "distinct_publication_days": 19,
+        "distinct_ticker_publication_day_pairs": 1247,
+        "with_separate_action_date": 1227,
+        "unresolved_underlying_inventory_dates": 0
+      },
+      "frozen_proposal_sha256": "598158d213663565bd82a64fd886f26e580bdf56baf898b0b41cab5f10cba06e"
+    },
+    "artifacts": [
+      "data/raw/continuation/2026-11-14-round4-historical/manifest.json",
+      "data/raw/continuation/2026-11-14-round4-historical/collection_summary.json",
+      "data/raw/continuation/2026-11-14-round4-historical/historical_document_facts.parquet",
+      "data/raw/continuation/2026-11-14-round4-historical/proposed_historical_evidence.parquet",
+      "data/raw/continuation/2026-11-14-round4-historical/parser_quarantine.json"
+    ],
+    "limitations": "These are publication claims from one NASD publisher family, including multiple security types. NMS addition/deletion is not exchange listing/delisting, and a reported/scheduled action is not independently authenticated execution. The bounded first-page sample is not annual completeness or continuous history. No affirmative redistribution license was verified. Exact original publication timing may differ from modern archived metadata.",
+    "next_step": "Integrator should append the SHA-verified 1,319 claims to the prior 11,347 document-evidence rows, expecting 12,666. Preserve evidence-only routing and the explicit source chronology flag; combine union novelty separately with the root-owned NYSE continuation.",
+    "tags": [
+      "round4",
+      "Q022",
+      "historical-sources",
+      "NASD",
+      "primary-notices",
+      "pre-EDGAR",
+      "bounded-acquisition",
+      "holdout-separation"
+    ]
+  },
+  {
+    "actor": "Codex / round-four historical sources",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Do older interim and mandatory NMS tables require additional source-semantic handling?",
+    "action": "Added narrow completed-claim recognition for commenced trading and explicitly labeled Interim Additions with printed entry dates. Recognized the observed Date of Entity header in notice 86-78 only under that explicit interim heading; retained its original header and date without inferring legal entity creation. Added will enter mandatory-schedule context handling. Preserved all starred/spaced/overlength tickers and an ambiguous new/old row in quarantine rather than guessing symbols.",
+    "outcome": "The final batch distinguishes 349 reported NMS entries, 394 NMS-status deletions, 276 name/symbol role claims, 208 prospective schedules and 92 pending claims. The 276 roles describe 138 source change rows, including 68 unchanged-symbol name/terms changes. There are 1,227 separate printed action dates. Twenty-three quarantine entries retain ten ambiguous ticker strings, one ambiguous new/old row, eight routing tables and four worked-transaction example tables. All 11,347 earlier fact signatures remain exactly unchanged.",
+    "status": "corrected",
+    "source_urls": [
+      "https://www.finra.org/rules-guidance/notices/85-88",
+      "https://www.finra.org/rules-guidance/notices/86-78",
+      "https://www.finra.org/rules-guidance/notices/86-75",
+      "https://www.finra.org/rules-guidance/notices/87-86"
+    ],
+    "evidence": "Twenty-five focused source/parser/collector tests pass. Independent validation passes 26 raw hashes, three output hashes, 1,319 raw locator/name/symbol checks, 1,019 numeric action-date checks, 208 explicit schedule-context checks and exact reproduction of the 209-symbol novelty set. Tests distinguish commenced trading from may commence, retain the literal Date of Entity typo as a status-date basis, preserve mandatory schedules and prevent duplicated prior-cache counts.",
+    "artifacts": [
+      "src/ticker_afterlife/sources/historical_documents.py",
+      "scripts/validate_historical_collection.py",
+      "tests/test_historical_documents.py",
+      "tests/test_historical_collection.py",
+      "data/raw/continuation/2026-11-14-round4-historical/source_validation.json"
+    ],
+    "limitations": "Reported trading wording remains a document claim, not venue execution verification. Footnote markers and source typos are not silently normalized. The source header typo is preserved, and no legal identity date is derived from it. Duplicate role records are not independent evidence or automatic ticker reuse.",
+    "next_step": "Keep these scoped rules and frozen-regression guards. Resolve quarantined printed tickers only with authenticated source-specific evidence; do not use unrelated heldout datasets as an ingestion correction.",
+    "tags": [
+      "parser-correction",
+      "interim-additions",
+      "mandatory-schedule",
+      "quarantine",
+      "source-typo",
+      "frozen-signatures",
+      "regression-tests"
+    ]
+  },
+  {
+    "actor": "Codex / round-four historical sources",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Does an official archived publication date guarantee internally consistent historical chronology?",
+    "action": "Compared the official notice 87-80 index/article publication metadata with its schedule text. Extended the read-only validator to report chronology conflicts while preserving the exact original publication/action claims. Added validation of multiple disjoint prior caches and tests that prevent double counting or silently rewriting a past schedule.",
+    "outcome": "Notice 87-80 asserts publication on 1987-12-30 while its text schedules two issues to join NMS on 1987-12-01. The discrepancy is retained explicitly in source_chronology_flags; neither date was changed. No original-publication correction or independent execution claim was invented. The new validator simultaneously proves all 9,995 round-two and 1,352 round-three fact signatures unchanged, with zero repeated claim documents.",
+    "status": "verified",
+    "source_urls": [
+      "https://www.finra.org/rules-guidance/notices/87-80"
+    ],
+    "evidence": {
+      "chronology_flags": [
+        {
+          "document_id": "nasd_87-80",
+          "published_date": "1987-12-30",
+          "announced_effective_date": "1987-12-01",
+          "claim_type": "prospective_nms_designation_claim",
+          "claims": 2
+        }
+      ],
+      "unchanged_prior_fact_signatures": 11347,
+      "repeated_documents": 0,
+      "validator_command": "python scripts/validate_historical_collection.py --stage data/raw/continuation/2026-11-14-round4-historical --baseline data/raw/continuation/2026-11-14-round4-root/baseline/universe.parquet --prior-stage data/raw/continuation/2026-11-14-round2-historical --additional-prior-stage data/raw/continuation/2026-11-14-round3-historical",
+      "validation_status": "PASS"
+    },
+    "artifacts": [
+      "scripts/validate_historical_collection.py",
+      "tests/test_historical_collection.py",
+      "data/raw/continuation/2026-11-14-round4-historical/source_validation.json",
+      "data/raw/continuation/2026-11-14-round4-historical/collection_summary.json"
+    ],
+    "limitations": "The cause of the publication/schedule contradiction is unknown. Publisher-asserted metadata are not proof of actual original release time, historical information availability or realized actions. The passing validator proves preservation and scoped consistency checks, not that the publisher is historically correct.",
+    "next_step": "Keep notice 87-80 flagged as documentary evidence; obtain an authenticated original dated bulletin before using its publication day as a historical knowledge-time constraint.",
+    "tags": [
+      "source-chronology",
+      "publication-date",
+      "contrary-evidence",
+      "Q022",
+      "read-only-validation",
+      "multiple-prior-caches"
+    ]
+  }
+]

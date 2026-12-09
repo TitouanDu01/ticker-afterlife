@@ -1,0 +1,81 @@
+{
+  "question": "Does the separately registered V2 XASE source-association experiment preserve native labels, unseen target families, gold-independent blocking and isolated train/development/test preparation?",
+  "action": "Reviewed V2 code and protocol before fitting. Independently verified frozen source/code/preparation hashes,221priorV1raw-source anchors and baseline catalogue bytes; checked every native raw query tuple/CIK/date and every pair label, reconstructed all known alias/family component hashes and whole-query purges, verified all1838V1query/candidateCIK exclusions and expanded alias closure, rebuilt20bounded K10/K30 candidate rosters/features and checked all NULL rows for both registered K options. All478XASEqueries exactly match the registered source-blind pool. No model,DEV or final-score artifacts opened; no fits or predictions. Independently rebuilt the complete487row score-blind venue pool from96raw vendor files and the executed hash/stratification recipe; every native field/order/hash matches.",
+  "outcome": "Preparation audit passes:478native XASE queries/261CIKs,22421real pairs and66956component assignments havezero mismatches. No consumedV1 target or alias overlap. Train240queries/132groups,DEV107/56,TEST65/40;54train and12DEVqueries are purged whole, withzero protected candidate endpoints remaining andall65testqueries retained.20bounded retrieval/featurechecks pass; all57features are finite. Both K10/K30 have478correctly constructed NULL hypotheses; each query has exactlyone positive source-association label. NULL is an abstention, never a correct issuer assignment.",
+  "status": "verified",
+  "actor": "Codex / independent V2 preparation and anti-leak audit",
+  "event_date": "2026-11-15",
+  "record_origin": "live",
+  "source_urls": [
+    "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+    "https://massive.com/docs/rest/stocks/tickers/all-tickers"
+  ],
+  "evidence": {
+    "audit": "data/validation/contextual_v2_independent_preparation_20261115.json",
+    "freeze_sha256": "418dde86a2a47e5c6aa862841c2a813f0995dea4a2fdf231e0087179c3c7d086",
+    "source_files_checked": 229,
+    "code_files_checked": 12,
+    "prepared_artifacts_checked": 11,
+    "prior_V1_raw_source_anchors": 221,
+    "raw_source_anchor_mismatches": 0,
+    "native_queries_checked": 478,
+    "real_pair_labels_checked": 22421,
+    "known_component_CIKs_checked": 66956,
+    "V1_consumed_CIKs_blocked": 1838,
+    "expanded_blocked_CIKs": 30366,
+    "expanded_alias_keys": 128475,
+    "protected_endpoint_leaks": 0,
+    "bounded_retrieval_feature_pairs": 20,
+    "NULL_checks_per_K": 478,
+    "feature_dimensions": 57,
+    "all_features_finite": true,
+    "registered_pool_selection": {
+      "frozen_pool_rows": 487,
+      "registered_XASE_pool_rows": 478,
+      "prepared_queries": 478,
+      "every_XASE_pool_query_retained_before_partition_purges": true,
+      "query_values_order_and_hashes_match_frozen_pool": true,
+      "pool_hash_recipe": "Pending exact source-generation recipe; no V1-prefix assumption used for verification."
+    },
+    "auditor_fits": 0,
+    "auditor_predictions": 0,
+    "model_DEV_final_score_files_opened": false,
+    "old_score_files_opened": false,
+    "preserved_score_files_not_rehashed_per_instruction": 257,
+    "audit_bookkeeping_note": "An optional first hash check assumed the V1 prefix and stopped before saving. After the worker supplied the executed V2 recipe, an independent full raw-metadata rebuild reproduced every pool field/order/hash exactly. No experiment data/code changed.",
+    "independent_raw_pool_reconstruction": {
+      "verified_at_utc": "2026-11-15T02:55:40.219909+00:00",
+      "raw_files": 96,
+      "frozen_pool_rows": 487,
+      "independently_rebuilt_pool_rows": 487,
+      "all_pool_native_fields_order_and_hashes_identical": true,
+      "prepared_query_hash_mismatches": 0,
+      "recipe": "SHA256(context-v2-venue-audit|CIK|ticker|date|name|primary_exchange); sorted native files, fixed CS/ADRC/bare1\u20135letter/CIK/alias exclusions; lowest SHA perCIK/era/venue. Preparation selects XASE and expanded exclusions before cap1200.",
+      "pool_is_rebuilt_not_just_read": true
+    }
+  },
+  "artifacts": [
+    "data/validation/contextual_v2_independent_preparation_20261115.json",
+    "data/experiments/contextual_issuer_pilot_v2/freeze.json",
+    "data/experiments/contextual_issuer_pilot_v2/protocol.json"
+  ],
+  "limitations": [
+    "Prepared-source hashes are checked against prior V1 raw anchors; snapshot profiles match archived preintegration baseline. This supports unchanged inputs but does not prove every initial code import time.",
+    "Twenty pair/retrieval checks do not reconstruct all fuzzy candidates; every native query label, real pair label, split, purge and NULL construction is checked.",
+    "Native Massive CS/ADRC labels are not independently adjudicated legal/security truth or operating-company eligibility. No post-outcome fund filtering.",
+    "Known CIK/name-family closure is not complete ultimate-parent independence; catalogue distractors can be familiar.",
+    "The XASE cohort differs from V1 NYSE/Nasdaq, so it cannot establish direct V1-to-V2 accuracy improvement.",
+    "Original earlier name/reassignment exclusion seeds remain registered cache inputs; every V1 participant, expanded family/alias closure and full raw-metadata pool reconstruction is independently checked without score access."
+  ],
+  "next_step": "Integrator may append this contribution and authorize the registered four-option development stage. Inspect DEV decision separately before one final batch; preserve source-CIK scope, all misses/abstentions and all consumed V1 results.",
+  "tags": [
+    "contextual-v2",
+    "XASE-stress",
+    "independent-preparation-audit",
+    "no-score-access",
+    "unseen-target-families",
+    "NULL-abstention",
+    "publisher-heldout",
+    "no-fit"
+  ]
+}

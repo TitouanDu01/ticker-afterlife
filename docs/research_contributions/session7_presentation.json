@@ -1,0 +1,33 @@
+{
+  "actor": "Codex / session-seven presentation",
+  "question": "How can a short class presentation explain the project's practical use, difficulty and ML exercise while answering the professor's scope and distribution questions?",
+  "action": "Read the supplied course HTML ZIP offline as reference and verified current scope, update workflow and frozen ML results. Created a saved three-slide English presentation with editable text/chart, a conceptual background, 331-word core speech and optional extension/Q&A notes. Rendered every slide, corrected the chart's visual zero baseline, and checked committed slide count, chart values and notes.",
+  "outcome": "The presentation explains ticker-only join corruption using S snapshots, specifies 20508 historical US-listed in-scope issuers, identifies reused symbols/date conflicts/history gaps, distinguishes implemented daily workflow/local exports from a planned public release URL, and reports FP40 to27 with recall50% to48% and no model adoption. AI help is disclosed visibly and in notes.",
+  "status": "implemented",
+  "evidence": {
+    "page_id": "page_6461a7b826a88191b8abbe878bf3e9cc",
+    "artifact_ref": "artifact_external_5e4d5add-b066-4639-99c5-c23b770e1442",
+    "committed_state_version": 5,
+    "slide_count": 3,
+    "native_chart_count": 1,
+    "chart_values": [40, 27],
+    "speech_words": [92, 111, 128],
+    "target_seconds": [50, 65, 65],
+    "all_slides_visually_reviewed": true,
+    "source_notes_present": true,
+    "data_or_model_changes": false
+  },
+  "artifacts": [
+    "presentation/session7/delivery_manifest.json",
+    "presentation/session7/assets/ticker-tape-concept.png"
+  ],
+  "limitations": [
+    "The attached course specification asks for five minutes and three slides, whereas the direct user request asks for three minutes. The core speech follows the direct request, with optional extra notes for the remaining time.",
+    "20508 counts historical issuer IDs in the in-scope table, not independent businesses or firms currently trading. Geography refers to US exchange listing, not issuer nationality.",
+    "A public project data URL is still a deployment plan; no repository publication or data redistribution was performed.",
+    "The ML results use SEC metadata associations and constructed controls, not independently verified population legal-identity accuracy.",
+    "The background is generated conceptual art and is identified as such in notes. Speaking duration requires the student's own rehearsal and understanding."
+  ],
+  "next_step": "Rehearse the 331-word core at about110words per minute with the opening pause. Use the optional notes for questions or a five-minute slot. Keep the financial use case and source limitations clear.",
+  "tags": ["session7", "presentation", "course-specifications", "scope", "data-sharing-plan", "ML-exercise", "AI-disclosure"]
+}

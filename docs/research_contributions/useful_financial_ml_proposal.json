@@ -1,0 +1,43 @@
+{
+  "actor": "Codex / useful financial ML feasibility review",
+  "event_date": "2026-11-15",
+  "question": "Which ML exercise would demonstrate a concrete financial use for Ticker Afterlife rather than merely fit another name classifier?",
+  "action": "Reviewed current data/code and primary studies. Compared a downstream identity-contamination experiment, budgeted primary review, source-heldout issuer assignment, and ticker-reassignment prediction. Inspected local source schemas and label genealogy. Asked optionally whether academic CRSP/WRDS access exists; no access is assumed.",
+  "outcome": "Preferred scientific question: do wrong ticker links alter a small financial risk model's conclusions? A same-label/same-row temporal comparison is proposed, contingent on obtaining independently identified security prices, including delisted coverage. No local usable OHLCV table was found. The no-price review-ranking alternative requires new independent primary error labels. Existing-source issuer ranking is another possible fallback, but must exclude the complete heldout publisher from candidate reconstruction. No model was fitted or scored and no slides were changed to imply future results.",
+  "status": "planned",
+  "evidence": {
+    "massive_nominal": {"rows":45547,"nonblank_CIK_rows":36180,"distinct_CIKs":15296},
+    "sec_daily_nominal": {"rows":13143,"distinct_CIKs":8542},
+    "nasdaq_daily_nominal": {"rows":14482,"explicit_CIKs":0},
+    "counts_scope": "Nominal cached source counts before prior-evaluation/component/alias exclusions, not fresh eligible cohort sizes.",
+    "price_coverage_schema": "tiingo_coverage has ticker,exchange,assetType,priceCurrency,startDate,endDate, not actual prices.",
+    "circular_labels": "collision_risk_score explicitly depends on company counts/gaps/conflicts/source support; reused/n_companies include name-based successor rules. Compiled OpenFIGI CIKs are name-linked rather than source-supplied.",
+    "access_outcomes": "VLDB paper, arXiv papers, Wiley abstract and current Morningstar product page readable. AAAI publisher request denied; linked Basile code repository and two old CRSP guide URLs returned404. No circumvention or substitute dataset claim.",
+    "new_fits":0,
+    "new_final_predictions":0,
+    "data_changes":false
+  },
+  "source_urls": [
+    "https://doi.org/10.1111/j.1540-6261.1997.tb03818.x",
+    "https://www.vldb.org/pvldb/vol4/p956-li.pdf",
+    "https://arxiv.org/abs/2411.02695",
+    "https://arxiv.org/html/2303.05391v2",
+    "https://indexes.morningstar.com/research-data-products/permno"
+  ],
+  "artifacts": [
+    "presentation/session7/ml_extension_proposal.json",
+    "docs/IDEAS.md",
+    "docs/OPEN_QUESTIONS.md",
+    "docs/SOURCE_REVIEW.md"
+  ],
+  "limitations": [
+    "This is a prospective design, not a registered completed experiment or demonstrated performance improvement.",
+    "The price-dependent study cannot run on date-coverage or settlement metadata. Stable issuer CIKs alone do not distinguish security classes/reissues.",
+    "Corrected inputs may improve, worsen or leave scores unchanged. No fake returns across long gaps, changed labels/samples or silent removal of uncertain rows may manufacture a gain.",
+    "Retrospective reconstructed identities do not establish when all facts were available to an investor.",
+    "Review ranking needs independent labels and a separate test. Uncertainty, disagreement and current risk formulas are not error ground truth.",
+    "A missing price source or code link is an access/feasibility constraint, not proof that a method or dataset cannot exist."
+  ],
+  "next_step": "Resolve the price-access gate before implementing the preferred financial experiment. If unsuitable, scope fresh primary review labels or a publisher-heldout source-association experiment and freeze all evaluation choices before scores.",
+  "tags": ["financial-ML", "proposal", "data-quality", "identity-contamination", "price-access-gate", "review-budget", "no-circular-labels"]
+}

@@ -1,0 +1,46 @@
+TICKER AFTERLIFE — REVISED ENGLISH SPEECH
+316 spoken words. About 3:30–3:50 with pauses; rehearse once.
+Target: finish before 4:00. Optional questions are outside this script.
+
+SLIDE 1 — Same ticker. Different company.
+Cues: S / FB TO META / SAME COMPANY?
+
+Before training a stock model, ask one basic question: are these rows really about the same company?
+
+Facebook changed its ticker from FB to META in twenty twenty-two. Joining only today's symbols can break that history.
+
+The letter S shows the opposite problem. In our historical snapshots, it refers to Sprint in twenty ten and SentinelOne in twenty twenty-four. A symbol can move between businesses.
+
+Both errors can pass through working code. A model may then learn from a broken history or from another company's data.
+
+Ticker Afterlife checks identity before modelling.
+
+SLIDE 2 — A ticker. A date. The evidence.
+Cues: TICKER + DATE / EVIDENCE / INCOMPLETE / LOCAL PACKAGE
+
+The input is simple: a ticker and a date. The output is a dated issuer match, with source evidence and uncertainty flags.
+
+I combine SEC filings, exchange notices and archived lists. The hard part is understanding what each date means. A filing date is not necessarily a first trading day. Conflicting evidence stays visible.
+
+The current Nasdaq and New York Stock Exchange scope contains over twenty-three thousand historical issuer identifiers, including delisted issuers. Coverage remains incomplete.
+
+The Python package and data exports work locally. A public release is planned.
+
+The contribution is a traceable history that can help audit stock-data joins before research or a backtest.
+
+SLIDE 3 — Can a ticker’s next life be predicted?
+Cues: FIRST RETURN / 7 OF 49 / 189 PRIORITIES / 182 NON-EVENTS / WEAK
+
+I explored a second question with machine learning. When a ticker disappears from our quarterly lists, will its first return show a different issuer identifier within about two years?
+
+I used a logistic hazard model, trained on earlier years and tested on later, separate groups.
+
+The test contained forty-nine observed identifier-change events. Among the top one hundred and eighty-nine priority cases, the model found seven. One hundred and eighty-two priorities were non-events.
+
+Prediction remains weak. A changed identifier can also reflect a related reorganization, so it does not prove reuse by an unrelated company.
+
+The experiment is not deployed.
+
+AI assisted the work; I remain responsible for understanding it.
+
+Before any backtest: are we following the right company?

@@ -1,0 +1,87 @@
+[
+  {
+    "actor": "Codex / presentation revision4 integrator",
+    "event_date": "2026-11-17",
+    "record_origin": "live",
+    "question": "Were the current slides and spoken text accurate, synchronized and short enough for a four-minute presentation?",
+    "action": "Compared the local slide/speech PDFs and HTML with the saved native deck and revision3content; read current source/results registers; delegated fact and story audits; preserved superseded files and rebuilt the three-slide narrative from shared content/layout JSON.",
+    "outcome": "Local PDF/HTML/speech were an older misleading revision, while the saved deck was safer but had an obsolete20508issuer count. Removed completeness/uniqueness/provider and certainty claims, clarified ticker identity versus survivorship bias, replaced handoff assumptions with checked lookup snapshots, updated to23372storedin-scopeissuerIDs, and presented the actually measured weak ticker-return pilot. The separate failed graph study remains in optional Q&A.",
+    "status": "corrected",
+    "evidence": [
+      "Old local speech approximately618words exceeded a slow four-minute delivery; new core316spokenwords includes written-out numbers.",
+      "Current scoped count is23372storedhistoricalissuerIDs, not verified independent businesses or complete market coverage.",
+      "Measured ticker-return study:7of49events found among189priorities,182prioritynon-events,42eventsmissed;4unresolvedepisodes remain separate in notes.",
+      "Native deck page6461a7b826a88191b8abbe878bf3e9cc was sequence12 before edit and sequence13 after successful commit."
+    ],
+    "artifacts": [
+      "presentation/Ticker_Afterlife_slides.pptx",
+      "presentation/Ticker_Afterlife_slides.pdf",
+      "presentation/Ticker_Afterlife_speech.pdf",
+      "presentation/ticker_afterlife_talk.html",
+      "presentation/session7/revision4_narrative.json",
+      "presentation/session7/Speech_EN_under4min_v4.txt",
+      "presentation/session7/revision4_audit_20261117.md",
+      "presentation/session7/superseded_before_revision4"
+    ],
+    "limitations": [
+      "The talk presents one study for coherence; it does not imply other matching experiments succeeded.",
+      "Source-derived identifier changes are not proof of unrelated-company reuse, released symbols, bankruptcy or legal event execution.",
+      "A public permitted-source release remains planned; no return improvement, complete history or live service is promised."
+    ],
+    "next_step": "Use the synchronized revision4deck and one-page speech, rehearse once and preserve the optional caveats for questions.",
+    "tags": ["slides", "fact-audit", "revision4", "corrections", "under-four-minutes"]
+  },
+  {
+    "actor": "Codex / presentation revision4 integrator",
+    "event_date": "2026-11-17",
+    "record_origin": "live",
+    "question": "Do the saved deck, editable PowerPoint, PDF and speech retain the same checked content without layout errors?",
+    "action": "Rendered and visually reviewed all three saved-deck/PDF slides and the one-page speech, checked every layout box and font-measured text width, reopened the PowerPoint programmatically, verified exact speech notes and metric labels, and confirmed native commit persistence and preserved slide IDs.",
+    "outcome": "Checks pass:3slides in each deck format,1speechPDFpage,316spokenwords, exactcore notes, visible7/49and189/182denominators, bounds/width checks and no outdated provider/model claims. Timing with20seconds pauses is3:51at90wpm,3:40at95wpm and3:30at100wpm. Native sequence13 is committed and the original3slideIDs are retained. The quantitative bar uses editable vector shapes.",
+    "status": "verified",
+    "evidence": {
+      "native_commit_sequence": 13,
+      "slides": 3,
+      "speech_pdf_pages": 1,
+      "spoken_words": 316,
+      "pause_seconds": 20,
+      "estimated_seconds_at_90wpm": 230.6666666667,
+      "estimated_seconds_at_95wpm": 219.5789473684,
+      "estimated_seconds_at_100wpm": 209.6,
+      "layout_checks": "PASS",
+      "pdf_and_native_visual_review": "PASS",
+      "powerpoint_notes_parity": "PASS"
+    },
+    "artifacts": [
+      "presentation/session7/build_revision4.py",
+      "presentation/session7/delivery_manifest_v4.json",
+      "presentation/session7/audit_20261117/revision4_montage.png",
+      "presentation/session7/audit_20261117/revised_speech_page1.png"
+    ],
+    "limitations": [
+      "Timing is estimated, not an observed rehearsal; a substantially slower delivery can exceed the target.",
+      "The editable PowerPoint was reopened with python-pptx and compared structurally; no inspection inside the PowerPoint application is claimed.",
+      "No scientific data, model or prior experimental outcome was changed for the presentation."
+    ],
+    "next_step": "Deliver the revised saved deck and local export links; keep exact speech and optional evidence notes together.",
+    "tags": ["presentation-QA", "timing", "editable-powerpoint", "visual-review", "no-model-changes"]
+  },
+  {
+    "actor": "Codex / presentation delivery",
+    "event_date": "2026-11-17",
+    "record_origin": "live",
+    "question": "Could additional standalone persistent export copies be saved after the existing native deck was updated?",
+    "action": "Fetched the current file-transfer helpers, moved helper staging into the project after outside-project patch restrictions, and attempted the required ordered prepared-upload helper on the PowerPoint and two PDFs. Kept the successfully committed native deck and all validated local exports.",
+    "outcome": "Additional standalone upload stopped before transfer because the local helper bridge reported prepare_uploads unavailable. No completed additional upload or Library file IDs are claimed. The existing saved native presentation, including its full speech notes, is committed atsequence13 and local PowerPoint/PDF/speech exports exist.",
+    "status": "blocked",
+    "evidence": [
+      "Helper exited1with message: library upload failed: Library prepare_uploads is not available.",
+      "Native edit independently returned committed_sequence13 and read-only render/content inspection confirmed the update.",
+      "Local formats passed page-count, content, note and layout verification."
+    ],
+    "artifacts": ["presentation/session7/delivery_manifest_v4.json", "presentation/session7/revision4_audit_20261117.md"],
+    "limitations": ["Standalone local export existence is not evidence of a successful extra persistent upload."],
+    "next_step": "Use the updated existing saved deck and its notes as the persistent presentation; provide the checked local download exports without claiming an extra upload.",
+    "tags": ["delivery", "access-blocker", "saved-native-deck", "local-exports"]
+  }
+]

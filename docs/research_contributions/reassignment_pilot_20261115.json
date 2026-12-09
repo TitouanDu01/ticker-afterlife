@@ -1,0 +1,117 @@
+{
+  "actor": "Codex / observed reassignment ML pilot",
+  "event_date": "2026-11-15",
+  "question": "Can ML predict whether and when an absent ticker is reassigned, or whether its issuer will go bankrupt, without WRDS?",
+  "action": "Audited raw quarterly source states and primary methodology/rules. Registered a fixed discrete-quarter competing-risk logistic model and two historical-frequency baselines, then fitted once on earlier episodes and scored validation/test once. Preserved an initial superseded preparation before a pre-fit owner-spell correction and explicit per-vacancy wording. Ran focused and full tests, independent raw endpoint/interval checks, saved-score replay, report rendering and visual inspection. Audited separate public bankruptcy data without fitting a bankruptcy model.",
+  "outcome": "A concrete observed-vendor-CIK first-return forecasting prototype is implemented. Test ranking is weak:49events in1883resolved episodes,AP0.03665,ROC0.5198,7events in189priority cases and182non-events. It beats both historical rules and passes its predeclared descriptive comparison, but AP-gain interval includes zero and an all-zero forecast has slightly lower Brier. No operational adoption or old-model changes. Public ECL dated labels enable a future text/SEC-accounting exercise after predictor and eligibility work.",
+  "status": "implemented",
+  "evidence": {
+    "raw_rosters": {
+      "files": 96,
+      "leading_empty": 3,
+      "used_quarters": 93,
+      "rows": 841142,
+      "coverage": "2003Q4 to2026Q4, retrospectively maintained vendor records"
+    },
+    "cohort": {
+      "all_eligible_vacancy_episodes": 6734,
+      "train_episodes": 1072,
+      "train_components": 909,
+      "train_events": 110,
+      "train_unknown_returns": 35,
+      "train_intervals": 7972,
+      "validation_episodes": 542,
+      "validation_components": 533,
+      "validation_events": 20,
+      "test_episodes": 1887,
+      "test_components": 1750,
+      "test_known": 1883,
+      "test_events": 49,
+      "test_unknown_returns": 4
+    },
+    "design": "One first-absence landmark per vacancy spell, all raw instruments count as presence. First same-CIK return is competing, blank-CIK return unresolved, short follow-up censored. Full native-CIK/ticker components partitioned chronologically with maturity embargoes; future closure never enters features. Exact native uppercase1-5letter origins, known prior scope, reviewed-component exclusions.",
+    "test": {
+      "ML_AP": 0.03664786498829449,
+      "ML_ROC_AUC": 0.5198017047604211,
+      "ML_Brier": 0.0266573481327665,
+      "pooled_Brier": 0.032077042130906966,
+      "length_Brier": 0.08505686365731725,
+      "top189_events": 7,
+      "top189_other_outcomes": 182,
+      "AP_diff_component_95pct": [
+        -0.0011704157849951925,
+        0.04762601132709955
+      ],
+      "post_result_always_zero_Brier": 0.026022304832713755
+    },
+    "training": "Unweighted multinomial LogisticRegression C1/lbfgs/seed0/train-only scaler; no validation selection, threshold search or refit. Portable parity max error0.",
+    "source_scope": "Train1072CS; validation531CS/11ADRC;test1775CS/112ADRC. No ADRP/OS/REIT selected. ADR andREIT indicators constant in training; no learned effects claimed.",
+    "validation": {
+      "tests_passed": 590,
+      "failures": 0,
+      "errors": 0,
+      "new_focused_tests": 19,
+      "independent_endpoint_checks": 3501,
+      "independent_training_intervals": 7972,
+      "label_mismatches": 0,
+      "guarded_old_files_unchanged": 175,
+      "replay_no_fits_or_rescoring": true,
+      "final_graph_visually_checked": true
+    },
+    "frozen_model_sha256": "0b906ce3aea40e82cdaa0394ad071b65ef85dae333b225d0bd116d9d278fdefe",
+    "freeze_sha256": "d9ae6b2e502b81a10bebe86fd488b4a00d12a5c4dcc7dfbf40f65c8d2dcb95b0",
+    "presentation": "Existing saved slides unchanged; new report includes a separate short English classroom explanation and scientific graph."
+  },
+  "limitations": [
+    "The endpoint is first observed vendor-CIK return, not unrelated economic-company reuse, exact exchange release, bankruptcy or security continuity. Direct switches without observed absence are outside scope.",
+    "Retrospective vendor maintenance, missing historical fields, unknown publication clocks and holiday snapshot dates prevent a true investor-available backtest claim. Historical2016reservation rule change is context, not a complete current legal review.",
+    "Weak ROC, AP uncertainty, many false priority alerts, historical-rule drift and the post-result zero-probability diagnostic prevent reliable operational prediction claims. The once-used final must not guide a revised model.",
+    "CIK/ticker components guard this experiment, not every possible parent/family relation or all previous project inspection. Complete-case metrics may be biased by informative missing identity.",
+    "Bankruptcy metadata has no explanatory texts/accounting features; no bankruptcy classifier was trained. Same-day labels, debtor coverage, author split overlap and reuse rights need explicit handling."
+  ],
+  "source_urls": [
+    "https://massive.com/docs/rest/stocks/tickers/all-tickers",
+    "https://massive.com/knowledge-base/article/does-massive-have-a-downloadable-security-master",
+    "https://www.sec.gov/files/rules/sro/nms/2016/34-77395.pdf",
+    "https://doi.org/10.3102/10769986018002155",
+    "https://cran.r-project.org/web/packages/survival/vignettes/compete.pdf",
+    "https://doi.org/10.1086/209665",
+    "https://github.com/henriarnoUG/ECL",
+    "https://arxiv.org/html/2401.12652v1"
+  ],
+  "artifacts": [
+    "src/ticker_afterlife/research_reassignment.py",
+    "scripts/evaluate_reassignment_pilot.py",
+    "scripts/report_reassignment_pilot.py",
+    "tests/test_reassignment_pilot.py",
+    "data/experiments/reassignment_pilot_v1/protocol.json",
+    "data/experiments/reassignment_pilot_v1/freeze.json",
+    "data/experiments/reassignment_pilot_v1/completed.json",
+    "data/experiments/reassignment_pilot_v1/summary.json",
+    "data/experiments/reassignment_pilot_prefit_superseded_20261115",
+    "data/validation/reassignment_pilot_tests.xml",
+    "data/validation/reassignment_pilot_independent_audit.json",
+    "docs/TICKER_REASSIGNMENT_ML_PILOT.md",
+    "docs/figures/reassignment_pilot_results.png",
+    "docs/BANKRUPTCY_ML_FEASIBILITY.md",
+    "presentation/session7/ml_extension_proposal.json",
+    "docs/OPEN_QUESTIONS.md",
+    "docs/IDEAS.md",
+    "docs/SOURCE_REVIEW.md",
+    "docs/STATUS.md",
+    "docs/RESULTS.md"
+  ],
+  "next_step": "Keep this final immutable. A separately registered extension needs primary action/publication/reservation signals or original pre-event10-K text/accounting variables, independently justified event coverage and untouched future groups. Do not infer bankruptcy from source absence or train on eventual-status labels.",
+  "tags": [
+    "lifecycle-ML",
+    "observed-reassignment",
+    "competing-risks",
+    "chronological-components",
+    "rare-events",
+    "weak-forecast",
+    "no-adoption",
+    "bankruptcy-feasibility",
+    "no-WRDS",
+    "preservation"
+  ]
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "actor": "Codex / bounded NYSE primary-action collector",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Can the official NYSE CorpAx service add primary exchange-action evidence without inventing historical execution dates, identifiers or complete history?",
+    "action": "Implemented a separate strict-schema NYSE adapter and bounded collector. Queried only June 2009, October-November 2020 and July 2026 with page_size 100, at most three pages per range, at least five seconds between sequential requests and a persistent nine-attempt cache limit. Cached raw bytes, acquisition status/URL/time/content type, byte lengths and SHA256. Locally quarantined missing/invalid/out-of-range action dates and ambiguous/noncanonical symbols; retained native action/status/update/market-event UUID and explicit query/page/row provenance. Staged evidence only, without publishing OUT files, identity votes, events, CIKs, references or ML labels.",
+    "outcome": "Six HTTP-200 pages return 465 raw rows. The frozen proposal contains 309 accepted primary exchange-action claims for 295 symbols: 180 in the bounded 2020 sample, 129 in July 2026 and zero valid June 2009 rows. All 295 symbols already exist in the frozen 95,003-symbol baseline; novelty is zero. The 156 quarantined rows comprise 153 ambiguous/noncanonical symbol records and three null-date MYND records. Native actions include 111 New Listing, 69 Suspend and 28 Reverse Stock Split claims, alongside other native types. The GORO July 20 Goldgroup New Listing and predecessor Gold Resource Suspend remain separate evidence rows.",
+    "status": "verified",
+    "source_urls": [
+      "https://www.nyse.com/api/nyseservice/v1/corpax/?action_date__gte=2009-06-01&action_date__lte=2009-06-30&page=1&page_size=100",
+      "https://www.nyse.com/api/nyseservice/v1/corpax/?action_date__gte=2020-10-01&action_date__lte=2020-11-30&page=1&page_size=100",
+      "https://www.nyse.com/api/nyseservice/v1/corpax/?action_date__gte=2026-07-01&action_date__lte=2026-07-31&page=1&page_size=100"
+    ],
+    "evidence": [
+      "proposed_nyse_evidence.parquet SHA256: 8cd6777603139185a3df863dba8a09831c121ec1b5367c52f19901782a277299; all309 CIK and published_date fields are empty.",
+      "The 2020 service reports count410; collection intentionally stops after three100-row pages and records bounded_page_cap_truncated. July reports164 raw rows over two pages; terminal pagination is not called complete historical coverage.",
+      "The June2009 query reports count1 but its only record is unrelated MYND with action_date=null and updated_at in November2026. It is quarantined rather than treated as a June2009 fact or evidence that no June2009 actions existed.",
+      "An offline rerun makes zero HTTP requests and reproduces the same309 rows and proposal hash. Every recorded raw file size and SHA256 was independently checked. Accepted records have valid in-query dates, unique market_event UUIDs and no spaced symbols."
+    ],
+    "artifacts": [
+      "src/ticker_afterlife/sources/nyse_actions.py",
+      "scripts/collect_nyse_actions.py",
+      "tests/test_nyse_actions.py",
+      "data/raw/continuation/2026-11-14-round3-nyse/manifest.json",
+      "data/raw/continuation/2026-11-14-round3-nyse/accepted_facts.parquet",
+      "data/raw/continuation/2026-11-14-round3-nyse/quarantine.parquet",
+      "data/raw/continuation/2026-11-14-round3-nyse/proposed_nyse_evidence.parquet"
+    ],
+    "limitations": [
+      "Source action dates are exchange-asserted market-action days, not independently verified execution, legal-succession boundaries or ticker lifetimes. updated_at is a native update timestamp, never a publication timestamp or proof of information availability.",
+      "Server counts include unrelated null-date rows. Neither date-query semantics, terminal pages nor missing historical results establish full historical coverage.",
+      "2020 is deliberately truncated; accepted symbols include funds and other instruments, with no independently inferred common-stock classification.",
+      "Spaced preferred, warrant and bond notation remains quarantined rather than guessed into canonical stock tickers.",
+      "The new primary source adds corroborating evidence quality, not new discovery symbols. Public API accessibility does not establish an affirmative redistribution license."
+    ],
+    "next_step": "Integrator may copy the frozen proposal under a separately named supplemental evidence input, add publisher/source semantics and rerun the release; do not turn this collector's claims into automatic identity boundaries or ML labels.",
+    "tags": ["round3", "NYSE", "primary-source", "evidence-only", "date-quarantine", "bounded-acquisition", "zero-novel-symbols"]
+  },
+  {
+    "actor": "Codex / bounded NYSE primary-action collector",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Will strict parsing and bounded collection fail safely on actual NYSE pagination, corrupt cache data and ambiguous action records?",
+    "action": "Tested null/out-of-query/invalid dates, spaced symbols, malformed schemas/row types/UUIDs/timestamps, point-claim semantics, untrusted or changed-range/page pagination, immutable verified cache behavior, tamper rejection without redownload, five-second spacing, persistent 403/429 stop policy, nine-attempt cap and invalid page-limit rejection. Preserved the initial parser rejection when actual service pagination used the official api.nyse.com alias; validated the observed exact alias while keeping every outbound request on the original www.nyse.com endpoint.",
+    "outcome": "All12 focused tests pass. The service's native next links use https://api.nyse.com/corpax/ with the same date range, page_size and next page; the collector never follows them directly and constructs its own authorized www endpoint requests. Cached first pages were reparsed after this narrowly documented compatibility correction, with no repeated downloads. No host block occurred and only six requests were needed.",
+    "status": "verified",
+    "source_urls": ["https://www.nyse.com/api/nyseservice/v1/corpax/"],
+    "evidence": [
+      "python -m pytest -q tests/test_nyse_actions.py: 12 passed.",
+      "python scripts/collect_nyse_actions.py --offline:309 accepted,295 symbols,156 quarantined,0 novel; lifetime network attempts remain6.",
+      "collection_run_20261114T1439250000.json preserves the initial schema_or_pagination_rejected outcomes before the exact official alias was accepted."
+    ],
+    "artifacts": ["tests/test_nyse_actions.py", "src/ticker_afterlife/sources/nyse_actions.py", "scripts/collect_nyse_actions.py", "data/raw/continuation/2026-11-14-round3-nyse"],
+    "limitations": ["Regression tests and byte hashes establish parsing/integration safety for the observed schema, not the truth or realized execution of every action. The collector has no completeness, automatic boundary or trading-performance guarantee."],
+    "next_step": "Keep the staging and its source fingerprints frozen during the active core rebuild; run complete project tests after integration.",
+    "tags": ["cache-integrity", "pagination", "request-limits", "regression-tests", "failed-parse-preserved"]
+  }
+]

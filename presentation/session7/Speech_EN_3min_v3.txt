@@ -1,0 +1,44 @@
+TICKER AFTERLIFE — EXACT ENGLISH SPEECH, REVISION 3
+Target: about three minutes, including pauses.
+Pause after the opening question and while showing the ticker examples.
+
+SLIDE 1 — 0:00–1:00 — Imagine your first stock model
+Cues: IMAGINE / STRANGE RESULTS / FB AND META / S / WRONG COMPANY
+
+Good morning. Imagine you are a young machine learning researcher. You download Nasdaq stock data, train your model, and get strange results.
+
+Would you blame the model?
+
+Before changing the algorithm, look at the identifiers.
+
+Facebook changed its ticker from FB to META in June twenty twenty-two. A careless merge can split one company's history.
+
+The opposite can happen too. In our historical snapshots, S identifies Sprint in twenty ten and SentinelOne in twenty twenty-four. The same letters can connect different businesses.
+
+Your model can then learn from the wrong company's data, while your code runs perfectly.
+
+SLIDE 2 — 1:00–2:00 — Ticker Afterlife
+Cues: TICKER + DATE / ISSUER / US LISTINGS / 20,508 / FREE HISTORY
+
+My project, Ticker Afterlife, adds a historical identity check.
+
+You give it a ticker and a date. It returns dated issuer matches and flags uncertain cases. You can merge these fields with your stock data before training.
+
+The scope is Nasdaq and New York Stock Exchange stocks and ADRs, including delisted issuers. The database contains about twenty thousand five hundred historical issuer IDs.
+
+Professional databases such as CRSP provide extensive histories, but I do not have access. Free tools, including OpenFIGI and SEC data, already provide useful identifiers. My goal is to assemble scattered evidence into a free, documented historical mapping, with source links and uncertainty clearly visible.
+
+SLIDE 3 — 2:00–3:00 — The work behind a simple lookup
+Cues: SCATTERED SOURCES / CLEANING / CONFLICTS / UPDATES / ML PILOT / RIGHT COMPANY
+
+That sounds simple. The difficult part is reconstructing the timeline.
+
+I combine filings, exchange notices and archived lists, clean inconsistent records, and preserve conflicting dates instead of inventing certainty.
+
+A daily update workflow is ready. CSV exports and a Python package work locally. A public release is planned.
+
+For the ML exercise, I tested whether an absent ticker's first return would carry a different issuer identifier within about two years. The model found seven of forty-nine events among its top one hundred and eighty-nine cases. Most alerts were false. Prediction remains weak.
+
+AI assisted the work. I remain responsible for understanding it.
+
+Before any backtest: are we following the right company?

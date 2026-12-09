@@ -1,0 +1,16 @@
+{
+  "validated_at": "2026-11-14",
+  "commands": [
+    {
+      "command": "python scripts/validate_round2_reuse_adjudication.py",
+      "result": "passed",
+      "raw_sources_hashed": 40,
+      "source_bytes": 2244943
+    },
+    {
+      "command": "python -m pytest tests/test_round2_reuse_adjudication.py -q",
+      "result": "1 passed"
+    }
+  ],
+  "scope": "Staged post-hoc documentary packet and proposed legal transitions only; no release or ML performance validation claim."
+}

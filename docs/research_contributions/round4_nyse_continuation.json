@@ -1,0 +1,40 @@
+{
+  "actor": "Codex / round-four primary NYSE continuation",
+  "event_date": "2026-11-14",
+  "record_origin": "live",
+  "question": "Can the unrequested pages of the bounded2020 NYSE query add authenticated primary claims without replacing prior evidence or asserting complete market history?",
+  "action": "Extended the explicit page bound from3to5 while retaining default3 and the nine-attempt cache-lifetime limit. Copied and hash-verified the prior six raw pages into a separate continuation cache, obtained only pages4and5 of the same2020 date query, reparsed offline and compared every prior309 record field by UUID before atomic replacement of the source input. Added continuation/budget tests.",
+  "outcome": "The bounded2020 query now has all410 returned server-count rows across five pages. The full three-range sample has575 returned rows,367 accepted claims across353 symbols,208 quarantined rows and eight total network attempts (six reused pages plus two new requests). Every prior309 claim is preserved;58 unique claims are added and zero discovery symbols are new against95,218. This is completion of a bounded endpoint response only, not complete NYSE historical coverage.",
+  "status": "verified",
+  "evidence": [
+    "data/validation/round4/nyse_continuation_validation.json records raw hashes,309 preserved/58 added/367 combined,0 novel symbols.",
+    "tests/test_nyse_actions.py:13focused tests pass, including pages4/5 retaining strict date/symbol quarantine and never resetting request budget.",
+    "A console Unicode-encoding error occurred only after successful atomic publication; the follow-up compared the full published frame with staging and confirmed no duplicated publication.",
+    "Source update/action dates remain separate from unknown publication and actual execution; no CIK or identity/event vote is inferred."
+  ],
+  "artifacts": [
+    "src/ticker_afterlife/sources/nyse_actions.py",
+    "scripts/collect_nyse_actions.py",
+    "tests/test_nyse_actions.py",
+    "data/raw/continuation/2026-11-14-round4-nyse/manifest.json",
+    "data/release/nyse_action_evidence.parquet",
+    "data/validation/round4/nyse_continuation_validation.json"
+  ],
+  "limitations": [
+    "Complex symbols and null-date rows remain quarantined; the query includes three instances of an unrelated undated record.",
+    "Pagination combines six retained pages with two later acquisitions; it is not an atomic exchange snapshot or proof of complete historical retention.",
+    "Primary action claims are not independent execution observations or training labels."
+  ],
+  "next_step": "Complete the active release and separate unseen-company evaluation; replay all reports once the locked final test has been scored under its frozen policy.",
+  "source_urls": [
+    "https://www.nyse.com/api/nyseservice/v1/corpax/?action_date__gte=2020-10-01&action_date__lte=2020-11-30&page=4&page_size=100",
+    "https://www.nyse.com/api/nyseservice/v1/corpax/?action_date__gte=2020-10-01&action_date__lte=2020-11-30&page=5&page_size=100"
+  ],
+  "tags": [
+    "round4",
+    "Q026",
+    "primary-historical-sources",
+    "bounded-pagination",
+    "evidence-only"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "actor": "Codex / root final integration",
+  "event_date": "2026-11-14",
+  "record_origin": "live",
+  "question": "Do the deeply reviewed historical documents, legal handoffs and ML extension survive a complete rebuilt release and report rerun?",
+  "action": "Completed one full stored-input reconstruction, regenerated the curated security exports, discovery inventory, release quality audit, original benchmark, versioned paired feature report, Quotelinks diagnostic, source diagnostics, security graph, current status and second-continuation comparison graph/report. Preserved baseline tables and prior reports. Verified legal-date scalar and bulk queries, Hertz gap queries, source-input fingerprints and final installed-wheel source parity.",
+  "outcome": "Final release: 70,873 identity periods, 56,089 identity tickers, 26,317 NYSE/Nasdaq stock periods, 385,713 historical evidence rows and 95,003 discovery symbols. Historical acquisition adds exactly 9,995 claims and 298 new symbols versus frozen release baseline. All seven integrated legal-date queries return the documented successor in scalar and bulk APIs. HTZ/1657853 is excluded from both exact and possible candidates during its primary-documented gap. Full post-rebuild suite: 439 passed, zero failures/errors/skips. Release gate: zero invariant errors, 140,322 warning occurrences retained. Main gold smoke cases: 18/18. Source diagnostics: 32 named sources,18 publisher buckets, no stale inventory warnings. Paired weak-label boosting F1 increases0.94330 to0.96027 and errors932 to647 on20,591 primary rows; logistic F1 increases0.93719 to0.94655. New adjudication labels never enter training; all13diagnostic rows are globally excluded specifically in the paired experiment.",
+  "status": "verified",
+  "evidence": [
+    "data/validation/round2/integration_summary.json: frozen baseline hashes, actual counts, seven legal queries and Hertz probes.",
+    "data/validation/round2/legal_query_smoke.json and legal_bulk_query_smoke.csv verify exported-table API behavior.",
+    "data/validation/round2_pytest.xml records439 tests with no errors,failures or skips after the rebuild.",
+    "data/release/quality_report.json records0 errors and140322 warning occurrences, including6010 undated issuer periods and34430 unconfirmed events.",
+    "data/release/source_diagnostics.json confirms synchronized inventory with32 named sources/18 known or explicit unmapped publisher buckets.",
+    "The558 additional released events come from refreshing pre-existing stored change_pages input (raw file modified12:01:42UTC, before12:22:19 core start); the new historical document parser adds no boundary events.",
+    "All23 input fingerprints sampled during the rebuild still match after completion.",
+    "Latest wheel SHA256269273c2d91fb1549b185f19aa5361d9fa34ae1ae199021a3612304aef8400e9 installs offline outside the checkout; all37 packaged Python files match current sources.",
+    "Separate124-row security stress rerun retains70unknown,39ok,9mixed-line,5transition-day and1issuer-scoped-gap diagnostics."
+  ],
+  "artifacts": [
+    "docs/ROUND2_CONTINUATION_REVIEW.md",
+    "docs/RESULTS.md",
+    "docs/STATUS.md",
+    "docs/DATA_QUALITY.md",
+    "docs/SOURCE_REVIEW.md",
+    "docs/METHOD.md",
+    "docs/figures/round2_legal_handoffs.png",
+    "data/experiments/round2_ml/feature_comparison.png",
+    "data/release/name_model_raw_v2.json",
+    "data/validation/round2/integration_summary.json",
+    "data/validation/round2/security_stress_summary.json",
+    "dist/deep-review-20261114-round2/ticker_afterlife-0.1.0-py3-none-any.whl"
+  ],
+  "limitations": [
+    "GORO legal merger is verified but primary listing statements conflict; no forced transition/gap and no claim its current snapshot boundary is adjudicated.",
+    "Acquisition includes multiple security types and weaker publication claims; discovery counts are not company counts or completeness.",
+    "Seven adjudicated legal handoffs and18smoke cases are not independent population-accuracy estimates.",
+    "Weak-label improvements and300synthetic probes do not establish calibrated deployment error or live-trading availability.",
+    "The legacy baseline rerun retains its original training design, separately from the paired experiment with all13 diagnostic rows globally excluded.",
+    "Prior failed/blocked access, parser corrections, uncertain publication dates and rights limitations remain in the journal/reports."
+  ],
+  "next_step": "Current requested continuation is complete. Future research should obtain independent unseen corporate-family cases, dated GORO exchange/first-trading evidence, and authenticated older archival identifier files before broadening claims.",
+  "source_urls": [
+    "https://www.sec.gov/Archives/edgar/data/2086841/000121390026071131/ea0295552-8k12b_cbak.htm",
+    "https://www.sec.gov/Archives/edgar/data/2119322/000143774926017527/desp20260512_8k12b.htm",
+    "https://www.sec.gov/Archives/edgar/data/2104052/000119312526251752/d258410d8k.htm",
+    "https://www.sec.gov/Archives/edgar/data/2115436/000119312526291990/d71068d8k12b.htm",
+    "https://www.sec.gov/Archives/edgar/data/2143673/000149315226034947/form8-k12b.htm",
+    "https://www.sec.gov/Archives/edgar/data/2126198/000110465926083106/tm2620278d1_8k12b.htm",
+    "https://www.sec.gov/Archives/edgar/data/2136387/000110465926100334/tm2623736d2_8k12b.htm",
+    "https://www.sec.gov/Archives/edgar/data/1117171/000121390026071130/ea0295553-8k_cbak.htm",
+    "https://www.sec.gov/Archives/edgar/data/1438231/000143774926017528/dmrc20260427c_8k.htm",
+    "https://www.sec.gov/Archives/edgar/data/45876/000119312526251741/d129138d8k.htm",
+    "https://www.sec.gov/Archives/edgar/data/34088/000119312526291986/d70995d8k.htm",
+    "https://www.sec.gov/Archives/edgar/data/1711570/000149315226034770/form6-k.htm",
+    "https://www.sec.gov/Archives/edgar/data/1575828/000110465926086299/tm2621153d3_s8pos.htm",
+    "https://www.sec.gov/Archives/edgar/data/1862461/000110465926100333/tm2623609d5_6k.htm"
+  ],
+  "tags": [
+    "round2-complete",
+    "Q018",
+    "Q021",
+    "Q022",
+    "Q023",
+    "Q024",
+    "Q025",
+    "full-rebuild",
+    "reports",
+    "validation"
+  ]
+}

@@ -1,0 +1,186 @@
+[
+  {
+    "question": "Did removing issuer leakage also remove evaluation bias?",
+    "action": "Reviewed the prior within-issuer-fold splitter and constructed a complete nine-issuer, 81-pair fixture to compare input and scored label prevalence.",
+    "outcome": "The legacy splitter scores 27 of 81 pairs: all nine positives but only 18 of 72 negatives. Positive prevalence rises from 11.11% in the fixture to 33.33% in the scored subset. This is selection bias even though endpoint issuers do not leak into training.",
+    "status": "verified",
+    "source_urls": [],
+    "evidence": [
+      "src/ticker_afterlife/ml.py: issuer_folds",
+      "docs/research_contributions/evaluation_experiment.json",
+      "tests/test_evaluation_continuation.py: test_legacy_selection_is_explicit_and_full_split_is_deterministic"
+    ],
+    "next_step": "Use complete pair scoring for new results; keep the old selected-population mode explicitly available only to reproduce the earlier result.",
+    "actor": "Codex evaluation audit",
+    "event_date": "2026-11-12",
+    "record_origin": "direct",
+    "tags": [
+      "evaluation",
+      "entity-resolution",
+      "validation"
+    ]
+  },
+  {
+    "question": "Can every labeled pair be evaluated while both endpoint issuers remain unseen during training?",
+    "action": "Implemented unordered issuer-fold-pair holdouts. Cross-fold pairs hold out the union of their endpoint folds; same-fold pairs hold out one fold. Every pair belongs to exactly one test split.",
+    "outcome": "The nine-issuer fixture scores all 81 pairs exactly once in six fitted splits, preserves label prevalence, and has no train/test endpoint overlap. Five issuer folds require at most 15 nonempty fitted splits. Runtime assertions enforce exact coverage and issuer exclusion.",
+    "status": "verified",
+    "source_urls": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4364066/",
+      "https://staff.cs.utu.fi/~aatapa/software/RLScore/tutorial_kronecker.html"
+    ],
+    "evidence": [
+      "src/ticker_afterlife/ml.py: issuer_pair_folds and evaluate",
+      "tests/test_evaluation_continuation.py",
+      "scripts/evaluate.py: name_model_validation.json output"
+    ],
+    "next_step": "Run the real-data evaluation with bounded thread counts and compare models on identical splits. Report pair and issuer training fractions because same-fold and cross-fold splits use different training sizes.",
+    "actor": "Codex evaluation audit",
+    "event_date": "2026-11-12",
+    "record_origin": "direct",
+    "tags": [
+      "evaluation",
+      "entity-resolution",
+      "validation"
+    ]
+  },
+  {
+    "question": "Could padded or numeric CIK spellings silently defeat issuer separation?",
+    "action": "Canonicalized endpoint CIKs for splitting and added a regression using 0000000001 on one endpoint and 1.0 on the other.",
+    "outcome": "Aliases are assigned to the same issuer fold. Missing, blank or nonpositive/noninteger endpoint identifiers fail validation instead of becoming separate pseudo-issuers.",
+    "status": "verified",
+    "source_urls": [
+      "https://www.sec.gov/submit-filings/filer-support-resources/how-do-i-guides/understand-utilize-edgar-cik-cik-confirmation-code-ccc"
+    ],
+    "evidence": [
+      "src/ticker_afterlife/ml.py: _issuer_fold_assignments",
+      "tests/test_evaluation_continuation.py: test_cik_aliases_cannot_cross_split_boundary"
+    ],
+    "next_step": "Preserve source identifier spelling for provenance, but use canonical identifiers consistently in evaluation and identity joins.",
+    "actor": "Codex evaluation audit",
+    "event_date": "2026-11-12",
+    "record_origin": "direct",
+    "tags": [
+      "evaluation",
+      "entity-resolution",
+      "validation"
+    ]
+  },
+  {
+    "question": "Does complete scoring establish production precision or prove correct ticker histories?",
+    "action": "Separated evaluation coverage, sampled-pair prevalence, weak labels, issuer identity and historical/security identity in the evaluation report and machine-readable diagnostics.",
+    "outcome": "Complete scoring fixes one selection mechanism but does not make the deliberately sampled pair corpus representative. Different CIKs can belong to a reorganization or related legal entities; correct issuer-name matching does not validate share classes, effective boundaries or facts available at the historical time.",
+    "status": "verified",
+    "source_urls": [
+      "https://arxiv.org/abs/2404.05622",
+      "https://joss.theoj.org/papers/10.21105/joss.05619"
+    ],
+    "evidence": [
+      "scripts/evaluate.py report caveats",
+      "src/ticker_afterlife/ml.py: evaluate validation metadata",
+      "docs/AUDIT.md: material limitations"
+    ],
+    "next_step": "Build an independently labeled, entity-centered benchmark with confirmed ticker periods, security lines, reorganizations and unresolved cases; report calibration and abstention separately.",
+    "actor": "Codex evaluation audit",
+    "event_date": "2026-11-12",
+    "record_origin": "direct",
+    "tags": [
+      "evaluation",
+      "entity-resolution",
+      "validation"
+    ]
+  },
+  {
+    "question": "Can temporal entity resolution or cold-start pairwise validation be presented as a new algorithm?",
+    "action": "Checked primary research on temporal records, temporal entity-resolution datasets, entity-centered evaluation and pairwise learning with unseen endpoints.",
+    "outcome": "Rejected a blanket algorithm-novelty claim. Temporal linkage was studied in a 2011 VLDB paper; temporal benchmark construction and full cold-start pair prediction also have prior literature. A defensible project contribution is a transparent financial-domain evidence dataset, reproducible audits and a properly scoped benchmark, subject to further prior-art checking.",
+    "status": "rejected",
+    "source_urls": [
+      "https://www.vldb.org/pvldb/vol4/p956-li.pdf",
+      "https://arxiv.org/abs/1806.07524",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4364066/",
+      "https://arxiv.org/abs/2404.05622"
+    ],
+    "evidence": [
+      "Primary abstracts and methods inspected on 2026-11-12",
+      "docs/research_contributions/evaluation.md: prior-art notes"
+    ],
+    "next_step": "Describe any proposed advance as an application or research hypothesis until a focused prior-art search and independent experiments support a narrower novelty claim.",
+    "actor": "Codex evaluation audit",
+    "event_date": "2026-11-12",
+    "record_origin": "direct",
+    "tags": [
+      "evaluation",
+      "entity-resolution",
+      "validation"
+    ]
+  },
+  {
+    "question": "Would measuring damage from naive ticker joins make the project more useful than another name-matching score?",
+    "action": "Proposed a counterfactual join-error benchmark using independently verified recycled tickers and controls, comparing naive ticker-only joins with date-aware identity joins.",
+    "outcome": "Open research idea, not implemented and not novelty-certified. Potential outcomes include false cross-company joins, artificial price jumps, contaminated training labels and missing-security bias, measured without claiming profitable trading performance.",
+    "status": "open",
+    "source_urls": [
+      "https://arxiv.org/abs/2404.05622"
+    ],
+    "evidence": [
+      "Existing S/GM/DELL gold cases are starting examples, not an adequate benchmark",
+      "docs/research_contributions/evaluation.md: proposed experiments"
+    ],
+    "next_step": "Obtain permitted price observations and at least 100 independently verified ticker transitions plus stable controls; predefine outcomes and freeze the holdout before improving the resolver.",
+    "actor": "Codex evaluation audit",
+    "event_date": "2026-11-12",
+    "record_origin": "direct",
+    "tags": [
+      "evaluation",
+      "entity-resolution",
+      "validation"
+    ]
+  },
+  {
+    "question": "Could a two-clock benchmark distinguish historical truth from what was knowable at the time?",
+    "action": "Proposed retaining effective/settlement time separately from publication, retrieval and first-known evidence time, then evaluating queries under a knowledge cutoff.",
+    "outcome": "Open design hypothesis. It would directly expose lookahead from later filing metadata or delayed published archives, but current retrospective inputs often lack reliable first-publication timestamps, so missing knowledge time must remain unknown.",
+    "status": "open",
+    "source_urls": [
+      "https://www.vldb.org/pvldb/vol4/p956-li.pdf",
+      "https://arxiv.org/abs/1806.07524"
+    ],
+    "evidence": [
+      "src/ticker_afterlife/api.py: resolve documentation",
+      "docs/AUDIT.md: effective dates and availability limitations"
+    ],
+    "next_step": "Prototype a small prospective append-only observation set with trustworthy publication/retrieval evidence; compare retrospective and knowledge-cutoff resolution without backdating discovery.",
+    "actor": "Codex evaluation audit",
+    "event_date": "2026-11-12",
+    "record_origin": "direct",
+    "tags": [
+      "evaluation",
+      "entity-resolution",
+      "validation"
+    ]
+  },
+  {
+    "question": "Should future validation hold out corporate families as well as filer CIKs?",
+    "action": "Identified that separate CIKs can share corporate names or reorganization lineage even when no exact CIK appears in both train and test sets.",
+    "outcome": "Open robustness test. CIK-disjoint validation measures unseen filers, not necessarily unseen business families or securities. Grouping by name alone would introduce a new circular labeling rule rather than solve this reliably.",
+    "status": "open",
+    "source_urls": [
+      "https://www.sec.gov/submit-filings/filer-support-resources/how-do-i-guides/understand-utilize-edgar-cik-cik-confirmation-code-ccc",
+      "https://arxiv.org/abs/2404.05622"
+    ],
+    "evidence": [
+      "src/ticker_afterlife/ml.py: make_pairs weak-negative warning",
+      "docs/AUDIT.md: issuer versus security distinctions"
+    ],
+    "next_step": "Curate a separate verified family/reorganization map and compare issuer-held-out and family-held-out results; do not infer ground-truth families solely from the same name features under evaluation.",
+    "actor": "Codex evaluation audit",
+    "event_date": "2026-11-12",
+    "record_origin": "direct",
+    "tags": [
+      "evaluation",
+      "entity-resolution",
+      "validation"
+    ]
+  }
+]

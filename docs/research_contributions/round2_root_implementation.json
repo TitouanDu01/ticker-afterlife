@@ -1,0 +1,47 @@
+{
+  "actor": "Codex / root integration",
+  "event_date": "2026-11-14",
+  "record_origin": "live",
+  "question": "Can documented issuer-scoped ticker non-use prevent the core resolver from falsely bridging a surviving issuer through a ticker change?",
+  "action": "Added identity_gaps.py and applied validated scoped exclusions after name-derived CIK enrichment and before final summaries. Clip exact and possible windows, split only existing spans, resequence keys, preserve raw claims, unrelated owners and alternate tickers, and expose source metadata plus an independently audited release table. Integrated seven validated corporate-date reference rows and the frozen historical evidence-only file before starting the full rebuild.",
+  "outcome": "Targeted tests verify scalar and bulk unknown results inside the HTZ/1657853 gap and stable endpoints. Independent review found and corrected a cutoff-equality successor invention and an empty Arrow-mask release-audit error. Final code suite has 439 passes, zero failures/errors/skips; 300 deterministic multi-gap probes pass. Latest isolated offline wheel passes resolve plus three security APIs. Full core rebuild remains running at this entry; release counts and actual boundary outcomes will be recorded after completion.",
+  "status": "implemented",
+  "evidence": [
+    "data/validation/round2_pytest.xml: 439 tests, zero errors/failures/skips.",
+    "data/validation/round2_gap_review_20261114.json: 300 valid multi-gap probes, cutoff correction and empty-frame review.",
+    "data/validation/round2/wheel_portability.json: latest code-wheel build/install and restored security reference smoke.",
+    "Canonical transition loader validated four original plus seven proposed legal rows; GORO deliberately excluded.",
+    "Historical source SHA and empty CIK constraint checked before copying 9,995 evidence-only rows."
+  ],
+  "artifacts": [
+    "src/ticker_afterlife/identity_gaps.py",
+    "src/ticker_afterlife/build.py",
+    "src/ticker_afterlife/api.py",
+    "src/ticker_afterlife/security.py",
+    "src/ticker_afterlife/quality.py",
+    "tests/test_identity_gaps.py",
+    "data/reference/verified_issuer_transitions.csv",
+    "data/release/historical_document_evidence.parquet",
+    "scripts/summarize_round2.py",
+    "docs/OPEN_QUESTIONS.md",
+    "docs/IDEAS.md"
+  ],
+  "limitations": [
+    "Synthetic probes verify specified properties, not external historical truth.",
+    "The right split is not manufactured on or after a cutoff equal to the last gap day.",
+    "No global ticker absence, trading continuity, population accuracy or score calibration is inferred.",
+    "The frozen source inputs were reviewed before rebuild; input SHA fingerprints were sampled during the active rebuild and are explicitly not pretended pre-build timestamps."
+  ],
+  "next_step": "Complete the active rebuild, run the actual release gate and legal/HTZ integration probes, rerun evaluation and regenerate current reports/figures/counts.",
+  "source_urls": [
+    "https://infomemo.theocc.com/infomemos?number=47774",
+    "https://infomemo.theocc.com/infomemos?number=49547"
+  ],
+  "tags": [
+    "Q025",
+    "root-integration",
+    "symbol-gap",
+    "validation",
+    "ongoing-rebuild"
+  ]
+}

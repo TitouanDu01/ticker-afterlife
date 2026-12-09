@@ -1,0 +1,93 @@
+{
+  "question": "Does the post-launch helper patch excluding undated OpenFIGI claims change the current candidate coverage-floor outcome?",
+  "action": "Independently inspected all baseline OpenFIGI claims for QUIT/XGPU and their candidate native SEC observations. Called only the pure upstream trim_undated_claims on these targeted rows, and checked the archived/executed versus current trim-function AST. No full claim loading, build, model or production modification.",
+  "outcome": "Baseline source runs contain one undated QUIT/949858 row and one XGPU/1812727 row even though neither appears in baseline canonical identity. Each is removed by the unchanged trim rule because actual dated same-CIK SEC observations are present; every native row survives. The later helper filter therefore has no effect for these two actual post-trim inputs. Final all-seven floor and FB checks remain required before promotion.",
+  "status": "verified",
+  "actor": "Codex / independent coverage-floor helper branch review",
+  "event_date": "2026-11-15",
+  "record_origin": "live",
+  "source_urls": [],
+  "evidence": {
+    "audit": "data/validation/start_constraints_trim_independent_20261115.json",
+    "checks": {
+      "QUIT": {
+        "cik": "949858",
+        "baseline_undated_rows": 1,
+        "dated_native_SEC_rows": 2,
+        "undated_rows_after_trim": 0,
+        "all_same_CIK_dated_native_rows_preserved": true,
+        "raw_baseline_openfigi_claims": [
+          {
+            "ticker": "QUIT",
+            "cik": "949858",
+            "source": "openfigi_last",
+            "first_seen": "2025-10-06",
+            "last_seen": "2026-10-06"
+          }
+        ],
+        "new_native_claims": [
+          {
+            "ticker": "QUIT",
+            "cik": "949858",
+            "source": "sec_verified_additions",
+            "first_seen": "2026-11-15",
+            "last_seen": "2026-11-15"
+          },
+          {
+            "ticker": "QUIT",
+            "cik": "949858",
+            "source": "sec_primary_additions",
+            "first_seen": "2026-11-10",
+            "last_seen": "2026-11-10"
+          }
+        ]
+      },
+      "XGPU": {
+        "cik": "1812727",
+        "baseline_undated_rows": 1,
+        "dated_native_SEC_rows": 1,
+        "undated_rows_after_trim": 0,
+        "all_same_CIK_dated_native_rows_preserved": true,
+        "raw_baseline_openfigi_claims": [
+          {
+            "ticker": "XGPU",
+            "cik": "1812727",
+            "source": "openfigi_last",
+            "first_seen": "2025-10-23",
+            "last_seen": "2026-10-23"
+          }
+        ],
+        "new_native_claims": [
+          {
+            "ticker": "XGPU",
+            "cik": "1812727",
+            "source": "sec_verified_additions",
+            "first_seen": "2026-11-15",
+            "last_seen": "2026-11-15"
+          }
+        ]
+      }
+    },
+    "executed_and_current_trim_AST_identical": true,
+    "helper_executed_sha256": "55a28be9df1e437f4e4e1ff41a565168618acd2a45c1d53df54774557932ce0b",
+    "helper_current_sha256": "6b3d57f8eb1b83aa526b19ce46814e81f69c953ad14795423847b46b656e3fa6",
+    "model_or_full_build_calls": 0
+  },
+  "artifacts": [
+    "data/validation/start_constraints_trim_independent_20261115.json"
+  ],
+  "limitations": [
+    "This verifies the specific upstream filter path, not the final candidate tables. All seven coverage floors and FB May18 must still be checked after candidate completion.",
+    "Dated native filing/current observations constrain observed coverage; they are not proof of exact first trading dates.",
+    "No claim that baseline source files lacked the symbols; the distinction between source runs and canonical identity is preserved."
+  ],
+  "next_step": "After candidate completion, integrator must assert all seven observed-coverage starts and primary FB May18 before promotion; preserve executed-helper provenance and this source-versus-identity clarification.",
+  "tags": [
+    "candidate-integration",
+    "independent-branch-audit",
+    "undated-claims",
+    "start-constraints",
+    "no-build",
+    "no-model-fit"
+  ]
+}

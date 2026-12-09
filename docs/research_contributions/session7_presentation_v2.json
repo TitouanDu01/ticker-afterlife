@@ -1,0 +1,49 @@
+{
+  "actor": "Codex / session-seven presentation revision",
+  "event_date": "2026-11-15",
+  "question": "How can the revised class deck make usefulness and difficulty more concrete, while providing an exact three-minute English speech and PowerPoint export access?",
+  "action": "Reworked the existing saved deck in place: strengthened the ticker-join hook, added an editable real lookup example, replaced the single-result chart with two zero-based native charts, and synchronized the exact English speech to the slide notes. Reverified the lookup through the project API and visually inspected all three rendered slides.",
+  "outcome": "Three-slide revised presentation committed at state9, with one native table, two charts, and328speech words targeting50/65/65seconds. The same fresh benchmark shows FP40to27 and FN100to104 with recall50%to48%, no adoption. Historical scope20508, workflow readiness, planned publicURL, uncertainty and AI help remain explicit. Exact script saved locally and supplied in the response. PowerPoint download/export uses the saved deck viewer.",
+  "status": "implemented",
+  "evidence": {
+    "artifact_ref": "artifact_external_5e4d5add-b066-4639-99c5-c23b770e1442",
+    "page_id": "page_6461a7b826a88191b8abbe878bf3e9cc",
+    "state_version": 9,
+    "slide_count": 3,
+    "native_tables": 1,
+    "native_charts": 2,
+    "spoken_words": [
+      85,
+      110,
+      133
+    ],
+    "verified_lookup": {
+      "ticker": "S",
+      "date": "2010-06-01",
+      "issuer_name": "Sprint  Corporation",
+      "cik": "101830",
+      "slide_display": "Sprint"
+    },
+    "visually_reviewed_slides": 3,
+    "no_data_or_model_changes": true
+  },
+  "artifacts": [
+    "presentation/session7/Speech_EN_3min_v2.txt",
+    "presentation/session7/delivery_manifest_v2.json"
+  ],
+  "limitations": [
+    "Public project data URL is planned, not live.",
+    "SEC association benchmark labels do not prove legal/security identity. Candidate not adopted.",
+    "Speaking duration depends on rehearsal and pauses.",
+    "Course specification asks for5minutes/3slides; user explicitly requests3minutes. Three slides retained, optional extension/Q&A notes preserved."
+  ],
+  "next_step": "Rehearse with the three timing landmarks. Download/export the saved presentation asPPTX through its viewer for the classroom, and use optional notes if the full five-minute course slot is required.",
+  "tags": [
+    "session7",
+    "presentation-revision",
+    "exact-speech",
+    "PowerPoint-export",
+    "usefulness",
+    "limitations"
+  ]
+}

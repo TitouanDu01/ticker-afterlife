@@ -1,0 +1,98 @@
+[
+  {
+    "actor": "Codex / API deep review",
+    "event_date": "2026-11-14",
+    "question": "Do scalar resolution and dataset auditing preserve the same uncertainty for undated last-ticker evidence?",
+    "action": "Compared resolve and audit using an isolated fixture and the current release, then aligned audit's exact-candidate filter with resolve's undated-last-ticker rule. Added regressions for repeated queries, nondefault row indexes, mismatched supplied CIKs and genuinely observed date flags.",
+    "outcome": "An undated last-ticker claim with positive heuristic confidence previously became status ok in audit while resolve returned uncertain. The fixed audit retains uncertain_boundary and withholds a definite CIK rather than authorizing an unsafe identity join.",
+    "status": "implemented",
+    "source_urls": [],
+    "evidence": "On the inspected 70,874-row release, 6,010 undated-last-ticker periods span 6,004 symbols. All 6,010 distinct period-start queries changed from ok to uncertain under the corrected policy. The 35,288-observation royelee check changed from 34,881 to 34,880 ok observations; NCC on 2008-11-18 is the single affected reference observation. Relevant tests: python -m pytest tests/test_api_review.py tests/test_build.py tests/test_identity_review.py -q; 72 passed, three existing SciPy/sklearn deprecation warnings.",
+    "artifacts": [
+      "src/ticker_afterlife/api.py",
+      "tests/test_api_review.py",
+      "data/release/identity.parquet",
+      "data/release/ref_royelee_observations.parquet"
+    ],
+    "limitations": "This corrects API consistency, not source truth or the dates of the underlying undated claims. Release tables and published evaluation reports were not rewritten by this worker; downstream evaluation summaries require regeneration by the integrator.",
+    "next_step": "Regenerate external evaluation summaries and retain uncertainty rather than treating these candidates as verified historical identity.",
+    "tags": [
+      "API",
+      "uncertainty",
+      "undated-evidence",
+      "regression",
+      "correction"
+    ]
+  },
+  {
+    "actor": "Codex / API deep review",
+    "event_date": "2026-11-14",
+    "question": "Does an exact candidate currently overlap another issuer's possible-date window in the released table, requiring a broader change to scalar resolution?",
+    "action": "Joined periods within each reused ticker, compared different issuer IDs, and checked intersections between reconstructed core intervals and other issuers' possible-date intervals, respecting open ends.",
+    "outcome": "No distinct-owner core/possible-window intersections were found in the inspected 70,874-row release. No broad exact-versus-possible policy change was made without evidence of affected released records.",
+    "status": "verified",
+    "source_urls": [],
+    "evidence": "Read-only pairwise overlap count: zero. The documented merge procedure places different-issuer uncertainty in the unobserved gap; custom synthetic identity frames can express broader possibilities, so this result is specific to the inspected release.",
+    "artifacts": [
+      "src/ticker_afterlife/api.py",
+      "docs/METHOD.md",
+      "data/release/identity.parquet"
+    ],
+    "limitations": "Zero internal overlap does not establish historical accuracy or settle policies for arbitrary caller-supplied identity tables.",
+    "next_step": "Retain independent transition adjudication and revisit the uncertainty policy if actual contradictory overlapping evidence appears.",
+    "tags": [
+      "API",
+      "negative-result",
+      "boundary-semantics"
+    ]
+  },
+  {
+    "actor": "Codex / API deep review",
+    "event_date": "2026-11-14",
+    "question": "Do public resolution dictionaries serialize open-ended and uncertain periods as strict JSON?",
+    "action": "An actual installed-wheel smoke exposed NaN for an open valid_to. Normalized missing scalar/candidate metadata to None and added allow_nan=False regressions.",
+    "outcome": "Open valid_to, absent optional metadata and missing candidate confidence now serialize to JSON null. Both scalar and uncertain-result serialization are tested.",
+    "status": "implemented",
+    "source_urls": [],
+    "evidence": "Combined targeted API/build/identity/diagnostics/config suite: 86 passed, three pre-existing SciPy/sklearn deprecation warnings. Installed-wheel smoke subsequently resolved an open-ended fixture with valid_to=null under strict JSON.",
+    "artifacts": [
+      "src/ticker_afterlife/api.py",
+      "tests/test_api_review.py",
+      "data/validation/wheel_portability_smoke_20261114.json"
+    ],
+    "limitations": "DataFrame-returning interfaces retain pandas missing-value semantics; this correction concerns public dictionary results.",
+    "next_step": "Retain strict JSON regression in the package validation suite.",
+    "tags": [
+      "API",
+      "serialization",
+      "portability",
+      "regression"
+    ]
+  },
+  {
+    "actor": "Codex / source marginal-support diagnostics",
+    "event_date": "2026-11-14",
+    "question": "Which sources add attributed periods and unresolved identifier leads rather than duplicating headline counts?",
+    "action": "Implemented source and known-publisher-bucket diagnostics over current identity, historical evidence and events. Counts exclusive support, ticker/issuer pairs, undated attribution, calendar-dated/CUSIP leads and unconfirmed events; writes CSV/JSON with hashes of the exact parsed input bytes.",
+    "outcome": "The inspected release contains 29 named sources, 17 publisher buckets and 31,277 evidence-only symbols. Ritter has 1,339 evidence-only symbols, including 811 with dated CUSIP-format leads; these need validation rather than automatic merging. The existing universe missed 6,306 current identity symbols.",
+    "status": "implemented",
+    "source_urls": [],
+    "evidence": "Inputs: 70,874 identity periods / 56,089 symbols; 177,240 historical-evidence rows / 74,299 symbols; 352,612 events. Known-family exclusive attributed periods: SEC 13,556; Nasdaq 2,166; Massive 11,949. All 62 preserved quarantined-date rows appear in diagnostics. Eight targeted diagnostics tests pass.",
+    "artifacts": [
+      "src/ticker_afterlife/source_diagnostics.py",
+      "scripts/source_diagnostics.py",
+      "tests/test_source_diagnostics.py",
+      "data/release/source_diagnostics.csv",
+      "data/release/source_diagnostics.json"
+    ],
+    "limitations": "These are empirical overlapping release-attribution counts, not leave-one-source-out rebuilds, independent-source probabilities, proven historical identities or acquisition-benefit estimates. Calendar endpoints retain their source semantics. Unknown genealogy remains explicitly unmapped. Quarantined claims are reviewed without restoring trust.",
+    "next_step": "Refresh the stale universe and validate the unresolved dated-CUSIP leads using security-level, date-compatible evidence.",
+    "tags": [
+      "source-value",
+      "genealogy",
+      "data-quality",
+      "reproducibility",
+      "review-queue"
+    ]
+  }
+]

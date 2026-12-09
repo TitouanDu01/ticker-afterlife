@@ -1,0 +1,46 @@
+{
+  "question": "Can primary exchange documentation prove ticker continuity differs from security continuity within the same issuer?",
+  "action": "Read Nasdaq's 2014 Google Class C distribution FAQ, including the dated timeline, three CUSIPs and instructions for market-data history.",
+  "outcome": "Verified the April 3, 2014 transition: Class A GOOG becomes GOOGL; when-issued Class C GOOCV becomes regular GOOG. The same company and ticker can therefore refer to different share classes across the transition. A later Class C description must not be treated as verified GOOG 2012 metadata.",
+  "status": "verified",
+  "actor": "Codex integration",
+  "event_date": "2026-11-12",
+  "record_origin": "live",
+  "source_urls": [
+    "https://nasdaqtrader.com/content/GOOGfaqs.pdf"
+  ],
+  "evidence": [
+    {
+      "date": "2014-04-03",
+      "security_class": "Class A",
+      "cusip": "38259P508",
+      "old_ticker": "GOOG",
+      "new_ticker": "GOOGL"
+    },
+    {
+      "date": "2014-04-03",
+      "security_class": "Class C",
+      "cusip": "38259P706",
+      "old_ticker": "GOOCV",
+      "new_ticker": "GOOG"
+    },
+    {
+      "date": "2014-03-27 through 2014-04-02",
+      "security_class": "Class A ex-distribution when-issued",
+      "cusip": "38259P128",
+      "ticker": "GOOAV"
+    }
+  ],
+  "artifacts": [
+    "docs/CONTINUATION_REVIEW.md",
+    "docs/OPEN_QUESTIONS.md"
+  ],
+  "limitations": "These document facts are logged as a security-layer seed, not inserted as an indefinite CUSIP ownership span. Later Alphabet reorganization changes and other share events still need independent evidence.",
+  "next_step": "Build a separately validated security-line ledger before returning class-level historical identities; retain the current issuer resolver's scope explicitly.",
+  "tags": [
+    "primary-source",
+    "security-identity",
+    "counterexample"
+  ],
+  "contribution_file": "google_security_class_adjudication.json"
+}

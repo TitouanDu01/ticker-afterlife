@@ -1,0 +1,62 @@
+{
+  "actor": "Codex / audit-priority V3 preparation",
+  "event_date": "2026-11-15",
+  "status": "partial",
+  "question": "Can a dedicated reviewer learn source-CIK disagreement signals better than low confidence on genuinely untouched historical records?",
+  "action": "Extended all prior issuer/alias guards to every consumed V2 query/candidate CIK, audited untouched native type/venue populations, and prospectively selected historical underspecified records before linking or source-error outcomes. Implemented a fixed SEC-only linker, frozen name-model disagreement features, three registered review learners, identical mandatory review costs and DEV-only selection. Copied immutable SEC catalogue/name-model inputs, prepared source labels and family purges without reviewer fitting, and tested and verified the freeze.",
+  "outcome": "The reserved new population contains 1,554 actual issuer-era rows / 1,130 native CIKs with market=stocks but blank native instrument type and venue. After whole-query purges, preparation has 543 train records in 404 families with 58 source mismatches, 242 development records in 185 families with 24 source mismatches, and all 345 test records in 239 families. Training/development minimums pass; test error counts were not used as a gate. The fixed linker assigns all records. No reviewer was fitted or scored during preparation.",
+  "evidence": {
+    "scope_history": "Initially considered an inactive-reference pool from input-only counts; then prospectively selected historical underspecified rosters for actual date-lookup context before labels/fits/freeze. Inactive-reference records remain reserved and unused.",
+    "initial_prior_guard": {"blocked_CIKs": 35544, "blocked_alias_keys": 155164, "V2_consumed_query_or_candidate_CIKs": 10103},
+    "eligible_records": 1554,
+    "eligible_CIKs": 1130,
+    "native_scope": "market stocks; native type empty and primary_exchange empty; no CS/ADR/OTC/operating-company inference",
+    "actual_eras": ["2003-2009", "2010-2016"],
+    "train": {"records": 543, "families": 404, "source_errors": 58, "candidate_coverage": 0.9208103130755064},
+    "development": {"records": 242, "families": 185, "source_errors": 24, "candidate_coverage": 0.9214876033057852},
+    "test": {"records": 345, "families": 239, "candidate_coverage": 0.9478260869565217, "error_count_gate": false},
+    "whole_query_purges": {"train": 374, "development": 50, "test": 0},
+    "unassigned_records": 0,
+    "budget": "20 records; identical mandatory-unassigned-first hash ordering for all methods, no invented error credit; distinct reviewed families are a separate metric",
+    "label": "Fixed linker proposed CIK differs from the wholly withheld query publisher's native CIK. It is not the collision-risk heuristic or a primary legal-error label.",
+    "review_features": 35,
+    "registered_options": ["LR_C0.1", "LR_C1", "TREE_D3_L10"],
+    "registered_baselines": ["low_confidence", "ambiguity", "composite_conflict"],
+    "frozen_name_feature_inferences": 111964,
+    "new_reviewer_fits_at_freeze": 0,
+    "new_reviewer_predictions_at_freeze": 0,
+    "fixed_linker_fits": 0,
+    "focused_tests_passed_without_fitting": 12,
+    "freeze_sha256": "de9e96d93d64bf4187144f28936c0148cb39843cc3a8d72d311ac1bd3fc24fb3",
+    "verified_source_paths": 103,
+    "frozen_code_files": 13,
+    "preserved_prior_files": 303,
+    "target_overlap_prior_V1_V2_candidates": 0
+  },
+  "source_urls": [
+    "https://massive.com/docs/rest/stocks/tickers/all-tickers",
+    "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+  ],
+  "artifacts": [
+    "src/ticker_afterlife/research_audit_priority_v3.py",
+    "scripts/evaluate_audit_priority_v3.py",
+    "scripts/report_audit_priority_v3.py",
+    "tests/test_audit_priority_v3.py",
+    "data/experiments/audit_priority_pilot_v3/score_blind_feasibility.json",
+    "data/experiments/audit_priority_pilot_v3/scoreblind_selection_provenance.json",
+    "data/experiments/audit_priority_pilot_v3/protocol.json",
+    "data/experiments/audit_priority_pilot_v3/freeze.json",
+    "data/experiments/audit_priority_pilot_v3/cohort_counts.json",
+    "data/experiments/audit_priority_pilot_v3/observations.parquet",
+    "data/experiments/audit_priority_pilot_v3/report.md"
+  ],
+  "limitations": [
+    "No review-yield improvement has been measured at preparation. Source labels remain weaker than independent primary identity/error adjudication.",
+    "Historical vendor date lookups are retrospective context, not publication or exchange-trading clocks. Blank metadata does not establish OTC status or a common-stock population.",
+    "Frozen older name-model outputs are input features, not newly trained linkers. Their prior targets are excluded, while familiar candidate distractors can remain.",
+    "The source-error counts are fixed-linker disagreements with one provider, not confirmed legal errors. Pending event and quarantine review batches were not converted into automatic labels.",
+    "All eras of known families are grouped; unknown ultimate-parent relationships may remain. Twenty record checks need not represent twenty companies."
+  ],
+  "next_step": "After the independent preparation check and integrator review, authorize exactly the three registered reviewer fits and DEV-only selection. Review that frozen decision before authorizing one untouched final batch; preserve every prior final.",
+  "tags": ["audit-priority-v3", "error-review", "source-disagreement", "underspecified-history", "fresh-families", "source-heldout", "prepare-only", "no-fit-yet"]
+}

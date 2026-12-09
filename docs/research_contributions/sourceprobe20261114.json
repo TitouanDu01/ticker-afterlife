@@ -1,0 +1,32 @@
+[
+  {
+    "actor": "Codex / SEC daily-index access audit",
+    "event_date": "2026-11-14",
+    "question": "Did an inaccessible November 11 daily index leave later SEC Form 25/15 events permanently missing?",
+    "action": "Read the updater loop, fallback parser, stored public update log and checkpoint. Made bounded read-only requests to the official quarter listing and November 11/13 daily form indexes, then exercised the existing parser without upserting events or state.",
+    "outcome": "The historical update log records a November 11 HTTP403 and abort of that SEC step. In this probe the official quarter listing returned HTTP200, omitted November 11 and included November 12/13. The current parser correctly used that listing to return an empty November 11 result. November 13 parsed into 15 events, ten 25-NSE and five 25. Existing checkpoint and stored events already reached November 12; November 13 was intentionally ineligible in the November 13 run.",
+    "status": "verified",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/index.json",
+      "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/form.20261111.idx",
+      "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/form.20261113.idx"
+    ],
+    "evidence": "Quarter index: 150 files. November 11 direct request: HTTP403; existing fallback result: zero rows. November 13: HTTP200, 1,455,630 bytes, 15 parsed events dated November 13. Existing holiday/refusal regression: one test passed. State and event files were modified after last_update.json, so the log does not establish a persistent November 12 gap.",
+    "artifacts": [
+      "src/ticker_afterlife/sources/sec.py",
+      "scripts/update_daily.py",
+      "tests/test_scope.py",
+      "data/validation/sec_index_access_probe_20261114.json"
+    ],
+    "limitations": "No source, production event store or checkpoint was changed. A successful current probe does not retroactively turn the failed historical update into success. This source audit does not certify every index or complete SEC coverage.",
+    "next_step": "Root may run the bounded update after the main build, preserving parsed source dates; correct documentation claiming every source answered.",
+    "tags": [
+      "SEC",
+      "source-access",
+      "holiday-fallback",
+      "date-semantics",
+      "negative-result",
+      "provenance"
+    ]
+  }
+]

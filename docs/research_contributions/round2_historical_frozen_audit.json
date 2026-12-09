@@ -1,0 +1,29 @@
+[
+  {
+    "actor": "Codex / frozen historical integration audit",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Does frozen historical integration preserve every accepted source claim and reproduce novelty against the integrator's saved baseline?",
+    "action": "Performed a read-only audit of all raw files, a full adapter reparse, independent source-line/table-cell checks, the frozen discovery baseline and historical.build_evidence(). Wrote a separate validation JSON without changing any release input, source, manifest or production table.",
+    "outcome": "All 12 raw files match recorded SHA-256 and size; no acquired HTML is omitted. All 9,995 full fact signatures reparse identically. The saved 94,705-symbol baseline has the same recorded SHA and reproduces the exact 298 new symbols (236 inventory and 62 NASD). Independent original-row checks found zero discrepancies across 9,995 name/symbol/locator/direction checks and 214 explicit numeric date cells. The evidence builder returns all 9,995 new provenance keys exactly once within 385,713 total rows. No additional quarantine was identified within the evidence-only scope.",
+    "status": "verified",
+    "source_urls": [
+      "https://user.xmission.com/~mcjathan/cgi/lwgate.cgi/CANSLIM/archives/v01.n130/Date/article-22.html",
+      "https://www.finra.org/rules-guidance/notices/84-29",
+      "https://www.finra.org/rules-guidance/notices/84-49",
+      "https://www.finra.org/rules-guidance/notices/84-59",
+      "https://www.finra.org/rules-guidance/notices/84-67",
+      "https://www.finra.org/rules-guidance/notices/89-81",
+      "https://www.finra.org/rules-guidance/notices/93-91"
+    ],
+    "evidence": "Frozen proposal SHA-256 remains c9535de185284d3530cfc5d8553525bf9688eb8565b58207557d0422f1944fed and matches the release input. Every staged factual column matches the built row as a string except numeric count representation: n_observations integer 1 becomes string 1.0 after heterogeneous source concatenation, preserving the numeric count. All 167 prospective NMS claims have future printed schedules; no reported entry/change/deletion claim has a future action date. All 14 pending claims have no action date. No encoding replacement/mojibake or slipped single-letter class prefix was found in accepted names.",
+    "artifacts": [
+      "data/raw/continuation/2026-11-14-round2-historical/frozen_integration_validation.json",
+      "data/raw/continuation/2026-11-14-round2-root/baseline/universe.parquet",
+      "data/raw/continuation/2026-11-14-round2-historical/manifest.json"
+    ],
+    "limitations": "This audit verifies preservation and safe evidence semantics, not the truth of every historical printed claim. NASD exchange=NASDAQ is document market context rather than independently verified venue on publication day. announced_effective_date includes retrospectively printed action dates and must be interpreted with claim_type/effective_date_basis. Seven same-symbol source changes yield 14 intentional role rows, not seven ticker reuse transitions. Literal warrant expiration placeholders remain descriptors, never evidence dates.",
+    "next_step": "Keep the frozen inputs unchanged during the active core rebuild. Carry the nonblocking metadata interpretation notes into any future public data dictionary; retain evidence-only routing and avoid treating row roles as independent corroboration.",
+    "tags": ["frozen-input-audit", "raw-hashes", "novelty-reproduction", "integration", "evidence-semantics", "read-only"]
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "actor": "Codex / security release portability",
+    "event_date": "2026-11-14",
+    "question": "Can wheel users restore the released security data and call the public security APIs without a source checkout?",
+    "action": "Added validated release-JSON fallback, retaining precedence of the canonical code-versioned reference. Security export now includes the reviewed JSON snapshot. The workflow builds and uploads that asset plus the two security tables; the state archive remains limited to runs/events/state/release and cannot overwrite newer canonical reference inputs. Extended the actual installed-wheel smoke to all three security APIs.",
+    "outcome": "An installed wheel outside the checkout resolves the isolated issuer fixture, assesses the documented HTZ symbol gap, retrieves Google security history and flags two GOOG rows as different security lines using only the restored release JSON. Canonical malformed references fail instead of falling back to older release facts.",
+    "status": "implemented",
+    "source_urls": [],
+    "evidence": "50 relevant security/config/quality tests passed. Offline wheel build and target installation passed. Wheel SHA-256: 5fa8b68dca0531a0a0b54f357e14c6b72fa4f88271bf8abdcd154f3d97c99566. Restored reference SHA-256: 2a45e612a01e61e6a408653bfa08c9f89fd3d9528248210b5212615066dda1eb. No canonical reference directory existed in the temporary data workspace.",
+    "artifacts": [
+      "src/ticker_afterlife/security.py",
+      "tests/test_security_lifecycle.py",
+      "scripts/check_wheel_portability.py",
+      ".github/workflows/daily-update.yml",
+      "data/validation/wheel_portability_smoke_20261114.json"
+    ],
+    "limitations": "The GitHub workflow itself has not been executed. This worker did not run a production rebuild or overwrite production security tables while the integrator build was active. Restoring a release snapshot preserves that version; it does not certify factual completeness.",
+    "next_step": "After the active core build completes, run scripts/build_security.py and the full regression suite; retain canonical-reference precedence during future restores.",
+    "tags": [
+      "security",
+      "packaging",
+      "release",
+      "provenance",
+      "regression"
+    ]
+  },
+  {
+    "actor": "Codex / adversarial evaluation review",
+    "event_date": "2026-11-14",
+    "question": "Do the exported abstention diagnostics and security figure values match their stated weak-label and settlement semantics?",
+    "action": "Recomputed risk-coverage values from the existing held-out predictions without fitting models. Rechecked issuer-fold assignments, input fingerprint, security-table invariants and the plotted settlement comparison rows. Reviewed the current research extras and confirmed matplotlib is declared.",
+    "outcome": "The saved coverage, accepted-error and per-class coverage columns reproduce. Every pair position is unique across 15 splits, and no endpoint-issuer overlap was found. The 13 hard-same-ticker examples all have weak negative labels. The graph data preserve the old Hertz CUSIP settlement observation on July 1 rather than treating it as continued trading.",
+    "status": "verified",
+    "source_urls": [],
+    "evidence": "20,604 held-out rows; zero reconstructed split violations; saved prediction SHA-256 matches the held-out CSV representation. Security table validation passed. The plotted dataset has 65 observations: 9 Google Class A, 7 Class C, 33 old Hertz CUSIP and 16 new Hertz CUSIP observations.",
+    "artifacts": [
+      "src/ticker_afterlife/selective.py",
+      "src/ticker_afterlife/ml.py",
+      "scripts/evaluate.py",
+      "data/release/name_model_oof.parquet",
+      "data/release/name_model_risk_coverage.csv",
+      "data/release/name_model_selective.json",
+      "data/release/security_settlement_comparison.csv"
+    ],
+    "limitations": "No new models or full rebuild were run in this review. These checks validate internal reproduction, not calibrated risk, independent legal labels or market-wide accuracy. The 13 hard examples cannot support a reliable deployment estimate.",
+    "next_step": "Keep the weak-label, small-hard-case and different-clock limitations visible in the report and presentation.",
+    "tags": [
+      "adversarial-review",
+      "OOF",
+      "weak-labels",
+      "selective-prediction",
+      "graph-semantics"
+    ]
+  }
+]

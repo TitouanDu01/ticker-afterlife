@@ -1,0 +1,147 @@
+{
+  "question": "Quelle part de la base décrit une référence actuelle, des observations historiques ou des bornes reconstruites, et quelles dates peuvent être trompeuses ?",
+  "action": "Audited SEC/profile/run/build clock semantics read-only; computed release era/uncertainty/source diagnostics and regenerated a French report/scientific graph. Collected a primary issuer FY2012 10-K PDF and pricing press release with verified TLS to distinguish FB pricing/registration from first trading; retained SEC HTML403. No canonical/model modifications or new ML evaluation.",
+  "outcome": "Diagnostic generated from 70880periods and390578supplemental evidence rows. Current-source comparison and allquality/source/era counts derive from hashed inputs. FB first-trading reference is2012-05-18, distinct fromMay17pricing/registration. inferreddays=0doesnotmean daily observations; GOROcorporate tags are not whole-period verification; unresolvedSfiche extraction candidates remain explicit.",
+  "status": "verified",
+  "actor": "Codex / independent historical coverage and source-clock diagnostic",
+  "event_date": "2026-11-15",
+  "record_origin": "live",
+  "source_urls": [
+    "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+    "https://www.sec.gov/Archives/edgar/data/1326801/000132680113000003/fb-12312012x10k.htm",
+    "https://s21.q4cdn.com/399680738/files/doc_financials/annual_reports/FB_2012_10K.pdf",
+    "https://about.fb.com/news/2012/05/facebook-announces-pricing-of-initial-public-offering/",
+    "https://investor.atmeta.com/investor-news/press-release-details/2022/Meta-Platforms-Inc.-to-Change-Ticker-Symbol-to-META-on-June-9/default.aspx",
+    "https://www.sec.gov/Archives/edgar/data/1515964/000110465926085075/tm2620533d1_8k12b.htm",
+    "https://www.nyse.com/api/nyseservice/v1/corpax/?action_date__gte=2026-07-17&action_date__lte=2026-07-22&page=1&page_size=100",
+    "https://ftp.nyse.com/ShortData/Amexshvol/Amexshvol2026/Amexshvol202607/Amexshvol20260720.txt"
+  ],
+  "evidence": {
+    "identity": {
+      "periods": 70880,
+      "symbols": 56096,
+      "issuer_ids": 41990,
+      "in_scope_periods": 26318,
+      "in_scope_issuer_ids": 20513,
+      "in_scope_native_or_enriched_nonblank_CIKs": 17085,
+      "current_open_periods": 15882,
+      "undated_placed_periods": 6010,
+      "periods_with_positive_inferred_days_counter": 20040,
+      "periods_with_nontrivial_boundary_window": 19677,
+      "corporate_transition_tagged_periods": 25,
+      "corporate_tag_not_adjacent_to_this_period_boundary": 4,
+      "name_matched_CIK_periods": 3388,
+      "boundary_basis_counts": {
+        "observation_bounds": 16154,
+        "observation_bounds;event_adjusted_end": 13981,
+        "observed_with_inferred_continuity": 10383,
+        "symbol_list_snapshots": 8471,
+        "tenk_report_year": 7785,
+        "sec_filing_window_of_undated_ticker": 6010,
+        "observed_with_inferred_continuity;event_adjusted_end": 2863,
+        "trading_days_finra_regsho": 2636,
+        "sec_fiche_report_period": 2297,
+        "filing_coverage_heuristic": 275,
+        "primary_verified_corporate_effective_date": 23,
+        "primary_verified_corporate_effective_date|primary_verified_symbol_gap": 2
+      },
+      "source_family_count_distribution": {
+        "1": 44177,
+        "2": 15355,
+        "3": 9095,
+        "4": 2246,
+        "5": 7
+      },
+      "category_counts": {
+        "Bornes d’observations": 32704,
+        "Rapport annuel / fiche / liste": 18553,
+        "Continuité supplémentaire inférée": 13338,
+        "Ticker non daté, date placée": 6010,
+        "Heuristique de dépôts SEC": 275
+      }
+    },
+    "FB_first_trading_diagnostic": {
+      "stored_FB_CIK1326801_starts": [
+        "2012-05-18"
+      ],
+      "issuer_10K_stated_first_trading_date": "2012-05-18",
+      "pricing_registration_day": "2012-05-17",
+      "release_start_matches_primary": true,
+      "primary_stage": "data/validation/history_coverage_primary_20261115"
+    },
+    "GORO_existing_adjudication": {
+      "first_successor_session_events": [
+        {
+          "event_id": "GORO-new-trading-start-20260720",
+          "security_line_id": "local:1515964-common-consolidated-20260710",
+          "related_security_line_id": "",
+          "cik": "1515964",
+          "issuer_name": "Goldgroup Mining Inc.",
+          "security_class": "common_shares_without_par_value",
+          "cusip": "",
+          "event_type": "trading_start",
+          "ticker": "GORO",
+          "new_ticker": "",
+          "venue": "NYSE American",
+          "effective_date": "2026-07-20",
+          "effective_time": "",
+          "effective_timezone": "",
+          "time_basis": "before_market_open_not_exact_first_print_time",
+          "published_date": "",
+          "publication_basis": "Original public availability not established. updated_at July17 is a source-record update timestamp, not assumed publication.",
+          "source_id": "goro_nyse_corpax_20260720",
+          "source_url": "https://www.nyse.com/api/nyseservice/v1/corpax/?action_date__gte=2026-07-17&action_date__lte=2026-07-22&page=1&page_size=100",
+          "source_locator": "market_event 60a2f58c-f96d-4074-bee1-2c5539b35c89; corroboration Amexshvol20260720 Date20260720 SymbolGORO MarketA total572162",
+          "fact_summary": "Named Goldgroup Mining Inc. GORO New Listing became effective before the open. The exchange execution file independently records July20 GORO venue trades; exact first-print time is unknown.",
+          "reviewed_on": "2026-11-14"
+        }
+      ],
+      "prior_adjudication": "docs/ROUND3_GORO_ADJUDICATION.md",
+      "contrary_filing_retained": true,
+      "interpretation": "July17 corporate end-of-day succession differs from July20 NYSEAmerican first session, established by named exchange actions plus venue executions. Contrary issuer filing cannot overturn that adjudication in isolation.",
+      "draft_correction": "An initial diagnostic draft overread the contrary issuer paragraph without the existing exchange/execution adjudication. Corrected before integration; no canonical data or references changed."
+    },
+    "release_input_sha256": "161018e0ff13b5a9eeb87976a54c9503a439fcc8d8033587f9dc83cbdc411084",
+    "current_SEC_comparison": {
+      "observation_at_utc": [
+        "2026-11-15T02:04:29.828719+00:00"
+      ],
+      "listing_rows": 10404,
+      "CIKs": 7997,
+      "symbols": 10404,
+      "pairs_in_any_release_period": 9866,
+      "pairs_in_active_release_period": 9831,
+      "pairs_not_in_any_release_period": 538,
+      "meaning": "Accord avec un répertoire SEC courant, sans garantie de stock commun, de continuité passée ou de vérité indépendante."
+    },
+    "new_model_fits": 0,
+    "all_category_and_era_totals_reconcile": true,
+    "inputs_unchanged_during_diagnostic": true
+  },
+  "artifacts": [
+    "scripts/audit_history_coverage_20261115.py",
+    "data/validation/history_coverage_20261115.json",
+    "docs/HISTORICAL_COVERAGE_EXPLAINED.md",
+    "docs/figures/historical_coverage_20261115.png",
+    "data/validation/history_coverage_primary_20261115"
+  ],
+  "limitations": [
+    "No denominator of the true historical exchange universe: no completeness percentage computed.",
+    "Stored first/last dates and report years are not all exact listing/delisting dates.",
+    "inferred_days counts additional bridges/extensions, not all unobserved days inside sampled run envelopes.",
+    "Publisher-family counts are not proof of independent corroboration; current SEC aliases are retrospective.",
+    "Corporate transition metadata validates a specific handoff, not an entire older period or security continuity.",
+    "CIK identifies an SEC filer, not necessarily an immutable economic company or individual share class.",
+    "S fiche examples include unresolved extraction candidates, retained and not adjudicated by this diagnostic."
+  ],
+  "next_step": "Integrator should rerun this script after final canonical rebuild, inspect the graph, then append the current contribution. Keep precise primary issuer/security constraints separate from observation-only current additions; preserve prior consumed ML finals.",
+  "tags": [
+    "historical-coverage",
+    "source-clocks",
+    "French-report",
+    "primary-FB-trading-date",
+    "GORO",
+    "uncertainty",
+    "no-ML-fit"
+  ]
+}

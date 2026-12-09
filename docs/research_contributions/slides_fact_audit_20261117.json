@@ -1,0 +1,127 @@
+[
+  {
+    "actor": "Codex / independent slides factual audit",
+    "event_date": "2026-11-17",
+    "record_origin": "live",
+    "question": "Do the current local slides and speech match the project's current evidence and completed experiments?",
+    "action": "Read the current status, quality, results, journals and source registers; extracted all local slide/speech PDF text and HTML; compared the older deliverables with revision-three narrative and current measured ML reports.",
+    "outcome": "The local PDFs and HTML are older, materially overclaiming artifacts. Identified unsupported completeness/free-public/daily-service/uniqueness claims, provider comparison simplifications, source-agreement certainty, a conflation of ticker-link errors with survivorship bias, and proposed survival models presented as if completed. Revision three is safer but its20508issuer-ID count is stale; current in-scope count is23372storedissuerIDs. Proposed correction wording is documented; this worker did not edit the deck or certify its native state.",
+    "status": "verified",
+    "evidence": [
+      "presentation/Ticker_Afterlife_slides.pdf:3pages, including 'Full history. Free. Every day.', allNYSE+NASDAQ and outdated proposed model list.",
+      "presentation/Ticker_Afterlife_speech.pdf asserts nobody gives free full history, certainty from agreeing sources and future Cox/forest/C-index plans.",
+      "docs/STATUS.md latest audited scope30985periods25451symbols23372issuerIDs; DATA_QUALITY auditPASS0errors142435warnings.",
+      "docs/SOURCE_REVIEW.md already documents existing symbology alternatives and source-dependent/date-quality limits."
+    ],
+    "artifacts": [
+      "docs/research_contributions/slides_fact_audit_20261117.md",
+      "presentation/session7/revision3_narrative.json"
+    ],
+    "limitations": [
+      "This worker reviewed local deliverables and source files, not the live native deck.",
+      "Current provider products were not independently browsed; recommend removing unsupported comparison claims rather than replacing them with new categorical claims.",
+      "Stored coverage counts are not market completeness or independently verified legal/security history."
+    ],
+    "next_step": "Parent should revise authoritative deck and regenerate synchronized slides/speech/HTML, preserving current factual scope and uncertainty.",
+    "tags": [
+      "slides-audit",
+      "factual-corrections",
+      "presentation",
+      "source-provenance"
+    ]
+  },
+  {
+    "actor": "Codex / independent slides factual audit",
+    "event_date": "2026-11-17",
+    "record_origin": "live",
+    "question": "Which dated ticker examples and ML findings can be presented without overstating historical accuracy?",
+    "action": "Rechecked current scalar API results for three S/date snapshots and compared measured ticker-first-return and name/graph experiments with the old presentation proposals.",
+    "outcome": "Current read-only lookup gives SearsCIK319256on2004-06-01, SprintCIK101830on2010-06-01 andSentinelOneCIK1583708on2024-06-03. These are query snapshots, not exact boundary adjudications. Recommended one clearly named measured pilot: ticker first-return model finds7of49known targets among189priorities with182non-events, so precision3.70% and recall14.29%; target is observed vendor-CIK change, not confirmed legal reuse. Separate latest name/graph pilot also fails; no improvement or new event-reader model should be claimed.",
+    "status": "verified",
+    "evidence": [
+      "ticker_afterlife.api.resolve('S','2004-06-01'),('S','2010-06-01'),('S','2024-06-03) reproduced stored issuer results.",
+      "Sears output has start_from_magazine_list flag and Sprint uses observation bounds; period endpoints must not become exact exchange handoff dates.",
+      "TICKER_REASSIGNMENT_ML_PILOT.md:1883resolvedtestepisodes,4unknown,49targets,7in189prioritycases; measured fixed competing-risk logistic hazard.",
+      "GRAPH_ML_PILOT_20261116.md:logit21true1984false versusrule19true629false; combined graph withdrawal loses3trueimpliedpairs and failsjointgate."
+    ],
+    "artifacts": [
+      "docs/research_contributions/slides_fact_audit_20261117.md",
+      "docs/TICKER_REASSIGNMENT_ML_PILOT.md",
+      "docs/GRAPH_ML_PILOT_20261116.md"
+    ],
+    "limitations": [
+      "API OK status does not independently verify all daily legal/security boundaries; both ML tasks use source-derived retrospective associations."
+    ],
+    "next_step": "Use one measured ML result in the core and reserve other failed experiments and proposed extensions for notes/Q&A; retain false-alert denominators on the chart.",
+    "tags": [
+      "dated-lookup",
+      "ml-result-audit",
+      "negative-results",
+      "no-new-fit"
+    ]
+  },
+  {
+    "actor": "Codex / independent slides factual audit",
+    "event_date": "2026-11-17",
+    "record_origin": "live",
+    "question": "Does the old speech fit the requested under-four-minute delivery?",
+    "action": "Counted approximate spoken words in the speech PDF after removing visible headings/cues, compared revision-three speech length, and estimated conservative timing at slow English speaking rates with pauses.",
+    "outcome": "Old PDF has approximately618spokenwords, about5m57s at110wpm plus20seconds pauses, so its four-minute label is unreliable. Revision three has approximately319words. Recommended350–370spokenwords with around20seconds pauses and actual rehearsal;370words at105wpm plus20seconds is about3m51s. Suggested a three-slide problem→datedlookup/evidence→measuredML/deliverable arc with one main claim per slide.",
+    "status": "verified",
+    "evidence": [
+      "PDF text extraction plus regex word count:618approximate spoken words.",
+      "Revision3speech word counts99,108,112 by the audit tokenizer.",
+      "Timing formula is words*60/wpm+pause_seconds; no actual rehearsal was observed."
+    ],
+    "artifacts": [
+      "docs/research_contributions/slides_fact_audit_20261117.md",
+      "presentation/Ticker_Afterlife_speech.pdf",
+      "presentation/session7/revision3_narrative.json"
+    ],
+    "limitations": [
+      "Tokenizer and spoken number expansion affect word counts; timing estimates do not guarantee delivery speed."
+    ],
+    "next_step": "Parent should finish the revised exact speech, count its actual spoken words, allocate slide timings and verify through rehearsal or explicitly label estimated timing.",
+    "tags": [
+      "speech-timing",
+      "under-four-minutes",
+      "narrative-audit"
+    ]
+  },
+  {
+    "actor": "Codex / independent final slides audit",
+    "event_date": "2026-11-17",
+    "record_origin": "live",
+    "question": "Do the revised revision-four slides, speech and PowerPoint exports resolve the factual and timing issues?",
+    "action": "Read all revision-four slide/speech PDF text, narrative fields and PowerPoint text/speaker notes; compared the dated examples, current count, measured pilot denominators, status language and graph-note caveat with the audited project reports. Rechecked exact speech parity and chart proportion using exported files.",
+    "outcome": "Final factual audit passes on the local revision-four artifacts. The misleading full-history/provider/uniqueness guarantees and uncompleted-model claims are removed. Current scope count is labelled23372storedhistoricalissuerIDs and incomplete; publicreleaseisplanned. S examples remain datedlookups. The measured pilot correctly reports7of49targetevents among189priorities with182non-events, weakprediction andnotdeployed. PowerPointnotes contain the exact core speech and separate graphfailure caveat. No material remaining factual issue was found.",
+    "status": "verified",
+    "evidence": [
+      "presentation/Ticker_Afterlife_slides.pdf:3pages; presentation/Ticker_Afterlife_speech.pdf:1page; presentation/Ticker_Afterlife_slides.pptx:3slides.",
+      "Exact narrative speech substring matches all three PowerPoint speaker-note fields.",
+      "ML bar width ratio19.26/(19.26+500.74)=.03703846, matching7/189=.03703704 within rendering rounding.",
+      "Whitespace word counts92+106+118=316. Hyphen-expanded spoken-token count94+108+123=325.",
+      "Conservative timing325words at90wpm plus20seconds pauses=236.67seconds;316-count estimate=230.67seconds."
+    ],
+    "artifacts": [
+      "presentation/session7/revision4_narrative.json",
+      "presentation/Ticker_Afterlife_slides.pdf",
+      "presentation/Ticker_Afterlife_speech.pdf",
+      "presentation/Ticker_Afterlife_slides.pptx"
+    ],
+    "limitations": [
+      "This worker checked local exports and text, not the final live nativePage or a PowerPointapplication rendering.",
+      "Timing is estimated from word counts, not an observed rehearsal; hyphen treatment affects counts and a slowdelivery has little sparemargin.",
+      "Presentation accuracy does not establish population legal/security identity accuracy or ML predictiveusefulness.",
+      "No claim of an additional Librarycopy was verified by this worker."
+    ],
+    "next_step": "Deliver the audited synchronized artifacts, describe timing as an estimate and advise one rehearsal; parent may integrate this contribution once.",
+    "tags": [
+      "final-slides-audit",
+      "revision4",
+      "speech-parity",
+      "under-four-minutes",
+      "measured-negative-result"
+    ]
+  }
+]

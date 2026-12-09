@@ -1,0 +1,39 @@
+[
+  {
+    "actor": "Codex / round-four release integration",
+    "event_date": "2026-11-14",
+    "question": "Can the new primary history be rebuilt without changing issuer semantics or losing the former evidence?",
+    "action": "Froze 17 baseline artifacts, integrated 1,319 new NASD claims and 58 new NYSE UUID claims after preservation checks, and ran the round-four cached core reconstruction with source and mutable-cache fingerprints. Added an explicit chronology warning for a prospective schedule preceding asserted publication, preserving both source dates.",
+    "outcome": "The successful core checkpoint contains 70,873 identity periods, 56,089 identity tickers, 353,917 events and 388,751 historical evidence records. A separate current audit passes with zero invariant errors and 140,326 warnings, including two new chronology warnings. The four additional event rows are from existing change_pages on 13 July 2017, not the new historical-document inputs. The pre-final full suite passed 489 tests; later final checks remain required.",
+    "status": "implemented",
+    "artifacts": ["data/raw/continuation/2026-11-14-round4-root/baseline/manifest.json", "data/validation/round4/latest_core_run.json", "data/validation/round4/pre_final_tests.xml", "src/ticker_afterlife/quality.py", "tests/test_quality.py"],
+    "limitations": ["The discovery/status exports await the completed reports phase; the successful core is not a claim that all final deliverables have been regenerated.", "Passing invariants does not prove complete historical coverage or issuer-label accuracy.", "Two scheduled claims in NASD 87-80 keep the publisher's asserted 30 December 1987 publication and 1 December action dates; neither is silently corrected."],
+    "next_step": "Complete the independently selected new-company evaluation, then run reports/tests/wheel validation and compare the final release with the frozen baseline.",
+    "tags": ["round4", "reconstruction", "chronology", "validation"]
+  },
+  {
+    "actor": "Codex / round-four pipeline safeguards",
+    "event_date": "2026-11-14",
+    "question": "Can routine regeneration accidentally retune a final test or mark an incomplete report run successful?",
+    "action": "Added explicit round-four report replay, blocked reports/all before the once-only final-test completion marker, and preserved the core-only checkpoint path. Read-only peer review identified that output-copy failure could leave passed=true; fixed exception handling and added regression tests. Reports now reject a checkpoint from another research round. Added a summary verifier for source, model, cohort and saved-prediction hashes and decision/unseal chronology.",
+    "outcome": "Seven pipeline tests pass, including simulated validation-output copy failure, report retry, changed mutable cache, round mismatch and development-only publication rejection. The new summary script compiles; final-data execution remains pending. Routine replay neither decrypts keys nor selects a policy nor rescans locked predictions.",
+    "status": "implemented",
+    "artifacts": ["scripts/run_research_pipeline.py", "scripts/summarize_round4.py", "tests/test_research_pipeline.py"],
+    "limitations": ["Safeguards establish the recorded procedure, not independent proof against unobserved human access or complete corporate-family leakage.", "A completed final assessment may reject the development improvement; the policy must remain unchanged afterward."],
+    "next_step": "Verify the frozen development decision and hashes before authorizing internal one-time test unseal, then execute the final report pipeline.",
+    "tags": ["round4", "reproducibility", "failure-records", "locked-test"]
+  },
+  {
+    "actor": "Codex / round-four academic verification",
+    "event_date": "2026-11-14",
+    "question": "Which academic results support the new evaluation without overstating replication or guarantees?",
+    "action": "Read the primary author/publisher records for WDC Products, noise-free selective classification, and selective classification under distribution shifts. Added explicit method-to-source mappings and replication limits to METHOD and the new report generator.",
+    "outcome": "WDC Products motivates evaluation on unseen entities; El-Yaniv and Wiener supplies the risk/coverage framing; Liang, Peng and Sun highlights shifted-domain selective-evaluation concerns. None of their product/deep-model performance, noise-free algorithms or statistical guarantees is transferred to this logistic issuer-name experiment.",
+    "status": "verified",
+    "source_urls": ["https://arxiv.org/abs/2301.09521", "https://jmlr.org/papers/v11/el-yaniv10a.html", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12470254/"],
+    "artifacts": ["docs/METHOD.md", "scripts/summarize_round4.py"],
+    "limitations": ["This is an adapted evaluation design, not a full replication of any cited study.", "Same-publisher conventions, historical-domain selection, weak labels and incomplete ultimate-parent links remain material limitations."],
+    "next_step": "Report frozen classifiers and selective decisions separately on primary and weak locked cohorts, including failed criteria and unresolved work.",
+    "tags": ["round4", "academic-primary-sources", "unseen-entities", "selective-classification"]
+  }
+]

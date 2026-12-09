@@ -1,0 +1,63 @@
+[
+  {
+    "actor": "Codex / final round-four reconstruction and freshness audit",
+    "event_date": "2026-11-14",
+    "question": "Do the final reports describe the same unchanged source version as the rebuilt release?",
+    "action": "Freshness guards detected two later changes to the pre-existing change_pages event cache after successful earlier core checkpoints. Preserved those source bytes separately and rebuilt again, without stopping or attributing the external writer. The final reports phase checked core inputs and mutable CIK cache both before and after reporting. Reran actual published historical preservation, primary documentary validation, fresh-cohort exclusion validation, model replays, data quality, source diagnostics, temporal probes, all tests and isolated wheel installation.",
+    "outcome": "Final pipeline passed. Release: 70,873 identity periods, 56,089 identity symbols, 354,032 events, 388,751 historical evidence rows and 95,427 discovery symbols. All 387,374 prior historical rows survive across 55 fields/multiplicity; 1,319 new NASD plus 58 new NYSE claims explain all 1,377 evidence additions and all 209 new discovery symbols. The separate event increase of 119 comes from the existing archive-event input, not our primary claim acquisition. No invariant errors; 140,326 warning occurrences remain explicit. The full suite passed 527 tests with zero failures/errors/skips; 300 synthetic interval probes pass. Final source and mutable-cache fingerprints match the successful core.",
+    "status": "verified",
+    "evidence": [
+      "Final core logs: data/validation/round4/runs/20261114T175115951217Z; reports logs: data/validation/round4/runs/20261114T180053804805Z.",
+      "Primary validator rechecks 191 raw files, 196 acquisition receipts and 73 registry sources, plus released strict/secondary documentary locators.",
+      "Fresh validator checks 92 bound artifacts, exact released payload and all 433 row/unit/alias/component exclusions.",
+      "Core rebuilds do not refit or alter the frozen research cohorts. Reports use saved predictions; new tests are not repeatedly decrypted or scored."
+    ],
+    "artifacts": [
+      "data/raw/continuation/2026-11-14-round4-root/source_refresh_1635/manifest.json",
+      "data/raw/continuation/2026-11-14-round4-root/source_refresh_1750/manifest.json",
+      "data/validation/round4/latest_core_run.json",
+      "data/validation/round4/latest_reports_run.json",
+      "data/validation/round4/integration_summary.json",
+      "data/validation/round4/pytest.xml",
+      "docs/STATUS.md",
+      "docs/DATA_QUALITY.md"
+    ],
+    "limitations": [
+      "The archive-event writer was not observed; those refreshes are not claimed as newly primary-adjudicated facts.",
+      "Passing internal invariants and finite temporal probes does not establish exhaustive historical accuracy or complete market coverage.",
+      "Unknown publication dates, unconfirmed events, mixed instrument types and two NASD chronology conflicts remain visible."
+    ],
+    "next_step": "Keep the verified release and cached experiments reproducible; investigate remaining source/date/family questions through fresh independently sourced cases.",
+    "tags": ["round4", "final-validation", "freshness-guards", "source-preservation", "negative-evidence"]
+  },
+  {
+    "actor": "Codex / final research artifacts and package verification",
+    "event_date": "2026-11-14",
+    "question": "Can a reader reproduce both the first failure and the later measured improvement without losing the tradeoffs?",
+    "action": "Generated the final round-four report, primary notice catalog, source-backed rename examples, explanatory domain-shift diagnostic and four publication figures. Preserved original scorer figures and used separate derivative filenames for clearer presentation. Updated main results, method, README, story and question/idea registers. Exported the criterion-passing candidate as a distinct research JSON. Archived the verified offline wheel and compared every packaged Python source byte with the checkout.",
+    "outcome": "The first strict primary test remains lexical9/10 errors and the abstention experiment remains infeasible. The separate one-candidate development-only refit passes on 433 fresh weak pairs: 125 errors versus 148 raw and 160 lexical; F1 .65374 versus .43077/.34959. Its false positives increase 3 to 43 versus lexical, precision .93478 to .73292, while recall improves .215 to .590. These limitations are prominent. Installed synthetic-name predictions agree for lexical, retained policy and adapted model; all 41 packaged Python files match source bytes. Wheel SHA256 ae322f433d12d3f265569a17656ba5fed995f180997685fbd76a70e2963df2fd is archived under dist/deep-review-20261114-round4/ae322f433d12/.",
+    "status": "verified",
+    "artifacts": [
+      "docs/ROUND4_CONTINUATION_REVIEW.md",
+      "docs/ROUND4_TRAINING_DOMAIN_SHIFT.md",
+      "docs/RESULTS.md",
+      "docs/METHOD.md",
+      "docs/figures/round4_remediation_comparison.png",
+      "docs/figures/round4_first_unseen_test.png",
+      "docs/figures/round4_training_domain_shift.png",
+      "docs/figures/round4_source_expansion.png",
+      "data/release/name_model_lexical_v3_weakdev_v1.json",
+      "data/validation/round4/wheel_portability.json",
+      "data/validation/round4/wheel_source_byte_parity.json",
+      "scripts/summarize_round4.py"
+    ],
+    "limitations": [
+      "The improved result uses weak SEC name associations, sampled prevalence and historical-stock candidate metadata, not independent legal truth or complete ultimate-parent separation.",
+      "The 38-feature candidate is a research artifact; production issuer rules and original model artifacts are not automatically replaced.",
+      "The code wheel requires separately restored release data. Packaging uses synthetic names and never rescores actual fresh-test rows.",
+      "Academic methods are adapted with explicit limits, not claimed as full replications or transferred statistical guarantees."
+    ],
+    "next_step": "Stop this bounded experiment after its one fresh assessment. Any further model choice requires a new protocol and fresh companies; larger primary evaluation and explicit false-match costs remain open.",
+    "tags": ["round4", "fresh-assessment", "precision-recall-tradeoff", "portable-research-model", "reproducible-reports"]
+  }
+]

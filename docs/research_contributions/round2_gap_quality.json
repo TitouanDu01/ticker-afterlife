@@ -1,0 +1,33 @@
+{
+  "question": "Will an optional issuer-scoped symbol-gap exclusion table independently prevent exact identity spans and possible boundary windows from crossing a documented nonuse interval?",
+  "action": "Added independent loading and validation of symbol_gap_exclusions in quality.py without changing the paired security-table contract. Added focused tests for schema, source provenance, canonical symbols, positive unpadded CIKs, date order, scope, empty tables, exact and possible-window intersections, unrelated issuer/ticker isolation, and Parquet release loading.",
+  "outcome": "The independent table is audited when present and causes documented_symbol_gap_overlap errors when the same ticker and CIK intersects a verified gap through either the exact period or its possible window. Other issuers and tickers are unaffected. All 73 quality and security lifecycle tests pass.",
+  "status": "implemented",
+  "actor": "Codex reuse adjudication agent",
+  "event_date": "2026-11-14",
+  "record_origin": "live",
+  "source_urls": [],
+  "evidence": {
+    "test_command": "python -m pytest tests/test_quality.py tests/test_security_lifecycle.py -q",
+    "tests_passed": 73,
+    "tests_failed": 0,
+    "initial_experiment": "An empty schema-valid Arrow-string exclusion table initially exposed an empty-series type error. The optional audit now accepts schema-valid empty tables without row validation; regression passes.",
+    "error_code": "documented_symbol_gap_overlap",
+    "scope": "reviewed_issuer_only_not_global_ticker_absence"
+  },
+  "artifacts": [
+    "src/ticker_afterlife/quality.py",
+    "tests/test_quality.py",
+    "docs/ROUND2_REUSE_ADJUDICATION.md"
+  ],
+  "limitations": "This work audits supplied documented gaps; it does not establish new gaps or change identity reconstruction, canonical references or ML labels. GORO source disagreement remains explicit, and its current high-confidence snapshot boundary is not verified.",
+  "next_step": "Integrator should rebuild identity tables using the separately implemented clipping logic, export symbol_gap_exclusions, run the full release gate and complete regression suite, and import this contribution into the central journal.",
+  "tags": [
+    "release-invariants",
+    "symbol-gaps",
+    "issuer-scope",
+    "boundary-uncertainty",
+    "regression-test"
+  ],
+  "contribution_file": "round2_gap_quality.json"
+}

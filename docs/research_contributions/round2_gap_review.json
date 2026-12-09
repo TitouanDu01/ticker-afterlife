@@ -1,0 +1,38 @@
+{
+  "question": "Does the new issuer-scoped symbol-gap integration preserve query bounds under splitting, empty frames, multiple gaps, repeated application and earlier reconstruction cutoffs?",
+  "action": "Read the new gap module, build integration, API metadata and release audit; ran 300 deterministic in-memory three-gap interval probes and empty identity/API probes. Reported a future-cutoff equality bug for root to fix. Corrected empty Arrow-string boolean predicates in the generic quality date/order helpers and added a schema-valid empty-release regression.",
+  "outcome": "All 300 multi-gap cases preserved interval safety, unique keys, idempotence and both inputs. Root corrected the cutoff equality case that manufactured a next-day active successor. Empty scalar and bulk APIs already abstained correctly; the generic empty release audit now passes. All 83 focused identity-gap, quality and security tests passed.",
+  "status": "corrected",
+  "actor": "Codex reuse adjudication agent",
+  "event_date": "2026-11-14",
+  "record_origin": "live",
+  "source_urls": [],
+  "evidence": {
+    "interval_probe_trials": 300,
+    "independent_gap_intervals_per_trial": 3,
+    "random_seed": 101,
+    "future_cutoff_reproduction": "as_of and gap end 2021-11-08 incorrectly created active HTZ period from 2021-11-09 before the root guard; after fix the next-day query returns unknown.",
+    "generic_empty_audit_fix": "Mapped ISO-date predicates explicitly cast to bool before logical operations; missing-column errors unchanged.",
+    "focused_test_command": "python -m pytest tests/test_identity_gaps.py tests/test_quality.py tests/test_security_lifecycle.py -q",
+    "focused_tests_passed": 83,
+    "focused_tests_failed": 0
+  },
+  "artifacts": [
+    "src/ticker_afterlife/identity_gaps.py",
+    "src/ticker_afterlife/quality.py",
+    "tests/test_identity_gaps.py",
+    "tests/test_quality.py",
+    "data/validation/round2_gap_review_20261114.json"
+  ],
+  "limitations": "The probes are synthetic implementation checks, not external historical validation. The current nonempty 2026 reconstruction is unaffected by the two edge-case fixes. Root owns full rebuild, full tests and package verification. No additional reference or ML changes were made in this review.",
+  "next_step": "Integrator should run final full regression and wheel checks after the fixes, and append this contribution to the central research journal.",
+  "tags": [
+    "independent-review",
+    "symbol-gaps",
+    "boundary-uncertainty",
+    "empty-frame",
+    "future-cutoff",
+    "regression-test"
+  ],
+  "contribution_file": "round2_gap_review.json"
+}

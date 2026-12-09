@@ -1,0 +1,50 @@
+{
+  "question": "Did the authorized released primary test preserve its source audit, and which documented renames illustrate remaining model errors?",
+  "action": "Verified hash-bound root authorization, released the retained key without printing bytes, ran the offline validator against byte-identical released test payload, and documented first3 erroneous distinct units in frozen row order.",
+  "outcome": "Released-test validation passed191raw/196receipt hashes and official registry/name/CIK/component/document locators for strict and secondary DEV/TEST. Manifest unchanged. Strict TEST lexical errors9/10 versus frozen raw errors8/10; all9same-filer rename pairs missed by lexical and the1negative was correct. These selected, small counts do not imply population model ranking. DEV sufficiency failed before scores, so lexical was retained without margin-grid search or refit.",
+  "status": "verified",
+  "actor": "adjudicate_reuse_round2",
+  "event_date": "2026-11-14",
+  "source_urls": [
+    "https://data.sec.gov/submissions/CIK0000724621.json",
+    "https://data.sec.gov/submissions/CIK0000927472.json",
+    "https://data.sec.gov/submissions/CIK0000068480.json",
+    "https://www.sec.gov/Archives/edgar/data/724621/0000899243-98-001768.txt",
+    "https://www.sec.gov/Archives/edgar/data/927472/000143774913003802/parabel_10k-123112.htm",
+    "https://www.sec.gov/Archives/edgar/data/68480/000110465902000719/0001104659-02-000719.txt"
+  ],
+  "evidence": {
+    "root_authorization_sha256": "730685f3d1c644b27a07a929ec9a215dc74452dafd5c6ce0ef17d85748bb1fbf",
+    "decision_sha256": "9fd26739d17ebde85bf9984db64af64a84c1dc4f529660032dc67f7d82092db5",
+    "cohort_manifest_sha256": "a624102c3c595d0b4102abc7a265798addbc567e77e6f210865623c57596cf0f",
+    "released_plaintext_sha256": "125ff152fff56254c96d98e00053f506df62da5dbef1570bf3c2f8a9f42bfbae",
+    "first3_diagnostic_units": [
+      "primary_test_01",
+      "primary_test_02",
+      "primary_test_03"
+    ],
+    "validator_result": "passed; all test semantics checked from authorized original plaintext bytes; validator itself never decrypts or predicts"
+  },
+  "artifacts": [
+    "data/experiments/round4_unseen/primary_key_release.json",
+    "data/experiments/round4_unseen/final_primary_adjudication.json",
+    "data/experiments/round4_unseen/primary_cohort/primary_source_validation_released.json",
+    "data/experiments/round4_unseen/primary_documentary_error_examples.json"
+  ],
+  "limitations": [
+    "Post-hoc examples are explanatory only and never added to training or tuning.",
+    "One negative in strict test limits class comparisons; no population accuracy or general superiority claim.",
+    "Secondary TEST is7negative-only cases and cannot establish positive recall/F1/AUC.",
+    "Same SEC legal registrant differs from unchanged business/security identity; registry/header observations do not establish legal rename effective dates."
+  ],
+  "next_step": "Integrate the factual limitations, raw error counts and up to3 cited documentary cases into final report/slides. Future redesigned semantic/legal evidence model needs a new predeclared, sufficiently large untouched company test; do not retune on this released cohort.",
+  "tags": [
+    "round4",
+    "authorized_unseal",
+    "primary_validation",
+    "false_negatives",
+    "negative_result",
+    "posthoc_diagnostic",
+    "no_retuning"
+  ]
+}

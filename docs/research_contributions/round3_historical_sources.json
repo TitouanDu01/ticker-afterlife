@@ -1,0 +1,146 @@
+[
+  {
+    "actor": "Codex / historical sources round 3",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Can a bounded expansion of primary historical NASD notices add dated discovery facts beyond the previous six notices?",
+    "action": "Read the shared journal/registers and source review, reused four SHA-verified index pages, fetched three official 1990-1992 index pages, and acquired twenty additional canonical FINRA-hosted NASD notices at thirty-second request spacing. Skipped the old mailing inventory, six prior accepted notices and two reviewed 1984 policy-only leads. Retained all raw bytes, acquisition metadata, hashes, parser diagnostics and intermediate collection manifests in a separate round-3 cache.",
+    "outcome": "Nineteen accepted new notices contribute 1,352 publication claims for 1,225 symbols, including exactly 215 net-new symbols against the frozen 95,003-symbol discovery baseline. One downloaded notice, 91-78, is policy-only and yields no supported equity tables. No HTTP 403/429 occurred in this batch. The new claims cover nineteen publication days from 1984-10-19 through 1993-11-01; this is bounded document coverage, not continuous trading history. No production file was mutated by this worker.",
+    "status": "verified",
+    "source_urls": [
+      "https://www.finra.org/rules-guidance/notices/90-84",
+      "https://www.finra.org/rules-guidance/notices/91-85",
+      "https://www.finra.org/rules-guidance/notices/92-71",
+      "https://www.finra.org/rules-guidance/notices/89-75",
+      "https://www.finra.org/rules-guidance/notices/90-78",
+      "https://www.finra.org/rules-guidance/notices/91-78",
+      "https://www.finra.org/rules-guidance/notices/92-64",
+      "https://www.finra.org/rules-guidance/notices/93-80",
+      "https://www.finra.org/rules-guidance/notices/89-68",
+      "https://www.finra.org/rules-guidance/notices/90-71",
+      "https://www.finra.org/rules-guidance/notices/91-77",
+      "https://www.finra.org/rules-guidance/notices/92-55",
+      "https://www.finra.org/rules-guidance/notices/93-75",
+      "https://www.finra.org/rules-guidance/notices/89-63",
+      "https://www.finra.org/rules-guidance/notices/90-60",
+      "https://www.finra.org/rules-guidance/notices/91-66",
+      "https://www.finra.org/rules-guidance/notices/92-49",
+      "https://www.finra.org/rules-guidance/notices/93-66",
+      "https://www.finra.org/rules-guidance/notices/84-56",
+      "https://www.finra.org/rules-guidance/notices/89-61"
+    ],
+    "evidence": {
+      "baseline_sha256": "ae6d9f6052067bb2fe47fddbaa94079f6b28513760bd4e5ed6f75e345cc82544",
+      "accepted_claims": 1352,
+      "unique_symbols": 1225,
+      "net_new_symbols": 215,
+      "accepted_notice_documents": 19,
+      "acquired_notice_documents": 20,
+      "raw_manifested_files": 27,
+      "newly_downloaded_raw_bytes": 2631970,
+      "total_manifested_raw_bytes_including_reused_indices": 3323731,
+      "claims_by_type": {
+        "reported_nms_designation_claim": 582,
+        "nms_designation_deletion_claim": 449,
+        "announced_symbol_or_name_change": 294,
+        "pending_nms_designation_claim": 24,
+        "prospective_nms_designation_claim": 3
+      },
+      "date_facts": {
+        "distinct_publication_days": 19,
+        "distinct_ticker_publication_day_pairs": 1280,
+        "with_separate_action_date": 1328,
+        "unresolved_underlying_inventory_dates": 0
+      },
+      "source_change_rows": 147,
+      "same_symbol_name_or_terms_change_rows": 65,
+      "frozen_proposal_sha256": "b1f5665fdc6b5180841462c34a9832a40d40f05f3167f6208d1a2a127fd2946b"
+    },
+    "artifacts": [
+      "data/raw/continuation/2026-11-14-round3-historical/manifest.json",
+      "data/raw/continuation/2026-11-14-round3-historical/collection_summary.json",
+      "data/raw/continuation/2026-11-14-round3-historical/historical_document_facts.parquet",
+      "data/raw/continuation/2026-11-14-round3-historical/proposed_historical_evidence.parquet",
+      "data/raw/continuation/2026-11-14-round3-historical/parser_quarantine.json"
+    ],
+    "limitations": "All new documents share one NASD publisher family and include warrants, rights, preferreds and other security descriptions. Counts are not companies or independent confirmations. Publisher-asserted publication days differ from entry/change dates; schedules and pending additions do not prove execution. NASD NMS-status changes are not exchange listing/delisting. Modern archived transcriptions may preserve typographical/layout errors. No affirmative open redistribution license was verified; retain attribution and source-specific terms.",
+    "next_step": "Integrator should append the frozen verified proposal to the prior 9,995 historical document claims, expecting 11,347 document-evidence rows, then rebuild derived evidence/discovery reports. Keep CIK, voting, event and ML-label paths separate.",
+    "tags": [
+      "Q022",
+      "round3",
+      "historical-sources",
+      "NASD",
+      "pre-EDGAR",
+      "primary-notices",
+      "ticker-discovery",
+      "evidence-only",
+      "provenance"
+    ]
+  },
+  {
+    "actor": "Codex / historical sources round 3",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Do new historical notice layouts require evidence-aware parser corrections without changing prior frozen facts?",
+    "action": "Added a strict adapter for the exact New/Old Symbol, blank middle header, Date of Change shape only when a nearby heading explicitly identifies symbol/name changes. Quarantined the wrapped TELU/FARA name/date fragments rather than stitching them. Added context handling for prospective joining and retrospective issues listed with explicit Entry Date columns. Reparsed the complete prior frozen source corpus.",
+    "outcome": "Recovered twenty valid role claims from the previously unsupported 91-85 change table while preserving all 9,995 prior fact signatures. The TELU/FARA row and its continuation, and printed symbols TIB I and FAB KM, remain quarantined. Eighteen routing tables are excluded as non-data. The final batch distinguishes 582 reported NMS entry claims, 449 NMS deletion claims, 294 new/old symbol/name role claims, twenty-four pending claims and three prospective NMS additions. All 1,328 separate printed action dates retain their exact meanings.",
+    "status": "corrected",
+    "source_urls": [
+      "https://www.finra.org/rules-guidance/notices/91-85",
+      "https://www.finra.org/rules-guidance/notices/92-64",
+      "https://www.finra.org/rules-guidance/notices/84-56",
+      "https://www.finra.org/rules-guidance/notices/91-77"
+    ],
+    "evidence": "Twenty-one focused tests pass across tests/test_historical_documents.py and tests/test_historical_collection.py. The independent validator reproduces 1,352 original row/locator/name/symbol checks, 1,325 numeric action-date cells and three full scheduled dates retained in original context. All previous round-2 facts reparse identically; no previously accepted document is repeated.",
+    "artifacts": [
+      "src/ticker_afterlife/sources/historical_documents.py",
+      "tests/test_historical_documents.py",
+      "tests/test_historical_collection.py",
+      "data/raw/continuation/2026-11-14-round3-historical/source_validation.json"
+    ],
+    "limitations": "Header recovery is confined to an exact structure plus explicit surrounding meaning. Quarantined spaced symbols and wrapped fragments are not normalized by guesswork. Sixty-five same-symbol name/terms change rows are not sixty-five ticker reuses; paired roles are not independent confirmations.",
+    "next_step": "Use authenticated original notices or independent issuer documents to resolve the four quarantined source fragments before any curated symbol or issuer change is proposed.",
+    "tags": [
+      "parser-correction",
+      "blank-header",
+      "wrapped-rows",
+      "quarantine",
+      "date-semantics",
+      "frozen-signatures",
+      "regression"
+    ]
+  },
+  {
+    "actor": "Codex / historical sources round 3",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "question": "Can collection and validation preserve failed attempts, exclude prior documents and reproduce novelty safely?",
+    "action": "Extended the collector with notice-only mode and explicit prior/policy exclusions, and ensured zero-accepted-claim attempts retain failure dispositions without replacing reviewed evidence. Added a standalone read-only validator for raw/output SHA and byte counts, source reparsing, independent raw-cell date/name checks, proposal-only semantics, exact baseline novelty and prior frozen-signature preservation.",
+    "outcome": "Offline acquisition reproduces the frozen proposal. The validator passes 27 raw hashes, three output hashes, all 1,352 source rows, exact novelty and all 9,995 prior signatures. Tests reject a corrupt cached document, altered facts even after refreshing output hashes, and a first HTTP 429 that must stop the host and preserve the attempt log. The 1982 year is not exposed by the verified index form; recorded that limitation instead of guessing. Policy-only 91-78 is retained raw and rejected; index first pages do not establish full-year completeness.",
+    "status": "implemented",
+    "source_urls": [
+      "https://www.finra.org/rules-guidance/notices",
+      "https://www.finra.org/rules-guidance/notices/91-78",
+      "https://www.finra.org/rules-guidance/notices/84-72"
+    ],
+    "evidence": "Executed python scripts/validate_historical_collection.py with the round-3 stage, frozen round-3 universe and prior round-2 stage: PASS. Executed python -m pytest tests/test_historical_documents.py tests/test_historical_collection.py -q: 21 passed. The final proposal SHA256 is b1f5665fdc6b5180841462c34a9832a40d40f05f3167f6208d1a2a127fd2946b. New collection_run manifests preserve the early parser dispositions before the final offline correction; old round-2 HTTP-429 failures remain untouched.",
+    "artifacts": [
+      "scripts/collect_historical_documents.py",
+      "scripts/validate_historical_collection.py",
+      "tests/test_historical_collection.py",
+      "data/raw/continuation/2026-11-14-round3-historical/source_validation.json",
+      "data/raw/continuation/2026-11-14-round3-historical/collection_summary.json"
+    ],
+    "limitations": "Hash validation detects byte changes after collection; it does not certify the historical truth of a printed notice or remove modern transcription errors. The current successful bounded batch does not erase earlier access failures or guarantee future host access. No separate authoritative inventory family was added in this round.",
+    "next_step": "Reuse the validator and offline cache for reporting. Expand only through actual official index links or authenticated archival source links, honoring host limits and preserving unresolved/negative dispositions.",
+    "tags": [
+      "reproducibility",
+      "bounded-collector",
+      "read-only-validation",
+      "cache-integrity",
+      "rate-limit",
+      "coverage-limits",
+      "rejected-policy-source"
+    ]
+  }
+]

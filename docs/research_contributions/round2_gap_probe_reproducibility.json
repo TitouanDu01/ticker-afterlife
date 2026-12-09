@@ -1,0 +1,34 @@
+{
+  "question": "Can another reviewer rerun the exact deterministic 300-case multi-gap interval probe on the final implementation?",
+  "action": "Saved the original seed, sampling ranges, three disjoint gaps and safety/idempotence/immutability assertions in scripts/check_identity_gap_intervals.py, and executed the standalone script once against the final implementation.",
+  "outcome": "All 300 cases passed on final code. The output records the run timestamp, Python and pandas versions, generated-input fingerprint, implementation hash and script hash. No implementation or regression test files were changed for this replay.",
+  "status": "verified",
+  "actor": "Codex reuse adjudication agent",
+  "event_date": "2026-11-14",
+  "record_origin": "live",
+  "source_urls": [],
+  "evidence": {
+    "command": "python scripts/check_identity_gap_intervals.py",
+    "status": "passed",
+    "trials": 300,
+    "seed": 101,
+    "recorded_at_utc": "2026-11-14T12:45:25.805264+00:00",
+    "generated_bounds_sha256": "224e86620b98766b9c6960e9d16124fe9fbb00d644d430af85d743b3d7d0456d",
+    "implementation_sha256": "888e45bad60688da6c494e2144aa9d9fae539e5ab9022c18ec042be03ffce454",
+    "regression_suite_expanded": false
+  },
+  "artifacts": [
+    "scripts/check_identity_gap_intervals.py",
+    "data/validation/identity_gap_interval_probe_20261114.json",
+    "data/validation/round2_gap_review_20261114.json"
+  ],
+  "limitations": "Synthetic finite-period interval safety checks are not historical validation or proof of complete preservation of every possible ownership date. The regression suite was not expanded by this reproducibility task.",
+  "next_step": "Integrator can include the runnable probe and its final-code result in the final validation manifest and append this small contribution to the central research record.",
+  "tags": [
+    "reproducibility",
+    "symbol-gaps",
+    "deterministic-probe",
+    "final-code-validation"
+  ],
+  "contribution_file": "round2_gap_probe_reproducibility.json"
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "actor": "Codex / identity semantics review",
+    "event_date": "2026-11-12",
+    "question": "Can an archived government ticker directory be treated as authoritative point-in-time issuer truth?",
+    "action": "Compared restored 2017-2018 Google and Hertz mappings with primary successor filings.",
+    "outcome": "The directory selected old Google CIK 1288776 and old Hertz CIK 1364479 after documented successor transactions. The source was quarantined from authoritative votes while its raw claims were retained. The previous decision to restore it as trusted history was corrected.",
+    "status": "corrected",
+    "supersedes": "R000027",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1652044/000165204417000008/goog10-kq42016.htm",
+      "https://www.sec.gov/Archives/edgar/data/1364479/000136447917000008/herc2016form10-k.htm"
+    ],
+    "evidence": "The pre-correction release assigned GOOG/GOOGL and HTZ to predecessor CIKs during 2017-08-28 through 2018-05-04, despite Alphabet's 2015 reorganization and Hertz's 2016 split. Zero-confidence rows still returned status ok before the continuation fix.",
+    "limitations": "Counterexamples disprove blanket source trust, not every individual row. Capture time and issuer validity time are distinct.",
+    "next_step": "Validate a stratified sample before restoring any authoritative source votes.",
+    "artifacts": ["data/state/source_assessments.json", "src/ticker_afterlife/build.py"],
+    "tags": ["source-quality", "counterexample", "correction"]
+  },
+  {
+    "actor": "Codex / identity semantics review",
+    "event_date": "2026-11-12",
+    "question": "Did flagging only one side of a filing-history split protect Disney's reconstructed ownership date?",
+    "action": "Inspected Old Disney and New Disney primary 8-K filings and compared them with the existing DIS spans.",
+    "outcome": "The release had moved DIS to CIK 1744489 in May 2018 with confidence 1, but the legal transition occurred on 2019-03-20. Both sides of synthetic filing-window splits now carry heuristic provenance. A strictly scoped primary transition reference corrects the documented pair.",
+    "status": "implemented",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1744489/000095015719000301/form8k-12b.htm",
+      "https://www.sec.gov/Archives/edgar/data/1001039/000095015719000307/form8k.htm"
+    ],
+    "evidence": "The filings identify Old Disney and New Disney, the 2019-03-20 merger and its 12:01 a.m. Eastern effective time. Registration activity in 2018 was not the same event.",
+    "limitations": "Corporate effectiveness is not automatically a first regular trading session. The earliest-event header can refer to another transaction.",
+    "next_step": "Extend curated corrections only with primary evidence and explicit date meaning.",
+    "artifacts": ["data/reference/verified_issuer_transitions.csv", "tests/test_verified_transitions.py"],
+    "tags": ["Disney", "CIK", "date-semantics"]
+  },
+  {
+    "actor": "Codex / identity semantics review",
+    "event_date": "2026-11-12",
+    "question": "Can documented issuer transitions be corrected without globally guessing links between similar names?",
+    "action": "Implemented a primary reference table scoped to a ticker and two documented CIKs, applied after the filing-window heuristic.",
+    "outcome": "Four ticker records cover three legal transactions: DIS on 2019-03-20, GOOG/GOOGL on 2015-10-02, and HTZ on 2016-06-30. Original and pre-override CIKs are preserved. Unrelated recycled-ticker issuers and suspect wrong-name claims are excluded from the override.",
+    "status": "implemented",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1652044/000119312515336577/d82837d8k12b.htm",
+      "https://www.sec.gov/Archives/edgar/data/1657853/000110465916131559/a16-14596_18k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1744489/000095015719000301/form8k-12b.htm"
+    ],
+    "evidence": "Reference validation checks exact CIKs, dates, canonical tickers and primary SEC URLs. Output retains verified transition date, URL and corporate-effective end-of-day basis.",
+    "limitations": "These curated facts are neither a complete transition history nor an independent accuracy benchmark.",
+    "next_step": "Continue primary adjudication around reorganizations while separating issuer and security histories.",
+    "artifacts": ["src/ticker_afterlife/build.py", "data/reference/verified_issuer_transitions.csv", "tests/test_verified_transitions.py"],
+    "tags": ["implementation", "primary-evidence", "scoped-correction"]
+  },
+  {
+    "actor": "Codex / identity semantics review",
+    "event_date": "2026-11-12",
+    "question": "Should a verified corporate transition automatically fill GOOGL's unobserved 2015-2017 interval?",
+    "action": "Compared the legal Alphabet transition with local vendor observations starting 2017-01-02 and considered broadening the pinning limit.",
+    "outcome": "The proposal to broaden inference merely to force the known start was rejected. The observed 2017 start remains; the verified 2015 corporate date is attributed metadata rather than a fabricated continuous listing span.",
+    "status": "rejected",
+    "source_urls": ["https://www.sec.gov/Archives/edgar/data/1652044/000119312515336577/d82837d8k12b.htm"],
+    "evidence": "Read-only four-ticker experiments found no pre-2017 GOOGL observation in the local Massive runs. A regression preserves the gap and the separate verified transition date.",
+    "limitations": "A legal reorganization fact does not prove every interior market observation or first regular trading session.",
+    "next_step": "Collect dated class/ticker cover-page observations for the missing interval.",
+    "artifacts": ["tests/test_verified_transitions.py"],
+    "tags": ["negative-result", "inference-limit", "GOOGL"]
+  },
+  {
+    "actor": "Codex / identity semantics review",
+    "event_date": "2026-11-12",
+    "question": "Do 200 vendor-delisted/current-identity overlaps prove contradictory data?",
+    "action": "Investigated AATC using its SEC filing and company announcement about OTCQX trading.",
+    "outcome": "No. AATC left Nasdaq and continued under the same symbol on OTCQX. Exchange delisting and current global ticker identity can both be true. These overlaps are review candidates, not 200 proven errors.",
+    "status": "verified",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/943034/000089710123000036/aatc-20230117.htm",
+      "https://www.autoscope.com/news-and-events/230210.html"
+    ],
+    "evidence": "The company announcement dated 2023-02-10 explicitly identifies AATC as OTCQX after Nasdaq.",
+    "limitations": "One case does not adjudicate all overlaps. Current mapping does not establish continuous history or liquidity.",
+    "next_step": "Represent venue-specific listing status separately from ticker/issuer identity.",
+    "tags": ["AATC", "OTC", "venue", "false-contradiction"]
+  },
+  {
+    "actor": "Codex / identity semantics review",
+    "event_date": "2026-11-12",
+    "question": "Does a continuing CIK imply a continuing security through bankruptcy?",
+    "action": "Compared Hertz's continuous local HTZ span with its 2021 annual-report chronology.",
+    "outcome": "No. Old HTZ moved to HTZGQ on 2020-10-30; old equity was canceled on 2021-06-30 and new equity was issued. The local HTZ span still conflates security lifetimes. The 2016 issuer correction does not fix this 2020-2021 security-layer gap.",
+    "status": "open",
+    "source_urls": ["https://www.sec.gov/Archives/edgar/data/1657853/000165785322000012/htz-20211231.htm"],
+    "evidence": "The filing distinguishes OTC start 2020-10-30, NYSE delisting 2020-11-10, cancellation/reissue 2021-06-30, Nasdaq registration 2021-11-08, and actual Nasdaq trading 2021-11-09.",
+    "limitations": "Issuer continuity, security identity, legal listing and market trading are different facts. This issue remains unresolved rather than hidden by a passing invariant gate.",
+    "next_step": "Add security-line and venue episodes, cancellation/reissue events and explicit interior ticker gaps.",
+    "tags": ["Hertz", "bankruptcy", "security-identity", "open-limitation"]
+  },
+  {
+    "actor": "Codex / identity semantics review",
+    "event_date": "2026-11-12",
+    "question": "Can OCC memos supply equity transitions without importing option roots?",
+    "action": "Read memos 52179 and 52354, cross-checked explicit stock-symbol sentences and Underlying Security sections, and implemented a bounded parser.",
+    "outcome": "Two proposed stock transitions were obtained: SIVB to SIVBQ effective 2023-03-28 and BBBY to BBBYQ effective 2023-05-03. Publication dates, string CUSIPs, source URLs and excerpt hashes are preserved; no CIK was guessed.",
+    "status": "implemented",
+    "source_urls": [
+      "https://infomemo.theocc.com/infomemos?number=52179",
+      "https://infomemo.theocc.com/infomemos?number=52354"
+    ],
+    "evidence": "The memos carry CUSIPs 78486Q101 and 075896100, respectively. The parser rejects option-only headings, contradictory sections, ambiguous transitions and correction notices. Proposed event and evidence Parquets were produced for root review.",
+    "limitations": "Collection used labeled short factual excerpts from web PDF extraction, not original PDF bytes. OCC calls these unofficial summaries; later corrections remain possible. Two memos do not establish archive completeness.",
+    "next_step": "Review proposed events before integration and discover a bounded historical index with correction handling.",
+    "artifacts": ["src/ticker_afterlife/sources/occ.py", "scripts/backfill_occ.py", "tests/test_occ.py", "data/raw/continuation/occ_events.parquet", "data/raw/continuation/occ_evidence.parquet", "data/raw/continuation/occ/collection_manifest.json"],
+    "tags": ["OCC", "new-source", "provenance"]
+  },
+  {
+    "actor": "Codex / identity semantics review",
+    "event_date": "2026-11-12",
+    "question": "Can the option-heading date substitute for the underlying stock date, and are there other operational date sources?",
+    "action": "Inspected Hertz OCC memo 47774 and FINRA Uniform Practice Advisory 48-21; added an adversarial date-selection test.",
+    "outcome": "OCC's HTZ stock change was effective 2020-10-30 while option roots changed 2020-11-02. The parser uses the stock sentence. FINRA's public advisory separately confirms HTZGQ deletion on 2021-06-30 at 15:52:24 Eastern despite publication on July 1.",
+    "status": "verified",
+    "source_urls": [
+      "https://infomemo.theocc.com/infomemos?number=47774",
+      "https://www.finra.org/sites/default/files/2021-07/UPC-48-2021-HTZGQ.pdf"
+    ],
+    "evidence": "The operational documents expose different announcement, underlying, option-adjustment and deletion times. Regression requires 2020-10-30 despite an 11/2/2020 option heading.",
+    "limitations": "These additional documents are verified leads, not a bulk UPC collector or extra integrated OCC event records. An exact primary historical SBNY OTC start was not established in this branch.",
+    "next_step": "Investigate bounded UPC and OCC indexes, preserving publication/effective times and derivative/underlying distinctions.",
+    "artifacts": ["tests/test_occ.py"],
+    "tags": ["date-semantics", "negative-control", "FINRA", "new-source"]
+  }
+]

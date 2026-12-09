@@ -1,0 +1,30 @@
+{
+  "rows_train": 121776,
+  "rows_test": 44427,
+  "symbols": 4593,
+  "base_rate_exit_test": 0.06333986089540145,
+  "base_rate_distress_test": 0.00038265019019965334,
+  "base_rate_naive_test": 0.050914984131271525,
+  "naive_positives_that_are_not_exits": 0.04157687919888453,
+  "exits_missed_by_naive": 0.29356255255535835,
+  "exit": {
+    "gbm_auc": 0.7190673015415284,
+    "gbm_pr_auc": 0.2912786067609341,
+    "logit_auc": 0.5889891339960581,
+    "price_only_auc": 0.575836628537044,
+    "top_decile_hit": 0.22822417285617827,
+    "base_rate": 0.06333986089540145,
+    "placebo_auc": 0.49546347038268873,
+    "trained_on_naive_auc": 0.7264727203179272
+  },
+  "distress": {
+    "gbm_auc": 0.9324171821396876,
+    "gbm_pr_auc": 0.0032331987138368695,
+    "logit_auc": 0.954856484363617,
+    "price_only_auc": 0.9662847530365445,
+    "top_decile_hit": 0.002925950934053567,
+    "base_rate": 0.00038265019019965334,
+    "placebo_auc": 0.5202405393591799,
+    "trained_on_naive_auc": 0.5411658741406943
+  }
+}

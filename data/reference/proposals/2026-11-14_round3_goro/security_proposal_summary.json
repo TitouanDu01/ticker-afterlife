@@ -1,0 +1,17 @@
+{
+  "original_events": 15,
+  "proposed_events": 20,
+  "original_episodes": 9,
+  "proposed_episodes": 11,
+  "original_lines": 5,
+  "proposed_lines": 7,
+  "new_sources": 13,
+  "required_support": [
+    "security_conversion event type",
+    "attributed HTTPS www.nyse.com corporate-action/spec paths",
+    "attributed HTTPS ftp.nyse.com /ShortData/ path"
+  ],
+  "training_eligible": false,
+  "independent_holdout_eligible": false,
+  "note": "No original sources, lines, events, episodes or symbol gaps changed. New episode CUSIPs deliberately blank; dated class associations retained in local-line metadata."
+}

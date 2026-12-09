@@ -1,0 +1,60 @@
+{
+  "question": "Are45 old current security types wrong because component warrants/rights were mistaken for the unit package?",
+  "action": "Read-only join of the frozen old500-association table to the stored native NasdaqTrader otherlisted payload, using explicit Units-each-consisting security titles; independently rechecked every ticker/CIK against original native SEC submissions JSON and source hashes. Saved a new bounded correction transfer, source manifest and reproducible script without editing old sources, models or candidate files.",
+  "outcome": "Exactly45 current associations are units:30 previously labeled WARRANT and15 RIGHT. All45 native directory rows have ETF=N and TestIssue=N, all native filer CIKs/ticker arrays match, all7 source-integrity checks pass, and every observation date/ticker/CIK remains unchanged. These are45 type corrections, not45 new firms or newly established listing dates.",
+  "status": "verified",
+  "actor": "Codex / independent unit security classification audit",
+  "event_date": "2026-11-15",
+  "source_urls": [
+    "https://www.nasdaqtrader.com/dynamic/symdir/otherlisted.txt",
+    "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+  ],
+  "evidence": {
+    "rows": 45,
+    "old_types": {
+      "WARRANT": 30,
+      "RIGHT": 15
+    },
+    "native_CIKs": 44,
+    "source_counts": {
+      "otherlisted": 45
+    },
+    "checks": {
+      "exact45_rows": true,
+      "all_native_CIKs_match": true,
+      "all_explicit_unit_titles": true,
+      "old_labels_only_warrant_or_right": true,
+      "all_corrected_to_UNIT": true,
+      "not_ETF_or_test_issue": true,
+      "every_frozen_input_hash_still_matches": true
+    },
+    "transfer_sha256": "c3752257e189c0a7cf62a328eb261085446f36d74bb89593d6f0539adcfd8c18",
+    "source_manifest": "data/validation/unit_classification_round2_20261115/independent_unit_audit.json",
+    "network_requests": 0,
+    "old_files_rewritten": 0,
+    "model_fit_predict_score_calls": 0,
+    "preserved_implementation_failure": "Initial independent merge used default suffixes and failed before emitting any correction. Explicit native-field suffix handling fixed the merge; no source bytes changed."
+  },
+  "artifacts": [
+    "scripts/audit_unit_classification_round2_20261115.py",
+    "data/validation/unit_classification_round2_20261115/primarydatedcorrections.csv",
+    "data/validation/unit_classification_round2_20261115/independent_unit_audit.json",
+    "data/validation/unit_classification_round2_20261115/report.md"
+  ],
+  "limitations": [
+    "Directory titles establish security packaging in this observation, not exact issuance/trading dates or immutable security identity.",
+    "The original493/500-row source files and consumed experiments remain unchanged. Corrections are a new versioned transfer.",
+    "SEC and Nasdaq are attributed native sources, not independent legal ground truth for every economic continuity question.",
+    "Native directory snapshot and retrieval dates are observations, not first trading dates. Corrections apply only to named old current-observation rows; historical raw source types are preserved."
+  ],
+  "next_step": "Integrator may apply these exact45 type corrections to a versioned isolated candidate and rerun reconstruction, then independently verify final latest metadata, scope and unchanged ticker/CIK/date fields before promotion.",
+  "tags": [
+    "security-type",
+    "unit-package",
+    "primary-directory",
+    "native-CIK",
+    "45-bounded-corrections",
+    "no-canonical-write",
+    "no-ML-change"
+  ]
+}

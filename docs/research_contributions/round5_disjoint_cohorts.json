@@ -1,0 +1,100 @@
+{
+  "question": "Can a larger precision-focused experiment obtain new training, threshold-selection validation and locked assessment companies without reusing any earlier case or alias group?",
+  "action": "Read the current project record, audited offline feasibility before construction, and received root approval for600NEWtraining/200validation/200locked connected units. Constructed one originalDEV hash-rank stream assigned first600toNEWtraining and next200to validation, plus200unused originalLOCKED units. Excluded original benchmark closure, full512primary reservation,873priorweakDEV/TEST components,433priorremediationfresh components and all cached aliases, including73primary registries. Froze all3cohorts together before any new model fit/score; retained the locked key privately with immediate flushed persistence and a canonical timestamp-free payload.",
+  "outcome": "Approved targets achieved: NEWtraining1317pairs/600units/1317endpointCIKs(600positive,717negative,117near); validation424pairs/200units/424CIKs(200positive,224negative,24near); locked428pairs/200units/428CIKs(200positive,228negative,28near). Total2169new weak metadata pairs and endpointCIKs in1000connected sampling units. All2169selected known components and every cached alias of all linked CIks pass zero-prior/cross-unit/cross-cohort overlap checks before encryption. Exclusion ledger16632components/99493alias keys. Original444weakDEV remains separate legacy training only, with all its groups excluded from new cohorts. No new source acquisition or outcome-based sampling.",
+  "status": "verified",
+  "actor": "adjudicate_reuse_round2",
+  "event_date": "2026-11-14",
+  "source_urls": [],
+  "evidence": {
+    "manifest_sha256": "cf68fbebf2f12e400700207cb930b66e7faa91c44154e29f2843cd32d4c2bded",
+    "sampling_protocol_sha256": "a3738cf3f0f7394db2dfe936ca0df37275310b67d79826f7aa43c801bddac6b6",
+    "locked_plaintext_sha256": "ba7fddc484ea16e49fbe8e44049da2eb47740e6a1c8d093855a218df6d6f34c7",
+    "locked_rows_canonical_sha256": "8e1f51efe65bed0e8261cc3059c5c475f8a15aea4cae87ffd762a420d092f996",
+    "counts": {
+      "training": {
+        "rows": 1317,
+        "units": 600,
+        "companies": 1317,
+        "positive_pairs": 600,
+        "negative_pairs": 717,
+        "by_kind": {
+          "same_cik_former_name": 600,
+          "hash_random_distinct_filer": 600,
+          "near_first_core_token": 117
+        }
+      },
+      "validation": {
+        "rows": 424,
+        "units": 200,
+        "companies": 424,
+        "positive_pairs": 200,
+        "negative_pairs": 224,
+        "by_kind": {
+          "same_cik_former_name": 200,
+          "hash_random_distinct_filer": 200,
+          "near_first_core_token": 24
+        }
+      },
+      "locked_test": {
+        "rows": 428,
+        "units": 200,
+        "companies": 428,
+        "positive_pairs": 200,
+        "negative_pairs": 228,
+        "by_kind": {
+          "same_cik_former_name": 200,
+          "hash_random_distinct_filer": 200,
+          "near_first_core_token": 28
+        }
+      }
+    },
+    "feasibility_before_construction": {
+      "development": {
+        "unused_components": 4088,
+        "former_name_anchor_ready_components": 1243
+      },
+      "locked_test": {
+        "unused_components": 2075,
+        "former_name_anchor_ready_components": 497
+      }
+    },
+    "validation": "104bound artifact hashes and training/validation component/name/all-cached-alias semantics pass. The default validator does not decrypt or inspect locked rows. Adjudicator checked all3partitions before encryption.",
+    "peer_review": "Independent generic code review identified crossrole reuse possible with identical unit strings and partial-protocol overwrite after failure. Both fixed BEFORE construction; assignments now bind(role,unitID), and any partial cohort freeze fails closed preserving bytes.",
+    "tests": "6synthetic tests passed: deterministic original-rank role stream/no input mutation, component/undisplayed-alias checks including identical-ID crossrole reuse, original split isolation, other-CIK aliases inside a selected component, canonical payload/persisted key recovery, and partial protocol byte preservation.",
+    "new_source_acquisitions": 0,
+    "recorded_at_utc": "2026-11-14T19:32:30.994624+00:00"
+  },
+  "artifacts": [
+    "scripts/prepare_precision_cohorts_round5.py",
+    "tests/test_precision_cohorts_round5.py",
+    "data/experiments/round5_precision/feasibility.json",
+    "data/experiments/round5_precision/sampling_protocol.json",
+    "data/experiments/round5_precision/cohort_manifest.json",
+    "data/experiments/round5_precision/new_training.parquet",
+    "data/experiments/round5_precision/validation.parquet",
+    "data/experiments/round5_precision/locked_test.fernet",
+    "data/experiments/round5_precision/excluded_components.csv",
+    "data/experiments/round5_precision/excluded_alias_keys.json",
+    "data/experiments/round5_precision/cohort_validation.json"
+  ],
+  "limitations": [
+    "New labels are cached SEC filer-name associations and constructed different-filer controls, not newly primary-adjudicated legal/business/security identity.",
+    "EndpointCIKs and known alias components are reported separately from connected sampling units; none is a guarantee of distinct ultimate-parent business families.",
+    "Historical-stock screening is not current listing or population prevalence; same publisher/time conventions remain.",
+    "Blinding is procedural because deterministic frozen metadata inputs exist; model developer/root received no locked identities, labels or key before authorization.",
+    "Inherited used-set-copy partner filtering made the one construction slow; unchanged frozen code completed correctly. This is performance overhead, not extra sampling or inference."
+  ],
+  "next_step": "Model owner registers the bounded3candidate/threshold-grid experiment before all fits and validation scores. Choose model/threshold using only new validation, freeze choice/code/model, then root verifies hashes and authorizes one locked unseal. Never refit on validation or tune after locked results.",
+  "tags": [
+    "round5",
+    "precision",
+    "offline",
+    "disjoint_cohorts",
+    "weak_labels",
+    "train_validation_test",
+    "pre_score",
+    "peer_review",
+    "key_persistence"
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "question": "How does retained name-token overlap differ between the old frozen benchmark and the already known weak-development pairs?",
+  "actor": "Codex / bounded post-test domain-composition diagnosis",
+  "event_date": "2026-11-14",
+  "action": "Compared only the old frozen original_pairs snapshot and known weak_development file, using the identical existing stateless name normalizer and class-specific core-token Jaccard. Reported class/kind counts, zero-overlap and empty-core fractions, deterministic row-order illustrations and pair-weighted ECDFs. No fit, model loading, score calls, fresh/private test access or candidate changes.",
+  "outcome": "Positive-pair median overlap changes from 1.00 to 0.00; mean overlap from 0.894467 to 0.205524; no-overlap fraction from 1.75% to 63.50%. Different negative sampling mixtures are also documented. This is descriptive evidence of lexical composition shift, not proof of error causation or an independent performance result.",
+  "status": "verified",
+  "evidence": {
+    "counts": {
+      "old_benchmark": {
+        "all_pairs": 20604,
+        "positive_pairs": 8135,
+        "negative_pairs": 12469,
+        "endpoint_filers": 15817,
+        "pair_kind_counts": {
+          "positive": 8135,
+          "random": 7500,
+          "near_same_first_word": 4956,
+          "hard_same_ticker": 13
+        }
+      },
+      "weak_development": {
+        "all_pairs": 444,
+        "positive_pairs": 200,
+        "negative_pairs": 244,
+        "endpoint_filers": 444,
+        "pair_kind_counts": {
+          "same_cik_former_name": 200,
+          "hash_random_distinct_filer": 200,
+          "near_first_core_token": 44
+        }
+      }
+    },
+    "class_statistics": [
+      {
+        "dataset": "old_benchmark",
+        "label": 1,
+        "label_description": "Existing same-filer/source-association weak label",
+        "pairs": 8135,
+        "mean_jaccard": 0.8944670108284122,
+        "median_jaccard": 1.0,
+        "q25_jaccard": 1.0,
+        "q75_jaccard": 1.0,
+        "zero_overlap_pairs": 142,
+        "zero_overlap_fraction": 0.01745543945912723,
+        "same_core_token_set_pairs": 6714,
+        "same_core_token_set_fraction": 0.8253226797787339,
+        "empty_core_endpoint_pairs": 2
+      },
+      {
+        "dataset": "old_benchmark",
+        "label": 0,
+        "label_description": "Existing distinct-filer weak label",
+        "pairs": 12469,
+        "mean_jaccard": 0.12544302657542317,
+        "median_jaccard": 0.0,
+        "q25_jaccard": 0.0,
+        "q75_jaccard": 0.25,
+        "zero_overlap_pairs": 7381,
+        "zero_overlap_fraction": 0.5919480311171705,
+        "same_core_token_set_pairs": 188,
+        "same_core_token_set_fraction": 0.015077391931991339,
+        "empty_core_endpoint_pairs": 4
+      },
+      {
+        "dataset": "weak_development",
+        "label": 1,
+        "label_description": "Existing same-filer/source-association weak label",
+        "pairs": 200,
+        "mean_jaccard": 0.20552380952380955,
+        "median_jaccard": 0.0,
+        "q25_jaccard": 0.0,
+        "q75_jaccard": 0.3333333333333333,
+        "zero_overlap_pairs": 127,
+        "zero_overlap_fraction": 0.635,
+        "same_core_token_set_pairs": 21,
+        "same_core_token_set_fraction": 0.105,
+        "empty_core_endpoint_pairs": 0
+      },
+      {
+        "dataset": "weak_development",
+        "label": 0,
+        "label_description": "Existing distinct-filer weak label",
+        "pairs": 244,
+        "mean_jaccard": 0.05438784803538902,
+        "median_jaccard": 0.0,
+        "q25_jaccard": 0.0,
+        "q75_jaccard": 0.0,
+        "zero_overlap_pairs": 199,
+        "zero_overlap_fraction": 0.8155737704918032,
+        "same_core_token_set_pairs": 0,
+        "same_core_token_set_fraction": 0.0,
+        "empty_core_endpoint_pairs": 0
+      }
+    ],
+    "input_hashes_unchanged": true,
+    "model_fits": 0,
+    "model_score_calls": 0,
+    "fresh_private_holdout_accessed": false
+  },
+  "artifacts": [
+    "scripts/diagnose_round4_training_domain_shift.py",
+    "data/validation/round4/training_domain_shift.json",
+    "docs/ROUND4_TRAINING_DOMAIN_SHIFT.md",
+    "docs/figures/round4_training_domain_shift.png"
+  ],
+  "limitations": [
+    "Descriptive lexical composition, not independent model performance, statistical significance or proof of why any classifier failed.",
+    "Existing weak labels and sampling recipes differ: contemporaneous cross-source same-CIK names versus current/former SEC filer names; negative kind proportions differ too.",
+    "Set overlap1 does not establish cosmetic-only variation; lower overlap does not establish a legal rename, distinct business or legal identity.",
+    "The existing heuristic normalizer removes legal/security/jurisdiction terms and some words; empty-core cases remain explicitly counted.",
+    "Pairs can share issuers or aliases, so these are pair-weighted empirical distributions, not independent issuer samples or population estimates.",
+    "This diagnosis followed the first test and is not its preregistration, a fresh-test inspection, a new feature/model criterion or causal attribution."
+  ],
+  "next_step": "Integrator may cite the descriptive shift and limitations; stop after this one comparison. Do not change the fixed candidate, feature set or evaluation criterion using this diagnostic.",
+  "tags": [
+    "round4",
+    "post-test-diagnostic",
+    "domain-composition",
+    "stateless-Jaccard",
+    "no-refit",
+    "no-fresh-holdout-access"
+  ]
+}

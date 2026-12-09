@@ -1,0 +1,13 @@
+{
+  "actor": "Codex / final publication-link verification",
+  "event_date": "2026-11-14",
+  "question": "Do every report link and archived reproduction script refer to a real final artifact?",
+  "action": "A final local-link scan found that the main results linked a separate remediation REPORT.md which the frozen scorer did not generate. Added a publication-only report generator to summarize_round4.py, using verified cached metrics, per-kind confusion counts and paired-unit intervals. Regenerated the linked report and refreshed the archived reproduction-script hash manifest. No registered scorer, model, source data or saved prediction was changed.",
+  "outcome": "All39 local links across the main continuation, results, README and separate remediation report now resolve. Source-refresh journal artifact paths exist; current source/cache fingerprints still match the successful core and reports checkpoint. The archived wheel remains unchanged with all41 package Python files matching the tested checkout. This clarifies the publication completeness described in R000174; its source counts,527 passed tests and model results are unchanged.",
+  "status": "corrected",
+  "supersedes": "R000174",
+  "artifacts": ["scripts/summarize_round4.py", "data/experiments/round4_remediation/REPORT.md", "docs/ROUND4_CONTINUATION_REVIEW.md", "data/validation/round4/wheel_source_byte_parity.json"],
+  "limitations": ["The added report is a readable derivative, not another independent experiment or a modification of the immutable assessment."],
+  "next_step": "Deliver the completed report, graphs and exact performance/false-match tradeoff; no further fitting, scoring, resampling or acquisition in this bounded study.",
+  "tags": ["round4", "publication-correction", "local-links", "reproducible-report", "no-model-change"]
+}

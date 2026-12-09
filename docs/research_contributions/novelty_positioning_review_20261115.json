@@ -1,0 +1,50 @@
+{
+  "actor": "Codex / honest novelty and positioning review",
+  "event_date": "2026-11-15",
+  "status": "verified",
+  "question": "Is Ticker Afterlife genuinely interesting and new, or do equivalent core capabilities already exist?",
+  "action": "Compared current project claims and frozen ML findings with primary provider documentation and existing linking literature. Checked historical functionality, free access versus local download/platform use, and limits of the measured contribution. No models, data inputs or slides changed.",
+  "outcome": "The core idea is established. QuantConnect is an important previously omitted example of historical symbol-change/delisting infrastructure with free cloud access; free access alone cannot establish novelty. CRSP, OpenFIGI, Massive and public reference projects cover overlapping needs. Ticker Afterlife is defensible as an applied class implementation and evidence-backed audit study; scientific novelty, complete coverage, freely redistributable full data, legal accuracy and superiority over existing platforms remain unproven.",
+  "evidence": {
+    "primary_provider_pages_verified": [
+      "QuantConnect US Equity Security Master product and documentation",
+      "CRSP current permanent-ID provider page",
+      "OpenFIGI API overview",
+      "Massive All Tickers",
+      "Adanos Free Ticker Database README"
+    ],
+    "local_ML_limit": "238versus233source agreements on293rows; both fixed20-case queues find20source disagreements;55reference candidates absent. No date-feature ablation or prospective stronger normalized-name comparator.",
+    "additional_lead": "SymbologyData homepage advertises related features; ownership, real coverage and accessible dataset were not established, so it is not an audited independent comparator.",
+    "class_context": "User supplied professor approval and a request for a small ML exercise, not a new algorithm."
+  },
+  "source_urls": [
+    "https://www.quantconnect.com/data/quantconnect-us-equity-security-master",
+    "https://www.quantconnect.com/docs/v2/writing-algorithms/datasets/quantconnect/us-equity-security-master",
+    "https://indexes.morningstar.com/research-data-products/permno",
+    "https://www.openfigi.com/api/overview",
+    "https://massive.com/docs/rest/stocks/tickers/all-tickers",
+    "https://github.com/adanos-software/free-ticker-database",
+    "https://www.vldb.org/pvldb/vol4/p956-li.pdf",
+    "https://arxiv.org/abs/2411.02695"
+  ],
+  "limitations": [
+    "Bounded prior-art search is not proof that no identical implementation exists.",
+    "Provider feature descriptions were checked; no dataset was purchased or empirically benchmarked against this project.",
+    "Free cloud availability does not imply open redistribution, free local downloads or free underlying prices.",
+    "Interest for a class is a reasoned assessment, not a scientific novelty determination or grade guarantee."
+  ],
+  "artifacts": [
+    "docs/SOURCE_REVIEW.md",
+    "docs/OPEN_QUESTIONS.md",
+    "docs/IDEAS.md"
+  ],
+  "next_step": "Present the project as an independently implemented, evidence-transparent historical-link audit. State existing alternatives and the modest ML result. Demonstrate primary-verified before/after cases and measure a concrete advantage on new data before asserting novelty or platform superiority.",
+  "tags": [
+    "novelty-review",
+    "existing-alternatives",
+    "QuantConnect",
+    "free-access-correction",
+    "honest-positioning",
+    "class-versus-research"
+  ]
+}

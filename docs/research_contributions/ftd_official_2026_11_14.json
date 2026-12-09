@@ -1,0 +1,141 @@
+[
+  {
+    "question": "Can official SEC FTD archives now be retrieved as attributed sparse evidence?",
+    "action": "Retried official downloads with the configured contact header; implemented bounded staged collection, raw ZIP SHA256 manifests, daily Parquets and sparse evidence. Downloaded 2004Q1-2006Q4, two recent files and six corporate-action windows.",
+    "outcome": "Access now succeeds. Twenty official ZIPs total 48,160,169 bytes. Nineteen accepted archives provide 2,245,343 valid daily observations and 198,478 compact evidence rows covering 42,085 symbols and 44,751 CUSIPs. The 2004Q1 archive remains quarantined. Staged for integrator review; no identity intervals or CIKs inferred.",
+    "status": "verified",
+    "actor": "Codex / official FTD source expansion",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "supersedes": [
+      "R000049"
+    ],
+    "source_urls": [
+      "https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data"
+    ],
+    "evidence": "Per-archive source URLs, dates, raw member names, hashes, counts and dispositions retained in two collection manifests. Archives share one upstream source family. Against the pre-integration 83,418-symbol discovery file (SHA256 recorded), 7,546 symbols are newly evidenced; these are not newly identified companies.",
+    "artifacts": [
+      "scripts/collect_ftd_evidence.py",
+      "scripts/summarize_ftd_collection.py",
+      "src/ticker_afterlife/sources/ftd_collection.py",
+      "data/raw/continuation/2026-11-14-ftd/collection_manifest.json",
+      "data/raw/continuation/2026-11-14-ftd-stress/collection_manifest.json",
+      "data/raw/continuation/2026-11-14-ftd/ftd_evidence_combined.parquet",
+      "data/raw/continuation/2026-11-14-ftd/combined_collection_summary.json"
+    ],
+    "limitations": "Bounded sample, not complete history or common-stock-only coverage. Sparse settlement rows do not establish continuous identity, live securities, trading dates or contemporary information availability.",
+    "next_step": "Integrator should verify hashes and import accepted compact evidence idempotently; keep daily caches and quarantine outside identity inference.",
+    "tags": [
+      "SEC",
+      "FTD",
+      "CUSIP",
+      "source-acquisition",
+      "access-correction"
+    ]
+  },
+  {
+    "question": "Must an official second-half FTD file start on calendar day 16?",
+    "action": "Independently parsed raw settlement-date fields with datetime.strptime, checking exact first/last lines and per-date counts against archive_period().",
+    "outcome": "No. Our guard incorrectly required day 16. Official October 2020, June 2021 and September 2026 second-half files include day 15: 5,014, 6,489 and 5,812 raw rows respectively. The guard now permits day 15 in either half as an inclusive validation-envelope allowance. Exact row dates remain unchanged; cached ZIPs were reprocessed offline and prior false rejections retained in sidecar validation_history. This corrects our parser, not SEC data.",
+    "status": "corrected",
+    "actor": "Codex / official FTD source expansion",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "source_urls": [
+      "https://www.sec.gov/files/data/fails-deliver-data/cnsfails202609b.zip",
+      "https://www.sec.gov/files/data/fails-deliver-data/cnsfails202010b.zip",
+      "https://www.sec.gov/files/data/fails-deliver-data/cnsfails202106b.zip"
+    ],
+    "evidence": "Sixteen FTD tests pass, including day-15 acceptance, day-14/wrong-month rejection, quarter rejection, offline staging, release preservation and raw-hash tamper rejection.",
+    "artifacts": [
+      "src/ticker_afterlife/sources/ftd.py",
+      "src/ticker_afterlife/sources/ftd_collection.py",
+      "tests/test_ftd.py",
+      "tests/test_ftd_collection.py"
+    ],
+    "limitations": "The envelope is not an exact coverage, publication or knowledge-time window, nor a claim of a universal disjoint half-month partition.",
+    "next_step": "Preserve exact row dates and deduplicate any archive overlap without counting it as independent evidence.",
+    "tags": [
+      "date-semantics",
+      "parser-correction",
+      "regression-tests"
+    ]
+  },
+  {
+    "question": "Does the official 2004Q1 archive disagree with a calendar-quarter envelope after independent raw inspection?",
+    "action": "Opened cnsp_sec_fails_200403.txt inside the original official ZIP and independently checked raw date fields and boundary lines.",
+    "outcome": "The member contains 25,381 valid raw settlement-date rows from 2004-03-22 through 2004-04-01; 2,826 rows carry April 1. The entire ZIP remains preserved and quarantined with member names, raw boundary-line samples and out-of-period counts. It contributes no accepted evidence.",
+    "status": "verified",
+    "actor": "Codex / official FTD source expansion",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "source_urls": [
+      "https://www.sec.gov/files/data/fails-deliver-data/cnsp_sec_fails_2004q1.zip"
+    ],
+    "evidence": "Independent raw date counts: 2004-04-01 has 2,826 rows outside January-March. Exact first/last raw lines are retained in the archive sidecar.",
+    "artifacts": [
+      "data/raw/continuation/2026-11-14-ftd/cnsp_sec_fails_2004q1.zip",
+      "data/raw/continuation/2026-11-14-ftd/cnsp_sec_fails_2004q1.zip.json"
+    ],
+    "limitations": "This establishes a filename/calendar-quarter mismatch, not that every row is wrong. Partial salvage has not been adjudicated.",
+    "next_step": "Compare overlapping April 1 rows with 2004Q2 before considering documented row-level salvage.",
+    "tags": [
+      "quarantine",
+      "primary-source-validation"
+    ]
+  },
+  {
+    "question": "Can FTD CUSIP observations pin ticker switches or share cancellation dates?",
+    "action": "Examined dated GOOG/GOOGL and HTZ/HTZGQ/HTZZ identifiers in six targeted corporate-action windows.",
+    "outcome": "The reports distinguish security identifiers but can retain old printed symbols after trading events. Old HTZ CUSIP 42806J106 appears on 2020-11-02; HTZGQ with that CUSIP appears on 2021-07-01 after June 30 cancellation. New HTZZ/HTZ uses 42806J700. In April 2014 GOOG changes observed CUSIP from 38259P508 to 38259P706 while GOOGL uses 38259P508. Evidence notes now explicitly exclude live-security and trading-date inference.",
+    "status": "verified",
+    "actor": "Codex / official FTD source expansion",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "source_urls": [
+      "https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data"
+    ],
+    "evidence": "Daily report observations and source-member names retained separately from corporate-action facts. No transition date or CIK was inferred.",
+    "artifacts": [
+      "src/ticker_afterlife/sources/ftd.py",
+      "data/raw/continuation/2026-11-14-ftd-stress/ftd_stress_security_observations.parquet",
+      "scripts/summarize_ftd_collection.py"
+    ],
+    "limitations": "Sparse settlement reports can refer to unsettled obligations. First/last report dates are not listing, symbol-effective or cancellation dates.",
+    "next_step": "Use CUSIP contrasts as attributed security evidence while preserving report-date versus trading-date semantics.",
+    "tags": [
+      "Hertz",
+      "Google",
+      "security-identity",
+      "CUSIP"
+    ]
+  },
+  {
+    "question": "Can the 1.49GB SEC-attributed Hugging Face mirror be inspected with a bounded request?",
+    "action": "Requested bytes 0-1023 with HTTP Range; retained that prefix, publisher README and SHA256 manifest.",
+    "outcome": "HTTP 206 returned 1,024 bytes from a 1,492,753,771-byte CSV. Header and first visible 2010-01-04 rows were verified, including explicit CLOSEOUT TEST securities. This resolves bounded-preview access, not authentication or full coverage. Official SEC ZIPs were used for new evidence instead.",
+    "status": "partial",
+    "actor": "Codex / official FTD source expansion",
+    "event_date": "2026-11-14",
+    "record_origin": "live",
+    "supersedes": [
+      "R000057"
+    ],
+    "source_urls": [
+      "https://huggingface.co/datasets/XOOMAR/sec-fails-to-deliver/resolve/main/sec-fails-to-deliver.csv",
+      "https://huggingface.co/datasets/XOOMAR/sec-fails-to-deliver/raw/main/README.md"
+    ],
+    "evidence": "HTTP Content-Range bytes 0-1023/1492753771; exact 1,024-byte prefix cached. No mirror rows ingested.",
+    "artifacts": [
+      "data/raw/continuation/2026-11-14-ftd/hf_bounded_probe/manifest.json",
+      "data/raw/continuation/2026-11-14-ftd/hf_bounded_probe/prefix_0_1023.csv.part"
+    ],
+    "limitations": "Only a tiny prefix was inspected. No claim about full mirror content, independent provenance or completeness.",
+    "next_step": "Keep mirror investigation optional while official access works; distinguish test instruments from real coverage.",
+    "tags": [
+      "Hugging-Face",
+      "bounded-acquisition",
+      "mirror-validation"
+    ]
+  }
+]
