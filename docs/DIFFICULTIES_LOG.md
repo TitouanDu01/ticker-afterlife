@@ -18,6 +18,21 @@ what it taught. Newest first. The hash-chained technical record stays in
   ranking: the C-index ceiling is about 0.72-0.73. What makes a ticker come back is mostly the
   symbol itself (a real word, short) and the hot-IPO climate, not the size or fame of the old
   company. That is a finding, not a failure; it is reported as such.
+- **Prospectuses 1996-2004 first gave almost nothing** (+175 periods, +45 tickers): fed as
+  "symbol lists", their exact EDGAR CIK was thrown away (the list reader blanks the cik column)
+  and the company name had to be matched again. Fix: a proper claim source `prospectus_424b`
+  (ticker + filer CIK + filing day, weight 0.6, weak owner like 10-K mentions). Check on
+  2003-11..2004-12 where owners are known: 94 % same CIK; most of the rest are the same group
+  under another CIK (parent/subsidiary), ~3 % truly wrong (a spin-off's prospectus quoting the
+  parent's symbol, a foreign company's home symbol).
+- **Prospectus result after two rebuilds:** first rebuild dropped prospectus-only periods out of
+  scope (no security type); prospectuses now count as issuer-stated (common stock), like 10-Ks.
+  NYSE+NASDAQ stock periods 30,985 -> 31,480, tickers 25,451 -> 25,736, periods starting before
+  2003-10 20,877 -> 21,251; 3,549 periods now confirmed by a prospectus (e.g. TWTR = Tweeter from
+  1998-07-15). Tests 775 pass, quality 0 errors, gold 18/18.
+- **Repo made public by the owner's choice.** Consequence: the full state (CUSIPs, vendor rows)
+  is only stored encrypted (`bootstrap/`, `state.tar.gz.enc`, key in a secret); raw files, third-
+  party snapshots and vendor price panels stay out of git. Tests still pass without them (775).
 - **GitHub repo created Public** although the plan said private (vendor terms, CUSIPs in the
   state file): nothing pushed until the user changes the visibility. Chrome clicks froze the
   GitHub page twice; form filling worked, the user clicked the last buttons.

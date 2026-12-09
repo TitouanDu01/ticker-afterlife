@@ -47,6 +47,7 @@ CIK_SOURCES = {           # source -> vote weight
     "edgar_fts": 0.6,      # 2001-2003 owners found in 8-K press releases (mid-year points)
     "nasdaq_com": 0.5,     # 2000-03 Nasdaq.com lists, CIK linked by name (see backfill_nasdaq_com.py)
     "tenk_item5": 0.6,     # 1993-2003 symbol stated by the filer in 10-K Item 5; dated by report year only
+    "prospectus_424b": 0.6,  # 1996-2004 symbol stated in the filer's own IPO/offering prospectus, on the filing day
     "regsho": 0.5,         # Nasdaq Reg SHO threshold lists 2005+: dated ticker + name, CIK by exact SEC name
     "openfigi_last": 0.25,  # OpenFIGI last ticker, undated: placed in the CIK's last filing year
 }
@@ -72,7 +73,7 @@ SOURCE_PRIORITY = {"sec_daily": 3, "sec_verified_additions": 3, "sec_primary_add
                    "massive_daily": 1, "massive_hist": 1}
 NAME_SOURCES = ["nasdaq_daily", "rr_symbols", "nasdaq_cross", "cmu_2008", "wb_nasdaq_traded", "wb_nasdaq_other", "wb_nasdaq_listed"]
 SOURCE_FAMILIES = {
-    **{s: "sec" for s in ("sec_daily", "sec_verified_additions", "sec_primary_additions", "sec_verified_round2", "sec_primary_round2", "wb_sec_company_tickers", "wb_sec_ticker_txt", "edgar_fts", "tenk_item5")},
+    **{s: "sec" for s in ("sec_daily", "sec_verified_additions", "sec_primary_additions", "sec_verified_round2", "sec_primary_round2", "wb_sec_company_tickers", "wb_sec_ticker_txt", "edgar_fts", "tenk_item5", "prospectus_424b")},
     **{s: "massive" for s in ("massive_hist", "massive_daily")},
     "openfigi_last": "openfigi",
     OBSERVED_SOURCE: "openfigi",
@@ -1010,7 +1011,7 @@ def directory_sightings(path=None, fiche_path=None) -> dict[str, list[tuple[int,
 
 
 OBSERVED_FLAGS = {DIRECTORY_FLAG, FICHE_FLAG, LIST_FLAG, NASD_FLAG, MAGAZINE_FLAG}     # the ticker and the name were printed together that day
-WEAK_OWNER_SOURCES = YEAR_SOURCES | SEARCH_SOURCES           # owner read from a filing's text
+WEAK_OWNER_SOURCES = YEAR_SOURCES | SEARCH_SOURCES | {"prospectus_424b"}          # owner read from a filing's text
 
 
 def drop_sandwiched_weak_claims(claims: pd.DataFrame, sightings: dict, names: dict) -> pd.DataFrame:

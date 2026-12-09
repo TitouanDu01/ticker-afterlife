@@ -1,29 +1,8 @@
 # Results
 
-Generated: 2026-11-16T17:31:08+00:00
+Generated: 2026-12-09T02:18:20+00:00
 
 These are retrospective identity checks. They do not establish that historical identities were known at the time, and the small gold set is a smoke test, not an estimate of population accuracy.
-
-## 16 November 2026: fresh small-ML and graph pilot
-
-[Full experiment, protocol, exact metrics and figure](GRAPH_ML_PILOT_20261116.md).
-On 815 newly eligible SEC literal-name nodes from 766 CIKs, all 331,705 pairs
-contain only 57 weak same-CIK positives. The unchanged 11-feature logistic
-matcher finds 21 positives and 1,984 false matches (precision 1.05%, recall
-36.84%); the unchanged fuzzy rule finds 19 positives and 629 false matches
-(precision 2.93%, recall 33.33%). Zero models were fitted or selected.
-
-At the same 20-edge review budget, combined bridge/confidence withdrawal
-reduces rule-implied false pairs 5,513 to 3,472 without losing true implied
-pairs, versus 5,407 false pairs under confidence-only withdrawal. On the ML
-graph it reduces 60,948 false implied pairs to 43,990 but loses 3 of 27 true
-implied pairs; confidence-only retains all 27. Thus the **predeclared joint
-graph criterion FAILS**. All queues find 20/20 source-disagreeing direct edges,
-so error-discovery yield does not improve. These are source-derived name-family
-labels, not primary legal/security truth or market-wide precision; only 41 CIKs
-have multiple names. No canonical data/model was changed and all 385 frozen
-artifacts remain unchanged. The earlier release checks and experiments below
-retain their original scopes.
 
 ## 1. Gold cases: 18 / 18 correct
 
@@ -306,63 +285,63 @@ Quant-Lodge: 1,509 old -> new symbol pairs with CIK. Old ticker carries that CIK
 
 ## 4. Ticker reuse
 
-- tickers: 66,844
-- used by 2+ different companies: 10,952
-- same company, new CIK (reorganizations): 1,518
+- tickers: 66,928
+- used by 2+ different companies: 11,038
+- same company, new CIK (reorganizations): 1,472
 
 Highest collision risk:
 
 | ticker   |   n_issuers |   n_companies |   n_segments | first_seen   | last_seen   | is_active   | reused   | cik_changed   |   boundary_gap_days |   conflict_days |   single_source_share |   single_source_family_share |   collision_risk_score |
 |:---------|------------:|--------------:|-------------:|:-------------|:------------|:------------|:---------|:--------------|--------------------:|----------------:|----------------------:|-----------------------------:|-----------------------:|
-| AAC      |           8 |             7 |            8 | 1988-10-19   | 2026-11-13  | True        | True     | True          |                4914 |               0 |                 0.625 |                        0.625 |                    100 |
-| CCS      |           7 |             7 |            7 | 1988-10-19   | 2026-11-13  | True        | True     | False         |                4681 |               0 |                 0.857 |                        0.857 |                    100 |
-| COOL     |           6 |             6 |            8 | 1987-06-01   | 2026-11-15  | True        | True     | False         |                3009 |            2179 |                 0.375 |                        0.5   |                    100 |
-| STG      |           7 |             7 |            8 | 1976-01-02   | 2026-11-13  | True        | True     | False         |               10587 |              91 |                 0.875 |                        0.875 |                    100 |
-| SG       |           6 |             6 |            9 | 1990-07-29   | 2026-11-13  | True        | True     | False         |                7260 |               0 |                 0.778 |                        0.778 |                    100 |
-| INTR     |           7 |             7 |            7 | 1982-12-31   | 2026-11-13  | True        | True     | False         |               10985 |               1 |                 0.857 |                        0.857 |                    100 |
 | EYE      |           6 |             6 |            6 | 1990-12-31   | 2026-11-13  | True        | True     | False         |                6158 |               0 |                 0.667 |                        0.667 |                    100 |
-| AMRS     |           5 |             5 |            5 | 1984-02-03   | 2023-08-21  | False       | True     | False         |                6118 |             476 |                 0.8   |                        0.8   |                    100 |
-| HOLD     |           6 |             6 |            7 | 1992-07-31   | 2026-11-15  | True        | True     | False         |                8256 |               1 |                 0.857 |                        0.857 |                    100 |
-| DMC      |           6 |             6 |            6 | 1988-10-19   | 2026-11-13  | True        | True     | False         |                8171 |               0 |                 0.667 |                        0.667 |                    100 |
-| APP      |           6 |             6 |            8 | 1988-10-19   | 2026-11-13  | True        | True     | False         |                6830 |               0 |                 0.875 |                        0.875 |                    100 |
-| GRN      |           6 |             6 |            6 | 1982-05-10   | 2026-11-13  | True        | True     | False         |                3196 |             141 |                 0.833 |                        0.833 |                    100 |
-| NETX     |           6 |             6 |            7 | 1987-01-23   | 2026-02-20  | False       | True     | False         |               11731 |             237 |                 1     |                        1     |                    100 |
+| BN       |           5 |             5 |            5 | 1988-01-02   | 2026-11-13  | True        | True     | False         |                7366 |             439 |                 0.8   |                        0.8   |                    100 |
 | NEW      |           6 |             6 |           15 | 1988-10-19   | 2022-05-11  | False       | True     | False         |                9271 |               0 |                 0.933 |                        0.933 |                    100 |
-| SMC      |           6 |             6 |            7 | 1991-01-01   | 2026-11-13  | True        | True     | False         |                7532 |               0 |                 0.857 |                        0.857 |                    100 |
+| NETL     |           6 |             6 |            6 | 1996-08-12   | 2026-11-15  | True        | True     | False         |                4836 |               0 |                 0.667 |                        0.667 |                    100 |
+| SCA      |           6 |             6 |            7 | 1988-10-19   | 2026-11-15  | True        | True     | False         |                9715 |               0 |                 0.714 |                        0.714 |                    100 |
+| CTEK     |           7 |             7 |            8 | 1987-07-02   | 2022-09-01  | False       | True     | False         |                5502 |             775 |                 0.875 |                        0.875 |                    100 |
+| NETX     |           6 |             6 |            7 | 1987-01-23   | 2026-02-20  | False       | True     | False         |               11731 |             237 |                 1     |                        1     |                    100 |
+| WEST     |           6 |             6 |            6 | 1987-07-02   | 2026-11-13  | True        | True     | False         |               10220 |               0 |                 0.833 |                        0.833 |                    100 |
+| INTR     |           7 |             7 |            7 | 1982-12-31   | 2026-11-13  | True        | True     | False         |               10985 |               1 |                 0.857 |                        0.857 |                    100 |
+| HOLD     |           6 |             6 |            7 | 1992-07-31   | 2026-11-15  | True        | True     | False         |                8256 |               1 |                 0.857 |                        0.857 |                    100 |
+| CCS      |           7 |             7 |            7 | 1988-10-19   | 2026-11-13  | True        | True     | False         |                4681 |               0 |                 0.857 |                        0.857 |                    100 |
+| SEA      |           7 |             7 |            7 | 1994-11-08   | 2026-11-15  | True        | True     | False         |                3553 |               0 |                 0.857 |                        0.857 |                    100 |
+| ACOM     |           6 |             6 |            6 | 1988-01-02   | 2026-11-15  | True        | True     | False         |               10792 |             663 |                 0.833 |                        0.833 |                    100 |
+| DMC      |           6 |             6 |            6 | 1988-10-19   | 2026-11-13  | True        | True     | False         |                8171 |               0 |                 0.667 |                        0.667 |                    100 |
+| COOL     |           6 |             6 |            8 | 1987-06-01   | 2026-11-15  | True        | True     | False         |                3009 |            2179 |                 0.375 |                        0.5   |                    100 |
 
 ## 6. Coverage (periods alive on July 1 of each year)
 
 |   year |   tickers |   with_cik |
 |-------:|----------:|-----------:|
-|   1995 |     11408 |       7389 |
-|   1996 |     11808 |       8692 |
-|   1997 |     11925 |       8946 |
-|   1998 |     12582 |       9453 |
-|   1999 |     14311 |       9996 |
-|   2000 |     12122 |       9949 |
-|   2001 |     11939 |      10281 |
-|   2002 |     11706 |      10327 |
-|   2003 |     11184 |      10103 |
-|   2004 |     11600 |      10515 |
-|   2005 |      8976 |       8819 |
-|   2006 |      8830 |       8650 |
-|   2007 |      8887 |       8709 |
-|   2008 |      8845 |       8651 |
-|   2009 |      8174 |       8013 |
-|   2010 |      8865 |       8582 |
-|   2011 |      8810 |       8508 |
-|   2012 |      8845 |       8512 |
-|   2013 |      8727 |       8395 |
-|   2014 |      8921 |       8566 |
-|   2015 |      9041 |       8636 |
-|   2016 |      8978 |       8535 |
-|   2017 |      9022 |       8519 |
-|   2018 |      9043 |       8559 |
-|   2019 |      9255 |       8585 |
-|   2020 |      9439 |       8689 |
-|   2021 |     11008 |      10061 |
-|   2022 |     12568 |      11282 |
-|   2023 |     11673 |      10468 |
-|   2024 |     11069 |       9599 |
-|   2025 |     11628 |       9681 |
-|   2026 |     15404 |      13052 |
+|   1995 |     11419 |       7429 |
+|   1996 |     11895 |       8823 |
+|   1997 |     11925 |       8994 |
+|   1998 |     12434 |       9361 |
+|   1999 |     14165 |       9930 |
+|   2000 |     11910 |       9798 |
+|   2001 |     11701 |      10104 |
+|   2002 |     11511 |      10182 |
+|   2003 |     11045 |       9998 |
+|   2004 |     11481 |      10423 |
+|   2005 |      8936 |       8781 |
+|   2006 |      8800 |       8622 |
+|   2007 |      8861 |       8685 |
+|   2008 |      8822 |       8630 |
+|   2009 |      8157 |       7998 |
+|   2010 |      8849 |       8567 |
+|   2011 |      8798 |       8497 |
+|   2012 |      8830 |       8498 |
+|   2013 |      8714 |       8383 |
+|   2014 |      8912 |       8558 |
+|   2015 |      9032 |       8628 |
+|   2016 |      8973 |       8531 |
+|   2017 |      9016 |       8513 |
+|   2018 |      9038 |       8554 |
+|   2019 |      9251 |       8581 |
+|   2020 |      9436 |       8686 |
+|   2021 |     11005 |      10058 |
+|   2022 |     12564 |      11278 |
+|   2023 |     11671 |      10466 |
+|   2024 |     11067 |       9597 |
+|   2025 |     11627 |       9680 |
+|   2026 |     15403 |      13051 |

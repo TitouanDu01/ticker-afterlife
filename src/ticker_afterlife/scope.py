@@ -29,7 +29,7 @@ NAME_CLASSES = [                       # used only when no source gives a securi
     ("preferred", re.compile(r"\bPREFERRED (?:STOCK|SHARES?)\b|\bPFD\b|\bDEPOSITARY SHARES?\b", re.I)),
     ("fund", re.compile(r"\bETF\b|\bETN\b|\bFUNDS?\s*$|\bISHARES\b|\bSPDR\b|\bPROSHARES\b", re.I)),
 ]
-ISSUER_STATED_SOURCES = {"tenk_item5", "sec_fiche"}
+ISSUER_STATED_SOURCES = {"tenk_item5", "sec_fiche", "prospectus_424b"}   # the filer states the symbol of its own shares
 LISTED_STOCK_SOURCES = {"symbol_list"}  # 1990-1996 symbol lists print stocks, with a few units and funds  # a 10-K Item 5 symbol is the registrant's common equity
 
 GROUP_BY_EXCHANGE = {
