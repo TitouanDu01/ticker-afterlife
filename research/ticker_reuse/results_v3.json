@@ -16,7 +16,9 @@
       "edgar_age_missing",
       "has_xbrl",
       "finra_missing",
-      "days_since_listed_missing"
+      "days_since_listed_missing",
+      "ret_missing",
+      "mktcap_missing"
     ],
     "feature_age_xbrl_days": {
       "median": 54.0,
@@ -197,7 +199,8 @@
       "fame": 5,
       "profile": 13,
       "size": 11,
-      "trading": 3
+      "trading": 3,
+      "price": 11
     }
   },
   "designs": {
@@ -205,19 +208,19 @@
       "chosen": {
         "family": "xgb",
         "hp": {
-          "max_depth": 3,
-          "eta": 0.02,
-          "subsample": 0.7,
+          "max_depth": 4,
+          "eta": 0.1,
+          "subsample": 1.0,
           "min_child_weight": 5,
-          "colsample_bytree": 0.8,
-          "lambda": 1.0,
-          "rounds": 250
+          "colsample_bytree": 0.5,
+          "lambda": 10.0,
+          "rounds": 45
         },
         "groups": [
           "base",
           "history"
         ],
-        "valid_c": 0.8388
+        "valid_c": 0.829
       },
       "n_train": 7058,
       "train_events_purged": 767,
@@ -266,7 +269,7 @@
               "min_samples_leaf": 10,
               "max_features": "sqrt"
             },
-            "valid_c": 0.7728
+            "valid_c": 0.7694
           },
           {
             "family": "rsf",
@@ -274,7 +277,7 @@
               "min_samples_leaf": 10,
               "max_features": 0.3
             },
-            "valid_c": 0.7677
+            "valid_c": 0.7738
           },
           {
             "family": "rsf",
@@ -282,7 +285,7 @@
               "min_samples_leaf": 30,
               "max_features": "sqrt"
             },
-            "valid_c": 0.7818
+            "valid_c": 0.7894
           },
           {
             "family": "rsf",
@@ -290,7 +293,7 @@
               "min_samples_leaf": 30,
               "max_features": 0.3
             },
-            "valid_c": 0.7854
+            "valid_c": 0.8081
           },
           {
             "family": "rsf",
@@ -298,7 +301,7 @@
               "min_samples_leaf": 60,
               "max_features": "sqrt"
             },
-            "valid_c": 0.792
+            "valid_c": 0.7905
           },
           {
             "family": "rsf",
@@ -306,7 +309,7 @@
               "min_samples_leaf": 60,
               "max_features": 0.3
             },
-            "valid_c": 0.7995
+            "valid_c": 0.804
           },
           {
             "family": "xgb",
@@ -317,9 +320,9 @@
               "min_child_weight": 20,
               "colsample_bytree": 0.8,
               "lambda": 10.0,
-              "rounds": 149
+              "rounds": 167
             },
-            "valid_c": 0.8232
+            "valid_c": 0.8106
           },
           {
             "family": "xgb",
@@ -330,9 +333,9 @@
               "min_child_weight": 1,
               "colsample_bytree": 0.5,
               "lambda": 10.0,
-              "rounds": 309
+              "rounds": 334
             },
-            "valid_c": 0.8095
+            "valid_c": 0.8087
           },
           {
             "family": "xgb",
@@ -343,9 +346,9 @@
               "min_child_weight": 20,
               "colsample_bytree": 0.5,
               "lambda": 10.0,
-              "rounds": 299
+              "rounds": 400
             },
-            "valid_c": 0.7988
+            "valid_c": 0.8054
           },
           {
             "family": "xgb",
@@ -356,9 +359,9 @@
               "min_child_weight": 1,
               "colsample_bytree": 0.5,
               "lambda": 1.0,
-              "rounds": 138
+              "rounds": 53
             },
-            "valid_c": 0.7893
+            "valid_c": 0.8173
           },
           {
             "family": "xgb",
@@ -369,9 +372,9 @@
               "min_child_weight": 5,
               "colsample_bytree": 0.5,
               "lambda": 10.0,
-              "rounds": 317
+              "rounds": 323
             },
-            "valid_c": 0.8335
+            "valid_c": 0.8203
           },
           {
             "family": "xgb",
@@ -382,9 +385,9 @@
               "min_child_weight": 20,
               "colsample_bytree": 0.8,
               "lambda": 10.0,
-              "rounds": 175
+              "rounds": 182
             },
-            "valid_c": 0.8123
+            "valid_c": 0.8154
           },
           {
             "family": "xgb",
@@ -395,9 +398,9 @@
               "min_child_weight": 20,
               "colsample_bytree": 0.5,
               "lambda": 1.0,
-              "rounds": 174
+              "rounds": 210
             },
-            "valid_c": 0.827
+            "valid_c": 0.7986
           },
           {
             "family": "xgb",
@@ -408,9 +411,9 @@
               "min_child_weight": 5,
               "colsample_bytree": 0.5,
               "lambda": 1.0,
-              "rounds": 201
+              "rounds": 219
             },
-            "valid_c": 0.8156
+            "valid_c": 0.8201
           },
           {
             "family": "xgb",
@@ -421,9 +424,9 @@
               "min_child_weight": 5,
               "colsample_bytree": 0.8,
               "lambda": 1.0,
-              "rounds": 250
+              "rounds": 267
             },
-            "valid_c": 0.8388
+            "valid_c": 0.8287
           },
           {
             "family": "xgb",
@@ -434,9 +437,9 @@
               "min_child_weight": 5,
               "colsample_bytree": 0.5,
               "lambda": 10.0,
-              "rounds": 44
+              "rounds": 45
             },
-            "valid_c": 0.7955
+            "valid_c": 0.829
           }
         ],
         "n_fit": 5738,
@@ -444,20 +447,21 @@
         "valid_events": 16
       },
       "ablation_valid": {
-        "+base": 0.8193,
-        "+history": 0.8417,
-        "+symbol": 0.8216,
-        "+climate": 0.8309,
-        "+fame": 0.8317,
-        "+profile": 0.8354,
-        "+size": 0.8315,
-        "+trading": 0.8388
+        "+base": 0.8039,
+        "+history": 0.8375,
+        "+symbol": 0.8038,
+        "+climate": 0.8135,
+        "+fame": 0.8283,
+        "+profile": 0.8308,
+        "+size": 0.8334,
+        "+trading": 0.7955,
+        "+price": 0.829
       },
       "test": {
-        "harrell_c": 0.6856,
-        "uno_c": 0.6869,
-        "auc_365d": 0.69,
-        "auc_1095d": 0.6892,
+        "harrell_c": 0.6862,
+        "uno_c": 0.6864,
+        "auc_365d": 0.6965,
+        "auc_1095d": 0.6924,
         "uno_tau_days": 3936.0
       },
       "benchmarks": {
@@ -470,52 +474,52 @@
           "uno_tau_days": 3936.0
         },
         "placebo_same_model": {
-          "harrell_c": 0.5044,
-          "uno_c": 0.5056,
-          "auc_365d": 0.5344,
-          "auc_1095d": 0.5018,
+          "harrell_c": 0.4999,
+          "uno_c": 0.5016,
+          "auc_365d": 0.553,
+          "auc_1095d": 0.4965,
           "uno_tau_days": 3936.0
         }
       },
       "test_by_period": {
         "2016-2018": {
-          "c": 0.6994,
+          "c": 0.6983,
           "n": 1847,
           "events": 284
         },
         "2019-2021": {
-          "c": 0.6497,
+          "c": 0.6483,
           "n": 2340,
           "events": 226
         },
         "2022-2024": {
-          "c": 0.7213,
+          "c": 0.7225,
           "n": 4002,
           "events": 157
         },
         "2025-2026": {
-          "c": 0.7018,
+          "c": 0.7007,
           "n": 2130,
           "events": 18
         }
       },
       "test_reuse_by_risk_decile": {
-        "1": 0.002,
-        "2": 0.0,
-        "3": 0.004,
+        "1": 0.001,
+        "2": 0.001,
+        "3": 0.003,
         "4": 0.006,
-        "5": 0.009,
-        "6": 0.002,
-        "7": 0.007,
-        "8": 0.006,
-        "9": 0.003,
+        "5": 0.004,
+        "6": 0.009,
+        "7": 0.004,
+        "8": 0.009,
+        "9": 0.001,
         "10": 0.025
       },
       "group_importance_test": {
-        "base": 0.1003,
-        "history": 0.0227
+        "base": 0.0774,
+        "history": 0.0372
       },
-      "n_trials": 29
+      "n_trials": 30
     },
     "B_size_era": {
       "chosen": {
@@ -576,7 +580,7 @@
               "min_samples_leaf": 10,
               "max_features": "sqrt"
             },
-            "valid_c": 0.666
+            "valid_c": 0.6613
           },
           {
             "family": "rsf",
@@ -584,7 +588,7 @@
               "min_samples_leaf": 10,
               "max_features": 0.3
             },
-            "valid_c": 0.6655
+            "valid_c": 0.6708
           },
           {
             "family": "rsf",
@@ -592,7 +596,7 @@
               "min_samples_leaf": 30,
               "max_features": "sqrt"
             },
-            "valid_c": 0.6689
+            "valid_c": 0.678
           },
           {
             "family": "rsf",
@@ -600,7 +604,7 @@
               "min_samples_leaf": 30,
               "max_features": 0.3
             },
-            "valid_c": 0.688
+            "valid_c": 0.6861
           },
           {
             "family": "rsf",
@@ -608,7 +612,7 @@
               "min_samples_leaf": 60,
               "max_features": "sqrt"
             },
-            "valid_c": 0.6837
+            "valid_c": 0.6931
           },
           {
             "family": "rsf",
@@ -616,7 +620,7 @@
               "min_samples_leaf": 60,
               "max_features": 0.3
             },
-            "valid_c": 0.6994
+            "valid_c": 0.6936
           },
           {
             "family": "xgb",
@@ -627,9 +631,9 @@
               "min_child_weight": 5,
               "colsample_bytree": 0.8,
               "lambda": 10.0,
-              "rounds": 27
+              "rounds": 29
             },
-            "valid_c": 0.6696
+            "valid_c": 0.6796
           },
           {
             "family": "xgb",
@@ -640,9 +644,9 @@
               "min_child_weight": 1,
               "colsample_bytree": 0.5,
               "lambda": 10.0,
-              "rounds": 70
+              "rounds": 112
             },
-            "valid_c": 0.6979
+            "valid_c": 0.6641
           },
           {
             "family": "xgb",
@@ -653,9 +657,9 @@
               "min_child_weight": 5,
               "colsample_bytree": 0.8,
               "lambda": 1.0,
-              "rounds": 8
+              "rounds": 14
             },
-            "valid_c": 0.6781
+            "valid_c": 0.6598
           },
           {
             "family": "xgb",
@@ -666,9 +670,9 @@
               "min_child_weight": 1,
               "colsample_bytree": 0.5,
               "lambda": 1.0,
-              "rounds": 74
+              "rounds": 75
             },
-            "valid_c": 0.6824
+            "valid_c": 0.6809
           },
           {
             "family": "xgb",
@@ -679,9 +683,9 @@
               "min_child_weight": 20,
               "colsample_bytree": 0.8,
               "lambda": 10.0,
-              "rounds": 59
+              "rounds": 63
             },
-            "valid_c": 0.7089
+            "valid_c": 0.7161
           },
           {
             "family": "xgb",
@@ -692,9 +696,9 @@
               "min_child_weight": 1,
               "colsample_bytree": 0.5,
               "lambda": 1.0,
-              "rounds": 8
+              "rounds": 15
             },
-            "valid_c": 0.6473
+            "valid_c": 0.6706
           },
           {
             "family": "xgb",
@@ -705,9 +709,9 @@
               "min_child_weight": 20,
               "colsample_bytree": 0.8,
               "lambda": 1.0,
-              "rounds": 104
+              "rounds": 117
             },
-            "valid_c": 0.713
+            "valid_c": 0.7126
           },
           {
             "family": "xgb",
@@ -718,9 +722,9 @@
               "min_child_weight": 1,
               "colsample_bytree": 0.5,
               "lambda": 10.0,
-              "rounds": 159
+              "rounds": 135
             },
-            "valid_c": 0.6818
+            "valid_c": 0.6753
           },
           {
             "family": "xgb",
@@ -731,9 +735,9 @@
               "min_child_weight": 5,
               "colsample_bytree": 0.8,
               "lambda": 10.0,
-              "rounds": 120
+              "rounds": 133
             },
-            "valid_c": 0.6751
+            "valid_c": 0.674
           },
           {
             "family": "xgb",
@@ -744,9 +748,9 @@
               "min_child_weight": 5,
               "colsample_bytree": 0.5,
               "lambda": 10.0,
-              "rounds": 79
+              "rounds": 126
             },
-            "valid_c": 0.6745
+            "valid_c": 0.6615
           }
         ],
         "n_fit": 2194,
@@ -761,7 +765,8 @@
         "+fame": 0.7419,
         "+profile": 0.7235,
         "+size": 0.7212,
-        "+trading": 0.727
+        "+trading": 0.727,
+        "+price": 0.727
       },
       "test": {
         "harrell_c": 0.7127,
@@ -820,8 +825,327 @@
         "base": 0.1391,
         "history": 0.0025
       },
-      "n_trials": 29
+      "n_trials": 30
+    },
+    "C_price_era": {
+      "chosen": {
+        "family": "xgb",
+        "hp": {
+          "max_depth": 3,
+          "eta": 0.05,
+          "subsample": 1.0,
+          "min_child_weight": 1,
+          "colsample_bytree": 0.5,
+          "lambda": 10.0,
+          "rounds": 334
+        },
+        "groups": [
+          "base",
+          "history",
+          "symbol",
+          "climate",
+          "fame",
+          "profile",
+          "size",
+          "trading"
+        ],
+        "valid_c": 0.7593
+      },
+      "n_train": 3182,
+      "train_events_purged": 81,
+      "n_test": 7062,
+      "test_events": 238,
+      "tuning": {
+        "trials": [
+          {
+            "family": "cox",
+            "hp": {
+              "alpha": 0.01
+            },
+            "valid_c": 0.567
+          },
+          {
+            "family": "cox",
+            "hp": {
+              "alpha": 0.1
+            },
+            "valid_c": 0.5862
+          },
+          {
+            "family": "cox",
+            "hp": {
+              "alpha": 1.0
+            },
+            "valid_c": 0.6042
+          },
+          {
+            "family": "cox",
+            "hp": {
+              "alpha": 10.0
+            },
+            "valid_c": 0.6921
+          },
+          {
+            "family": "cox",
+            "hp": {
+              "alpha": 100.0
+            },
+            "valid_c": 0.6953
+          },
+          {
+            "family": "rsf",
+            "hp": {
+              "min_samples_leaf": 10,
+              "max_features": "sqrt"
+            },
+            "valid_c": 0.6266
+          },
+          {
+            "family": "rsf",
+            "hp": {
+              "min_samples_leaf": 10,
+              "max_features": 0.3
+            },
+            "valid_c": 0.5124
+          },
+          {
+            "family": "rsf",
+            "hp": {
+              "min_samples_leaf": 30,
+              "max_features": "sqrt"
+            },
+            "valid_c": 0.6526
+          },
+          {
+            "family": "rsf",
+            "hp": {
+              "min_samples_leaf": 30,
+              "max_features": 0.3
+            },
+            "valid_c": 0.5811
+          },
+          {
+            "family": "rsf",
+            "hp": {
+              "min_samples_leaf": 60,
+              "max_features": "sqrt"
+            },
+            "valid_c": 0.748
+          },
+          {
+            "family": "rsf",
+            "hp": {
+              "min_samples_leaf": 60,
+              "max_features": 0.3
+            },
+            "valid_c": 0.6616
+          },
+          {
+            "family": "xgb",
+            "hp": {
+              "max_depth": 2,
+              "eta": 0.02,
+              "subsample": 0.7,
+              "min_child_weight": 1,
+              "colsample_bytree": 0.8,
+              "lambda": 10.0,
+              "rounds": 398
+            },
+            "valid_c": 0.7429
+          },
+          {
+            "family": "xgb",
+            "hp": {
+              "max_depth": 4,
+              "eta": 0.1,
+              "subsample": 0.7,
+              "min_child_weight": 20,
+              "colsample_bytree": 0.8,
+              "lambda": 1.0,
+              "rounds": 1
+            },
+            "valid_c": 0.5
+          },
+          {
+            "family": "xgb",
+            "hp": {
+              "max_depth": 3,
+              "eta": 0.05,
+              "subsample": 0.7,
+              "min_child_weight": 5,
+              "colsample_bytree": 0.8,
+              "lambda": 10.0,
+              "rounds": 1
+            },
+            "valid_c": 0.5
+          },
+          {
+            "family": "xgb",
+            "hp": {
+              "max_depth": 3,
+              "eta": 0.05,
+              "subsample": 0.7,
+              "min_child_weight": 20,
+              "colsample_bytree": 0.5,
+              "lambda": 1.0,
+              "rounds": 1
+            },
+            "valid_c": 0.5
+          },
+          {
+            "family": "xgb",
+            "hp": {
+              "max_depth": 3,
+              "eta": 0.05,
+              "subsample": 1.0,
+              "min_child_weight": 1,
+              "colsample_bytree": 0.5,
+              "lambda": 10.0,
+              "rounds": 334
+            },
+            "valid_c": 0.7593
+          },
+          {
+            "family": "xgb",
+            "hp": {
+              "max_depth": 2,
+              "eta": 0.1,
+              "subsample": 1.0,
+              "min_child_weight": 20,
+              "colsample_bytree": 0.5,
+              "lambda": 10.0,
+              "rounds": 1
+            },
+            "valid_c": 0.5
+          },
+          {
+            "family": "xgb",
+            "hp": {
+              "max_depth": 3,
+              "eta": 0.05,
+              "subsample": 1.0,
+              "min_child_weight": 1,
+              "colsample_bytree": 0.8,
+              "lambda": 1.0,
+              "rounds": 68
+            },
+            "valid_c": 0.7557
+          },
+          {
+            "family": "xgb",
+            "hp": {
+              "max_depth": 2,
+              "eta": 0.1,
+              "subsample": 1.0,
+              "min_child_weight": 20,
+              "colsample_bytree": 0.8,
+              "lambda": 1.0,
+              "rounds": 1
+            },
+            "valid_c": 0.5
+          },
+          {
+            "family": "xgb",
+            "hp": {
+              "max_depth": 2,
+              "eta": 0.05,
+              "subsample": 0.7,
+              "min_child_weight": 5,
+              "colsample_bytree": 0.8,
+              "lambda": 1.0,
+              "rounds": 1
+            },
+            "valid_c": 0.5
+          },
+          {
+            "family": "xgb",
+            "hp": {
+              "max_depth": 2,
+              "eta": 0.02,
+              "subsample": 1.0,
+              "min_child_weight": 1,
+              "colsample_bytree": 0.5,
+              "lambda": 10.0,
+              "rounds": 399
+            },
+            "valid_c": 0.7486
+          }
+        ],
+        "n_fit": 1162,
+        "n_valid": 1982,
+        "valid_events": 33
+      },
+      "ablation_valid": {
+        "+base": 0.7338,
+        "+history": 0.7661,
+        "+symbol": 0.7755,
+        "+climate": 0.7756,
+        "+fame": 0.7758,
+        "+profile": 0.7609,
+        "+size": 0.7746,
+        "+trading": 0.7764,
+        "+price": 0.7593
+      },
+      "test": {
+        "harrell_c": 0.7498,
+        "uno_c": 0.7629,
+        "auc_365d": 0.7853,
+        "auc_1095d": 0.7464,
+        "uno_tau_days": 1793.0
+      },
+      "benchmarks": {
+        "no_skill_c": 0.5,
+        "length_only_cox": {
+          "harrell_c": 0.4713,
+          "uno_c": 0.5235,
+          "auc_365d": 0.3947,
+          "auc_1095d": 0.4597,
+          "uno_tau_days": 1793.0
+        },
+        "placebo_same_model": {
+          "harrell_c": 0.4771,
+          "uno_c": 0.4633,
+          "auc_365d": 0.4551,
+          "auc_1095d": 0.4537,
+          "uno_tau_days": 1793.0
+        }
+      },
+      "test_by_period": {
+        "2021-2023": {
+          "c": 0.7464,
+          "n": 3680,
+          "events": 187
+        },
+        "2024-2026": {
+          "c": 0.7391,
+          "n": 3382,
+          "events": 51
+        }
+      },
+      "test_reuse_by_risk_decile": {
+        "1": 0.002,
+        "2": 0.0,
+        "3": 0.002,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.003,
+        "7": 0.003,
+        "8": 0.009,
+        "9": 0.005,
+        "10": 0.028
+      },
+      "group_importance_test": {
+        "base": 0.1293,
+        "history": 0.0831,
+        "symbol": -0.0029,
+        "climate": 0.0023,
+        "fame": 0.0005,
+        "profile": 0.0127,
+        "size": 0.0197,
+        "trading": -0.0001
+      },
+      "n_trials": 30
     }
   },
-  "total_trials": 58
+  "total_trials": 90
 }

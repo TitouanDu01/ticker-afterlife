@@ -39,6 +39,19 @@ what it taught. Newest first. The hash-chained technical record stays in
   years have at most 3 years of follow-up and the best of 58 tries is optimistic (course,
   session 7). Sub-periods stable (0.65-0.77). Top risk decile: 2.1-2.5 % reused within a year
   vs ~0.3 % in the bottom half.
+- **Prices before the release (Alpaca, owner's OK on 2026-12-10).** 10,387 releases since 2016,
+  ~1 hour at 180 requests/min; 98 % priced, market value (price x filed shares) 51 %. Two traps:
+  without `asof` Alpaca returns the symbol's *current* company (ADPT gave Adaptive
+  Biotechnologies' bars for Adeptus Health's 2017 release); split-adjusted prices use later
+  splits (ACET 19.68 -> 965). Fixed with asof = release day, raw prices, bars cut at the release,
+  windows containing a split dropped. Leak check: no price variable proxies the dating source
+  (AUC <= 0.60 against the vendor "delisted" flag). Raw bars and the derived table stay out of git.
+- **Result with prices: no gain.** On validation the price group never helped (design C:
+  0.776 -> 0.759 when added), so it was not selected. New design C (train 2016-20, test 2021+,
+  238 test reuses): XGBoost-Cox C 0.750, Uno 0.763, 1-year AUC 0.79; there symbol length alone
+  scores 0.47 (the length effect flips after 2020, when 4-letter SPAC-era symbols were taken).
+  90 configurations tried in total across the three designs. What decides reuse is the symbol
+  and its own history, not how big or how liquid the old company was.
 - **Limit noted:** the chosen Cox penalty (100) sits on the edge of the grid (the course says the
   pick should not be on the border); not re-run, to avoid more searching on the same validation.
 - **Label cleaning:** 47 of 2,465 "reuses" (1.9 %) were the same security relabelled (listed trading never

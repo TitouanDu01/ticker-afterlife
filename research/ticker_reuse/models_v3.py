@@ -42,12 +42,15 @@ SEED = 7
 LANDMARK = 30
 CUTOFF = pd.Timestamp("2026-11-14")
 VALID_YEARS = 3
-DESIGNS = {"A_all_years": (2004, 2016), "B_size_era": (2011, 2019)}
+DESIGNS = {"A_all_years": (2004, 2016), "B_size_era": (2011, 2019), "C_price_era": (2016, 2021)}
 # Dropped after a leakage check (2026-12-10): days_since_listed and listed_days_365 depend on HOW the
 # period end was dated, and the dating source depends on the future (a vendor "delisted" flag exists
 # only for symbols nobody took again). Kept: what the old holder did with its symbol after the release.
 TRADING = ["finra_missing", "otc_after_release", "log_otc_days_30"]
-GROUPS = {**v2.GROUPS, "trading": TRADING}
+PRICE = ["has_price", "log_close", "penny_px", "ret_250", "ret_60", "vol_60", "log_dollar_vol_60",
+         "drawdown_250", "log_mktcap", "mktcap_missing", "ret_missing"]
+PRICE_FILE = HERE / "price_features.parquet"     # Alpaca, 2016+ (add_price_features.py); optional
+GROUPS = {**v2.GROUPS, "trading": TRADING, "price": PRICE}
 BINARY_HINT = 2                      # columns with <= 2 distinct values are flags: not winsorised
 
 
@@ -59,6 +62,16 @@ def design(r: pd.DataFrame) -> pd.DataFrame:
     x["log_days_since_listed"] = np.log1p(r["days_since_listed"].fillna(0).clip(lower=0))
     x["otc_after_release"] = r["otc_after_release"].fillna(0)
     x["log_otc_days_30"] = np.log1p(r["otc_days_30"].fillna(0))
+    has = r["has_price"].fillna(0) if "has_price" in r else pd.Series(0.0, index=r.index)
+    x["has_price"] = has
+    for c in ("log_close", "vol_60", "log_dollar_vol_60", "drawdown_250"):
+        x[c] = r[c].fillna(0) if c in r else 0.0
+    x["penny_px"] = r["penny"].fillna(0) if "penny" in r else 0.0
+    x["ret_missing"] = (r["ret_250"].isna() & has.eq(1)).astype(float) if "ret_250" in r else 0.0
+    for c in ("ret_250", "ret_60"):
+        x[c] = r[c].fillna(0).clip(-5, 5) if c in r else 0.0
+    x["mktcap_missing"] = r["log_mktcap"].isna().astype(float) if "log_mktcap" in r else 1.0
+    x["log_mktcap"] = r["log_mktcap"].fillna(0) if "log_mktcap" in r else 0.0
     return x
 
 
@@ -345,6 +358,9 @@ def data_quality(raw: pd.DataFrame, r: pd.DataFrame, x: pd.DataFrame) -> dict:
 
 def main() -> None:
     raw = pd.read_parquet(HERE / "releases_plus.parquet").reset_index(drop=True)
+    if PRICE_FILE.exists():
+        raw = raw.merge(pd.read_parquet(PRICE_FILE).drop_duplicates(["ticker", "release_day"]),
+                        on=["ticker", "release_day"], how="left", validate="many_to_one")
     r = landmark(raw).reset_index(drop=True)
     x = design(r)
     lines = []
