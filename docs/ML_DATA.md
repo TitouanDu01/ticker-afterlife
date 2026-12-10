@@ -27,6 +27,14 @@ later rebuild links it to a CIK.
 `listing_gap_same_ticker` (same stock, same ticker, comes back later), `ended_reason_unknown`
 (the period ends but no source says why: often a merger).
 
+**Warning: `ended_because` is written with hindsight.** The vendor marks only the *last*
+holder of a symbol as `delisted`; when another company later takes the symbol, the earlier
+period usually stays `ended_reason_unknown`. So `delisted` almost means "nobody took this
+symbol afterwards" (2004-2026: 4 reuses out of 12,191 such periods). Use it as an outcome
+label, never as a feature for anything that happens after the period's end. The same holds
+for any variable that describes how a record was dated rather than the company itself
+(found while testing the ticker-reuse model, `docs/DIFFICULTIES_LOG.md`, 2026-12-10).
+
 ## How to use them without survivorship bias
 
 1. Choose the window and exchanges. Keep every stock listed **at any time** in the window,

@@ -4,6 +4,47 @@ A plain record of the problems met while building Ticker Afterlife, how each was
 what it taught. Newest first. The hash-chained technical record stays in
 `docs/research_log.jsonl` / `docs/RESEARCH_JOURNAL.md`; this file is the readable story.
 
+## 2026-12-10: course rules, leakage found and removed
+
+- **Course material downloaded** (Brightspace 400181, 14 files) into `../course_materials/`
+  (kept out of the public repo). Chrome blocked the scripted downloads after the first one and
+  a local receiver timed out; navigating the tab to each file's API download link worked.
+  The specs give the deadline as **25 December 2026** (not the 31st as noted earlier).
+- **Audit of the v2 models against sessions 3 and 7.** Two violations: (1) the "best" model
+  was picked on the test years; (2) training labels used reuses that happened after the
+  training period (a 2014 release reused in 2018 trained a model tested from 2016). Fixed in
+  `models_v3.py`: landmark at release + 30 days, labels purged at each sample end, train /
+  validation (last 3 training years) / test, tuning and variable groups chosen on validation
+  only, preprocessing (winsorising 1/99 %, scaling) fitted on the fitting rows only, fixed
+  benchmarks, sub-period results, trial count. Checklist in `docs/COURSE_RULES.md`.
+- **Leakage found with the new FINRA trading variables.** First v3 run: test C 0.83 (v2: 0.72).
+  Too good. Cause: "days between the last listed trade and the release" encodes how the period
+  end was dated, and the dating source depends on the future: periods ended by the vendor's
+  "delisted" flag are almost never reused (10,003 rows, 0 % within a year), because the vendor
+  keeps one record per symbol and a reused symbol's old record is overwritten. The database is
+  built after the fact; a variable describing the record, not the company, can carry the
+  answer. Removed `days_since_listed` and `listed_days_365`; kept `otc_after_release` (the old
+  company keeps trading its symbol on the OTC market: 6.7 % reused vs 10.4 %, a real mechanism).
+- **The vendor "delisted" end reason is hindsight.** Only the *last* holder of a symbol gets it;
+  2004-2026: 4 reuses in 12,191 such periods vs 2,040 in 4,173 "unknown" ones. On its own it
+  would score C 0.82-0.91. Never used as a variable; warning added to `docs/ML_DATA.md` for
+  users of `ended_because`.
+- **Honest v3 results (results_v3.json, 58 configurations tried on validation).** Test A (train
+  2004-15, 685 test reuses): XGBoost-Cox, C 0.686, Uno 0.687, 1-year AUC 0.69. Test B (train
+  2011-18, 401 test reuses): penalised Cox, C 0.713, Uno 0.691, 1-year AUC 0.75. Benchmarks:
+  symbol length only 0.59, placebo 0.48-0.50. Validation chose only the symbol traits and the
+  ticker's own history; size, fame, climate, profile and trading did not help on validation.
+  The v2 figure (0.72) was a little flattering: future reuses in training labels and a model
+  picked on the test years. Validation C (0.84 in A) sits far above test C: the validation
+  years have at most 3 years of follow-up and the best of 58 tries is optimistic (course,
+  session 7). Sub-periods stable (0.65-0.77). Top risk decile: 2.1-2.5 % reused within a year
+  vs ~0.3 % in the bottom half.
+- **Limit noted:** the chosen Cox penalty (100) sits on the edge of the grid (the course says the
+  pick should not be on the border); not re-run, to avoid more searching on the same validation.
+- **Label cleaning:** 47 of 2,465 "reuses" (1.9 %) were the same security relabelled (listed trading never
+  stopped: KCG, FMC Technologies -> TechnipFMC, Avago -> Broadcom, fund sponsor renames). They
+  are dropped as releases (`traded_through`).
+
 ## 2026-12-08/09: ML variables, permanent ID, site, GitHub
 
 - **Final v2 scores (research/ticker_reuse/results_v2.json).** Test A (train 2004-15, test
