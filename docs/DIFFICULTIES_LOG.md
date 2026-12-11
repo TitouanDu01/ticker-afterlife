@@ -68,6 +68,25 @@ what it taught. Newest first. The hash-chained technical record stays in
   (A 0.836 -> 0.836 at best, B 0.727 -> 0.715, C 0.743 -> 0.734), so it stays out. The rerun
   also shows tuning noise: design C test C moved 0.750 -> 0.757 (Uno 0.793) only because the
   random XGBoost search picked other settings. Report differences under ~0.01 as noise.
+- **Re-predicting over time (models_dynamic.py, 2026-12-11).** The static model predicts once,
+  at release + 30 days. New design: one row per still-free symbol and landmark, target "reused
+  before the next landmark", using only filings dated on or before the landmark. Fit on windows
+  ending before 2013, validate 2013-15, refit on windows ending before 2016, test 2016+.
+  - First try, yearly landmarks with a 12-month target: little gain (test AUC 0.682 -> 0.697).
+    Reason found by measuring timing: the filing that names the symbol comes a median 16 days
+    before the reuse (quartiles 5-84 days), so it nearly always fell between two yearly rows.
+    39 % of reuses since 2002 have such a filing; when one appears on a free symbol, 39 % are
+    reused within a year (base 1.4 %).
+  - Second try, quarterly landmarks with a 3-month target (606,800 rows): chosen on validation
+    (+claims, XGBoost). Test 2016+ (424,522 rows, 1,636 reuses, base rate 0.4 %): AUC 0.711 ->
+    0.759, average precision 0.010 -> 0.067; precision of the 100 top-ranked rows 1 % -> 41 %,
+    500 top rows 2 % -> 30 %. The gain holds at every age of the symbol (0-1 y to 10+ y).
+  - Leak checks: the vendor "delisted" share is the same with or without a recent claim
+    (74 %); a row exists only while the symbol is still free, so a prospectus filed on or after
+    the first trading day can never describe its own row.
+  - Limit: 61 % of reuses have no such filing (ETFs use N-1A, which was not searched; OTC
+    uplistings and ticker changes of companies already listed file no IPO prospectus). This
+    is early warning (weeks ahead), not a long-range forecast.
 - **Limit noted:** the chosen Cox penalty (100) sits on the edge of the grid (the course says the
   pick should not be on the border); not re-run, to avoid more searching on the same validation.
 - **Label cleaning:** 47 of 2,465 "reuses" (1.9 %) were the same security relabelled (listed trading never

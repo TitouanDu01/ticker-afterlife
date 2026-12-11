@@ -1,0 +1,741 @@
+{
+  "protocol": "quarterly landmarks; purged 3-month labels; fit <2013, valid 2013-15, test 2016+",
+  "trials": [
+    {
+      "set": "static",
+      "family": "logit",
+      "hp": {
+        "C": 0.01
+      },
+      "auc": 0.6742,
+      "avg_precision": 0.0056,
+      "base_rate": 0.003,
+      "top10_rate": 0.0073,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "static",
+      "family": "logit",
+      "hp": {
+        "C": 0.1
+      },
+      "auc": 0.6683,
+      "avg_precision": 0.0058,
+      "base_rate": 0.003,
+      "top10_rate": 0.0073,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "static",
+      "family": "logit",
+      "hp": {
+        "C": 1.0
+      },
+      "auc": 0.6682,
+      "avg_precision": 0.0059,
+      "base_rate": 0.003,
+      "top10_rate": 0.0073,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "static",
+      "family": "logit",
+      "hp": {
+        "C": 10.0
+      },
+      "auc": 0.6661,
+      "avg_precision": 0.0058,
+      "base_rate": 0.003,
+      "top10_rate": 0.0073,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "static",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 4,
+        "eta": 0.05,
+        "subsample": 1.0,
+        "min_child_weight": 20,
+        "colsample_bytree": 0.8,
+        "lambda": 10.0,
+        "rounds": 214
+      },
+      "auc": 0.7652,
+      "avg_precision": 0.009,
+      "base_rate": 0.003,
+      "top10_rate": 0.0111,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "static",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 4,
+        "eta": 0.02,
+        "subsample": 0.7,
+        "min_child_weight": 1,
+        "colsample_bytree": 0.5,
+        "lambda": 10.0,
+        "rounds": 376
+      },
+      "auc": 0.7705,
+      "avg_precision": 0.0098,
+      "base_rate": 0.003,
+      "top10_rate": 0.0111,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "static",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 4,
+        "eta": 0.02,
+        "subsample": 0.7,
+        "min_child_weight": 20,
+        "colsample_bytree": 0.5,
+        "lambda": 10.0,
+        "rounds": 809
+      },
+      "auc": 0.7667,
+      "avg_precision": 0.0091,
+      "base_rate": 0.003,
+      "top10_rate": 0.0098,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "static",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 2,
+        "eta": 0.05,
+        "subsample": 1.0,
+        "min_child_weight": 1,
+        "colsample_bytree": 0.5,
+        "lambda": 1.0,
+        "rounds": 251
+      },
+      "auc": 0.7571,
+      "avg_precision": 0.009,
+      "base_rate": 0.003,
+      "top10_rate": 0.0091,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "static",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 4,
+        "eta": 0.02,
+        "subsample": 1.0,
+        "min_child_weight": 5,
+        "colsample_bytree": 0.5,
+        "lambda": 10.0,
+        "rounds": 589
+      },
+      "auc": 0.7785,
+      "avg_precision": 0.0095,
+      "base_rate": 0.003,
+      "top10_rate": 0.0111,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "static",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 3,
+        "eta": 0.05,
+        "subsample": 1.0,
+        "min_child_weight": 20,
+        "colsample_bytree": 0.8,
+        "lambda": 10.0,
+        "rounds": 202
+      },
+      "auc": 0.7605,
+      "avg_precision": 0.0094,
+      "base_rate": 0.003,
+      "top10_rate": 0.0103,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "static",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 4,
+        "eta": 0.05,
+        "subsample": 0.7,
+        "min_child_weight": 20,
+        "colsample_bytree": 0.5,
+        "lambda": 1.0,
+        "rounds": 131
+      },
+      "auc": 0.7571,
+      "avg_precision": 0.0094,
+      "base_rate": 0.003,
+      "top10_rate": 0.0103,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "static",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 4,
+        "eta": 0.02,
+        "subsample": 1.0,
+        "min_child_weight": 5,
+        "colsample_bytree": 0.5,
+        "lambda": 1.0,
+        "rounds": 313
+      },
+      "auc": 0.7728,
+      "avg_precision": 0.0099,
+      "base_rate": 0.003,
+      "top10_rate": 0.0113,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "static",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 3,
+        "eta": 0.02,
+        "subsample": 0.7,
+        "min_child_weight": 5,
+        "colsample_bytree": 0.8,
+        "lambda": 1.0,
+        "rounds": 306
+      },
+      "auc": 0.7709,
+      "avg_precision": 0.0105,
+      "base_rate": 0.003,
+      "top10_rate": 0.0116,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "static",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 4,
+        "eta": 0.1,
+        "subsample": 1.0,
+        "min_child_weight": 5,
+        "colsample_bytree": 0.5,
+        "lambda": 10.0,
+        "rounds": 109
+      },
+      "auc": 0.7708,
+      "avg_precision": 0.0093,
+      "base_rate": 0.003,
+      "top10_rate": 0.0101,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "static",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 2,
+        "eta": 0.05,
+        "subsample": 0.7,
+        "min_child_weight": 1,
+        "colsample_bytree": 0.8,
+        "lambda": 1.0,
+        "rounds": 234
+      },
+      "auc": 0.7687,
+      "avg_precision": 0.0101,
+      "base_rate": 0.003,
+      "top10_rate": 0.0108,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "static",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 2,
+        "eta": 0.02,
+        "subsample": 1.0,
+        "min_child_weight": 20,
+        "colsample_bytree": 0.8,
+        "lambda": 1.0,
+        "rounds": 611
+      },
+      "auc": 0.7541,
+      "avg_precision": 0.0089,
+      "base_rate": 0.003,
+      "top10_rate": 0.0103,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims",
+      "family": "logit",
+      "hp": {
+        "C": 0.01
+      },
+      "auc": 0.7312,
+      "avg_precision": 0.0167,
+      "base_rate": 0.003,
+      "top10_rate": 0.0103,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims",
+      "family": "logit",
+      "hp": {
+        "C": 0.1
+      },
+      "auc": 0.7172,
+      "avg_precision": 0.0312,
+      "base_rate": 0.003,
+      "top10_rate": 0.01,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims",
+      "family": "logit",
+      "hp": {
+        "C": 1.0
+      },
+      "auc": 0.708,
+      "avg_precision": 0.0357,
+      "base_rate": 0.003,
+      "top10_rate": 0.0108,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims",
+      "family": "logit",
+      "hp": {
+        "C": 10.0
+      },
+      "auc": 0.7071,
+      "avg_precision": 0.037,
+      "base_rate": 0.003,
+      "top10_rate": 0.011,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 4,
+        "eta": 0.05,
+        "subsample": 1.0,
+        "min_child_weight": 20,
+        "colsample_bytree": 0.8,
+        "lambda": 10.0,
+        "rounds": 289
+      },
+      "auc": 0.8196,
+      "avg_precision": 0.0638,
+      "base_rate": 0.003,
+      "top10_rate": 0.014,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 4,
+        "eta": 0.02,
+        "subsample": 0.7,
+        "min_child_weight": 1,
+        "colsample_bytree": 0.5,
+        "lambda": 10.0,
+        "rounds": 676
+      },
+      "auc": 0.8327,
+      "avg_precision": 0.0738,
+      "base_rate": 0.003,
+      "top10_rate": 0.016,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 4,
+        "eta": 0.02,
+        "subsample": 0.7,
+        "min_child_weight": 20,
+        "colsample_bytree": 0.5,
+        "lambda": 10.0,
+        "rounds": 946
+      },
+      "auc": 0.8188,
+      "avg_precision": 0.0626,
+      "base_rate": 0.003,
+      "top10_rate": 0.0144,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 2,
+        "eta": 0.05,
+        "subsample": 1.0,
+        "min_child_weight": 1,
+        "colsample_bytree": 0.5,
+        "lambda": 1.0,
+        "rounds": 352
+      },
+      "auc": 0.805,
+      "avg_precision": 0.0696,
+      "base_rate": 0.003,
+      "top10_rate": 0.0135,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 4,
+        "eta": 0.02,
+        "subsample": 1.0,
+        "min_child_weight": 5,
+        "colsample_bytree": 0.5,
+        "lambda": 10.0,
+        "rounds": 906
+      },
+      "auc": 0.8332,
+      "avg_precision": 0.0756,
+      "base_rate": 0.003,
+      "top10_rate": 0.0159,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 3,
+        "eta": 0.05,
+        "subsample": 1.0,
+        "min_child_weight": 20,
+        "colsample_bytree": 0.8,
+        "lambda": 10.0,
+        "rounds": 277
+      },
+      "auc": 0.8136,
+      "avg_precision": 0.067,
+      "base_rate": 0.003,
+      "top10_rate": 0.0137,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 4,
+        "eta": 0.05,
+        "subsample": 0.7,
+        "min_child_weight": 20,
+        "colsample_bytree": 0.5,
+        "lambda": 1.0,
+        "rounds": 299
+      },
+      "auc": 0.8148,
+      "avg_precision": 0.0624,
+      "base_rate": 0.003,
+      "top10_rate": 0.0137,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 4,
+        "eta": 0.02,
+        "subsample": 1.0,
+        "min_child_weight": 5,
+        "colsample_bytree": 0.5,
+        "lambda": 1.0,
+        "rounds": 464
+      },
+      "auc": 0.8294,
+      "avg_precision": 0.0671,
+      "base_rate": 0.003,
+      "top10_rate": 0.0151,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 3,
+        "eta": 0.02,
+        "subsample": 0.7,
+        "min_child_weight": 5,
+        "colsample_bytree": 0.8,
+        "lambda": 1.0,
+        "rounds": 570
+      },
+      "auc": 0.8278,
+      "avg_precision": 0.0753,
+      "base_rate": 0.003,
+      "top10_rate": 0.0157,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 4,
+        "eta": 0.1,
+        "subsample": 1.0,
+        "min_child_weight": 5,
+        "colsample_bytree": 0.5,
+        "lambda": 10.0,
+        "rounds": 197
+      },
+      "auc": 0.8323,
+      "avg_precision": 0.0696,
+      "base_rate": 0.003,
+      "top10_rate": 0.0148,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 2,
+        "eta": 0.05,
+        "subsample": 0.7,
+        "min_child_weight": 1,
+        "colsample_bytree": 0.8,
+        "lambda": 1.0,
+        "rounds": 376
+      },
+      "auc": 0.8151,
+      "avg_precision": 0.0865,
+      "base_rate": 0.003,
+      "top10_rate": 0.0148,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 2,
+        "eta": 0.02,
+        "subsample": 1.0,
+        "min_child_weight": 20,
+        "colsample_bytree": 0.8,
+        "lambda": 1.0,
+        "rounds": 855
+      },
+      "auc": 0.8042,
+      "avg_precision": 0.0623,
+      "base_rate": 0.003,
+      "top10_rate": 0.0133,
+      "n": 62976,
+      "events": 188
+    }
+  ],
+  "n_trials": 32,
+  "chosen": {
+    "set": "+claims",
+    "family": "xgb",
+    "hp": {
+      "max_depth": 2,
+      "eta": 0.05,
+      "subsample": 0.7,
+      "min_child_weight": 1,
+      "colsample_bytree": 0.8,
+      "lambda": 1.0,
+      "rounds": 376
+    },
+    "auc": 0.8151,
+    "avg_precision": 0.0865,
+    "base_rate": 0.003,
+    "top10_rate": 0.0148,
+    "n": 62976,
+    "events": 188
+  },
+  "test": {
+    "static": {
+      "model": {
+        "set": "static",
+        "family": "xgb",
+        "hp": {
+          "max_depth": 3,
+          "eta": 0.02,
+          "subsample": 0.7,
+          "min_child_weight": 5,
+          "colsample_bytree": 0.8,
+          "lambda": 1.0,
+          "rounds": 306
+        },
+        "auc": 0.7709,
+        "avg_precision": 0.0105,
+        "base_rate": 0.003,
+        "top10_rate": 0.0116,
+        "n": 62976,
+        "events": 188
+      },
+      "auc": 0.7113,
+      "avg_precision": 0.0102,
+      "base_rate": 0.0039,
+      "top10_rate": 0.0117,
+      "n": 424522,
+      "events": 1636,
+      "by_landmark": {
+        "0-1y": {
+          "auc": 0.7039,
+          "avg_precision": 0.0067,
+          "base_rate": 0.0017,
+          "top10_rate": 0.0054,
+          "n": 38771,
+          "events": 65
+        },
+        "1-2y": {
+          "auc": 0.6728,
+          "avg_precision": 0.0087,
+          "base_rate": 0.0031,
+          "top10_rate": 0.0097,
+          "n": 35956,
+          "events": 111
+        },
+        "2-3y": {
+          "auc": 0.7066,
+          "avg_precision": 0.0141,
+          "base_rate": 0.0047,
+          "top10_rate": 0.014,
+          "n": 32060,
+          "events": 152
+        },
+        "3-5y": {
+          "auc": 0.672,
+          "avg_precision": 0.0123,
+          "base_rate": 0.0045,
+          "top10_rate": 0.0145,
+          "n": 51068,
+          "events": 230
+        },
+        "5-10y": {
+          "auc": 0.7105,
+          "avg_precision": 0.0117,
+          "base_rate": 0.0046,
+          "top10_rate": 0.0142,
+          "n": 99094,
+          "events": 457
+        },
+        "10-99y": {
+          "auc": 0.7346,
+          "avg_precision": 0.0107,
+          "base_rate": 0.0037,
+          "top10_rate": 0.0119,
+          "n": 167573,
+          "events": 621
+        }
+      }
+    },
+    "+claims": {
+      "model": {
+        "set": "+claims",
+        "family": "xgb",
+        "hp": {
+          "max_depth": 2,
+          "eta": 0.05,
+          "subsample": 0.7,
+          "min_child_weight": 1,
+          "colsample_bytree": 0.8,
+          "lambda": 1.0,
+          "rounds": 376
+        },
+        "auc": 0.8151,
+        "avg_precision": 0.0865,
+        "base_rate": 0.003,
+        "top10_rate": 0.0148,
+        "n": 62976,
+        "events": 188
+      },
+      "auc": 0.7587,
+      "avg_precision": 0.0672,
+      "base_rate": 0.0039,
+      "top10_rate": 0.0157,
+      "n": 424522,
+      "events": 1636,
+      "by_landmark": {
+        "0-1y": {
+          "auc": 0.7416,
+          "avg_precision": 0.0336,
+          "base_rate": 0.0017,
+          "top10_rate": 0.0067,
+          "n": 38771,
+          "events": 65
+        },
+        "1-2y": {
+          "auc": 0.7057,
+          "avg_precision": 0.0572,
+          "base_rate": 0.0031,
+          "top10_rate": 0.0122,
+          "n": 35956,
+          "events": 111
+        },
+        "2-3y": {
+          "auc": 0.7495,
+          "avg_precision": 0.046,
+          "base_rate": 0.0047,
+          "top10_rate": 0.0203,
+          "n": 32060,
+          "events": 152
+        },
+        "3-5y": {
+          "auc": 0.7385,
+          "avg_precision": 0.0552,
+          "base_rate": 0.0045,
+          "top10_rate": 0.0194,
+          "n": 51068,
+          "events": 230
+        },
+        "5-10y": {
+          "auc": 0.7673,
+          "avg_precision": 0.0952,
+          "base_rate": 0.0046,
+          "top10_rate": 0.0195,
+          "n": 99094,
+          "events": 457
+        },
+        "10-99y": {
+          "auc": 0.7763,
+          "avg_precision": 0.0867,
+          "base_rate": 0.0037,
+          "top10_rate": 0.0152,
+          "n": 167573,
+          "events": 621
+        }
+      }
+    }
+  }
+}
