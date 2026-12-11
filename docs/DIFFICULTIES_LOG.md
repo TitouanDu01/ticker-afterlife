@@ -52,6 +52,22 @@ what it taught. Newest first. The hash-chained technical record stays in
   scores 0.47 (the length effect flips after 2020, when 4-letter SPAC-era symbols were taken).
   90 configurations tried in total across the three designs. What decides reuse is the symbol
   and its own history, not how big or how liquid the old company was.
+- **Demand for the symbol (2026-12-11), SEC only.** (1) Full-text search for "symbol XXXX" in
+  S-1/F-1/424B/S-4 filings since 2001, all 16,451 released symbols: 39,340 claims by 8,158
+  companies, ~45 min at 7 requests/s with 6 threads (one HTTP 500 stopped the first run; failed
+  symbols are now logged and retried). (2) Companies whose first listed-company filing (S-1, 10-K,
+  20-F, 8-A...) fell in the year before the landmark and whose name or initials fit the symbol;
+  96,704 such companies from the 1-million-row submissions bulk file. The first try counted
+  every registrant (people, Form D private funds) and was redone with listed-company forms only.
+  Variables: name fits (word, initials), claim by another company in the first 30 days, number
+  of other companies that had claimed the symbol before the release. No leak (AUC <= 0.53
+  against the vendor flag). Raw signal exists (1-year reuse 4-5 % when a new company fits the
+  name vs 1.5 %), but the 30-day claim is rare (133 releases) and mostly merger documents
+  quoting the old symbol: claimed symbols are reused, but a median 5.8 years later.
+- **Result: demand not selected.** Adding the group lowered validation C in all three designs
+  (A 0.836 -> 0.836 at best, B 0.727 -> 0.715, C 0.743 -> 0.734), so it stays out. The rerun
+  also shows tuning noise: design C test C moved 0.750 -> 0.757 (Uno 0.793) only because the
+  random XGBoost search picked other settings. Report differences under ~0.01 as noise.
 - **Limit noted:** the chosen Cox penalty (100) sits on the edge of the grid (the course says the
   pick should not be on the border); not re-run, to avoid more searching on the same validation.
 - **Label cleaning:** 47 of 2,465 "reuses" (1.9 %) were the same security relabelled (listed trading never

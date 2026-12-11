@@ -50,7 +50,9 @@ TRADING = ["finra_missing", "otc_after_release", "log_otc_days_30"]
 PRICE = ["has_price", "log_close", "penny_px", "ret_250", "ret_60", "vol_60", "log_dollar_vol_60",
          "drawdown_250", "log_mktcap", "mktcap_missing", "ret_missing"]
 PRICE_FILE = HERE / "price_features.parquet"     # Alpaca, 2016+ (add_price_features.py); optional
-GROUPS = {**v2.GROUPS, "trading": TRADING, "price": PRICE}
+DEMAND = ["log_name_word_fit", "log_name_init_fit", "name_fit_missing", "claim_by_other_30", "log_claims_before"]
+DEMAND_FILE = HERE / "demand_features.parquet"   # add_demand_features.py; optional
+GROUPS = {**v2.GROUPS, "trading": TRADING, "price": PRICE, "demand": DEMAND}
 BINARY_HINT = 2                      # columns with <= 2 distinct values are flags: not winsorised
 
 
@@ -72,6 +74,15 @@ def design(r: pd.DataFrame) -> pd.DataFrame:
         x[c] = r[c].fillna(0).clip(-5, 5) if c in r else 0.0
     x["mktcap_missing"] = r["log_mktcap"].isna().astype(float) if "log_mktcap" in r else 1.0
     x["log_mktcap"] = r["log_mktcap"].fillna(0) if "log_mktcap" in r else 0.0
+    if "name_word_fit_365" in r:
+        x["name_fit_missing"] = r["name_word_fit_365"].isna().astype(float)
+        x["log_name_word_fit"] = np.log1p(r["name_word_fit_365"].fillna(0))
+        x["log_name_init_fit"] = np.log1p(r["name_init_fit_365"].fillna(0))
+        x["claim_by_other_30"] = r["claim_by_other_30"].fillna(0)
+        x["log_claims_before"] = np.log1p(r["claims_before_release"].fillna(0))
+    else:
+        for c in DEMAND:
+            x[c] = 0.0
     return x
 
 
@@ -360,6 +371,9 @@ def main() -> None:
     raw = pd.read_parquet(HERE / "releases_plus.parquet").reset_index(drop=True)
     if PRICE_FILE.exists():
         raw = raw.merge(pd.read_parquet(PRICE_FILE).drop_duplicates(["ticker", "release_day"]),
+                        on=["ticker", "release_day"], how="left", validate="many_to_one")
+    if DEMAND_FILE.exists():
+        raw = raw.merge(pd.read_parquet(DEMAND_FILE).drop_duplicates(["ticker", "release_day"]),
                         on=["ticker", "release_day"], how="left", validate="many_to_one")
     r = landmark(raw).reset_index(drop=True)
     x = design(r)

@@ -1,69 +1,62 @@
 A_all_years
-C:\Users\barou\AppData\Local\Programs\Python\Python312\Lib\site-packages\sksurv\linear_model\coxph.py:198: RuntimeWarning: overflow encountered in exp
-  risk_set2 += np.exp(xw[k])
-C:\Users\barou\AppData\Local\Programs\Python\Python312\Lib\site-packages\sksurv\linear_model\coxph.py:201: RuntimeWarning: overflow encountered in exp
-  risk_set += np.exp(xw[k])
-    cox  {"alpha": 0.01} valid C=0.551 (9s)
-C:\Users\barou\AppData\Local\Programs\Python\Python312\Lib\site-packages\sksurv\linear_model\coxph.py:198: RuntimeWarning: overflow encountered in exp
-  risk_set2 += np.exp(xw[k])
-C:\Users\barou\AppData\Local\Programs\Python\Python312\Lib\site-packages\sksurv\linear_model\coxph.py:201: RuntimeWarning: overflow encountered in exp
-  risk_set += np.exp(xw[k])
-    cox  {"alpha": 0.1} valid C=0.558 (7s)
-C:\Users\barou\AppData\Local\Programs\Python\Python312\Lib\site-packages\sksurv\linear_model\coxph.py:198: RuntimeWarning: overflow encountered in exp
-  risk_set2 += np.exp(xw[k])
-C:\Users\barou\AppData\Local\Programs\Python\Python312\Lib\site-packages\sksurv\linear_model\coxph.py:201: RuntimeWarning: overflow encountered in exp
-  risk_set += np.exp(xw[k])
-    cox  {"alpha": 1.0} valid C=0.595 (7s)
-    cox  {"alpha": 10.0} valid C=0.618 (5s)
-    cox  {"alpha": 100.0} valid C=0.614 (5s)
-    rsf  {"min_samples_leaf": 10, "max_features": "sqrt"} valid C=0.769 (63s)
-    rsf  {"min_samples_leaf": 10, "max_features": 0.3} valid C=0.774 (144s)
-    rsf  {"min_samples_leaf": 30, "max_features": "sqrt"} valid C=0.789 (53s)
-    rsf  {"min_samples_leaf": 30, "max_features": 0.3} valid C=0.808 (109s)
-    rsf  {"min_samples_leaf": 60, "max_features": "sqrt"} valid C=0.791 (38s)
-    rsf  {"min_samples_leaf": 60, "max_features": 0.3} valid C=0.804 (90s)
-    xgb  {"max_depth": 4, "eta": 0.05, "subsample": 1.0, "min_child_weight": 20, "colsample_bytree": 0.8, "lambda": 10.0, "rounds": 167} valid C=0.811 (2s)
-    xgb  {"max_depth": 4, "eta": 0.02, "subsample": 0.7, "min_child_weight": 1, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 334} valid C=0.809 (2s)
-    xgb  {"max_depth": 4, "eta": 0.02, "subsample": 0.7, "min_child_weight": 20, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 400} valid C=0.805 (2s)
-    xgb  {"max_depth": 2, "eta": 0.05, "subsample": 1.0, "min_child_weight": 1, "colsample_bytree": 0.5, "lambda": 1.0, "rounds": 53} valid C=0.817 (1s)
-    xgb  {"max_depth": 4, "eta": 0.02, "subsample": 1.0, "min_child_weight": 5, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 323} valid C=0.820 (2s)
-    xgb  {"max_depth": 3, "eta": 0.05, "subsample": 1.0, "min_child_weight": 20, "colsample_bytree": 0.8, "lambda": 10.0, "rounds": 182} valid C=0.815 (1s)
-    xgb  {"max_depth": 4, "eta": 0.05, "subsample": 0.7, "min_child_weight": 20, "colsample_bytree": 0.5, "lambda": 1.0, "rounds": 210} valid C=0.799 (1s)
-    xgb  {"max_depth": 4, "eta": 0.02, "subsample": 1.0, "min_child_weight": 5, "colsample_bytree": 0.5, "lambda": 1.0, "rounds": 219} valid C=0.820 (1s)
-    xgb  {"max_depth": 3, "eta": 0.02, "subsample": 0.7, "min_child_weight": 5, "colsample_bytree": 0.8, "lambda": 1.0, "rounds": 267} valid C=0.829 (1s)
-    xgb  {"max_depth": 4, "eta": 0.1, "subsample": 1.0, "min_child_weight": 5, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 45} valid C=0.829 (1s)
-    ablation +base     valid C=0.804
-    ablation +history  valid C=0.838
-    ablation +symbol   valid C=0.804
-    ablation +climate  valid C=0.814
-    ablation +fame     valid C=0.828
-    ablation +profile  valid C=0.831
-    ablation +size     valid C=0.833
-    ablation +trading  valid C=0.795
-    ablation +price    valid C=0.829
-  chosen xgb {'max_depth': 4, 'eta': 0.1, 'subsample': 1.0, 'min_child_weight': 5, 'colsample_bytree': 0.5, 'lambda': 10.0, 'rounds': 45} groups=['base', 'history'] | TEST C=0.686 Uno=0.686 AUC1y=0.697 | length-only C=0.591 placebo C=0.500
+    cox  {"alpha": 0.01} valid C=0.544 (7s)
+    cox  {"alpha": 0.1} valid C=0.549 (5s)
+    cox  {"alpha": 1.0} valid C=0.596 (4s)
+    cox  {"alpha": 10.0} valid C=0.616 (5s)
+    cox  {"alpha": 100.0} valid C=0.609 (16s)
+    rsf  {"min_samples_leaf": 10, "max_features": "sqrt"} valid C=0.763 (66s)
+    rsf  {"min_samples_leaf": 10, "max_features": 0.3} valid C=0.787 (141s)
+    rsf  {"min_samples_leaf": 30, "max_features": "sqrt"} valid C=0.781 (43s)
+    rsf  {"min_samples_leaf": 30, "max_features": 0.3} valid C=0.785 (101s)
+    rsf  {"min_samples_leaf": 60, "max_features": "sqrt"} valid C=0.783 (37s)
+    rsf  {"min_samples_leaf": 60, "max_features": 0.3} valid C=0.795 (87s)
+    xgb  {"max_depth": 4, "eta": 0.05, "subsample": 1.0, "min_child_weight": 20, "colsample_bytree": 0.8, "lambda": 10.0, "rounds": 151} valid C=0.827 (2s)
+    xgb  {"max_depth": 4, "eta": 0.02, "subsample": 0.7, "min_child_weight": 1, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 299} valid C=0.805 (2s)
+    xgb  {"max_depth": 4, "eta": 0.02, "subsample": 0.7, "min_child_weight": 20, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 396} valid C=0.796 (2s)
+    xgb  {"max_depth": 2, "eta": 0.05, "subsample": 1.0, "min_child_weight": 1, "colsample_bytree": 0.5, "lambda": 1.0, "rounds": 89} valid C=0.803 (1s)
+    xgb  {"max_depth": 4, "eta": 0.02, "subsample": 1.0, "min_child_weight": 5, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 303} valid C=0.824 (2s)
+    xgb  {"max_depth": 3, "eta": 0.05, "subsample": 1.0, "min_child_weight": 20, "colsample_bytree": 0.8, "lambda": 10.0, "rounds": 171} valid C=0.808 (1s)
+    xgb  {"max_depth": 4, "eta": 0.05, "subsample": 0.7, "min_child_weight": 20, "colsample_bytree": 0.5, "lambda": 1.0, "rounds": 253} valid C=0.820 (2s)
+    xgb  {"max_depth": 4, "eta": 0.02, "subsample": 1.0, "min_child_weight": 5, "colsample_bytree": 0.5, "lambda": 1.0, "rounds": 215} valid C=0.819 (2s)
+    xgb  {"max_depth": 3, "eta": 0.02, "subsample": 0.7, "min_child_weight": 5, "colsample_bytree": 0.8, "lambda": 1.0, "rounds": 234} valid C=0.836 (1s)
+    xgb  {"max_depth": 4, "eta": 0.1, "subsample": 1.0, "min_child_weight": 5, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 101} valid C=0.824 (1s)
+    ablation +base     valid C=0.820
+    ablation +history  valid C=0.842
+    ablation +symbol   valid C=0.820
+    ablation +climate  valid C=0.831
+    ablation +fame     valid C=0.833
+    ablation +profile  valid C=0.836
+    ablation +size     valid C=0.832
+    ablation +trading  valid C=0.838
+    ablation +price    valid C=0.827
+    ablation +demand   valid C=0.836
+  chosen xgb {'max_depth': 3, 'eta': 0.02, 'subsample': 0.7, 'min_child_weight': 5, 'colsample_bytree': 0.8, 'lambda': 1.0, 'rounds': 234} groups=['base', 'history'] | TEST C=0.686 Uno=0.687 AUC1y=0.691 | length-only C=0.591 placebo C=0.505
 B_size_era
-    cox  {"alpha": 0.01} valid C=0.680 (1s)
-    cox  {"alpha": 0.1} valid C=0.687 (1s)
-    cox  {"alpha": 1.0} valid C=0.689 (1s)
-    cox  {"alpha": 10.0} valid C=0.702 (1s)
-    cox  {"alpha": 100.0} valid C=0.727 (1s)
-    rsf  {"min_samples_leaf": 10, "max_features": "sqrt"} valid C=0.661 (16s)
-    rsf  {"min_samples_leaf": 10, "max_features": 0.3} valid C=0.671 (41s)
-    rsf  {"min_samples_leaf": 30, "max_features": "sqrt"} valid C=0.678 (12s)
-    rsf  {"min_samples_leaf": 30, "max_features": 0.3} valid C=0.686 (29s)
-    rsf  {"min_samples_leaf": 60, "max_features": "sqrt"} valid C=0.693 (9s)
-    rsf  {"min_samples_leaf": 60, "max_features": 0.3} valid C=0.694 (20s)
-    xgb  {"max_depth": 2, "eta": 0.1, "subsample": 0.7, "min_child_weight": 5, "colsample_bytree": 0.8, "lambda": 10.0, "rounds": 29} valid C=0.680 (0s)
-    xgb  {"max_depth": 2, "eta": 0.02, "subsample": 1.0, "min_child_weight": 1, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 112} valid C=0.664 (1s)
-    xgb  {"max_depth": 3, "eta": 0.1, "subsample": 0.7, "min_child_weight": 5, "colsample_bytree": 0.8, "lambda": 1.0, "rounds": 14} valid C=0.660 (0s)
-    xgb  {"max_depth": 2, "eta": 0.02, "subsample": 0.7, "min_child_weight": 1, "colsample_bytree": 0.5, "lambda": 1.0, "rounds": 75} valid C=0.681 (1s)
-    xgb  {"max_depth": 4, "eta": 0.05, "subsample": 1.0, "min_child_weight": 20, "colsample_bytree": 0.8, "lambda": 10.0, "rounds": 63} valid C=0.716 (1s)
-    xgb  {"max_depth": 4, "eta": 0.1, "subsample": 1.0, "min_child_weight": 1, "colsample_bytree": 0.5, "lambda": 1.0, "rounds": 15} valid C=0.671 (0s)
-    xgb  {"max_depth": 3, "eta": 0.02, "subsample": 1.0, "min_child_weight": 20, "colsample_bytree": 0.8, "lambda": 1.0, "rounds": 117} valid C=0.713 (1s)
-    xgb  {"max_depth": 4, "eta": 0.02, "subsample": 0.7, "min_child_weight": 1, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 135} valid C=0.675 (1s)
-    xgb  {"max_depth": 2, "eta": 0.02, "subsample": 1.0, "min_child_weight": 5, "colsample_bytree": 0.8, "lambda": 10.0, "rounds": 133} valid C=0.674 (1s)
-    xgb  {"max_depth": 4, "eta": 0.02, "subsample": 1.0, "min_child_weight": 5, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 126} valid C=0.661 (1s)
+C:\Users\barou\AppData\Local\Programs\Python\Python312\Lib\site-packages\sksurv\linear_model\coxph.py:201: RuntimeWarning: overflow encountered in exp
+  risk_set += np.exp(xw[k])
+C:\Users\barou\AppData\Local\Programs\Python\Python312\Lib\site-packages\sksurv\linear_model\coxph.py:198: RuntimeWarning: overflow encountered in exp
+  risk_set2 += np.exp(xw[k])
+    cox  {"alpha": 0.01} valid C=0.665 (2s)
+    cox  {"alpha": 0.1} valid C=0.672 (2s)
+    cox  {"alpha": 1.0} valid C=0.675 (2s)
+    cox  {"alpha": 10.0} valid C=0.683 (1s)
+    cox  {"alpha": 100.0} valid C=0.715 (1s)
+    rsf  {"min_samples_leaf": 10, "max_features": "sqrt"} valid C=0.659 (17s)
+    rsf  {"min_samples_leaf": 10, "max_features": 0.3} valid C=0.664 (42s)
+    rsf  {"min_samples_leaf": 30, "max_features": "sqrt"} valid C=0.688 (11s)
+    rsf  {"min_samples_leaf": 30, "max_features": 0.3} valid C=0.681 (28s)
+    rsf  {"min_samples_leaf": 60, "max_features": "sqrt"} valid C=0.693 (8s)
+    rsf  {"min_samples_leaf": 60, "max_features": 0.3} valid C=0.704 (20s)
+    xgb  {"max_depth": 2, "eta": 0.1, "subsample": 0.7, "min_child_weight": 5, "colsample_bytree": 0.8, "lambda": 10.0, "rounds": 29} valid C=0.696 (0s)
+    xgb  {"max_depth": 2, "eta": 0.02, "subsample": 1.0, "min_child_weight": 1, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 93} valid C=0.689 (1s)
+    xgb  {"max_depth": 3, "eta": 0.1, "subsample": 0.7, "min_child_weight": 5, "colsample_bytree": 0.8, "lambda": 1.0, "rounds": 9} valid C=0.702 (0s)
+    xgb  {"max_depth": 2, "eta": 0.02, "subsample": 0.7, "min_child_weight": 1, "colsample_bytree": 0.5, "lambda": 1.0, "rounds": 95} valid C=0.666 (1s)
+    xgb  {"max_depth": 4, "eta": 0.05, "subsample": 1.0, "min_child_weight": 20, "colsample_bytree": 0.8, "lambda": 10.0, "rounds": 52} valid C=0.708 (0s)
+    xgb  {"max_depth": 4, "eta": 0.1, "subsample": 1.0, "min_child_weight": 1, "colsample_bytree": 0.5, "lambda": 1.0, "rounds": 1} valid C=0.644 (0s)
+    xgb  {"max_depth": 3, "eta": 0.02, "subsample": 1.0, "min_child_weight": 20, "colsample_bytree": 0.8, "lambda": 1.0, "rounds": 108} valid C=0.715 (1s)
+    xgb  {"max_depth": 4, "eta": 0.02, "subsample": 0.7, "min_child_weight": 1, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 120} valid C=0.673 (1s)
+    xgb  {"max_depth": 2, "eta": 0.02, "subsample": 1.0, "min_child_weight": 5, "colsample_bytree": 0.8, "lambda": 10.0, "rounds": 118} valid C=0.678 (1s)
+    xgb  {"max_depth": 4, "eta": 0.02, "subsample": 1.0, "min_child_weight": 5, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 100} valid C=0.672 (1s)
     ablation +base     valid C=0.760
     ablation +history  valid C=0.767
     ablation +symbol   valid C=0.747
@@ -73,41 +66,43 @@ B_size_era
     ablation +size     valid C=0.721
     ablation +trading  valid C=0.727
     ablation +price    valid C=0.727
+    ablation +demand   valid C=0.715
   chosen cox {'alpha': 100.0} groups=['base', 'history'] | TEST C=0.713 Uno=0.691 AUC1y=0.752 | length-only C=0.590 placebo C=0.482
 C_price_era
 C:\Users\barou\AppData\Local\Programs\Python\Python312\Lib\site-packages\sksurv\linear_model\coxph.py:201: RuntimeWarning: overflow encountered in exp
   risk_set += np.exp(xw[k])
 C:\Users\barou\AppData\Local\Programs\Python\Python312\Lib\site-packages\sksurv\linear_model\coxph.py:198: RuntimeWarning: overflow encountered in exp
   risk_set2 += np.exp(xw[k])
-    cox  {"alpha": 0.01} valid C=0.567 (2s)
-    cox  {"alpha": 0.1} valid C=0.586 (1s)
-    cox  {"alpha": 1.0} valid C=0.604 (1s)
-    cox  {"alpha": 10.0} valid C=0.692 (1s)
-    cox  {"alpha": 100.0} valid C=0.695 (1s)
-    rsf  {"min_samples_leaf": 10, "max_features": "sqrt"} valid C=0.627 (4s)
-    rsf  {"min_samples_leaf": 10, "max_features": 0.3} valid C=0.512 (8s)
-    rsf  {"min_samples_leaf": 30, "max_features": "sqrt"} valid C=0.653 (3s)
-    rsf  {"min_samples_leaf": 30, "max_features": 0.3} valid C=0.581 (7s)
-    rsf  {"min_samples_leaf": 60, "max_features": "sqrt"} valid C=0.748 (2s)
-    rsf  {"min_samples_leaf": 60, "max_features": 0.3} valid C=0.662 (5s)
-    xgb  {"max_depth": 2, "eta": 0.02, "subsample": 0.7, "min_child_weight": 1, "colsample_bytree": 0.8, "lambda": 10.0, "rounds": 398} valid C=0.743 (1s)
+    cox  {"alpha": 0.01} valid C=0.451 (2s)
+    cox  {"alpha": 0.1} valid C=0.471 (1s)
+    cox  {"alpha": 1.0} valid C=0.523 (1s)
+    cox  {"alpha": 10.0} valid C=0.637 (1s)
+    cox  {"alpha": 100.0} valid C=0.679 (1s)
+    rsf  {"min_samples_leaf": 10, "max_features": "sqrt"} valid C=0.583 (3s)
+    rsf  {"min_samples_leaf": 10, "max_features": 0.3} valid C=0.511 (7s)
+    rsf  {"min_samples_leaf": 30, "max_features": "sqrt"} valid C=0.645 (3s)
+    rsf  {"min_samples_leaf": 30, "max_features": 0.3} valid C=0.562 (6s)
+    rsf  {"min_samples_leaf": 60, "max_features": "sqrt"} valid C=0.705 (2s)
+    rsf  {"min_samples_leaf": 60, "max_features": 0.3} valid C=0.627 (5s)
+    xgb  {"max_depth": 2, "eta": 0.02, "subsample": 0.7, "min_child_weight": 1, "colsample_bytree": 0.8, "lambda": 10.0, "rounds": 398} valid C=0.734 (1s)
     xgb  {"max_depth": 4, "eta": 0.1, "subsample": 0.7, "min_child_weight": 20, "colsample_bytree": 0.8, "lambda": 1.0, "rounds": 1} valid C=0.500 (0s)
     xgb  {"max_depth": 3, "eta": 0.05, "subsample": 0.7, "min_child_weight": 5, "colsample_bytree": 0.8, "lambda": 10.0, "rounds": 1} valid C=0.500 (0s)
     xgb  {"max_depth": 3, "eta": 0.05, "subsample": 0.7, "min_child_weight": 20, "colsample_bytree": 0.5, "lambda": 1.0, "rounds": 1} valid C=0.500 (0s)
-    xgb  {"max_depth": 3, "eta": 0.05, "subsample": 1.0, "min_child_weight": 1, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 334} valid C=0.759 (1s)
+    xgb  {"max_depth": 3, "eta": 0.05, "subsample": 1.0, "min_child_weight": 1, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 160} valid C=0.690 (1s)
     xgb  {"max_depth": 2, "eta": 0.1, "subsample": 1.0, "min_child_weight": 20, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 1} valid C=0.500 (0s)
-    xgb  {"max_depth": 3, "eta": 0.05, "subsample": 1.0, "min_child_weight": 1, "colsample_bytree": 0.8, "lambda": 1.0, "rounds": 68} valid C=0.756 (1s)
+    xgb  {"max_depth": 3, "eta": 0.05, "subsample": 1.0, "min_child_weight": 1, "colsample_bytree": 0.8, "lambda": 1.0, "rounds": 51} valid C=0.693 (0s)
     xgb  {"max_depth": 2, "eta": 0.1, "subsample": 1.0, "min_child_weight": 20, "colsample_bytree": 0.8, "lambda": 1.0, "rounds": 1} valid C=0.500 (0s)
     xgb  {"max_depth": 2, "eta": 0.05, "subsample": 0.7, "min_child_weight": 5, "colsample_bytree": 0.8, "lambda": 1.0, "rounds": 1} valid C=0.500 (0s)
-    xgb  {"max_depth": 2, "eta": 0.02, "subsample": 1.0, "min_child_weight": 1, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 399} valid C=0.749 (1s)
+    xgb  {"max_depth": 2, "eta": 0.02, "subsample": 1.0, "min_child_weight": 1, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 386} valid C=0.691 (1s)
     ablation +base     valid C=0.734
-    ablation +history  valid C=0.766
-    ablation +symbol   valid C=0.775
-    ablation +climate  valid C=0.776
-    ablation +fame     valid C=0.776
-    ablation +profile  valid C=0.761
-    ablation +size     valid C=0.775
-    ablation +trading  valid C=0.776
-    ablation +price    valid C=0.759
-  chosen xgb {'max_depth': 3, 'eta': 0.05, 'subsample': 1.0, 'min_child_weight': 1, 'colsample_bytree': 0.5, 'lambda': 10.0, 'rounds': 334} groups=['base', 'history', 'symbol', 'climate', 'fame', 'profile', 'size', 'trading'] | TEST C=0.750 Uno=0.763 AUC1y=0.785 | length-only C=0.471 placebo C=0.477
-total configurations tried on validation: 90
+    ablation +history  valid C=0.748
+    ablation +symbol   valid C=0.761
+    ablation +climate  valid C=0.751
+    ablation +fame     valid C=0.757
+    ablation +profile  valid C=0.758
+    ablation +size     valid C=0.766
+    ablation +trading  valid C=0.764
+    ablation +price    valid C=0.743
+    ablation +demand   valid C=0.734
+  chosen xgb {'max_depth': 2, 'eta': 0.02, 'subsample': 0.7, 'min_child_weight': 1, 'colsample_bytree': 0.8, 'lambda': 10.0, 'rounds': 398} groups=['base', 'history', 'symbol', 'climate', 'fame', 'profile', 'size'] | TEST C=0.757 Uno=0.793 AUC1y=0.802 | length-only C=0.471 placebo C=0.488
+total configurations tried on validation: 93
