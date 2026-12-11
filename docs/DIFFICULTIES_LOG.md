@@ -87,6 +87,19 @@ what it taught. Newest first. The hash-chained technical record stays in
   - Limit: 61 % of reuses have no such filing (ETFs use N-1A, which was not searched; OTC
     uplistings and ticker changes of companies already listed file no IPO prospectus). This
     is early warning (weeks ahead), not a long-range forecast.
+- **More filing types (2026-12-11).** Two more SEC full-text searches to cover the 61 % of reuses with no IPO filing:
+  - 8-K and Form 10 with the phrase "symbol XX" (ticker changes, spin-offs): 2,639 filings, 484 symbols. Covers only
+    2 % of reuses within a year before.
+  - Fund filings (485APOS, 485BPOS, 497K), bare ticker, 3+ letters (ETFs never write "symbol XX"): 727,801 filings.
+    Covers 57 % of reuses, but it is noisy: a recent fund filing flags 19 % of test rows and only 0.9 % of them are
+    reused in 3 months (8-K flag: 5.1 %; IPO flag: 8.2 %). Common words and old fund share classes match too.
+  - Together the three kinds cover 77 % of reuses (IPO alone 34 %).
+  - Model: the +8k+fund set was **not chosen** on validation (best AP 0.081 vs 0.086 for IPO claims only). On test it
+    has a higher AUC (0.784 vs 0.759) but lower AP (0.062 vs 0.067) and top-100 precision (0.35 vs 0.41). I kept the
+    IPO-only model; the test numbers are reported, not used to choose.
+  - Leak check: vendor-delisted share 0.69-0.83 with or without a recent claim (overall 0.74), so no hindsight signal.
+  - Reflection: coverage is not the same as signal. A precise source for ETFs would need the fund name and launch
+    date (e.g. N-1A plus exchange listing notices), not a bare ticker search.
 - **Limit noted:** the chosen Cox penalty (100) sits on the edge of the grid (the course says the
   pick should not be on the border); not re-run, to avoid more searching on the same validation.
 - **Label cleaning:** 47 of 2,465 "reuses" (1.9 %) were the same security relabelled (listed trading never

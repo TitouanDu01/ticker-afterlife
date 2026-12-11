@@ -560,9 +560,289 @@
       "top10_rate": 0.0133,
       "n": 62976,
       "events": 188
+    },
+    {
+      "set": "+claims+8k+fund",
+      "family": "logit",
+      "hp": {
+        "C": 0.01
+      },
+      "auc": 0.746,
+      "avg_precision": 0.0162,
+      "base_rate": 0.003,
+      "top10_rate": 0.0108,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims+8k+fund",
+      "family": "logit",
+      "hp": {
+        "C": 0.1
+      },
+      "auc": 0.7373,
+      "avg_precision": 0.0205,
+      "base_rate": 0.003,
+      "top10_rate": 0.0119,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims+8k+fund",
+      "family": "logit",
+      "hp": {
+        "C": 1.0
+      },
+      "auc": 0.7301,
+      "avg_precision": 0.0264,
+      "base_rate": 0.003,
+      "top10_rate": 0.0119,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims+8k+fund",
+      "family": "logit",
+      "hp": {
+        "C": 10.0
+      },
+      "auc": 0.7283,
+      "avg_precision": 0.0276,
+      "base_rate": 0.003,
+      "top10_rate": 0.0121,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims+8k+fund",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 4,
+        "eta": 0.05,
+        "subsample": 1.0,
+        "min_child_weight": 20,
+        "colsample_bytree": 0.8,
+        "lambda": 10.0,
+        "rounds": 308
+      },
+      "auc": 0.8204,
+      "avg_precision": 0.06,
+      "base_rate": 0.003,
+      "top10_rate": 0.0149,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims+8k+fund",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 4,
+        "eta": 0.02,
+        "subsample": 0.7,
+        "min_child_weight": 1,
+        "colsample_bytree": 0.5,
+        "lambda": 10.0,
+        "rounds": 1000
+      },
+      "auc": 0.8428,
+      "avg_precision": 0.072,
+      "base_rate": 0.003,
+      "top10_rate": 0.0167,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims+8k+fund",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 4,
+        "eta": 0.02,
+        "subsample": 0.7,
+        "min_child_weight": 20,
+        "colsample_bytree": 0.5,
+        "lambda": 10.0,
+        "rounds": 898
+      },
+      "auc": 0.8207,
+      "avg_precision": 0.0566,
+      "base_rate": 0.003,
+      "top10_rate": 0.0144,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims+8k+fund",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 2,
+        "eta": 0.05,
+        "subsample": 1.0,
+        "min_child_weight": 1,
+        "colsample_bytree": 0.5,
+        "lambda": 1.0,
+        "rounds": 411
+      },
+      "auc": 0.8216,
+      "avg_precision": 0.0563,
+      "base_rate": 0.003,
+      "top10_rate": 0.0156,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims+8k+fund",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 4,
+        "eta": 0.02,
+        "subsample": 1.0,
+        "min_child_weight": 5,
+        "colsample_bytree": 0.5,
+        "lambda": 10.0,
+        "rounds": 649
+      },
+      "auc": 0.8307,
+      "avg_precision": 0.0614,
+      "base_rate": 0.003,
+      "top10_rate": 0.0146,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims+8k+fund",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 3,
+        "eta": 0.05,
+        "subsample": 1.0,
+        "min_child_weight": 20,
+        "colsample_bytree": 0.8,
+        "lambda": 10.0,
+        "rounds": 359
+      },
+      "auc": 0.8175,
+      "avg_precision": 0.0644,
+      "base_rate": 0.003,
+      "top10_rate": 0.0135,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims+8k+fund",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 4,
+        "eta": 0.05,
+        "subsample": 0.7,
+        "min_child_weight": 20,
+        "colsample_bytree": 0.5,
+        "lambda": 1.0,
+        "rounds": 279
+      },
+      "auc": 0.8178,
+      "avg_precision": 0.0597,
+      "base_rate": 0.003,
+      "top10_rate": 0.0144,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims+8k+fund",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 4,
+        "eta": 0.02,
+        "subsample": 1.0,
+        "min_child_weight": 5,
+        "colsample_bytree": 0.5,
+        "lambda": 1.0,
+        "rounds": 312
+      },
+      "auc": 0.8322,
+      "avg_precision": 0.0598,
+      "base_rate": 0.003,
+      "top10_rate": 0.0149,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims+8k+fund",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 3,
+        "eta": 0.02,
+        "subsample": 0.7,
+        "min_child_weight": 5,
+        "colsample_bytree": 0.8,
+        "lambda": 1.0,
+        "rounds": 676
+      },
+      "auc": 0.8282,
+      "avg_precision": 0.0644,
+      "base_rate": 0.003,
+      "top10_rate": 0.0162,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims+8k+fund",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 4,
+        "eta": 0.1,
+        "subsample": 1.0,
+        "min_child_weight": 5,
+        "colsample_bytree": 0.5,
+        "lambda": 10.0,
+        "rounds": 124
+      },
+      "auc": 0.8294,
+      "avg_precision": 0.06,
+      "base_rate": 0.003,
+      "top10_rate": 0.0141,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims+8k+fund",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 2,
+        "eta": 0.05,
+        "subsample": 0.7,
+        "min_child_weight": 1,
+        "colsample_bytree": 0.8,
+        "lambda": 1.0,
+        "rounds": 475
+      },
+      "auc": 0.8336,
+      "avg_precision": 0.0814,
+      "base_rate": 0.003,
+      "top10_rate": 0.0162,
+      "n": 62976,
+      "events": 188
+    },
+    {
+      "set": "+claims+8k+fund",
+      "family": "xgb",
+      "hp": {
+        "max_depth": 2,
+        "eta": 0.02,
+        "subsample": 1.0,
+        "min_child_weight": 20,
+        "colsample_bytree": 0.8,
+        "lambda": 1.0,
+        "rounds": 743
+      },
+      "auc": 0.8035,
+      "avg_precision": 0.0512,
+      "base_rate": 0.003,
+      "top10_rate": 0.0127,
+      "n": 62976,
+      "events": 188
     }
   ],
-  "n_trials": 32,
+  "n_trials": 48,
   "chosen": {
     "set": "+claims",
     "family": "xgb",
@@ -732,6 +1012,83 @@
           "avg_precision": 0.0867,
           "base_rate": 0.0037,
           "top10_rate": 0.0152,
+          "n": 167573,
+          "events": 621
+        }
+      }
+    },
+    "+claims+8k+fund": {
+      "model": {
+        "set": "+claims+8k+fund",
+        "family": "xgb",
+        "hp": {
+          "max_depth": 2,
+          "eta": 0.05,
+          "subsample": 0.7,
+          "min_child_weight": 1,
+          "colsample_bytree": 0.8,
+          "lambda": 1.0,
+          "rounds": 475
+        },
+        "auc": 0.8336,
+        "avg_precision": 0.0814,
+        "base_rate": 0.003,
+        "top10_rate": 0.0162,
+        "n": 62976,
+        "events": 188
+      },
+      "auc": 0.7838,
+      "avg_precision": 0.062,
+      "base_rate": 0.0039,
+      "top10_rate": 0.017,
+      "n": 424522,
+      "events": 1636,
+      "by_landmark": {
+        "0-1y": {
+          "auc": 0.7799,
+          "avg_precision": 0.0255,
+          "base_rate": 0.0017,
+          "top10_rate": 0.0077,
+          "n": 38771,
+          "events": 65
+        },
+        "1-2y": {
+          "auc": 0.7281,
+          "avg_precision": 0.0473,
+          "base_rate": 0.0031,
+          "top10_rate": 0.0128,
+          "n": 35956,
+          "events": 111
+        },
+        "2-3y": {
+          "auc": 0.7767,
+          "avg_precision": 0.0612,
+          "base_rate": 0.0047,
+          "top10_rate": 0.0212,
+          "n": 32060,
+          "events": 152
+        },
+        "3-5y": {
+          "auc": 0.7707,
+          "avg_precision": 0.0497,
+          "base_rate": 0.0045,
+          "top10_rate": 0.0198,
+          "n": 51068,
+          "events": 230
+        },
+        "5-10y": {
+          "auc": 0.7921,
+          "avg_precision": 0.0837,
+          "base_rate": 0.0046,
+          "top10_rate": 0.0201,
+          "n": 99094,
+          "events": 457
+        },
+        "10-99y": {
+          "auc": 0.8006,
+          "avg_precision": 0.0923,
+          "base_rate": 0.0037,
+          "top10_rate": 0.0166,
           "n": 167573,
           "events": 621
         }

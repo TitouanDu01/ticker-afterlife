@@ -45,7 +45,10 @@ STATIC = [c for g in ("base", "history", "symbol", "climate", "fame", "profile",
           for c in v3.GROUPS[g]]
 CLAIMS = ["years_free", "log_claims_all", "log_claims_recent", "claim_recent", "log_days_since_claim",
           "no_claim_yet"]
-SETS = {"static": ["years_free"] + STATIC, "+claims": STATIC + CLAIMS}
+CLAIM_BASE = ["log_claims_all", "log_claims_recent", "claim_recent", "log_days_since_claim", "no_claim_yet"]
+EXTRA_KINDS = {"8k": "symbol_claims_8k.parquet", "fund": "symbol_claims_fund.parquet"}   # second pass
+EXTRA = [f"{k}_{c}" for k in EXTRA_KINDS for c in CLAIM_BASE]
+SETS = {"static": ["years_free"] + STATIC, "+claims": STATIC + CLAIMS, "+claims+8k+fund": STATIC + CLAIMS + EXTRA}
 
 
 def landmark_rows(r: pd.DataFrame) -> pd.DataFrame:
@@ -91,6 +94,12 @@ def build() -> pd.DataFrame:
     x = static.loc[rows["src"]].reset_index(drop=True)[STATIC]
     x["years_free"] = rows["s"] / 365.25
     x = pd.concat([x, claim_features(rows, pd.read_parquet(HERE / "symbol_claims.parquet"))], axis=1)
+    for kind, fname in EXTRA_KINDS.items():
+        if (HERE / fname).exists():
+            f = claim_features(rows, pd.read_parquet(HERE / fname))
+        else:
+            f = pd.DataFrame(0.0, index=rows.index, columns=CLAIM_BASE)
+        x = pd.concat([x, f.add_prefix(f"{kind}_")], axis=1)
     keep = ["ticker", "release_day", "release_year", "s", "landmark_day", "window_end", "y", "days", "end_reason"]
     return pd.concat([rows[keep], x], axis=1)
 

@@ -31,6 +31,23 @@ rows 606800 | fit 107825 (560 reuses) | valid 62976 (188) | test 424522 (1636)
   +claims        xgb   {"max_depth": 4, "eta": 0.1, "subsample": 1.0, "min_child_weight": 5, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 197} valid AUC=0.832 AP=0.070
   +claims        xgb   {"max_depth": 2, "eta": 0.05, "subsample": 0.7, "min_child_weight": 1, "colsample_bytree": 0.8, "lambda": 1.0, "rounds": 376} valid AUC=0.815 AP=0.086
   +claims        xgb   {"max_depth": 2, "eta": 0.02, "subsample": 1.0, "min_child_weight": 20, "colsample_bytree": 0.8, "lambda": 1.0, "rounds": 855} valid AUC=0.804 AP=0.062
+  +claims+8k+fund logit {"C": 0.01} valid AUC=0.746 AP=0.016
+  +claims+8k+fund logit {"C": 0.1} valid AUC=0.737 AP=0.021
+  +claims+8k+fund logit {"C": 1.0} valid AUC=0.730 AP=0.026
+  +claims+8k+fund logit {"C": 10.0} valid AUC=0.728 AP=0.028
+  +claims+8k+fund xgb   {"max_depth": 4, "eta": 0.05, "subsample": 1.0, "min_child_weight": 20, "colsample_bytree": 0.8, "lambda": 10.0, "rounds": 308} valid AUC=0.820 AP=0.060
+  +claims+8k+fund xgb   {"max_depth": 4, "eta": 0.02, "subsample": 0.7, "min_child_weight": 1, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 1000} valid AUC=0.843 AP=0.072
+  +claims+8k+fund xgb   {"max_depth": 4, "eta": 0.02, "subsample": 0.7, "min_child_weight": 20, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 898} valid AUC=0.821 AP=0.057
+  +claims+8k+fund xgb   {"max_depth": 2, "eta": 0.05, "subsample": 1.0, "min_child_weight": 1, "colsample_bytree": 0.5, "lambda": 1.0, "rounds": 411} valid AUC=0.822 AP=0.056
+  +claims+8k+fund xgb   {"max_depth": 4, "eta": 0.02, "subsample": 1.0, "min_child_weight": 5, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 649} valid AUC=0.831 AP=0.061
+  +claims+8k+fund xgb   {"max_depth": 3, "eta": 0.05, "subsample": 1.0, "min_child_weight": 20, "colsample_bytree": 0.8, "lambda": 10.0, "rounds": 359} valid AUC=0.818 AP=0.064
+  +claims+8k+fund xgb   {"max_depth": 4, "eta": 0.05, "subsample": 0.7, "min_child_weight": 20, "colsample_bytree": 0.5, "lambda": 1.0, "rounds": 279} valid AUC=0.818 AP=0.060
+  +claims+8k+fund xgb   {"max_depth": 4, "eta": 0.02, "subsample": 1.0, "min_child_weight": 5, "colsample_bytree": 0.5, "lambda": 1.0, "rounds": 312} valid AUC=0.832 AP=0.060
+  +claims+8k+fund xgb   {"max_depth": 3, "eta": 0.02, "subsample": 0.7, "min_child_weight": 5, "colsample_bytree": 0.8, "lambda": 1.0, "rounds": 676} valid AUC=0.828 AP=0.064
+  +claims+8k+fund xgb   {"max_depth": 4, "eta": 0.1, "subsample": 1.0, "min_child_weight": 5, "colsample_bytree": 0.5, "lambda": 10.0, "rounds": 124} valid AUC=0.829 AP=0.060
+  +claims+8k+fund xgb   {"max_depth": 2, "eta": 0.05, "subsample": 0.7, "min_child_weight": 1, "colsample_bytree": 0.8, "lambda": 1.0, "rounds": 475} valid AUC=0.834 AP=0.081
+  +claims+8k+fund xgb   {"max_depth": 2, "eta": 0.02, "subsample": 1.0, "min_child_weight": 20, "colsample_bytree": 0.8, "lambda": 1.0, "rounds": 743} valid AUC=0.803 AP=0.051
 chosen on validation: +claims xgb {'max_depth': 2, 'eta': 0.05, 'subsample': 0.7, 'min_child_weight': 1, 'colsample_bytree': 0.8, 'lambda': 1.0, 'rounds': 376}
 TEST static         AUC=0.711 AP=0.010 base=0.004 top10%=0.012
 TEST +claims        AUC=0.759 AP=0.067 base=0.004 top10%=0.016
+TEST +claims+8k+fund AUC=0.784 AP=0.062 base=0.004 top10%=0.017
