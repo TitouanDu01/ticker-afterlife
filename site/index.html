@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticker Afterlife</title>
+<meta name="description" content="Who held a US stock ticker on a given day, which stocks died, and which free tickers are about to be taken again. NYSE and NASDAQ, permanent stock IDs, ranking refreshed every day.">
+<meta name="author" content="Simon Barouky">
+<meta name="theme-color" content="#FCFCFA">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ticker Afterlife">
+<meta property="og:description" content="Who held a US stock ticker on a given day, which stocks are gone, and which free tickers are about to be taken again.">
+<meta property="og:url" content="https://titouandu01.github.io/ticker-afterlife/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&display=swap" rel="stylesheet">
+<style>
+/* Ticker Afterlife: a quiet reference page. One serif family, white paper, hairline rules,
+   one ink green for links and listed stocks, one brick red only for stocks that are gone. */
+:root{--bg:#FCFCFA;--ink:#1C1E1D;--soft:#666A67;--rule:#DCDCD6;--green:#1E4034;--red:#9A3A30;--wash:#F3F3EF;--bar:48px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 12px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 "EB Garamond",Garamond,"Times New Roman",serif;font-variant-numeric:lining-nums;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:400;margin:0;line-height:1.1}
+h2{font-size:clamp(32px,3.4vw,44px);margin-bottom:18px}
+h3{font-size:22px;font-style:italic;margin-bottom:8px}
+p{margin:0 0 14px;max-width:66ch}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+code{font-family:inherit;font-style:italic}
+.scene{padding:88px max(5vw,20px);border-top:1px solid var(--rule)}
+.inner{max-width:1040px;margin:0 auto}
+.lede{font-size:21px;line-height:1.5}
+.small{font-size:16px;color:var(--soft)}
+
+/* top bar */
+#bar{position:sticky;top:0;z-index:20;height:var(--bar);display:flex;align-items:center;gap:24px;padding:0 max(5vw,20px);background:rgba(252,252,250,.96);border-bottom:1px solid var(--rule)}
+#bar .home{font-size:18px;text-decoration:none;color:var(--ink);flex:none}
+#bar nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;font-size:16px}
+#bar nav a{text-decoration:none;color:var(--soft);flex:none}
+#bar nav a.on,#bar nav a:hover{color:var(--ink)}
+#bar .when{margin-left:auto;font-size:15px;color:var(--soft);white-space:nowrap}
+
+/* cover */
+#cover{border-top:0;padding-top:120px;padding-bottom:96px}
+#cover .title{font-size:clamp(52px,7vw,92px);letter-spacing:-.01em;line-height:1}
+#cover .title span{display:inline}
+#cover .sub{font-style:italic;font-size:clamp(21px,2vw,26px);color:var(--soft);margin:14px 0 36px}
+#cover .note{font-style:italic;color:var(--soft);border-left:1px solid var(--rule);padding-left:18px;margin:40px 0 0;max-width:52ch}
+.contents{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:30px;font-size:18px}
+
+/* three lives of S */
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:36px 0 40px;border-top:1px solid var(--ink)}
+.cert{padding:18px 22px 20px 0;border-right:1px solid var(--rule)}
+.cert+.cert{padding-left:22px}
+.cert:last-child{border-right:0}
+.cert .yr{font-size:17px;color:var(--soft)}
+.cert .co{font-size:27px;line-height:1.15;margin:6px 0 10px}
+.cert .meta{font-size:16px;color:var(--soft)}
+.cert .end{font-size:16px;margin-top:10px}
+.cert .end.gone{color:var(--red)}
+.cert .end.live{color:var(--green)}
+#lives .why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+
+/* numbers */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:30px 0 36px;border-top:1px solid var(--ink)}
+.fig1{padding:16px 20px 16px 0}
+.fig1+.fig1{padding-left:20px;border-left:1px solid var(--rule)}
+.fig1 b{display:block;font-weight:400;font-size:clamp(36px,3.6vw,48px);line-height:1.1;font-variant-numeric:lining-nums tabular-nums}
+.fig1 span{display:block;font-size:16px;line-height:1.4;margin-top:6px;color:var(--soft);max-width:24ch}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
+
+/* forms and buttons */
+.bigin{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:24px 0 10px}
+.bigin input{width:4.6em;font:400 44px/1.1 "EB Garamond",Garamond,serif;text-transform:uppercase;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--ink);padding:2px 4px;letter-spacing:.04em}
+.btn{min-height:42px;padding:0 18px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:400 17px "EB Garamond",Garamond,serif;cursor:pointer}
+.btn:hover{background:var(--green);border-color:var(--green)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.alt:hover{background:var(--wash);color:var(--ink);border-color:var(--ink)}
+.quick{display:flex;flex-wrap:wrap;gap:4px 18px;margin:6px 0 20px}
+.quick button{font:400 18px "EB Garamond",Garamond,serif;letter-spacing:.04em;background:none;border:0;padding:4px 0;color:var(--green);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer}
+.quick button:hover{color:var(--ink)}
+label.f,span.f{display:block;font-style:italic;font-size:17px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px 20px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
+.chip input{accent-color:var(--green);width:17px;height:17px;margin:0}
+input[type=date],select,textarea{font:17px "EB Garamond",Garamond,serif;min-height:42px;padding:6px 10px;border:1px solid var(--rule);background:#fff;color:var(--ink);border-radius:0}
+input[type=date]:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
+select{width:100%}
+.presets{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+.presets button{font:400 16px "EB Garamond",Garamond,serif;background:none;border:0;padding:4px 0;color:var(--green);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.presets button:hover{color:var(--ink)}
+.tool{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,4vw,56px);margin-top:32px}
+.ctrl{display:grid;gap:22px;align-content:start}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0}
+
+/* look up */
+#tl{margin-top:18px;overflow-x:auto}
+#tl svg{width:100%;min-width:640px;height:auto;display:block}
+#tl svg text{font:15px "EB Garamond",Garamond,serif;fill:var(--ink)}
+.owners{width:100%;border-collapse:collapse;margin-top:14px;font-size:17px}
+.owners td,.owners th{padding:9px 14px 9px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.owners th{font-weight:400;font-style:italic;color:var(--soft)}
+.owners td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* build a universe */
+.counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.counts div{padding:12px 14px 14px 0;border-bottom:1px solid var(--rule)}
+.counts b{display:block;font-weight:400;font-size:34px;line-height:1.1;font-variant-numeric:lining-nums tabular-nums}
+.counts .hot b{color:var(--red)}
+.counts span{font-size:15px;line-height:1.3;display:block;margin-top:4px;color:var(--soft)}
+.chart{position:relative;height:260px;margin-top:22px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.chart text{font:14px "EB Garamond",Garamond,serif;fill:var(--soft)}
+.key{display:flex;gap:20px;font-size:15px;color:var(--soft);margin-top:8px}
+.key i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+.scroll{overflow-x:auto;border-top:1px solid var(--ink)}
+table.data{border-collapse:collapse;width:100%;font-size:16px}
+table.data th,table.data td{padding:8px 14px 8px 0;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap}
+table.data th{font-weight:400;font-style:italic;color:var(--soft);background:var(--bg);position:sticky;top:0}
+table.data td.t{letter-spacing:.04em}
+.tag{font-size:15px}
+.tag.ok{color:var(--green)}
+.tag.bad{color:var(--red)}
+.tag.warn{color:#8A6A1F}
+textarea{width:100%;min-height:180px;line-height:1.5}
+
+/* who's next */
+#watch .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
+.board{margin-top:40px;border-top:1px solid var(--ink)}
+.bd{display:grid;grid-template-columns:6.5em 6em minmax(0,1.3fr) minmax(0,1.6fr);gap:16px;align-items:baseline;padding:12px 4px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);font:400 16px/1.35 "EB Garamond",Garamond,serif;cursor:pointer}
+button.bd:hover,.bd[aria-expanded=true]{background:var(--wash)}
+.bd .tk{font-size:24px;letter-spacing:.04em;white-space:nowrap}
+.bd .pc{font-size:22px;font-variant-numeric:tabular-nums}
+.bd .pc small,.bd .was small,.bd .fl small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.bd.hdr{cursor:default;font-style:italic;color:var(--soft);font-size:15px;padding:8px 4px}
+.more{display:none;padding:14px 4px 20px;border-bottom:1px solid var(--rule);background:var(--wash);font-size:17px}
+.more.open{display:block}
+.more p,.more ul{padding:0 12px}
+.odds{display:flex;flex-wrap:wrap;gap:28px;margin:8px 12px}
+.odds b{font-weight:400;font-size:26px;display:block}
+.meter{height:3px;background:var(--rule);margin-top:6px;width:100%}
+.meter i{display:block;height:100%;background:var(--green)}
+.pcos{margin:10px 0;padding:0;list-style:none;display:grid;gap:4px}
+.pcos li{display:flex;gap:10px;flex-wrap:wrap}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px);margin-top:56px}
+.score{display:flex;flex-wrap:wrap;border-top:1px solid var(--ink);margin:12px 0}
+.score div{padding:10px 18px 10px 0;margin-right:18px;border-right:1px solid var(--rule)}
+.score div:last-child{border:0}
+.score b{display:block;font-weight:400;font-size:28px;line-height:1.1}
+.score span{font-size:14px;color:var(--soft)}
+table.cmp{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+table.cmp td,table.cmp th{padding:7px 12px 7px 0;border-bottom:1px solid var(--rule);text-align:left}
+table.cmp td.n{font-variant-numeric:tabular-nums}
+#privates .bd,#taken .bd{cursor:default}
+
+/* use the data */
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2em minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.steps li::before{content:counter(s) ".";color:var(--soft)}
+.files{margin:14px 0;border-top:1px solid var(--ink)}
+.files a{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.files a:hover{background:var(--wash)}
+.files a span{font-size:15px;color:var(--soft)}
+pre{background:var(--wash);color:var(--ink);padding:16px 18px;overflow-x:auto;font:14px/1.55 Consolas,"SFMono-Regular",Menlo,monospace;margin:10px 0 18px;border-left:2px solid var(--green)}
+dl.dict{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;font-size:17px;margin:10px 0}
+dl.dict dt{font-style:italic}
+dl.dict dd{margin:0}
+footer{padding:48px max(5vw,20px) 64px;border-top:1px solid var(--rule);color:var(--soft);font-size:16px}
+footer .inner{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+footer b{font-weight:400;color:var(--ink)}
+
+@media(max-width:900px){
+ .scene{padding:64px 20px}
+ .certs,#lives .why,.figs,.cols2,.tool,#watch .head,.how{grid-template-columns:minmax(0,1fr)}
+ .cert,.cert+.cert{padding:16px 0;border-right:0;border-bottom:1px solid var(--rule)}
+ .fig1,.fig1+.fig1{padding-left:0;border-left:0;border-bottom:1px solid var(--rule)}
+ .counts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bd{grid-template-columns:5.5em minmax(0,1fr);row-gap:4px}
+ .bd .was,.bd .fl{grid-column:1/-1}
+ .bd.hdr{display:none}
+ #bar .when{display:none}
+ #bar .home{display:none}
+ #cover{padding-top:72px}
+}
+@media print{#bar{display:none}.scene{padding:32px 0}}
+</style>
+</head>
+<body>
+<a href="#lookup" style="position:absolute;left:-999px">Skip to the ticker lookup</a>
+<header id="bar">
+ <a class="home" href="#cover">Ticker Afterlife</a>
+ <nav aria-label="Sections">
+  <a href="#lives">Three lives</a><a href="#numbers">The archive</a><a href="#lookup">Look up</a><a href="#build">Build a universe</a><a href="#check">Check a file</a><a href="#watch">Who's next</a><a href="#use">Use the data</a>
+ </nav>
+ <span class="when" id="bar-when"></span>
+</header>
+
+<main>
+<section id="cover" class="scene">
+ <div class="inner">
+  <h1 class="title">Ticker Afterlife</h1>
+  <p class="sub">The companies behind US stock tickers, and the tickers waiting for a new one.</p>
+  <p class="lede">Who held a US stock ticker on a given day, which stocks are gone, and which free tickers are about to be taken again. Each NYSE and NASDAQ common stock and ADR we could identify gets an ID that never changes. The ranking of free tickers is refreshed every day.</p>
+  <nav class="contents" aria-label="Contents">
+   <a href="#lives">Three lives of S</a><a href="#numbers">The archive</a><a href="#lookup">Look up a ticker</a><a href="#build">Build a universe</a><a href="#check">Check a file</a><a href="#watch">Who's next</a><a href="#use">Use the data</a>
+  </nav>
+  <p class="note">A ticker is just a few letters on a board. When the company dies the letters are set free, and sooner or later somebody else picks them up.</p>
+ </div>
+</section>
+
+<section id="lives" class="scene">
+ <div class="inner">
+  <h2>One letter, three companies</h2>
+  <div class="certs" id="clips"></div>
+  <div class="why">
+   <p class="lede">Ask most free price sites for S today and you get SentinelOne only. Sears and Sprint are gone, as if they never traded.</p>
+   <p>That breaks two things in a backtest. A join on the ticker sticks one company's news or accounts onto another company's prices. And a universe made from today's tickers drops every stock that died, so the test looks better than reality. This site gives each stock a permanent ID (the TAID) that follows it through ticker changes and is never given to anyone else.</p>
+  </div>
+ </div>
+</section>
+
+<section id="numbers" class="scene">
+ <div class="inner">
+  <h2>The archive</h2>
+  <div class="figs">
+   <div class="fig1"><b id="n-stocks">…</b><span>NYSE and NASDAQ stocks, each with a TAID</span></div>
+   <div class="fig1"><b id="n-periods">…</b><span>ticker periods (one stock, one ticker, from a date to a date)</span></div>
+   <div class="fig1"><b id="n-dead">…</b><span>of those stocks are no longer listed, and would be missing from a list of today's tickers</span></div>
+   <div class="fig1"><b id="n-reused">…</b><span>tickers held by two or more different stocks</span></div>
+  </div>
+  <div class="cols2">
+   <p>The history is pieced together from public sources and a few market-data vendors: SEC filings (scanned microfiche from 1974, EDGAR since 1993), Nasdaq and NYSE fact books, old symbol lists saved on archived web pages, and the daily files of the SEC, Nasdaq and FINRA. Every source says "this symbol, this company, this day". A program lines them up and keeps the dates where they agree. About half of the periods rest on a single source: the <b>confidence</b> and <b>n_sources</b> columns say which.</p>
+   <p class="small" id="coverage-note">Coverage is solid from the mid-1990s, partial in the late 1980s and thin before (about 2,100 stocks tracked in 1985, 4,200 in 1990, 7,100 in 1995). For about 6 ended periods in 10 the sources don't say why the stock stopped, so the reason is left as unknown. Mergers are not told apart from other delistings. Dates around a merger or a ticker change can be off by weeks: the data starts Sprint's S in October 2005, but Sprint Nextel traded as S from August.</p>
+  </div>
+ </div>
+</section>
+
+<section id="lookup" class="scene">
+ <div class="inner">
+  <h2>Look up a ticker</h2>
+  <p class="lede">Type a ticker and see every company that held it, and how long it stayed free in between.</p>
+  <form class="bigin" id="tk-form">
+   <label for="tk" style="position:absolute;left:-999px">Ticker</label>
+   <input id="tk" value="S" maxlength="6" autocomplete="off" spellcheck="false">
+   <button class="btn" type="submit">Show owners</button>
+  </form>
+  <div class="quick" id="quick"><button>S</button><button>FB</button><button>TWTR</button><button>ANT</button><button>GM</button><button>X</button><button>FIT</button><button>ZOOM</button></div>
+  <div id="tl"></div>
+  <div style="overflow-x:auto"><table class="owners" id="owners"><thead><tr><th>#</th><th>Company</th><th>TAID</th><th>Exchange</th><th>From</th><th>To</th><th>Free before</th></tr></thead><tbody></tbody></table></div>
+ </div>
+</section>
+
+<section id="build" class="scene">
+ <div class="inner">
+  <h2>Build a universe</h2>
+  <p class="lede">Pick exchanges and a time window. Keep the stocks that died, look at the counts, download the list with its TAIDs.</p>
+  <div class="tool">
+   <div class="ctrl">
+    <div><span class="f">Exchange</span>
+     <div class="chips"><label class="chip"><input type="checkbox" id="ex-nyse" checked> NYSE</label><label class="chip"><input type="checkbox" id="ex-nasdaq" checked> NASDAQ</label><label class="chip"><input type="checkbox" id="cls-adr" checked> Include ADRs</label></div></div>
+    <div><label class="f" for="d-from">Time window</label>
+     <div class="row" style="margin:0"><input type="date" id="d-from" value="2010-01-01"> <span>to</span> <input type="date" id="d-to" aria-label="Window end"></div>
+     <div class="presets" id="presets"><button data-a="1990-01-01">Since 1990</button><button data-a="2000-01-01">Since 2000</button><button data-a="2010-01-01">Since 2010</button><button data-a="2016-01-01" data-b="2020-12-31">2016 to 2020</button><button data-a="2021-01-01">Since 2021</button></div></div>
+    <div><label class="f" for="mode">Which stocks</label>
+     <select id="mode">
+      <option value="any">Listed at any time in the window (no survivorship bias)</option>
+      <option value="start">Listed on the first day of the window</option>
+      <option value="whole">Listed for the whole window (survivors only)</option>
+      <option value="new">Newly listed in the window</option>
+      <option value="gone">Ended in the window (delisted, deregistered, reason unknown)</option>
+     </select></div>
+    <div><label class="f" for="unit">One row per</label>
+     <select id="unit"><option value="stock">Stock (TAID), with all its tickers in the window</option><option value="period">Ticker period (a stock with 2 tickers gives 2 rows)</option></select></div>
+   </div>
+   <div>
+    <div class="counts" aria-live="polite">
+     <div><b id="c-stocks">…</b><span>stocks in your list</span></div>
+     <div class="hot"><b id="c-gone">…</b><span>ended inside the window</span></div>
+     <div class="hot"><b id="c-yahoo">…</b><span>missing from a list of today's tickers</span></div>
+     <div><b id="c-chg">…</b><span>changed ticker in the window</span></div>
+     <div><b id="c-reuse">…</b><span>whose ticker went to another company later</span></div>
+     <div><b id="c-rows">…</b><span>rows in the download</span></div>
+    </div>
+    <div class="chart"><svg id="chart" role="img" aria-label="Stocks listed each year in your selection"></svg></div>
+    <div class="key"><span><i style="background:#1E4034"></i>still listed today</span><span><i style="background:#9A3A30"></i>gone since</span></div>
+   </div>
+  </div>
+  <div class="row"><button class="btn" id="dl">Download CSV</button><button class="btn alt" id="copy">Copy CSV</button><span id="dl-note" class="small"></span></div>
+  <div class="scroll"><table class="data" id="preview"><thead></thead><tbody></tbody></table></div>
+  <p class="small" style="margin-top:8px">First 30 rows. <b>taid</b> is the permanent stock ID. <b>ended</b> says why the stock stopped: ticker_change, delisted, delisted_voluntary, deregistered, listing_gap_same_ticker, or ended_reason_unknown when no source says.</p>
+ </div>
+</section>
+
+<section id="check" class="scene">
+ <div class="inner">
+  <div class="cols2">
+   <div>
+    <h2>Check a file</h2>
+    <p class="lede">Paste ticker and date lines from your own dataset. Each line gets the company that really held the ticker that day, and a warning when a ticker-only join would go wrong.</p>
+    <div class="row"><button class="btn" id="chk-go">Check the lines</button><button class="btn alt" id="chk-clear">Clear</button></div>
+   </div>
+   <div><label class="f" for="chk">One line per row: ticker, date (YYYY-MM-DD)</label>
+<textarea id="chk" spellcheck="false">S, 2004-06-01
+S, 2023-06-01
+FB, 2019-01-02
+FB, 2025-09-01
+SHLD, 2019-06-03
+TWTR, 1999-07-01</textarea></div>
+  </div>
+  <div class="scroll" style="margin-top:18px"><table class="data" id="chk-table"><thead><tr><th>Ticker</th><th>Date</th><th>Company (latest name)</th><th>TAID</th><th>Status</th><th>What to watch</th></tr></thead><tbody></tbody></table></div>
+ </div>
+</section>
+
+<section id="watch" class="scene">
+ <div class="inner">
+  <div class="head">
+   <div>
+    <h2>Who's next?</h2>
+    <p class="lede">About fifteen thousand symbols given up since 2004 are still free. A machine learning model ranks them by the chance that a new company takes them in the next three months.</p>
+   </div>
+   <div>
+    <p>The model does not read the SEC filings where a company writes which symbol it applied for. That would be reading the answer a few days early. It works with what anyone can rebuild alone: what the ticker looks like, the story of its last holder, how long it has been free, and the big private companies not yet listed whose name fits it. Those come from the Wikipedia list of unicorns, taken as it stood at the end of every quarter since 2016, and from the companies raising money privately on SEC Form D. Click a row to see why it ranks there.</p>
+    <p class="small" id="w-meta"></p>
+   </div>
+  </div>
+  <div class="board" role="list" id="board"></div>
+  <div class="row"><button class="btn alt" id="w-more">Show 25 more</button><span class="small" id="w-count"></span></div>
+  <div class="how">
+   <div>
+    <h3>How it was tested</h3>
+    <p>One row per free ticker every three months, from 2004 to mid-2026: is it taken in the next three months? Each row only uses what was known that day, the unicorn list included (the version of the page at that date, not today's). The model learned on the three-month windows that ended before 2021. The version and its settings were chosen on 2021 and 2022 only. It was then refit on everything before 2023 and tested on 2023 to mid-2026, which it had never seen.</p>
+   </div>
+   <div>
+    <h3>How good it is</h3>
+    <div class="score" id="w-score"></div>
+    <p>Each quarter of the test, the model ranks all free tickers. Of its top 100, how many were really taken in the next three months, on average:</p>
+    <table class="cmp" id="w-cmp"><tbody></tbody></table>
+    <p class="small" id="w-cmp-note"></p>
+   </div>
+   <div>
+    <h3>What it can't do</h3>
+    <p id="w-cant">Most new listings take a ticker that no outside list could guess. Unicorns are only a few hundred names, and a company often picks letters that are not the start of its name (Instacart took CART). So the model finds a small part of the reuses, and its chances are low in absolute terms. Read them as a ranking, not as odds to bet on.</p>
+   </div>
+  </div>
+  <div id="privates" style="margin-top:7vh"></div>
+  <div id="taken" style="margin-top:5vh"></div>
+ </div>
+</section>
+
+<section id="use" class="scene">
+ <div class="inner">
+  <h2>Use the data</h2>
+  <div class="cols2" style="margin-top:4vh">
+   <div>
+    <h3>Download</h3>
+    <p>Three tables, the same data as the tools above. <span id="dl-when"></span></p>
+    <div class="files">
+     <a href="files/stock_periods.csv.gz" download>stock_periods.csv.gz <span>one row per stock and ticker period</span></a>
+     <a href="files/stocks.csv.gz" download>stocks.csv.gz <span>one row per stock (TAID)</span></a>
+     <a href="files/ticker_timeline.csv.gz" download>ticker_timeline.csv.gz <span>who held each ticker, in order</span></a>
+     <a href="watchlist.json" download>watchlist.json <span>today's ranking of free tickers</span></a>
+    </div>
+    <h3 style="margin-top:28px">Columns you will use most</h3>
+    <dl class="dict">
+     <dt>taid</dt><dd>Permanent stock ID. Same value across ticker changes, never reused. Group by this, never by ticker.</dd>
+     <dt>ticker</dt><dd>The symbol during this period.</dd>
+     <dt>valid_from, valid_to</dt><dd>First and last day the stock is seen with this ticker. Empty valid_to: still listed.</dd>
+     <dt>cik</dt><dd>SEC company number, to join filings. Read it as text (<code>dtype={"cik": str}</code>), or pandas turns it into a float.</dd>
+     <dt>ended_because</dt><dd>ticker_change, delisted, delisted_voluntary, deregistered, listing_gap_same_ticker, active, or ended_reason_unknown.</dd>
+     <dt>ticker_holder_no</dt><dd>1 for the first company with that ticker, 2 for the next one, and so on.</dd>
+     <dt>ticker_free_days_before</dt><dd>How long the ticker was free before this holder took it.</dd>
+     <dt>confidence, n_sources</dt><dd>How many sources back the period, and how much they agree. About half the periods have a single source.</dd>
+    </dl>
+   </div>
+   <div>
+    <h3>In Python or R</h3>
+<pre>import pandas as pd
+url = "https://titouandu01.github.io/ticker-afterlife/files/stock_periods.csv.gz"
+periods = pd.read_csv(url)
+# every stock listed at some point in 2010-2020, dead ones included
+win = periods[(periods.valid_from &lt;= "2020-12-31") &amp;
+              (periods.valid_to.fillna("9999") &gt;= "2010-01-01")]
+universe = win.taid.unique()
+# join your prices on (ticker, date) inside valid_from..valid_to,
+# then work by taid</pre>
+<pre>library(readr)
+periods &lt;- read_csv("https://titouandu01.github.io/ticker-afterlife/files/stock_periods.csv.gz")
+subset(periods, valid_from &lt;= "2020-12-31" &amp;
+       (is.na(valid_to) | valid_to &gt;= "2010-01-01"))</pre>
+    <p>There is also a small Python package in the <a href="https://github.com/TitouanDu01/ticker-afterlife">GitHub repository</a>: <code>resolve("S", "2004-06-01")</code> gives Sears, <code>audit(prices)</code> flags rows where one ticker mixes two companies. Both read the identity table that the daily job publishes as a release on GitHub.</p>
+    <h3 style="margin-top:24px">What the daily job does</h3>
+    <ol class="steps">
+     <li><span>Download the day's SEC ticker file, the Nasdaq listing files and the FINRA list of symbol changes and delistings.</span></li>
+     <li><span>Compare them with yesterday: new tickers, changes, stocks that disappeared.</span></li>
+     <li><span>Rebuild the tables, keep each TAID, run the tests and quality checks. If one fails, the new data is not published.</span></li>
+     <li><span>Read today's Wikipedia list of unicorns and any new quarter of SEC Form D filings, then score every free ticker again.</span></li>
+     <li><span>Publish the files and this page.</span></li>
+    </ol>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="inner">
+  <div><b>Ticker Afterlife</b>, a project by Simon Barouky for the course Machine Learning with R, emlyon business school, 2026.<br>Data from public sources and market-data vendors, see <a href="https://github.com/TitouanDu01/ticker-afterlife/blob/main/DATA_TERMS.md">DATA_TERMS</a>. Not investment advice.</div>
+  <div id="built"></div>
+ </div>
+</footer>
+
+<!--INLINE-DATA-->
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Number(n).toLocaleString("en-US");
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const today=iso(new Date()), OPEN="9999-12-31";
+$("d-to").value=today;
+
+/* highlight the current section in the top bar */
+const navLinks=[...document.querySelectorAll("#bar nav a")];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))},{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("main>section").forEach(s=>io.observe(s));
+
+/* ---------- data ---------- */
+let P=[],S=new Map(),BY_T=new Map(),current=[],W={rows:[],taken_since:[]};
+function prepare(data){
+ const ix=Object.fromEntries(data.cols.map((k,i)=>[k,i]));
+ P=data.rows.map(r=>({taid:r[ix.taid],ticker:r[ix.ticker],name:r[ix.name],cik:r[ix.cik],ex:r[ix.exchange],from:r[ix.from],to:r[ix.to]||OPEN,rawTo:r[ix.to],active:!!r[ix.active],ended:r[ix.ended],holder:r[ix.holder_no],free:r[ix.free_days_before],adr:!!r[ix.adr],next:r[ix.next_ticker],again:r[ix.taken_again_on]}));
+ P.sort((a,b)=>a.from<b.from?-1:a.from>b.from?1:0);
+ for(const p of P){
+  let s=S.get(p.taid); if(!s){s={taid:p.taid,from:p.from,to:p.to,active:false,ended:"",cik:p.cik,name:p.name};S.set(p.taid,s)}
+  if(p.from<s.from)s.from=p.from; if(p.to>=s.to){s.to=p.to;s.ended=p.ended;s.active=p.active;s.name=p.name;s.cik=p.cik||s.cik}
+  if(!BY_T.has(p.ticker))BY_T.set(p.ticker,[]); BY_T.get(p.ticker).push(p);
+ }
+ let dead=0;for(const s of S.values())if(!s.active)dead++;
+ let reused=0;for(const ps of BY_T.values())if(new Set(ps.map(p=>p.taid)).size>1)reused++;
+ $("n-stocks").textContent=fmt(S.size);$("n-periods").textContent=fmt(P.length);
+ $("n-dead").textContent=Math.round(100*dead/S.size)+"%";$("n-reused").textContent=fmt(reused);
+ let until="";for(const p of P)if(p.rawTo&&p.rawTo>until)until=p.rawTo;
+ $("built").textContent=`Stock history up to ${until}. Page built on ${data.built}.`;
+ $("dl-when").textContent=`Stock history up to ${until}.`;
+ $("bar-when").textContent=`History to ${until}`;
+}
+
+/* three lives of S, from the data itself */
+function clips(){
+ const ps=(BY_T.get("S")||[]).slice().sort((a,b)=>a.from<b.from?-1:1);
+ $("clips").innerHTML=ps.map(p=>`<div class="cert"><div class="yr">${p.from.slice(0,4)} to ${p.rawTo?p.rawTo.slice(0,4):"today"}, ${esc(p.ex)}</div>
+  <div class="co">${esc(title(p.name))}</div>
+  <div class="meta">${p.free?`S had been free for ${(p.free/365.25).toFixed(1)} years before.`:"Held S before the data starts (1980)."} TAID ${esc(p.taid)}.</div>
+  ${p.rawTo?`<div class="end gone">Gone on ${esc(p.rawTo)}</div>`:`<div class="end live">Listed since ${esc(p.from)}</div>`}</div>`).join("");
+}
+const title=s=>String(s).toLowerCase().replace(/\b([a-z])/g,c=>c.toUpperCase()).replace(/\b(Inc|Co|Corp|Ltd)\b\.?/g,m=>m);
+
+/* ---------- look up ---------- */
+function lookup(t){
+ t=(t??$("tk").value).trim().toUpperCase(); $("tk").value=t;
+ const ps=(BY_T.get(t)||[]).slice().sort((a,b)=>a.from<b.from?-1:1);
+ const body=$("owners").tBodies[0];
+ if(!ps.length){$("tl").innerHTML="";body.innerHTML=`<tr><td colspan="7">No NYSE or NASDAQ common stock or ADR used ${esc(t)} in the archive. It may have been an ETF, a fund, a SPAC unit, an NYSE American or Cboe listing, an OTC stock, or never used.</td></tr>`;return}
+ body.innerHTML=ps.map(p=>`<tr><td class="n">${p.holder}</td><td>${esc(p.name)}</td><td>${esc(p.taid)}</td><td>${esc(p.ex)}</td><td class="n">${esc(p.from)}</td><td class="n">${p.rawTo?esc(p.rawTo):"still listed"}</td><td class="n">${p.free==null?"":(p.free/365.25).toFixed(1)+" years"}</td></tr>`).join("");
+ timeline(ps);
+}
+function timeline(ps){
+ const y0=Math.min(...ps.map(p=>+p.from.slice(0,4))), y1=new Date().getFullYear()+1;
+ const Wd=1000,rowH=34,H=ps.length*rowH+30,x=d=>40+(Wd-60)*((+d.slice(0,4)+(+d.slice(5,7)-1)/12)-y0)/(y1-y0);
+ const cols=["#1E4034","#8F9893","#4F6F62"];
+ let g="";
+ const step=(y1-y0)>30?10:(y1-y0)>12?5:2;
+ for(let y=Math.ceil(y0/step)*step;y<=y1;y+=step)g+=`<line x1="${x(y+"-01")}" x2="${x(y+"-01")}" y1="0" y2="${H-20}" stroke="#DCDCD6"/><text x="${x(y+"-01")}" y="${H-4}" text-anchor="middle">${y}</text>`;
+ ps.forEach((p,i)=>{
+  const a=x(p.from),b=x(p.rawTo||today),y=i*rowH+4,c=cols[i%3];
+  g+=`<rect x="${a}" y="${y}" width="${Math.max(3,b-a)}" height="${rowH-10}" fill="${c}" style="animation-delay:${i*140}ms"><title>${esc(p.name)}: ${p.from} to ${p.rawTo||"today"}</title></rect>`;
+  const inside=b-a>220, room=Wd-b>230, lx=inside?a+8:room?b+8:a-8;
+  g+=`<text x="${lx}" y="${y+17}" text-anchor="${inside||room?"start":"end"}" style="fill:${inside?"#FCFCFA":"#1C1E1D"}">${esc(title(p.name)).slice(0,40)}</text>`;
+ });
+ $("tl").innerHTML=`<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Who held the ticker over time">${g}</svg>`;
+}
+$("tk-form").addEventListener("submit",e=>{e.preventDefault();lookup()});
+$("quick").addEventListener("click",e=>{const b=e.target.closest("button");if(b)lookup(b.textContent)});
+
+/* ---------- build a universe ---------- */
+function selection(){
+ const a=$("d-from").value||"1900-01-01", b=$("d-to").value||today, mode=$("mode").value;
+ const ex=new Set([$("ex-nyse").checked&&"NYSE",$("ex-nasdaq").checked&&"NASDAQ"].filter(Boolean)), adr=$("cls-adr").checked;
+ const keep=new Map();
+ for(const p of P){
+  if(!ex.has(p.ex)||(!adr&&p.adr)||p.from>b||p.to<a)continue;
+  const s=S.get(p.taid);
+  let ok=true;
+  if(mode==="start")ok=s.from<=a&&s.to>=a;
+  else if(mode==="whole")ok=s.from<=a&&s.to>=b;
+  else if(mode==="new")ok=s.from>=a&&s.from<=b;
+  else if(mode==="gone")ok=!s.active&&s.to>=a&&s.to<=b;
+  if(!ok)continue;
+  if(!keep.has(p.taid))keep.set(p.taid,[]); keep.get(p.taid).push(p);
+ }
+ return {a,b,keep};
+}
+let years=[];
+function render(){
+ if(!P.length)return;
+ const {a,b,keep}=selection();
+ let gone=0,chg=0,reuse=0,yahoo=0;const stocks=[];
+ for(const [taid,ps] of keep){
+  const s=S.get(taid), endedIn=!s.active&&s.to>=a&&s.to<=b;
+  if(endedIn)gone++; if(ps.some(p=>p.ended==="ticker_change"&&p.to>=a&&p.to<=b))chg++;
+  if(ps.some(p=>p.again))reuse++; if(!s.active)yahoo++;
+  stocks.push({s,ps,endedIn});
+ }
+ current=$("unit").value==="stock"?stocks.map(({s,ps,endedIn})=>({taid:s.taid,tickers:[...new Set(ps.map(p=>p.ticker))].join("|"),name:s.name,cik:s.cik,exchange:[...new Set(ps.map(p=>p.ex))].join("|"),listed_from:s.from,listed_to:s.to===OPEN?"":s.to,still_listed:s.active?1:0,ended:s.active?"active":s.ended,ended_in_window:endedIn?1:0}))
+  :stocks.flatMap(({ps})=>ps.map(p=>({taid:p.taid,ticker:p.ticker,name:p.name,cik:p.cik,exchange:p.ex,valid_from:p.from,valid_to:p.rawTo,ended:p.active?"active":p.ended,next_ticker_same_stock:p.next,ticker_holder_no:p.holder,ticker_taken_again_on:p.again})));
+ $("c-stocks").textContent=fmt(keep.size);$("c-gone").textContent=fmt(gone);$("c-chg").textContent=fmt(chg);$("c-reuse").textContent=fmt(reuse);$("c-yahoo").textContent=fmt(yahoo);$("c-rows").textContent=fmt(current.length);
+ const t=$("preview"), cols=current.length?Object.keys(current[0]):[];
+ t.tHead.innerHTML="<tr>"+cols.map(c=>`<th>${esc(c)}</th>`).join("")+"</tr>";
+ t.tBodies[0].innerHTML=current.slice(0,30).map(r=>"<tr>"+cols.map(c=>`<td class="${/^tickers?$/.test(c)?"t":""}">${esc(r[c])}</td>`).join("")+"</tr>").join("")||`<tr><td>No stock matches. Widen the window or tick an exchange.</td></tr>`;
+ const y0=+a.slice(0,4), y1=+b.slice(0,4); years=[];
+ if(y1-y0<=80){for(let y=y0;y<=y1;y++)years.push({y,live:0,dead:0});
+  for(const {s,ps} of stocks){const lo=ps.reduce((m,p)=>p.from<m?p.from:m,OPEN),hi=ps.reduce((m,p)=>p.to>m?p.to:m,"");
+   for(let y=Math.max(y0,+lo.slice(0,4));y<=Math.min(y1,+hi.slice(0,4));y++){const r=years[y-y0];if(s.active)r.live++;else r.dead++}}}
+ draw();
+}
+const svg=$("chart");
+function draw(){
+ const Wd=svg.clientWidth,H=svg.clientHeight; if(!Wd||!years.length){svg.innerHTML="";return}
+ const m={l:52,r:6,t:10,b:26},iw=Wd-m.l-m.r,ih=H-m.t-m.b;
+ const max=Math.max(1,...years.map(d=>d.live+d.dead)),step=10**Math.floor(Math.log10(max)),tick=max/step>5?step*2:max/step>2?step:step/2;
+ const bw=iw/years.length,yv=v=>m.t+ih-ih*v/max;let g="";
+ for(let v=0;v<=max;v+=tick)g+=`<line x1="${m.l}" x2="${Wd-m.r}" y1="${yv(v)}" y2="${yv(v)}" stroke="#DCDCD6"/><text x="${m.l-6}" y="${yv(v)+4}" text-anchor="end">${fmt(v)}</text>`;
+ const every=Math.ceil(years.length/(Wd<520?6:12));
+ years.forEach((d,i)=>{const w=Math.max(1,bw-2),xx=m.l+i*bw+1;
+  g+=`<rect x="${xx}" y="${yv(d.live)}" width="${w}" height="${ih-(yv(d.live)-m.t)}" fill="#1E4034"><title>${d.y}: ${d.live} still listed</title></rect><rect x="${xx}" y="${yv(d.live+d.dead)}" width="${w}" height="${yv(d.live)-yv(d.live+d.dead)}" fill="#9A3A30"><title>${d.y}: ${d.dead} gone since</title></rect>`;
+  if(i%every===0)g+=`<text x="${xx+w/2}" y="${H-6}" text-anchor="middle">${d.y}</text>`});
+ svg.innerHTML=g;
+}
+new ResizeObserver(draw).observe(svg);
+function csv(){if(!current.length)return "";const cols=Object.keys(current[0]),q=v=>{v=String(v??"");return /[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};return cols.join(",")+"\n"+current.map(r=>cols.map(c=>q(r[c])).join(",")).join("\n")+"\n"}
+$("dl").addEventListener("click",()=>{const text=csv();if(!text){$("dl-note").textContent="Nothing to download yet.";return}
+ const name=`ticker_afterlife_${$("unit").value}_${$("d-from").value}_${$("d-to").value}.csv`;
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/csv"}));a.download=name;document.body.appendChild(a);a.click();a.remove();$("dl-note").textContent=`Downloaded ${name}.`});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(csv());$("dl-note").textContent=`Copied ${fmt(current.length)} rows.`}catch(e){$("dl-note").textContent="Your browser refused the copy. Use Download CSV."}});
+for(const id of ["ex-nyse","ex-nasdaq","cls-adr","d-from","d-to","mode","unit"])$(id).addEventListener("change",render);
+$("presets").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("d-from").value=b.dataset.a;$("d-to").value=b.dataset.b||today;render()});
+
+/* ---------- check a file ---------- */
+function holderAt(t,d){return (BY_T.get(t)||[]).find(p=>p.from<=d&&p.to>=d)}
+function check(){
+ const out=[];
+ for(const line of $("chk").value.split(/\n/)){
+  const m=line.trim().match(/^([A-Za-z.\-]{1,8})\s*[,;\t ]\s*(\d{4}-\d{2}-\d{2})/); if(!m)continue;
+  const t=m[1].toUpperCase(),d=m[2],p=holderAt(t,d);
+  if(!p){const any=(BY_T.get(t)||[]).length;out.push([t,d,"","","<span class='tag bad'>not listed</span>",any?"No NYSE or NASDAQ stock had this ticker that day. It was free, or used by a fund or an OTC stock. Check the row.":"No NYSE or NASDAQ stock ever used this ticker in the data. Fund, OTC stock or typo?"]);continue}
+  const s=S.get(p.taid),warn=[],later=(BY_T.get(t)||[]).filter(q=>q.taid!==p.taid&&q.from>d);
+  if(later.length)warn.push(`Ticker later used by ${later.map(q=>q.name).slice(0,2).join(", ")}. A lookup by ticker today returns the wrong company.`);
+  if(p.next&&p.next!==t)warn.push(`This stock later traded as ${p.next}. Join on the TAID, not the ticker.`);
+  if(!s.active)warn.push(`No longer listed (last day ${s.to}, ${s.ended.replace(/_/g," ")}). Keep it, or your sample has survivorship bias.`);
+  out.push([t,d,p.name,p.taid,warn.length?"<span class='tag warn'>check</span>":"<span class='tag ok'>ok</span>",warn.join(" ")]);
+ }
+ $("chk-table").tBodies[0].innerHTML=out.map(r=>`<tr><td class="t">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${r[4]}</td><td style="white-space:normal;min-width:280px">${esc(r[5])}</td></tr>`).join("")||`<tr><td colspan="6">Write lines like AAPL, 2015-03-02 and press Check the lines.</td></tr>`;
+}
+$("chk-go").addEventListener("click",check);
+$("chk-clear").addEventListener("click",()=>{$("chk").value="";check();$("chk").focus()});
+
+/* ---------- who's next ---------- */
+let shown=0;
+const pct=v=>v>=.1?Math.round(v*100)+"%":v>=.01?(v*100).toFixed(1)+"%":"<1%";
+const money=v=>v>=1e9?"$"+(v/1e9).toFixed(1)+" bn":v>=1e6?"$"+Math.round(v/1e6)+" m":v>0?"$"+Math.round(v/1e3)+" k":"amount not given";
+const why={delisted:"delisted",ticker_change:"changed ticker",deregistered:"deregistered",unknown:"ended, reason unknown"};
+const LABEL={"no filing: static":"the ticker and its last holder only","no filing: +Form D":"+ private companies on Form D",
+ "no filing: +unicorns":"+ unicorns (Wikipedia list)","no filing: +unicorns+Form D":"+ unicorns and Form D"};
+function fitLine(r){
+ const u=(r.unicorns||[])[0], f=(r.private||[])[0];
+ if(u)return `${esc(u.name)}<small>unicorn, $${u.val} bn</small>`;
+ if(f)return `${esc(f.name)}<small>Form D, ${money(f.sold)} raised</small>`;
+ return "<small>none</small>";
+}
+function board(){
+ const rows=W.rows.slice(0,shown);
+ $("board").innerHTML=`<div class="bd hdr" role="presentation"><span>Ticker</span><span>3 months</span><span>Last held by</span><span>Private company that fits</span></div>`+rows.map((r,i)=>`
+  <button class="bd" role="listitem" aria-expanded="false" data-i="${i}" style="--d:${Math.min(i,15)*45}ms"><span class="tk">${esc(r.t)}</span><span class="pc">${pct(r.p3m)}<small>chance</small></span>
+  <span class="was">${esc(title(r.was))}<small>${esc(r.ex)}, freed ${esc(r.freed.slice(0,4))}</small></span>
+  <span class="fl">${fitLine(r)}</span></button>
+  <div class="more" id="more-${i}"><div class="meter" aria-hidden="true"><i style="width:${Math.min(100,r.p3m*100*4)}%"></i></div>
+  <p style="margin-top:10px">${esc(r.t)} has been free since ${esc(r.freed)} (${esc(why[r.why]||r.why)}).</p>
+  ${r.unicorns&&r.unicorns.length?`<p style="margin:12px 0 4px">Unicorns whose name fits ${esc(r.t)} (Wikipedia list of ${esc(W.unicorns_snapshot)}):</p><ul class="pcos">${r.unicorns.map(c=>`<li><b>${esc(c.name)}</b><span class="small">$${c.val} bn, ${esc(c.how)}</span></li>`).join("")}</ul>`:""}
+  ${r.private&&r.private.length?`<p style="margin:12px 0 4px">Private companies raising money whose name fits ${esc(r.t)} (SEC Form D, last 3 years):</p><ul class="pcos">${r.private.map(c=>`<li><b>${esc(c.name)}</b><span class="small">${money(c.sold)} raised, last filing ${esc(c.last)}</span></li>`).join("")}</ul>`:""}
+  ${!(r.unicorns||[]).length&&!(r.private||[]).length?`<p class="small">No private company on the lists fits it: the score comes from the ticker and its history.</p>`:""}
+  <div class="odds"><div><b>${pct(r.p1y)}</b><span class="small">within 1 year</span></div><div><b>${pct(r.p5y)}</b><span class="small">within 5 years</span></div><div><b>${pct(r.p10y)}</b><span class="small">within 10 years</span></div></div>
+  <p class="small">The 1, 5 and 10 year odds are a plain count, not the model: among symbols freed since 2004 with the same number of letters (1-2, 3, 4, 5+) that stayed free as long, how many were taken. Past about 20 years free there is no history left, so the three numbers stop moving.</p></div>`).join("");
+ $("w-count").textContent=`${fmt(shown)} of ${fmt(W.rows.length)} shown, out of ${fmt(W.n_free)} free tickers.`;
+ $("w-more").hidden=shown>=W.rows.length;
+}
+$("w-more").addEventListener("click",()=>{shown=Math.min(W.rows.length,shown+25);board()});
+$("board").addEventListener("click",e=>{const b=e.target.closest("button.bd");if(!b)return;const m=$("more-"+b.dataset.i),open=!m.classList.contains("open");m.classList.toggle("open",open);b.setAttribute("aria-expanded",open);if(open&&document.body.dataset.scene==="watch")setPlate(W.rows[b.dataset.i].t)});
+function scores(){
+ const t=W.test, q=W.by_quarter||{}, chosen=W.model_set, ref="with SEC symbol filings (old site model)";
+ $("w-score").innerHTML=`<div><b>${t.auc.toFixed(2)}</b><span>AUC, test 2023 to mid-2026</span></div><div><b>${(t.avg_precision*100).toFixed(1)}%</b><span>average precision</span></div><div><b>${(t.base_rate*100).toFixed(1)}%</b><span>taken in 3 months, all free tickers</span></div>`;
+ const n=k=>q[k]?q[k].top100_mean.toFixed(1):"–";
+ const rows=[["picked at random",q.random?q.random.top100_mean.toFixed(1):"–"]];
+ for(const k of Object.keys(LABEL))if(W.results[k])rows.push([LABEL[k]+(k===chosen?" <b>(used here)</b>":""),n(k)]);
+ $("w-cmp").querySelector("tbody").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join("");
+ const per=q[chosen];
+ $("w-cmp-note").innerHTML=per?`About ${per.reuses_per_quarter.toFixed(0)} tickers are taken in a typical quarter. For comparison, a model that also reads the SEC filings naming the symbol gets ${n(ref)} in its top 100 (sorting by newest filing alone: ${n("rule: newest SEC filing naming the symbol")}). That gap is the part the filings simply announce. The version used here was picked on 2021-2022, never on these test numbers.`:"";
+}
+function watch(){
+ if(!W.rows.length){$("board").innerHTML="<p>The ranking is not available right now.</p>";return}
+ shown=15;board();scores();
+ $("w-meta").textContent=`Ranking of ${W.built}. Model frozen on data up to ${W.frozen}. Unicorn list of ${W.unicorns_snapshot}, Form D up to ${W.form_d_until}.`;
+ if(W.unicorns&&W.unicorns.length)$("privates").innerHTML=`<h3>Unicorns not listed yet, and a free ticker that fits them</h3>
+  <p>The biggest private companies on today's Wikipedia list of unicorns, each with the free ticker that fits its name best: the start of the name, or its letters in order, the way Airbnb became ABNB. It is a guess about the letters, not a forecast that they will list. The chance is the model's, for the next three months.</p>
+  <div class="board">${W.unicorns.slice(0,24).map(c=>`<div class="bd" style="cursor:default"><span class="tk">${esc(c.t)}</span><span class="pc" style="color:var(--ink);font-size:18px">$${c.val} bn<small>valued</small></span><span class="was">${esc(c.name)}<small>${esc(c.how)}</small></span><span class="fl">${pct(c.p3m)}<small>chance in 3 months</small></span></div>`).join("")}</div>`;
+ if(W.taken_since.length)$("taken").innerHTML=`<h3>Taken since the model was frozen</h3><p>Each of these was free when the model was frozen. The rank is where the model had it the day before.</p><div class="scroll" style="background:transparent;border-color:var(--rule)"><table class="owners"><thead><tr><th>Ticker</th><th>Taken on</th><th>By</th><th>Before that</th><th>Chance the day before</th><th>Rank</th></tr></thead><tbody>${W.taken_since.slice(0,40).map(r=>`<tr><td class="bod" style="color:var(--green);font-size:22px;font-weight:800">${esc(r.t)}</td><td class="n">${esc(r.on)}</td><td>${esc(r.by)}</td><td>${esc(title(r.was))}</td><td class="n">${pct(r.p3m)}</td><td class="n">${fmt(r.rank_today)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+/* ---------- load ---------- */
+async function getJSON(id,url){
+ const inline=document.getElementById(id); if(inline)return JSON.parse(inline.textContent);
+ const r=await fetch(url); if(!r.ok)throw new Error(url+" "+r.status); return r.json();
+}
+getJSON("inline-watch","watchlist.json").then(w=>{W=w;window.__W=w;watch()}).catch(()=>{$("board").innerHTML="<p>The ranking could not be loaded.</p>"});
+/* the big table is parsed after the opening animation, so the intro stays smooth */
+getJSON("inline-data","data.json").then(d=>{prepare(d);clips();render();lookup();check()})
+ .catch(e=>{$("n-stocks").textContent="?";$("built").textContent="The data could not be loaded ("+e.message+"). Open standalone.html or serve the folder with a web server."});
+}
+</script>
+</body>
+</html>

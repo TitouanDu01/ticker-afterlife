@@ -1,0 +1,8 @@
+rows 606800 | fit 327995 (1185) | valid 68377 (376) | test 190759 (764)
+unicorn era rows 398029: a fitting unicorn on 60193; reuse rate 0.0079 with vs 0.0033 without
+no filing: static                          valid AP=0.0281 AUC=0.801 | TEST AUC=0.819 AP=0.0250 top100=10 top400=29
+no filing: +Form D                         valid AP=0.0268 AUC=0.800 | TEST AUC=0.807 AP=0.0238 top100=8 top400=29
+no filing: +unicorns                       valid AP=0.0259 AUC=0.796 | TEST AUC=0.799 AP=0.0219 top100=8 top400=27
+no filing: +unicorns+Form D                valid AP=0.0268 AUC=0.798 | TEST AUC=0.806 AP=0.0225 top100=7 top400=23
+with SEC symbol filings (old site model)   valid AP=0.1544 AUC=0.816 | TEST AUC=0.828 AP=0.0760 top100=42 top400=96
+chosen on validation: no filing: static

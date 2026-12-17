@@ -1,0 +1,235 @@
+{
+  "n_releases": 17635,
+  "share_reused": 0.1403,
+  "designs": {
+    "A_all_years": {
+      "n_train": 7150,
+      "n_test": 10485,
+      "events_test": 713,
+      "ablation": {
+        "+base": {
+          "harrell_c": 0.7218,
+          "uno_c": 0.7218,
+          "auc_365d": 0.7119,
+          "auc_1095d": 0.7213
+        },
+        "+history": {
+          "harrell_c": 0.716,
+          "uno_c": 0.716,
+          "auc_365d": 0.6916,
+          "auc_1095d": 0.7179
+        },
+        "+symbol": {
+          "harrell_c": 0.7144,
+          "uno_c": 0.7144,
+          "auc_365d": 0.6929,
+          "auc_1095d": 0.7166
+        },
+        "+climate": {
+          "harrell_c": 0.7067,
+          "uno_c": 0.7067,
+          "auc_365d": 0.6975,
+          "auc_1095d": 0.7174
+        },
+        "+fame": {
+          "harrell_c": 0.7083,
+          "uno_c": 0.7083,
+          "auc_365d": 0.7004,
+          "auc_1095d": 0.7204
+        },
+        "+profile": {
+          "harrell_c": 0.7129,
+          "uno_c": 0.7129,
+          "auc_365d": 0.7083,
+          "auc_1095d": 0.7251
+        },
+        "+size": {
+          "harrell_c": 0.7113,
+          "uno_c": 0.7113,
+          "auc_365d": 0.7044,
+          "auc_1095d": 0.7211
+        }
+      },
+      "models": {
+        "length_only_cox": {
+          "harrell_c": 0.5926,
+          "uno_c": 0.5926,
+          "auc_365d": 0.6511,
+          "auc_1095d": 0.5926,
+          "ibs": 0.0205
+        },
+        "cox": {
+          "harrell_c": 0.7139,
+          "uno_c": 0.7139,
+          "auc_365d": 0.752,
+          "auc_1095d": 0.7172,
+          "ibs": 0.0204
+        },
+        "rsf": {
+          "harrell_c": 0.7113,
+          "uno_c": 0.7113,
+          "auc_365d": 0.7044,
+          "auc_1095d": 0.7211
+        },
+        "gbsa": {
+          "harrell_c": 0.7204,
+          "uno_c": 0.7204,
+          "auc_365d": 0.731,
+          "auc_1095d": 0.7431,
+          "ibs": 0.024
+        },
+        "placebo_rsf": {
+          "harrell_c": 0.5037,
+          "uno_c": 0.5037,
+          "auc_365d": 0.5453,
+          "auc_1095d": 0.4787
+        }
+      },
+      "best": "gbsa",
+      "group_importance_gbsa": {
+        "base": 0.1599,
+        "history": 0.0127,
+        "symbol": 0.0025,
+        "climate": 0.0277,
+        "fame": 0.0,
+        "profile": 0.0015,
+        "size": 0.0022
+      },
+      "gbsa_top_variables": {
+        "zipf": 0.3322,
+        "log_new_listings_90d": 0.147,
+        "log_ipos_365d": 0.1073,
+        "log_releases_90d": 0.0894,
+        "log_free_same_length": 0.0875,
+        "ticker_change": 0.0432,
+        "log_same_prefix_active": 0.0347,
+        "log_ticker_age": 0.0331,
+        "len5": 0.0248,
+        "mean_prior_gap": 0.0186,
+        "log_ticker_years_held": 0.0158,
+        "log_holder_years": 0.0154,
+        "holder_fund": 0.0137,
+        "year": 0.0085,
+        "sic_unknown": 0.0065
+      },
+      "test_reuse_by_risk_decile": {
+        "1": 0.004,
+        "2": 0.003,
+        "3": 0.002,
+        "4": 0.002,
+        "5": 0.002,
+        "6": 0.007,
+        "7": 0.004,
+        "8": 0.015,
+        "9": 0.015,
+        "10": 0.025
+      }
+    },
+    "B_size_era": {
+      "n_train": 4077,
+      "n_test": 8629,
+      "events_test": 420,
+      "ablation": {
+        "+base": {
+          "harrell_c": 0.7277,
+          "uno_c": 0.7277,
+          "auc_365d": 0.7188,
+          "auc_1095d": 0.7267
+        },
+        "+history": {
+          "harrell_c": 0.7255,
+          "uno_c": 0.7255,
+          "auc_365d": 0.7093,
+          "auc_1095d": 0.7295
+        },
+        "+symbol": {
+          "harrell_c": 0.7367,
+          "uno_c": 0.7367,
+          "auc_365d": 0.7183,
+          "auc_1095d": 0.7404
+        },
+        "+climate": {
+          "harrell_c": 0.7102,
+          "uno_c": 0.7102,
+          "auc_365d": 0.7139,
+          "auc_1095d": 0.7225
+        },
+        "+fame": {
+          "harrell_c": 0.7136,
+          "uno_c": 0.7136,
+          "auc_365d": 0.7328,
+          "auc_1095d": 0.7293
+        },
+        "+profile": {
+          "harrell_c": 0.7128,
+          "uno_c": 0.7128,
+          "auc_365d": 0.7141,
+          "auc_1095d": 0.7296
+        },
+        "+size": {
+          "harrell_c": 0.7259,
+          "uno_c": 0.7259,
+          "auc_365d": 0.7342,
+          "auc_1095d": 0.7439
+        }
+      },
+      "models": {
+        "length_only_cox": {
+          "harrell_c": 0.5935,
+          "uno_c": 0.5935,
+          "auc_365d": 0.6137,
+          "auc_1095d": 0.5927,
+          "ibs": 0.0182
+        },
+        "cox": {
+          "harrell_c": 0.7195,
+          "uno_c": 0.7195,
+          "auc_365d": 0.7513,
+          "auc_1095d": 0.7271,
+          "ibs": 0.0177
+        },
+        "rsf": {
+          "harrell_c": 0.7259,
+          "uno_c": 0.7259,
+          "auc_365d": 0.7342,
+          "auc_1095d": 0.7439
+        },
+        "gbsa": {
+          "harrell_c": 0.7142,
+          "uno_c": 0.7142,
+          "auc_365d": 0.7578,
+          "auc_1095d": 0.7262,
+          "ibs": 0.0178
+        },
+        "placebo_rsf": {
+          "harrell_c": 0.5047,
+          "uno_c": 0.5047,
+          "auc_365d": 0.5067,
+          "auc_1095d": 0.5205
+        }
+      },
+      "best": "rsf",
+      "group_importance_rsf": {
+        "base": 0.1135,
+        "history": 0.0312,
+        "symbol": 0.0082,
+        "climate": -0.0063,
+        "fame": -0.0003,
+        "profile": -0.0011,
+        "size": 0.0113
+      },
+      "test_reuse_by_risk_decile": {
+        "1": 0.004,
+        "2": 0.001,
+        "3": 0.001,
+        "4": 0.001,
+        "5": 0.005,
+        "6": 0.003,
+        "7": 0.008,
+        "8": 0.005,
+        "9": 0.007,
+        "10": 0.025
+      }
+    }
+  }
+}

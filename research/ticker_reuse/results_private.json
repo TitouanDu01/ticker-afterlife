@@ -1,0 +1,120 @@
+{
+  "protocol": "as models_dynamic.py; Form D features NaN before 2009-07",
+  "sets": {
+    "+claims": {
+      "valid": {
+        "hp": {
+          "max_depth": 2,
+          "eta": 0.05,
+          "subsample": 0.7,
+          "min_child_weight": 1,
+          "colsample_bytree": 0.8,
+          "lambda": 1.0,
+          "rounds": 376
+        },
+        "auc": 0.8151,
+        "avg_precision": 0.0865,
+        "base_rate": 0.003,
+        "top10_rate": 0.0148,
+        "n": 62976,
+        "events": 188
+      },
+      "test": {
+        "auc": 0.7587,
+        "avg_precision": 0.0672,
+        "base_rate": 0.0039,
+        "top10_rate": 0.0157,
+        "n": 424522,
+        "events": 1636,
+        "top100": 41,
+        "top400": 129
+      },
+      "test_no_filing": {
+        "auc": 0.7056,
+        "avg_precision": 0.008,
+        "base_rate": 0.0031,
+        "top10_rate": 0.0087,
+        "n": 420636,
+        "events": 1318,
+        "top100": 2
+      }
+    },
+    "+claims+private": {
+      "valid": {
+        "hp": {
+          "max_depth": 2,
+          "eta": 0.05,
+          "subsample": 0.7,
+          "min_child_weight": 1,
+          "colsample_bytree": 0.8,
+          "lambda": 1.0,
+          "rounds": 380
+        },
+        "auc": 0.823,
+        "avg_precision": 0.0797,
+        "base_rate": 0.003,
+        "top10_rate": 0.0154,
+        "n": 62976,
+        "events": 188
+      },
+      "test": {
+        "auc": 0.7677,
+        "avg_precision": 0.0773,
+        "base_rate": 0.0039,
+        "top10_rate": 0.0169,
+        "n": 424522,
+        "events": 1636,
+        "top100": 46,
+        "top400": 139
+      },
+      "test_no_filing": {
+        "auc": 0.7166,
+        "avg_precision": 0.0091,
+        "base_rate": 0.0031,
+        "top10_rate": 0.01,
+        "n": 420636,
+        "events": 1318,
+        "top100": 3
+      }
+    },
+    "static+private": {
+      "valid": {
+        "hp": {
+          "max_depth": 3,
+          "eta": 0.02,
+          "subsample": 0.7,
+          "min_child_weight": 5,
+          "colsample_bytree": 0.8,
+          "lambda": 1.0,
+          "rounds": 373
+        },
+        "auc": 0.7892,
+        "avg_precision": 0.0114,
+        "base_rate": 0.003,
+        "top10_rate": 0.0119,
+        "n": 62976,
+        "events": 188
+      },
+      "test": {
+        "auc": 0.7236,
+        "avg_precision": 0.011,
+        "base_rate": 0.0039,
+        "top10_rate": 0.0124,
+        "n": 424522,
+        "events": 1636,
+        "top100": 2,
+        "top400": 11
+      },
+      "test_no_filing": {
+        "auc": 0.7159,
+        "avg_precision": 0.0087,
+        "base_rate": 0.0031,
+        "top10_rate": 0.0098,
+        "n": 420636,
+        "events": 1318,
+        "top100": 1
+      }
+    }
+  },
+  "chosen_on_validation": "+claims"
+}

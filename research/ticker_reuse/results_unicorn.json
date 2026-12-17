@@ -1,0 +1,229 @@
+{
+  "protocol": "quarterly landmarks, purged 3-month labels; fit windows ending <2021, valid 2021-22, refit <2023, test 2023+",
+  "sets": {
+    "no filing: static": {
+      "valid": {
+        "hp": {
+          "max_depth": 4,
+          "eta": 0.02,
+          "subsample": 1.0,
+          "min_child_weight": 5,
+          "colsample_bytree": 0.5,
+          "lambda": 1.0,
+          "rounds": 997
+        },
+        "auc": 0.8013,
+        "avg_precision": 0.0281,
+        "base_rate": 0.0055,
+        "top10_rate": 0.0244,
+        "n": 68377,
+        "events": 376
+      },
+      "test": {
+        "auc": 0.819,
+        "avg_precision": 0.025,
+        "base_rate": 0.004,
+        "top10_rate": 0.0194,
+        "n": 190759,
+        "events": 764,
+        "top100": 10,
+        "top400": 29
+      }
+    },
+    "no filing: +Form D": {
+      "valid": {
+        "hp": {
+          "max_depth": 4,
+          "eta": 0.02,
+          "subsample": 1.0,
+          "min_child_weight": 5,
+          "colsample_bytree": 0.5,
+          "lambda": 10.0,
+          "rounds": 908
+        },
+        "auc": 0.8005,
+        "avg_precision": 0.0268,
+        "base_rate": 0.0055,
+        "top10_rate": 0.025,
+        "n": 68377,
+        "events": 376
+      },
+      "test": {
+        "auc": 0.8067,
+        "avg_precision": 0.0238,
+        "base_rate": 0.004,
+        "top10_rate": 0.0179,
+        "n": 190759,
+        "events": 764,
+        "top100": 8,
+        "top400": 29
+      }
+    },
+    "no filing: +unicorns": {
+      "valid": {
+        "hp": {
+          "max_depth": 4,
+          "eta": 0.1,
+          "subsample": 1.0,
+          "min_child_weight": 5,
+          "colsample_bytree": 0.5,
+          "lambda": 10.0,
+          "rounds": 173
+        },
+        "auc": 0.796,
+        "avg_precision": 0.0259,
+        "base_rate": 0.0055,
+        "top10_rate": 0.0227,
+        "n": 68377,
+        "events": 376
+      },
+      "test": {
+        "auc": 0.799,
+        "avg_precision": 0.0219,
+        "base_rate": 0.004,
+        "top10_rate": 0.017,
+        "n": 190759,
+        "events": 764,
+        "top100": 8,
+        "top400": 27
+      }
+    },
+    "no filing: +unicorns+Form D": {
+      "valid": {
+        "hp": {
+          "max_depth": 4,
+          "eta": 0.02,
+          "subsample": 1.0,
+          "min_child_weight": 5,
+          "colsample_bytree": 0.5,
+          "lambda": 1.0,
+          "rounds": 666
+        },
+        "auc": 0.7977,
+        "avg_precision": 0.0268,
+        "base_rate": 0.0055,
+        "top10_rate": 0.0241,
+        "n": 68377,
+        "events": 376
+      },
+      "test": {
+        "auc": 0.8064,
+        "avg_precision": 0.0225,
+        "base_rate": 0.004,
+        "top10_rate": 0.0176,
+        "n": 190759,
+        "events": 764,
+        "top100": 7,
+        "top400": 23
+      }
+    },
+    "with SEC symbol filings (old site model)": {
+      "valid": {
+        "hp": {
+          "max_depth": 2,
+          "eta": 0.05,
+          "subsample": 1.0,
+          "min_child_weight": 1,
+          "colsample_bytree": 0.5,
+          "lambda": 1.0,
+          "rounds": 910
+        },
+        "auc": 0.8161,
+        "avg_precision": 0.1544,
+        "base_rate": 0.0055,
+        "top10_rate": 0.029,
+        "n": 68377,
+        "events": 376
+      },
+      "test": {
+        "auc": 0.828,
+        "avg_precision": 0.076,
+        "base_rate": 0.004,
+        "top10_rate": 0.0204,
+        "n": 190759,
+        "events": 764,
+        "top100": 42,
+        "top400": 96
+      }
+    }
+  },
+  "chosen_on_validation": "no filing: static",
+  "chosen_hp": {
+    "max_depth": 4,
+    "eta": 0.02,
+    "subsample": 1.0,
+    "min_child_weight": 5,
+    "colsample_bytree": 0.5,
+    "lambda": 1.0,
+    "rounds": 997
+  },
+  "unicorn_fit_rates": {
+    "rows_unicorn_era": 398029,
+    "rows_with_fitting_unicorn": 60193,
+    "reuse_rate_with": 0.0079,
+    "reuse_rate_without": 0.0033,
+    "source": "models_unicorn.log"
+  },
+  "by_quarter": {
+    "k": 100,
+    "test_start": "2023-01-01",
+    "random": {
+      "top100_mean": 0.4,
+      "note": "expected hits = 100 x base rate"
+    },
+    "rule: newest SEC filing naming the symbol": {
+      "quarters": 15,
+      "top100_mean": 8.2,
+      "top100_median": 8.0,
+      "top100_min": 1.0,
+      "top100_max": 17.0,
+      "reuses_per_quarter": 50.9,
+      "share_of_reuses_in_top100": 0.161
+    },
+    "no filing: static": {
+      "quarters": 15,
+      "top100_mean": 4.6,
+      "top100_median": 4.0,
+      "top100_min": 1.0,
+      "top100_max": 13.0,
+      "reuses_per_quarter": 50.9,
+      "share_of_reuses_in_top100": 0.09
+    },
+    "no filing: +Form D": {
+      "quarters": 15,
+      "top100_mean": 5.1,
+      "top100_median": 4.0,
+      "top100_min": 2.0,
+      "top100_max": 13.0,
+      "reuses_per_quarter": 50.9,
+      "share_of_reuses_in_top100": 0.099
+    },
+    "no filing: +unicorns": {
+      "quarters": 15,
+      "top100_mean": 4.4,
+      "top100_median": 4.0,
+      "top100_min": 1.0,
+      "top100_max": 10.0,
+      "reuses_per_quarter": 50.9,
+      "share_of_reuses_in_top100": 0.086
+    },
+    "no filing: +unicorns+Form D": {
+      "quarters": 15,
+      "top100_mean": 4.4,
+      "top100_median": 3.0,
+      "top100_min": 1.0,
+      "top100_max": 10.0,
+      "reuses_per_quarter": 50.9,
+      "share_of_reuses_in_top100": 0.086
+    },
+    "with SEC symbol filings (old site model)": {
+      "quarters": 15,
+      "top100_mean": 9.9,
+      "top100_median": 9.0,
+      "top100_min": 4.0,
+      "top100_max": 17.0,
+      "reuses_per_quarter": 50.9,
+      "share_of_reuses_in_top100": 0.194
+    }
+  }
+}

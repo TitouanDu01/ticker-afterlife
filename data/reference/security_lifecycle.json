@@ -1,0 +1,666 @@
+{
+  "schema_version": 1,
+  "reference_role": "curated_production_facts_not_independent_benchmark",
+  "reviewed_on": "2026-11-14",
+  "coverage_note": "Hertz bankruptcy and Google2014 share-class worked examples only. CIK/ticker continuity can differ from security continuity. Open-ended current security status is not inferred. GORO2026 adds a directly adjudicated NYSEAmerican successor listing, five clock-specific events and two bounded sessions; contrary issuer listing text is retained in the research packet. New source availability dates remain unknown when not verified.",
+  "sources": {
+    "nyse_20201029": {
+      "url": "https://s2.q4cdn.com/154085107/files/doc_news/NYSE-Announces-Decision-to-Suspend-and-Remove-Hertz-Global-Holdings-Inc.-HTZ-From-the-List-2020.pdf",
+      "published_date": "2020-10-29",
+      "publication_basis": "date printed on NYSE news release"
+    },
+    "occ_47774": {
+      "url": "https://infomemo.theocc.com/infomemos?number=47774",
+      "published_date": "2020-10-30",
+      "publication_basis": "OCC memo publication heading, distinct from option adjustment date"
+    },
+    "sec_hertz_2021_10k": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1657853/000165785322000012/htz-20211231.htm",
+      "published_date": "",
+      "publication_basis": "filing publication date not independently established in this review; report/signature dates are not substituted"
+    },
+    "finra_upc_48_21": {
+      "url": "https://www.finra.org/sites/default/files/2021-07/UPC-48-2021-HTZGQ.pdf",
+      "published_date": "2021-07-01",
+      "publication_basis": "FINRA UPC notice heading, later than effective deletion"
+    },
+    "occ_48946": {
+      "url": "https://infomemo.theocc.com/infomemos?number=48946",
+      "published_date": "2021-07-02",
+      "publication_basis": "OCC memo publication heading; updated deliverable document"
+    },
+    "hertz_20210630_release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1657853/000110465921089858/tm2121430d1_ex99-1.htm",
+      "published_date": "2021-06-30",
+      "publication_basis": "original issuer release dated June 30, preserved in a later SEC exhibit; this is the original publisher day, not EDGAR acquisition time"
+    },
+    "occ_49547": {
+      "url": "https://infomemo.theocc.com/infomemos?number=49547",
+      "published_date": "2021-11-08",
+      "publication_basis": "OCC memo publication heading, preceding underlying symbol effective date"
+    },
+    "nasdaq_google_2014_faq": {
+      "url": "https://nasdaqtrader.com/content/GOOGfaqs.pdf",
+      "published_date": "",
+      "publication_basis": "FAQ version is marked as of2014-04-01; first publication day not independently established, so version date is not substituted"
+    },
+    "goro_nyse_cert_20260717": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1515964/000114331326000040/GORO.pdf",
+      "published_date": "2026-07-17",
+      "publication_basis": "Official SEC filing date verified in the exchange CERT filing index; certificate dated July17. Listing approval, not first execution.",
+      "raw_sha256": "d5839d7dd158fa4b7b7105271a3828553b1d9da33a24d44b87f15575323ca263",
+      "acquired_on": "2026-11-14"
+    },
+    "goro_goldgroup_8a_20260717": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1515964/000110465926084673/tm2620533d9_8a12b.htm",
+      "published_date": "2026-07-17",
+      "publication_basis": "Issuer Form8-A filing date verified in SEC submissions; registers common shares on NYSEAmerican, not proof of trading.",
+      "raw_sha256": "cff4c8f20521a9bcc58c047ead5cff051475d8479a2ef50f59ff07e4110d731c",
+      "acquired_on": "2026-11-14"
+    },
+    "goro_nyse_corpax_20260720": {
+      "url": "https://www.nyse.com/api/nyseservice/v1/corpax/?action_date__gte=2026-07-17&action_date__lte=2026-07-22&page=1&page_size=100",
+      "published_date": "",
+      "publication_basis": "Original public availability not established. updated_at July17 is a source-record update timestamp, not assumed publication.",
+      "raw_sha256": "8d22adc6373c4712ebc6c9bb30d950e5f0307f9093d6056863eb61a128de7940",
+      "acquired_on": "2026-11-14"
+    },
+    "goro_nyse_form25_20260720": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1143313/000114331326000042/ruleprovisionnotice.htm",
+      "published_date": "2026-07-20",
+      "publication_basis": "Exchange Form25 filing date from SEC submissions; distinguishes after-close July17 merger, July20 suspension and July31 administrative removal.",
+      "raw_sha256": "38da31eabeb5c47a7096c818fe25bd5b9a9d17e13159da1adb00ac091599c1b6",
+      "acquired_on": "2026-11-14"
+    },
+    "goro_old_sec_8k_20260720": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1160791/000110465926084745/tm2620533d2_8k.htm",
+      "published_date": "2026-07-20",
+      "publication_basis": "SEC filing date verified in submissions; report date July17 does not substitute for publication.",
+      "raw_sha256": "a0b9386b7d185e6a9fe0555bb763b9094b2a46028d2ce55b5cc037af204c7bee",
+      "acquired_on": "2026-11-14"
+    },
+    "goro_new_sec_8k12b_20260720": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1515964/000110465926085075/tm2620533d1_8k12b.htm",
+      "published_date": "2026-07-20",
+      "publication_basis": "SEC filing index gives July20 and acceptance16:15:59. Its immediate-listing denial is contradicted by direct exchange facts and retained as contrary evidence.",
+      "raw_sha256": "308a9c321b3026df75714bd02e921a4342f00c5d51ca0f8cf2e43e83a9830e59",
+      "acquired_on": "2026-11-14"
+    },
+    "goro_old_cusip_13g_20260728": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1160791/000201238326002510/primary_doc.xml",
+      "published_date": "2026-07-28",
+      "publication_basis": "Delayed beneficial-ownership filing identifies old common-stock CUSIP as of June30; it does not prove trading continuity.",
+      "raw_sha256": "ac6d37242e6415cf5d2840122df4ac5e6177c1534df92b7c9e1658de9c088810",
+      "acquired_on": "2026-11-14"
+    },
+    "goro_new_consolidation_20260710": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1515964/000110465926085075/tm2620533d1_ex99-94.htm",
+      "published_date": "2026-07-20",
+      "publication_basis": "Material change report dated July10 and attached release dated July8, filed as July20 exhibit99.94. Describes completed July10 consolidation.",
+      "raw_sha256": "d5e0ef2780a6fa6798f86100cdc29a70498bd29f1138b545c437ab18a45858d2",
+      "acquired_on": "2026-11-14"
+    },
+    "goro_nyse_short_volume_spec": {
+      "url": "https://www.nyse.com/publicdocs/nyse/data/Daily_Short_Volume_Client_Spec_v1.4.pdf",
+      "published_date": "",
+      "publication_basis": "Revision date and retrieval do not establish first publication date.",
+      "raw_sha256": "da3f3acf8fea7d546b1e5e908683e62d6aa45b4e5376a6a670090e29145010e6",
+      "acquired_on": "2026-11-14"
+    },
+    "goro_nyse_amex_volume_20260716": {
+      "url": "https://ftp.nyse.com/ShortData/Amexshvol/Amexshvol2026/Amexshvol202607/Amexshvol20260716.txt",
+      "published_date": "",
+      "publication_basis": "The Date field is an execution day. Filename and archive modification time are not assumed first-publication dates.",
+      "raw_sha256": "c416288cabde405f4f13270bde632ff1bf0a7b04cfa5f3f8c6d07ec85c13acfd",
+      "acquired_on": "2026-11-14"
+    },
+    "goro_nyse_amex_volume_20260717": {
+      "url": "https://ftp.nyse.com/ShortData/Amexshvol/Amexshvol2026/Amexshvol202607/Amexshvol20260717.txt",
+      "published_date": "",
+      "publication_basis": "The Date field is an execution day. Filename and archive modification time are not assumed first-publication dates.",
+      "raw_sha256": "7fe8731e02a999cf3504c623bf50f4a3bffab74459133ff5258977019b981e0e",
+      "acquired_on": "2026-11-14"
+    },
+    "goro_nyse_amex_volume_20260720": {
+      "url": "https://ftp.nyse.com/ShortData/Amexshvol/Amexshvol2026/Amexshvol202607/Amexshvol20260720.txt",
+      "published_date": "",
+      "publication_basis": "The Date field is an execution day. Filename and archive modification time are not assumed first-publication dates.",
+      "raw_sha256": "d1b78f3580cbcc423181c4e51fa336b3bc3fbc3b0e891ee44f11ee5d752bbea3",
+      "acquired_on": "2026-11-14"
+    },
+    "goro_nyse_amex_volume_20260721": {
+      "url": "https://ftp.nyse.com/ShortData/Amexshvol/Amexshvol2026/Amexshvol202607/Amexshvol20260721.txt",
+      "published_date": "",
+      "publication_basis": "The Date field is an execution day. Filename and archive modification time are not assumed first-publication dates.",
+      "raw_sha256": "9bd6407538c07385a0ebb65176637b44fbb5eed3650013ef7413252f6aaeec4f",
+      "acquired_on": "2026-11-14"
+    }
+  },
+  "security_lines": {
+    "local:1657853-common-before-20210630": {
+      "cik": "1657853",
+      "issuer_name": "Hertz Global Holdings, Inc.",
+      "security_class": "common_stock",
+      "identifier_basis": "project_local_nonpermanent_label",
+      "description": "Common equity canceled under the 2021 reorganization"
+    },
+    "local:1657853-common-issued-20210630": {
+      "cik": "1657853",
+      "issuer_name": "Hertz Global Holdings, Inc.",
+      "security_class": "common_stock",
+      "identifier_basis": "project_local_nonpermanent_label",
+      "description": "Distinct common equity issued under the 2021 reorganization"
+    },
+    "local:1288776-class-a-2014": {
+      "cik": "1288776",
+      "issuer_name": "Google Inc.",
+      "security_class": "class_a_common_stock",
+      "identifier_basis": "project_local_nonpermanent_label",
+      "issuer_reference_url": "https://www.sec.gov/Archives/edgar/data/1288776/000119312515336550/d56649d8k.htm",
+      "description": "Class A shares migrate from GOOG to GOOGL in April2014"
+    },
+    "local:1288776-class-c-2014": {
+      "cik": "1288776",
+      "issuer_name": "Google Inc.",
+      "security_class": "class_c_capital_stock",
+      "identifier_basis": "project_local_nonpermanent_label",
+      "issuer_reference_url": "https://www.sec.gov/Archives/edgar/data/1288776/000119312515336550/d56649d8k.htm",
+      "description": "Class C trades when-issued as GOOCV before regular GOOG trading"
+    },
+    "local:1288776-class-a-ex-distribution-2014": {
+      "cik": "1288776",
+      "issuer_name": "Google Inc.",
+      "security_class": "class_a_ex_distribution_when_issued",
+      "identifier_basis": "project_local_nonpermanent_label",
+      "issuer_reference_url": "https://www.sec.gov/Archives/edgar/data/1288776/000119312515336550/d56649d8k.htm",
+      "description": "Temporary ex-distribution when-issued trading line GOOAV"
+    },
+    "local:1160791-common-before-20260717": {
+      "cik": "1160791",
+      "issuer_name": "Gold Resource Corporation",
+      "security_class": "common_stock",
+      "identifier_basis": "project_local_nonpermanent_label",
+      "issuer_reference_url": "https://www.sec.gov/Archives/edgar/data/1160791/000110465926084745/tm2620533d2_8k.htm",
+      "cusip": "38068T105",
+      "cusip_as_of": "2026-06-30",
+      "cusip_source_id": "goro_old_cusip_13g_20260728",
+      "description": "Old publicly held common interests converted into Goldgroup shares; GoldResource survives as subsidiary. Class-level CUSIP disclosure is dated June30; no execution-level CUSIP assertion."
+    },
+    "local:1515964-common-consolidated-20260710": {
+      "cik": "1515964",
+      "issuer_name": "Goldgroup Mining Inc.",
+      "security_class": "common_shares_without_par_value",
+      "identifier_basis": "project_local_nonpermanent_label",
+      "issuer_reference_url": "https://www.sec.gov/Archives/edgar/data/1515964/000110465926084673/tm2620533d9_8a12b.htm",
+      "cusip": "38141A602",
+      "cusip_as_of": "2026-07-10",
+      "cusip_source_id": "goro_new_consolidation_20260710",
+      "description": "Post-consolidation Goldgroup common-share class subsequently lists as GORO on NYSEAmerican. July10 class identifier is not a trade-level identifier in the venue execution file."
+    }
+  },
+  "events": [
+    {
+      "event_id": "HTZ-NYSE-suspension-20201029",
+      "security_line_id": "local:1657853-common-before-20210630",
+      "event_type": "trading_suspension",
+      "ticker": "HTZ",
+      "effective_date": "2020-10-29",
+      "source_id": "nyse_20201029",
+      "fact_summary": "NYSE suspended common-share trading after its market close.",
+      "source_locator": "NYSE release first paragraph",
+      "venue": "NYSE",
+      "time_basis": "after_market_close_not_exact_timestamp"
+    },
+    {
+      "event_id": "HTZ-to-HTZGQ-20201030",
+      "security_line_id": "local:1657853-common-before-20210630",
+      "event_type": "symbol_change",
+      "ticker": "HTZ",
+      "new_ticker": "HTZGQ",
+      "cusip": "42806J106",
+      "effective_date": "2020-10-30",
+      "source_id": "occ_47774",
+      "fact_summary": "The underlying stock symbol changed to HTZGQ upon OTC trading.",
+      "source_locator": "OCC47774 underlying-equity sentence, not option heading",
+      "venue": "OTC",
+      "time_basis": "effective_date_only"
+    },
+    {
+      "event_id": "HTZ-NYSE-delisting-20201110",
+      "security_line_id": "local:1657853-common-before-20210630",
+      "event_type": "exchange_delisting",
+      "ticker": "HTZ",
+      "effective_date": "2020-11-10",
+      "source_id": "sec_hertz_2021_10k",
+      "fact_summary": "NYSE legal delisting followed the earlier suspension and OTC start.",
+      "source_locator": "Item5 NYSE Delisting and Nasdaq Listing",
+      "venue": "NYSE",
+      "time_basis": "effective_date_only"
+    },
+    {
+      "event_id": "HTZGQ-deletion-20210630",
+      "security_line_id": "local:1657853-common-before-20210630",
+      "event_type": "symbol_deletion",
+      "ticker": "HTZGQ",
+      "effective_date": "2021-06-30",
+      "source_id": "finra_upc_48_21",
+      "fact_summary": "FINRA confirms an intraday symbol deletion; notice appeared the next day.",
+      "source_locator": "UPC48-21 full substantive paragraph",
+      "venue": "OTC",
+      "effective_time": "15:52:24",
+      "effective_timezone": "America/New_York",
+      "time_basis": "publisher_exact_time"
+    },
+    {
+      "event_id": "HTZGQ-cancellation-20210630",
+      "security_line_id": "local:1657853-common-before-20210630",
+      "event_type": "security_cancellation",
+      "ticker": "HTZGQ",
+      "effective_date": "2021-06-30",
+      "source_id": "occ_48946",
+      "fact_summary": "The reorganization canceled all existing common shares.",
+      "source_locator": "OCC48946 introductory reorganization paragraph",
+      "related_security_line_id": "local:1657853-common-issued-20210630",
+      "time_basis": "effective_date_only"
+    },
+    {
+      "event_id": "HTZ-new-common-issuance-20210630",
+      "security_line_id": "local:1657853-common-issued-20210630",
+      "event_type": "security_issuance",
+      "ticker": "",
+      "effective_date": "2021-06-30",
+      "source_id": "sec_hertz_2021_10k",
+      "fact_summary": "The reorganized issuer issued distinct new common shares.",
+      "source_locator": "Item5 cancellation and issuance paragraph; Effective Date definition",
+      "related_security_line_id": "local:1657853-common-before-20210630",
+      "time_basis": "effective_date_only"
+    },
+    {
+      "event_id": "HTZZ-OTC-start-20210701",
+      "security_line_id": "local:1657853-common-issued-20210630",
+      "event_type": "trading_start",
+      "ticker": "HTZZ",
+      "effective_date": "2021-07-01",
+      "source_id": "hertz_20210630_release",
+      "fact_summary": "The issuer announced new common-share ticker HTZZ effective July1.",
+      "source_locator": "Issuer release paragraph on OTC continuation and new symbols",
+      "venue": "OTC",
+      "time_basis": "announced_effective_date_corroborated_by_later_filings"
+    },
+    {
+      "event_id": "HTZZ-to-HTZ-20211109",
+      "security_line_id": "local:1657853-common-issued-20210630",
+      "event_type": "symbol_change",
+      "ticker": "HTZZ",
+      "new_ticker": "HTZ",
+      "cusip": "42806J700",
+      "effective_date": "2021-11-09",
+      "source_id": "occ_49547",
+      "fact_summary": "The common-share ticker changes to HTZ; adjusted option roots are separate.",
+      "source_locator": "OCC49547 explicit equity sentence and underlying securities section",
+      "time_basis": "effective_date_only"
+    },
+    {
+      "event_id": "HTZ-Nasdaq-registration-20211108",
+      "security_line_id": "local:1657853-common-issued-20210630",
+      "event_type": "registration",
+      "ticker": "HTZ",
+      "effective_date": "2021-11-08",
+      "source_id": "sec_hertz_2021_10k",
+      "fact_summary": "Registration preceded actual Nasdaq trading by one day.",
+      "source_locator": "Item5 NYSE Delisting and Nasdaq Listing",
+      "venue": "NASDAQ",
+      "time_basis": "registration_date_not_first_trading_day"
+    },
+    {
+      "event_id": "HTZ-Nasdaq-trading-20211109",
+      "security_line_id": "local:1657853-common-issued-20210630",
+      "event_type": "trading_start",
+      "ticker": "HTZ",
+      "effective_date": "2021-11-09",
+      "source_id": "sec_hertz_2021_10k",
+      "fact_summary": "New common shares began Nasdaq trading under HTZ.",
+      "source_locator": "Item5 NYSE Delisting and Nasdaq Listing",
+      "venue": "NASDAQ",
+      "time_basis": "actual_trading_start_date"
+    },
+    {
+      "event_id": "GOOCV-when-issued-start-20140327",
+      "security_line_id": "local:1288776-class-c-2014",
+      "event_type": "trading_start",
+      "ticker": "GOOCV",
+      "cusip": "38259P706",
+      "effective_date": "2014-03-27",
+      "source_id": "nasdaq_google_2014_faq",
+      "fact_summary": "Class C begins when-issued trading as GOOCV.",
+      "source_locator": "Nasdaq FAQ projected trading timeline and issue details",
+      "venue": "NASDAQ",
+      "time_basis": "when_issued_trading_not_regular_way"
+    },
+    {
+      "event_id": "GOOAV-when-issued-start-20140327",
+      "security_line_id": "local:1288776-class-a-ex-distribution-2014",
+      "event_type": "trading_start",
+      "ticker": "GOOAV",
+      "cusip": "38259P128",
+      "effective_date": "2014-03-27",
+      "source_id": "nasdaq_google_2014_faq",
+      "fact_summary": "An ex-distribution Class A when-issued market becomes available as GOOAV.",
+      "source_locator": "Nasdaq FAQ projected trading timeline and issue details",
+      "venue": "NASDAQ",
+      "time_basis": "when_issued_trading_not_regular_way"
+    },
+    {
+      "event_id": "GOOG-A-to-GOOGL-20140403",
+      "security_line_id": "local:1288776-class-a-2014",
+      "event_type": "symbol_change",
+      "ticker": "GOOG",
+      "new_ticker": "GOOGL",
+      "cusip": "38259P508",
+      "effective_date": "2014-04-03",
+      "source_id": "nasdaq_google_2014_faq",
+      "fact_summary": "Class A changes ticker from GOOG to GOOGL and keeps its CUSIP.",
+      "source_locator": "Nasdaq FAQ ex-date timeline, issue details and market-data-history instruction",
+      "venue": "NASDAQ",
+      "time_basis": "exchange_announced_ex_date"
+    },
+    {
+      "event_id": "GOOCV-C-to-GOOG-20140403",
+      "security_line_id": "local:1288776-class-c-2014",
+      "event_type": "symbol_change",
+      "ticker": "GOOCV",
+      "new_ticker": "GOOG",
+      "cusip": "38259P706",
+      "effective_date": "2014-04-03",
+      "source_id": "nasdaq_google_2014_faq",
+      "fact_summary": "Class C takes ticker GOOG on regular-way trading; Class A history belongs with GOOGL.",
+      "source_locator": "Nasdaq FAQ ex-date timeline, issue details and market-data-history instruction",
+      "venue": "NASDAQ",
+      "time_basis": "exchange_announced_ex_date"
+    },
+    {
+      "event_id": "GOOAV-suspension-20140403",
+      "security_line_id": "local:1288776-class-a-ex-distribution-2014",
+      "event_type": "trading_suspension",
+      "ticker": "GOOAV",
+      "cusip": "38259P128",
+      "effective_date": "2014-04-03",
+      "source_id": "nasdaq_google_2014_faq",
+      "fact_summary": "The temporary GOOAV ex-distribution when-issued market is suspended.",
+      "source_locator": "Nasdaq FAQ effective ex-date bullet on GOOAV",
+      "venue": "NASDAQ",
+      "time_basis": "exchange_announced_ex_date"
+    },
+    {
+      "event_id": "GORO-old-public-equity-conversion-20260717",
+      "security_line_id": "local:1160791-common-before-20260717",
+      "related_security_line_id": "local:1515964-common-consolidated-20260710",
+      "event_type": "security_conversion",
+      "ticker": "GORO",
+      "effective_date": "2026-07-17",
+      "source_id": "goro_nyse_form25_20260720",
+      "fact_summary": "After market close, old GoldResource common shares converted to 0.3619 Goldgroup common shares per share. GoldResource survived as a wholly owned subsidiary; this is conversion, not a dissolution claim.",
+      "source_locator": "NYSE Form25 notice: merger effective after market close July17; exchange ratio paragraph",
+      "venue": "NYSE American",
+      "effective_time": "",
+      "effective_timezone": "",
+      "time_basis": "after_market_close_not_exact_timestamp"
+    },
+    {
+      "event_id": "GORO-new-registration-20260717",
+      "security_line_id": "local:1515964-common-consolidated-20260710",
+      "event_type": "registration",
+      "ticker": "GORO",
+      "effective_date": "2026-07-17",
+      "source_id": "goro_nyse_cert_20260717",
+      "fact_summary": "NYSEAmerican certified approval for listing and registration of Goldgroup common shares. This is distinct from the first trading session.",
+      "source_locator": "Signed CERT dated July17, sole substantive paragraph; issuer Form8-A identifies Goldgroup and NYSEAmerican",
+      "venue": "NYSE American",
+      "effective_time": "",
+      "effective_timezone": "",
+      "time_basis": "registration_date_not_first_trading_date"
+    },
+    {
+      "event_id": "GORO-old-suspension-20260720",
+      "security_line_id": "local:1160791-common-before-20260717",
+      "event_type": "trading_suspension",
+      "ticker": "GORO",
+      "effective_date": "2026-07-20",
+      "source_id": "goro_nyse_corpax_20260720",
+      "fact_summary": "Named Gold Resource Corporation GORO Suspend action was effective before the open. This is the old issuer, not the successor listing.",
+      "source_locator": "market_event c7efe0f0-fe13-41cf-9839-1b240ca5d3d6; named issuer and dated action; source update timestamp is not publication",
+      "venue": "NYSE American",
+      "effective_time": "",
+      "effective_timezone": "",
+      "time_basis": "before_market_open_not_exact_timestamp"
+    },
+    {
+      "event_id": "GORO-new-trading-start-20260720",
+      "security_line_id": "local:1515964-common-consolidated-20260710",
+      "event_type": "trading_start",
+      "ticker": "GORO",
+      "effective_date": "2026-07-20",
+      "source_id": "goro_nyse_corpax_20260720",
+      "fact_summary": "Named Goldgroup Mining Inc. GORO New Listing became effective before the open. The exchange execution file independently records July20 GORO venue trades; exact first-print time is unknown.",
+      "source_locator": "market_event 60a2f58c-f96d-4074-bee1-2c5539b35c89; corroboration Amexshvol20260720 Date20260720 SymbolGORO MarketA total572162",
+      "venue": "NYSE American",
+      "effective_time": "",
+      "effective_timezone": "",
+      "time_basis": "before_market_open_not_exact_first_print_time"
+    },
+    {
+      "event_id": "GORO-old-administrative-delisting-20260731",
+      "security_line_id": "local:1160791-common-before-20260717",
+      "event_type": "exchange_delisting",
+      "ticker": "GORO",
+      "effective_date": "2026-07-31",
+      "source_id": "goro_nyse_form25_20260720",
+      "fact_summary": "Administrative removal of old GoldResource common stock from NYSEAmerican listing/registration followed July20 trading suspension. It does not extend old-share trading to July31.",
+      "source_locator": "NYSE Form25 notice first paragraph, opening of business July31",
+      "venue": "NYSE American",
+      "effective_time": "",
+      "effective_timezone": "",
+      "time_basis": "opening_of_business_not_exact_timestamp"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_id": "HTZ-old-NYSE-last-day",
+      "security_line_id": "local:1657853-common-before-20210630",
+      "ticker": "HTZ",
+      "venue": "NYSE",
+      "valid_from": "2020-10-29",
+      "valid_through": "2020-10-29",
+      "start_basis": "NYSE documented last trading day",
+      "end_basis": "suspended after market close; earlier life not reconstructed here",
+      "source_ids": [
+        "nyse_20201029"
+      ],
+      "evidence_available_from": "2020-10-29",
+      "scope_note": "Curated bounded interval for this issuer/security; no assertion about all market instruments or trading every day."
+    },
+    {
+      "episode_id": "HTZGQ-old-OTC",
+      "security_line_id": "local:1657853-common-before-20210630",
+      "ticker": "HTZGQ",
+      "venue": "OTC",
+      "cusip": "42806J106",
+      "valid_from": "2020-10-30",
+      "valid_through": "2021-06-29",
+      "start_basis": "explicit underlying symbol effective date",
+      "end_basis": "ends before cancellation/deletion day because daily data cannot resolve intraday trading",
+      "source_ids": [
+        "occ_47774",
+        "finra_upc_48_21",
+        "occ_48946"
+      ],
+      "evidence_available_from": "2021-07-02",
+      "scope_note": "Curated bounded interval for this issuer/security; no assertion about all market instruments or trading every day."
+    },
+    {
+      "episode_id": "HTZZ-new-OTC",
+      "security_line_id": "local:1657853-common-issued-20210630",
+      "ticker": "HTZZ",
+      "venue": "OTC",
+      "cusip": "42806J700",
+      "valid_from": "2021-07-01",
+      "valid_through": "2021-11-08",
+      "start_basis": "issuer-announced ticker effective date",
+      "end_basis": "day before documented underlying-symbol change; reconstructed event-bounded interval",
+      "source_ids": [
+        "hertz_20210630_release",
+        "occ_49547"
+      ],
+      "evidence_available_from": "2021-11-08",
+      "scope_note": "Curated bounded interval for this issuer/security; no assertion about all market instruments or trading every day."
+    },
+    {
+      "episode_id": "HTZ-new-Nasdaq-reviewed",
+      "security_line_id": "local:1657853-common-issued-20210630",
+      "ticker": "HTZ",
+      "venue": "NASDAQ",
+      "cusip": "42806J700",
+      "valid_from": "2021-11-09",
+      "valid_through": "2021-12-31",
+      "start_basis": "actual Nasdaq trading start in annual report",
+      "end_basis": "reviewed annual-report period cutoff; NOT delisting or security end",
+      "source_ids": [
+        "sec_hertz_2021_10k",
+        "occ_49547"
+      ],
+      "evidence_available_from": "",
+      "scope_note": "Curated bounded interval for this issuer/security; no assertion about all market instruments or trading every day."
+    },
+    {
+      "episode_id": "GOOG-A-pre-distribution-reviewed",
+      "security_line_id": "local:1288776-class-a-2014",
+      "ticker": "GOOG",
+      "venue": "NASDAQ",
+      "cusip": "38259P508",
+      "valid_from": "2014-03-27",
+      "valid_through": "2014-04-02",
+      "start_basis": "bounded FAQ timeline window, not original stock listing",
+      "end_basis": "day before Class A symbol change",
+      "source_ids": [
+        "nasdaq_google_2014_faq"
+      ],
+      "evidence_available_from": "",
+      "scope_note": "Class A with Class C distribution entitlement in the explicitly documented timeline window."
+    },
+    {
+      "episode_id": "GOOCV-C-when-issued-reviewed",
+      "security_line_id": "local:1288776-class-c-2014",
+      "ticker": "GOOCV",
+      "venue": "NASDAQ",
+      "cusip": "38259P706",
+      "valid_from": "2014-03-27",
+      "valid_through": "2014-04-02",
+      "start_basis": "explicit when-issued trading start",
+      "end_basis": "day before switch to regular-way GOOG",
+      "source_ids": [
+        "nasdaq_google_2014_faq"
+      ],
+      "evidence_available_from": "",
+      "scope_note": "When-issued and regular-way trading are distinct states of the documented Class C line."
+    },
+    {
+      "episode_id": "GOOAV-A-ex-distribution-reviewed",
+      "security_line_id": "local:1288776-class-a-ex-distribution-2014",
+      "ticker": "GOOAV",
+      "venue": "NASDAQ",
+      "cusip": "38259P128",
+      "valid_from": "2014-03-27",
+      "valid_through": "2014-04-02",
+      "start_basis": "explicit ex-distribution when-issued market start",
+      "end_basis": "day before GOOAV market suspension",
+      "source_ids": [
+        "nasdaq_google_2014_faq"
+      ],
+      "evidence_available_from": "",
+      "scope_note": "Separate temporary trading line; not ordinary Class A with distribution entitlement."
+    },
+    {
+      "episode_id": "GOOGL-A-post-distribution-reviewed",
+      "security_line_id": "local:1288776-class-a-2014",
+      "ticker": "GOOGL",
+      "venue": "NASDAQ",
+      "cusip": "38259P508",
+      "valid_from": "2014-04-03",
+      "valid_through": "2014-06-20",
+      "start_basis": "explicit Class A symbol change",
+      "end_basis": "bounded FAQ timeline review cutoff; not delisting or security end",
+      "source_ids": [
+        "nasdaq_google_2014_faq"
+      ],
+      "evidence_available_from": "",
+      "scope_note": "This bounded security interval does not convert index-membership dates into listing dates."
+    },
+    {
+      "episode_id": "GOOG-C-regular-way-reviewed",
+      "security_line_id": "local:1288776-class-c-2014",
+      "ticker": "GOOG",
+      "venue": "NASDAQ",
+      "cusip": "38259P706",
+      "valid_from": "2014-04-03",
+      "valid_through": "2014-06-20",
+      "start_basis": "explicit regular-way Class C symbol change",
+      "end_basis": "bounded FAQ timeline review cutoff; not delisting or security end",
+      "source_ids": [
+        "nasdaq_google_2014_faq"
+      ],
+      "evidence_available_from": "",
+      "scope_note": "This bounded security interval does not convert index-membership dates into listing dates."
+    },
+    {
+      "episode_id": "GORO-old-verified-session-20260716",
+      "security_line_id": "local:1160791-common-before-20260717",
+      "ticker": "GORO",
+      "venue": "NYSE American",
+      "cusip": "",
+      "valid_from": "2026-07-16",
+      "valid_through": "2026-07-16",
+      "start_basis": "Exchange daily execution row for July16 plus named pre-handoff issuer attribution",
+      "end_basis": "Single reviewed session only; July17 is separately represented as an after-close conversion transition day",
+      "source_ids": [
+        "goro_nyse_amex_volume_20260716",
+        "goro_nyse_corpax_20260720",
+        "goro_old_sec_8k_20260720"
+      ],
+      "evidence_available_from": "",
+      "scope_note": "Bounded primary execution corroboration, not a continuous lifetime. Venue file is symbol-only. Dated class-level CUSIP association is preserved in line metadata; no trade-level CUSIP is asserted."
+    },
+    {
+      "episode_id": "GORO-new-verified-session-20260721",
+      "security_line_id": "local:1515964-common-consolidated-20260710",
+      "ticker": "GORO",
+      "venue": "NYSE American",
+      "cusip": "",
+      "valid_from": "2026-07-21",
+      "valid_through": "2026-07-21",
+      "start_basis": "Exchange daily execution row for July21 plus named July20 Goldgroup New Listing and SEC issuer attribution",
+      "end_basis": "Single reviewed session only; no continuing current listing or indefinite ownership assertion",
+      "source_ids": [
+        "goro_nyse_amex_volume_20260721",
+        "goro_nyse_corpax_20260720",
+        "goro_nyse_cert_20260717",
+        "goro_goldgroup_8a_20260717"
+      ],
+      "evidence_available_from": "",
+      "scope_note": "Bounded primary execution corroboration, not a continuous lifetime. Exact first-print time and point-in-time source availability remain unknown. The venue file contains no CIK or CUSIP."
+    }
+  ],
+  "symbol_gaps": [
+    {
+      "ticker": "HTZ",
+      "cik": "1657853",
+      "valid_from": "2020-10-30",
+      "valid_through": "2021-11-08",
+      "source_ids": [
+        "occ_47774",
+        "occ_49547"
+      ],
+      "scope": "reviewed_issuer_only_not_global_ticker_absence",
+      "note": "Hertz used HTZGQ for old common shares and HTZZ for new common shares between the documented HTZ transitions. This is not a claim that no other instrument used HTZ."
+    }
+  ]
+}

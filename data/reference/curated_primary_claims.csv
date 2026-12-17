@@ -1,0 +1,6 @@
+source_id,ticker,cik,name,exchange,sec_type,first_seen,last_seen,source_url,evidence
+google_2004_ipo_10k,GOOG,1288776,Google Inc.,NASDAQ,CS,2004-08-19,2014-04-02,https://nasdaqtrader.com/content/GOOGfaqs.pdf,"Class A common stock traded as GOOG from the 2004 IPO until 2 April 2014 (Nasdaq FAQ on the Class C distribution)."
+google_2014_class_c,GOOG,1288776,Google Inc.,NASDAQ,CS,2014-04-03,2015-10-01,https://nasdaqtrader.com/content/GOOGfaqs.pdf,"From 3 April 2014 GOOG is the Class C capital stock of Google Inc. (same issuer, other share class)."
+google_2014_class_a,GOOGL,1288776,Google Inc.,NASDAQ,CS,2014-04-03,2015-10-01,https://nasdaqtrader.com/content/GOOGfaqs.pdf,"From 3 April 2014 the Class A common stock trades as GOOGL."
+alphabet_2015_googl,GOOGL,1652044,Alphabet Inc.,NASDAQ,CS,2015-10-02,2016-12-31,https://www.sec.gov/Archives/edgar/data/1652044/000119312515336577/d82837d8k12b.htm,"Alphabet Inc. succeeds Google Inc. on 2 October 2015; its Class A trades as GOOGL (Form 8-K12B)."
+alphabet_2015_goog,GOOG,1652044,Alphabet Inc.,NASDAQ,CS,2015-10-02,2016-12-31,https://www.sec.gov/Archives/edgar/data/1652044/000119312515336577/d82837d8k12b.htm,"Alphabet Inc. succeeds Google Inc. on 2 October 2015; its Class C trades as GOOG (Form 8-K12B)."
