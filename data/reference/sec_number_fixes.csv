@@ -1,0 +1,321 @@
+ticker,issuer_id,first_day,cik,name,new_first,new_last,reason
+UAHC,876523,,867963,,,,SEC number of another company
+TSAI,803227,,935036,,,,SEC number of another company
+CYTX,799698,,1095981,,,,SEC number of another company
+KSE,1012393,,1062379,,,,SEC number of another company
+AATI,850579,,1104042,,,,SEC number of another company
+NEFF,1082506,,1617667,,,,SEC number of another company
+LENS,855424,,831861,,,,SEC number of another company
+NUHC,850414,,718074,,,,SEC number of another company
+ALXN,1347178,,899866,,,,SEC number of another company
+ROIAK,790526,,1041657,,,,SEC number of another company
+AXON,1740547,,1636050,,,,SEC number of another company
+AXGT,1740547,,1636050,,,,SEC number of another company
+MCEP,1505413,,1527709,,,,SEC number of another company
+PE,1527709,,1594466,,,,SEC number of another company
+BELM,945489,,900708,,,,SEC number of another company
+GSLA,1303531,,1029630,,,,SEC number of another company
+RRI,741508,,1126294,,,,SEC number of another company
+EV,779991,,350797,,,,SEC number of another company
+VUSQE,1060239,,1049889,,,,SEC number of another company
+GICOF,317833,,1049258,,,,SEC number of another company
+WPG,912898,,1594686,,,,SEC number of another company
+EEP,1012569,,880285,,,,SEC number of another company
+LACO,911002,,1071255,,,,SEC number of another company
+OMED,1403708,,1302573,,,,SEC number of another company
+MBOT,1500198,,883975,,,,SEC number of another company
+BSGK,1065298,,909108,,,,SEC number of another company
+BIOS,883587,,883076,,,,SEC number of another company
+VARI,203527,,1079028,,,,SEC number of another company
+NESCQ,93542,,922868,,,,SEC number of another company
+FSC,1577791,,1414932,,,,SEC number of another company
+FSFR,1414932,,1577791,,,,SEC number of another company
+SVLF,1016577,,1033032,,,2011-05-16,SEC number of another company
+APFC,1140008,,350832,,,,SEC number of another company
+CSBF,1025877,,940006,,,,SEC number of another company
+RIVE,1041368,,1590799,,,,SEC number of another company
+ADPT,865415,,709804,,,,SEC number of another company
+JADEF,715583,,1046692,,,,SEC number of another company
+GBL,783898,,1060349,,,,SEC number of another company
+BMR,790816,,1289236,,,,SEC number of another company
+CNOTB,1092319,,23259,,,,SEC number of another company
+CHK,19731,,895126,,,,SEC number of another company
+BARI,1341318,,1109525,,,,SEC number of another company
+NRZ,1073353,,1013871,,,,SEC number of another company
+CMS,201533,,811156,,,,SEC number of another company
+EUBK,1272754,,1164554,,,,SEC number of another company
+GRH,928447,,201944,,,,SEC number of another company
+PSPT,875570,,1289001,,,,SEC number of another company
+ROSE,761237,,898447,,,,SEC number of another company
+MAA,1581776,,912595,,,,SEC number of another company
+MTROA,849502,,1121850,,,,SEC number of another company
+MTROB,1136711,,1121850,,,,SEC number of another company
+CSII,907127,,22701,,,,SEC number of another company
+KMFC,56806,,1085209,,,,SEC number of another company
+IONAY,72575,,1032346,,,,SEC number of another company
+EPLTF,915910,,835538,,,,SEC number of another company
+ELJ,949091,,846657,,,,SEC number of another company
+SNSG,310142,,1077638,,,,SEC number of another company
+NHMCF,805274,,1010854,,,,SEC number of another company
+ASBP,915393,,944304,,,,SEC number of another company
+CISI,882743,,806072,,,,SEC number of another company
+ISBF,930541,,933141,,,,SEC number of another company
+PFV,1010470,,316770,,,,SEC number of another company
+USN,351498,,944302,,,,SEC number of another company
+SISIE,883261,,719582,,,,SEC number of another company
+ITN,737573,,803227,,,,SEC number of another company
+CFCP,1262276,,935930,,,,SEC number of another company
+GAME,6082,,913887,,,,SEC number of another company
+LXBK,925464,,714530,,,,SEC number of another company
+CBCP,840264,,,,,,"SEC number of another company, right one not found"
+DAWKE,831752,,882159,,,,SEC number of another company
+SMEDF,800286,,1048170,,,,SEC number of another company
+AGC,1830232,,1823340,,,,SEC number of another company
+ABERF,276750,,841071,,,,SEC number of another company
+CBCO,799026,,891525,,,,SEC number of another company
+CNBD,799026,,1050078,,,,SEC number of another company
+USITQ,891103,,1086637,,,,SEC number of another company
+MEGA,920771,,216539,,,,SEC number of another company
+NCC,201461,,69970,,,,SEC number of another company
+PRCME,700841,,1025711,,,,SEC number of another company
+MWV,106498,,1159297,,,,SEC number of another company
+DISCA,1024333,,1437107,,,,SEC number of another company
+DISCK,1024333,,1437107,,,,SEC number of another company
+NOVX,815838,,,,,,"SEC number of another company, right one not found"
+MDCA,773141,,876883,,,,SEC number of another company
+XGTI,895665,,1565228,,,,SEC number of another company
+SFET,890394,,1725332,,,,SEC number of another company
+HBMD,1019650,,1390162,,,,SEC number of another company
+STV,1034054,,,,,,"SEC number of another company, right one not found"
+GSVN,794323,,,,,,"SEC number of another company, right one not found"
+CWCOF,1000697,,,,,,"SEC number of another company, right one not found"
+VACI,847931,,,,,,"SEC number of another company, right one not found"
+ECSG,1047406,,,,,,"SEC number of another company, right one not found"
+AMNT,893335,,,,,,"SEC number of another company, right one not found"
+ANWI,893335,,,,,,"SEC number of another company, right one not found"
+RCOM,317833,,,,,,"SEC number of another company, right one not found"
+RGCY,875711,,,,,,"SEC number of another company, right one not found"
+AREE,355649,,,,,,"SEC number of another company, right one not found"
+AREED,355649,,,,,,"SEC number of another company, right one not found"
+SCON,96021,,,,,,"SEC number of another company, right one not found"
+INDGF,828956,,,,,,"SEC number of another company, right one not found"
+QVCA,1669600,,1355096,,,,SEC number of another company
+QRTEA,1669600,,1355096,,,,SEC number of another company
+FWONA,869614,,1560385,,,,SEC number of another company
+FWONK,869614,,1560385,,,,SEC number of another company
+LVNTB,869614,,1355096,,,,SEC number of another company
+LCAPA,869614,,1355096,,,,SEC number of another company
+INFO,1316360,,1598014,,,,IHS merged into Markit in July 2016
+JAX,103884,2015-09-29,1617227,,,,SEC number of another company
+NEON,1072978,,1072978,NEON Systems Inc,,2006-01-31,bought by Progress Software in January 2006; Neonode came later
+NEON,87050,,87050,,2007-10-02,,first quarterly list with Neonode
+TWX,1021387,,1021387,Time Warner Inc.,,2001-01-11,merger with America Online
+TWX,1105705,,1105705,Time Warner Inc.,2003-10-16,,AOL Time Warner went back to its old name and ticker
+AOL,1105705,,1105705,AOL Time Warner Inc.,2001-01-12,2003-10-15,AOL Time Warner went back to its old name and ticker
+LLYVA,869614,,1560385,Liberty Media Corp,,2025-12-14,tracking stock of Liberty Media until the split-off
+LLYVA,2078416,,2078416,,2025-12-15,,split-off from Liberty Media
+LLYVK,869614,,1560385,Liberty Media Corp,,2025-12-14,tracking stock of Liberty Media until the split-off
+LLYVK,2078416,,2078416,,2025-12-15,,split-off from Liberty Media
+LLYVA,FIGI:BBG01HMFL081,,1560385,,,,tracking stock of Liberty Media
+LLYVK,FIGI:BBG01HMFLTN1,,1560385,,,,tracking stock of Liberty Media
+FWONK,FIGI:BBG00BFHDFR4,,1560385,,,,tracking stock of Liberty Media
+LMCK,FIGI:BBG00BFHDFR4,,1560385,,,,tracking stock of Liberty Media
+BATRK,FIGI:BBG00BFHD5R6,,1560385,,,,tracking stock of Liberty Media
+LINTA,NAME:LIBERTY INTERACTIVE INTERACTIVE,,1355096,,,,tracking stock of Liberty Interactive
+LMCB,NAME:LIBERTY MEDIA DELAWARE,,1507934,,,,B shares of the company of LMCA
+UNT,FIGI:BBG00JVX7003,,798949,,,,same company
+WCN,NAME:WASTE CONNECTIONS,,1057058,,,,same company
+LNET,NAME:LODGENET INTERACTIVE,,911002,,,,same company
+UNT,NAME:,,798949,,,,same company
+ACRS,NAME:ACROSS DATA SYS,,945384,,,1995-12-31,old symbol still printed after the change
+AMTC,NAME:NATURE S SUNSHINE PR,,275053,,,1989-02-14,old symbol still printed after the change
+CSOU,NAME:CITIZENS AND STHN,,810958,,,1900-01-01,old symbol still printed after the change
+DOVT,NAME:DOVATRON INTL,,899047,,,1900-01-01,old symbol still printed after the change
+FISH,NAME:SMALLS OILFIELD SVCS,,886835,,,1900-01-01,old symbol still printed after the change
+PMSC,NAME:POLICY MGMT SYS,,356226,,,1900-01-01,old symbol still printed after the change
+TWII,NAME:TITAN WHEEL INTL,,899751,,,1900-01-01,old symbol still printed after the change
+UDRT,NAME:UNITED DOMINION RLTY,,74208,,,1900-01-01,old symbol still printed after the change
+HSRS,NAME:HS RES,,869295,,,1994-06-21,old symbol still printed after the change
+MEKK,NAME:MINNESOTA EDU COMPUTING,,917390,,,1994-12-30,old symbol still printed after the change
+SSHI,NAME:SUNSTONE HOTEL INVS,,930600,,,1995-12-31,old symbol still printed after the change
+NETX,NAME:NETWORK EQUIP TECH,1988-10-19,752431,,,1989-06-11,old symbol still printed after the change
+NETX,NAME:NETWORK EQUIP TECH,1992-03-26,752431,,,1900-01-01,old symbol still printed after the change
+NETX,NAME:NETWORK EQUIP TECH,1995-01-12,752431,,,1900-01-01,old symbol still printed after the change
+NETX,NAME:NETWORK EQUIP TECH,1999-01-26,752431,,,1900-01-01,old symbol still printed after the change
+VVTVA,NAME:VALUEVISION INTL,1991-06-28,870826,,,,same company
+VVTVA,NAME:VALUEVISION INTL,1995-07-27,870826,,,1900-01-01,old symbol still printed after the change
+SPEI,NAME:SAVOY PICTURES ENTMT,,897079,,,,same company
+CEQP,1304464,,1136352,,,,"Inergy LP, renamed Crestwood Equity Partners"
+CYBR,1123337,,1036824,,,,Cybear before and after its merger with Andrx
+RURL,792487,,906326,,,,number of a subsidiary
+RURLE,792487,,906326,,,,number of a subsidiary
+VRC,102993,2003-10-02,860097,,,,Tuboscope took the name Varco in 2000
+WCTI,1092319,,,,,,"SEC number of another company, right one not found"
+GEC,40554,,40554,General Electric Capital Corp 6.10% notes,,,"listed notes, not a stock"
+GEC,NAME:GE CAP,,40554,General Electric Capital Corp 6.10% notes,,,"listed notes, not a stock"
+GED,40554,,40554,General Electric Capital Corp 5.875% notes,,,"listed notes, not a stock"
+AGC,946642,,946642,,,1900-01-01,old symbol still printed after the change
+MAA,1051531,,1051531,,,1900-01-01,old symbol still printed after the change
+SVLF,1033032,2010-02-14,1033032,,,2010-02-13,same period with a wrong OTC label
+FSBK,1097631,,1027183,,,2017-10-31,SEC number of another company
+RGE,84557,2002-11-21,84557,,,1900-01-01,first mortgage bond printed as a stock
+HUVL,722256,,722256,,2009-09-21,,over the counter before its NASDAQ listing
+GNI,NAME:GR NORTH N IRON ORE,,43410,GREAT NORTHERN IRON ORE PROPERTIES,,,abbreviated name in the lists
+JILL,NAME:L JILL,,910721,J JILL GROUP INC,,,"same company, other spelling in the lists"
+VSEA,NAME:VARIAM SEMICONDUCTOR EQUIP,,1079023,VARIAN SEMICONDUCTOR EQUIPMENT ASSOCIATES INC,,,"same company, other spelling in the lists"
+TDSSF,NAME:THREE D SYSTEMS,,910638,"3-D Systems, Inc.",,,"same company, other spelling in the lists"
+SPNSF,NAME:SAPIENS INTL N V,,885740,Sapiens International Corporation N.V.,,,"same company, other spelling in the lists"
+SEEC,NAME:SEEC INC,,925524,SEEC INC,,,"same company, other spelling in the lists"
+NEWH,850414,,1001579,NEW HORIZONS WORLDWIDE INC,,,SEC number of another company
+TRSI,940911,,1095594,T/R SYSTEMS INC,,,SEC number of another company
+MOND,NAME:MONDAVI ROBERT CRP,,902276,MONDAVI ROBERT CORP,,,"same company, other spelling in the lists"
+XRAY,NAME:DENTSPLY INTL,,818479,DENTSPLY INTL INC,,,"same company, other spelling in the lists"
+UNIB,FIGI:BBG000F11JJ7,,811211,UNIVERSITY BANCORP INC /DE/,,,"same company, other spelling in the lists"
+WGNB,NAME:WGNB CORP,,1115568,WGNB CORP,,,"same company, other spelling in the lists"
+AHH,NAME:HOME MTG INVESTMENT CRP,,1256536,AMERICAN HOME MORTGAGE INVESTMENT CORP,,,"same company, other spelling in the lists"
+ASMI,NAME:ASM INTERNATL N V,,351483,ASM INTERNATIONAL N V,,,"same company, other spelling in the lists"
+CPWM,NAME:COST PLUS OAKLAND CA,,798955,COST PLUS INC/CA/,,,"same company, other spelling in the lists"
+CNXS,862846,,814258,CNS INC,,,SEC number of another company
+RDCM,NAME:RADCOM,,1016838,RADCOM LTD,,,"same company, other spelling in the lists"
+CZ,NAME:CELANESE REG NO,,1095442,CELANESE AG,,,"same company, other spelling in the lists"
+SILCF,NAME:SILICON,,916793,SILICOM LTD,,,"same company, other spelling in the lists"
+JUNI,1043604,,864921,,,,SEC number of another company (Juniper Networks)
+ITIG,938206,,1016439,,,,SEC number of another company
+QGENF,1105409,,1015820,,,,SEC number of another company
+ASSRF,2880,,,,,,SEC number of another company
+MDH,1313536,,1301236,,2008-03-11,,on the American Stock Exchange before 11 March 2008: https://www.sec.gov/Archives/edgar/data/1301236/000119312512123171/d283562d10k.htm
+HBE,1099918,,1099918,,2008-10-01,,on the American Stock Exchange before 1 October 2008: https://www.sec.gov/Archives/edgar/data/1099918/000114420409015494/v143588_10k.htm
+GSU,44570,,44570,GULF STATES UTILITIES CO,,1993-12-31,bought by Entergy on 31 December 1993: https://www.sec.gov/Archives/edgar/data/66901/0000893928-94-000019.txt
+SRCO,712964,,712964,,,1998-06-30,bought by Huhtamaki on 30 June 1998
+KENT,NAME:KENT FINL SVCS,,316028,,,2011-12-29,left NASDAQ on 29 December 2011: https://www.sec.gov/Archives/edgar/data/316028/000109690611003113/ex99-1.htm
+APTI,315066,,1114973,,,,SEC number of an investment manager or another company
+ZLC,1534653,,109156,,,,SEC number of an investment manager or another company
+MOLXA,764532,,67472,,,,SEC number of an investment manager or another company
+BTH,1041360,,921503,,,,SEC number of an investment manager or another company
+TOWN,1170279,,,,,,SEC number of an investment manager or another company
+CLRX,1111629,,931059,,,,SEC number of an investment manager or another company
+NTST,1110339,,1011028,,,,SEC number of an investment manager or another company
+LSBI,1587798,,930405,,,,SEC number of an investment manager or another company
+RLJE,1554334,,1546381,,,,SEC number of an investment manager or another company
+SRVY,1347788,,1108906,,,,SEC number of an investment manager or another company
+CCC,1080171,,812701,,,,SEC number of an investment manager or another company
+SMAN,1334952,,853971,,,,SEC number of an investment manager or another company
+XJT,1144311,,1144331,,,,SEC number of an investment manager or another company
+HUGO,1158040,,1158041,,,,SEC number of an investment manager or another company
+IVN,1158040,,1158041,,,,SEC number of an investment manager or another company
+JAG,1427405,,1333849,,,,SEC number of an investment manager or another company
+MDP,923338,,65011,,,,SEC number of an investment manager or another company
+MRIC,1730307,,1285550,,,,SEC number of an investment manager or another company
+OKSB,728575,,914374,,,,SEC number of an investment manager or another company
+CRYP,732926,,1094036,,,,SEC number of an investment manager or another company
+HIFS,1729212,,,,,,SEC number of an investment manager or another company
+HIFS,1961415,,,,,,SEC number of an investment manager or another company
+OSG,1512590,,75208,,,,SEC number of an investment manager or another company
+RMCF,1337263,,785815,,,,SEC number of an investment manager or another company
+SNFCA,936217,,318673,,,,SEC number of an investment manager or another company
+ZINC,1086762,,1385544,,,,SEC number of an investment manager or another company
+ACMR,1385534,,1042809,,,,SEC number of an investment manager or another company
+JCTCF,1673359,,885307,,,,SEC number of an investment manager or another company
+PSUN,1534653,,874841,,,,SEC number of an investment manager or another company
+AXAS,1006438,,867665,,,,SEC number of an investment manager or another company
+ATBC,1423292,,1087790,,,,SEC number of an investment manager or another company
+CONE,1374170,,1553023,,,,SEC number of an investment manager or another company
+SQNM,1275683,,1076481,,,,SEC number of an investment manager or another company
+OPAY,1006378,,1045150,,2012-01-04,,SEC number of an investment manager; the ticker was that of Official Payments Corp. until 2002
+SSCC,1190858,,919226,,,,SEC number of an investment manager or another company
+AHC,1423296,,1413898,,,,SEC number of an investment manager or another company
+CMCT,1761054,,908311,,,,SEC number of an investment manager or another company
+GEG,1381995,,1136294,,,,SEC number of an investment manager or another company
+GNSY,1056947,,1125276,,,,SEC number of an investment manager or another company
+NCS,1475418,,883902,,,,SEC number of an investment manager or another company
+PTZ,1080169,,1068848,,,,SEC number of an investment manager or another company
+AMMD,1049332,,1114200,,,,SEC number of an investment manager or another company
+RPT,1276309,,842183,,,,SEC number of an investment manager or another company
+WRLS,1671161,,1704760,,,,SEC number of an investment manager or another company
+APRN,1486180,,1701114,,,,SEC number of an investment manager or another company
+DRC,1010643,,1316656,,,,SEC number of an investment manager or another company
+VOL,1512162,,103872,,,,SEC number of an investment manager or another company
+BGG,1162663,,14195,,,,SEC number of an investment manager or another company
+ELEC,1671161,,1639669,,,,SEC number of an investment manager or another company
+ELK,1280529,,32017,,,,SEC number of an investment manager or another company
+EVSI,1398880,,1398805,,,,SEC number of an investment manager or another company
+MSA,932691,,66570,,,,SEC number of an investment manager or another company
+PRM,1040592,,884382,,,,SEC number of an investment manager or another company
+ST,1278430,,1477294,,,,SEC number of an investment manager or another company
+BKBK,1512865,,707604,,,,SEC number of an investment manager or another company
+DATE,1563799,,1511683,,,,SEC number of an investment manager or another company
+PRTL,1177491,,1006837,,,,SEC number of an investment manager or another company
+AHT,1823527,,1232582,,,,SEC number of an investment manager or another company
+BSPE,1576497,,1834045,,,,SEC number of an investment manager or another company
+NGSX,1653343,,1385830,,,,SEC number of an investment manager or another company
+SWIM,805745,,1067606,,,,SEC number of an investment manager or another company
+CASH,894309,,907471,,,,SEC number of an investment manager or another company
+CTCI,1087397,,23259,,,,SEC number of an investment manager or another company
+PRLS,1098026,,897893,,,,SEC number of an investment manager or another company
+AMCS,62039,,1028584,,,,SEC number of an investment manager or another company
+CYOU,1681662,,1458696,,,,SEC number of an investment manager or another company
+SSH,1172989,,1506492,,,,SEC number of an investment manager or another company
+NEIB,941473,,942898,,,,SEC number of an investment manager or another company
+TUTR,1423676,,893965,,,,SEC number of an investment manager or another company
+PLX,902584,,350426,,,,SEC number of an investment manager or another company
+MFW,918939,,945235,,,,SEC number of an investment manager or another company
+RSYS,948669,,873044,,,,SEC number of an investment manager or another company
+VNE,1218210,,1733186,,,,SEC number of an investment manager or another company
+BKI,1133999,,899597,,,,SEC number of an investment manager or another company
+TLGT,1369702,,352998,,,,SEC number of an investment manager or another company
+PKT,1228773,,1165231,,,,SEC number of an investment manager or another company
+ENT,1519662,,1512077,,,,SEC number of an investment manager or another company
+BRSS,1567940,,1533526,,,,SEC number of an investment manager or another company
+AMFI,1027846,,714756,,,,SEC number of an investment manager or another company
+TREB,1814538,,1805833,,,,SEC number of an investment manager or another company
+TGL,99802,,319250,,,,SEC number of an investment manager or another company
+TRRO,99802,,319250,,,,SEC number of an investment manager or another company
+CLTL,99614,,,,,,SEC number of an investment manager or another company
+APPLE,320193,1994-01-01,320193,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+APCD,320193,1991-09-27,320193,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+SALES,825542,1995-01-01,825542,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+SALES,1102541,2000-01-01,1102541,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+FDIC,834105,2003-01-01,834105,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+DIV,19745,1994-01-01,19745,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+BE,891532,1997-01-01,891532,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+NN,785787,1995-01-01,785787,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+NY,910108,1996-01-01,910108,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+ISIN,1019361,2003-01-01,1019361,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+NASDA,887227,2003-01-01,887227,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+CHESS,1164727,2002-01-01,1164727,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+MTI,723125,2000-01-01,723125,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+ANG,1067428,2004-06-21,1067428,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+NASDA,19446,,19446,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+ENDED,745113,,745113,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+RESUL,889429,,889429,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+AGENT,319489,,319489,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+BASIS,850414,,850414,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+BASIS,1018833,,1018833,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+LEVEL,945384,,945384,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+FORTH,1100043,,1100043,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+RANGE,1100043,,1100043,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+RANGE,30966,,30966,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+TABLE,1100043,,1100043,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+SETS,1100043,,1100043,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+STYLE,1022832,,1022832,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+FROM,216983,,216983,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+PROD,216983,,216983,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+SALE,216983,,216983,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+TIME,216983,,216983,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+INCL,216983,,216983,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+PLAN,350071,,350071,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+HIGH,917770,,917770,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+PIMCO,814562,,814562,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+AXENT,1007997,,1007997,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+BARRA,878483,,878483,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+PURUS,912156,,912156,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+REMEC,769874,,769874,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+BN,109757,,109757,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+GAAP,895417,,895417,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+BCB,884713,,884713,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+WALL,30140,,30140,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+FMCG,831259,,831259,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+FMCGA,831259,,831259,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a foreign symbol read in a filing
+ACSEF,354807,,1038144,,,,SEC number of another company (MSI Electronics)
+ROME,NAME:ROAN MEYERS ASSOCIATES L P,,,,,1900-01-01,code of a broker in a NASDAQ notice
+ROME,1088144,,1088144,,1999-10-06,,listed since the IPO of October 1999; a broker code in a NASDAQ notice hid the first years

@@ -1,8 +1,8 @@
-"""Bounded, evidence-only collection of scoped public historical documents.
+"""Download old public documents that list tickers (NASD notices, mailing-list files) and parse them.
 
-No production release/state is written. A cache hit must have matching SHA and
-acquisition metadata. FINRA blocking responses stop further requests to FINRA;
-there is no retry or challenge bypass. Requests and raw bytes remain auditable.
+Results go to a working folder; the published tables do not change. A file already on disk is
+used again only if its hash still matches. If FINRA refuses a request, the script stops
+asking FINRA.
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ from ticker_afterlife.sources.historical_documents import (  # noqa: E402
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_STAGE = ROOT / "data/raw/continuation/2026-11-14-round2-historical"
+DEFAULT_STAGE = ROOT / "data/raw/historical_documents"
 
 
 def next_index_page(raw, *, index_url, year_value, seen):
@@ -196,7 +196,7 @@ def main(argv=None):
                     if not following:
                         break
                     url = following
-    # Interleave years so a bounded run does not silently mean one early year.
+    # Alternate the years, so that a short run does not read one early year only.
     by_year = {}
     for row in candidates:
         year = row["source_url"].rsplit("/", 1)[-1][:2]

@@ -1,0 +1,19 @@
+ticker,date,expected_name_regex,why
+S,2004-06-01,SEARS,ticker reused three times
+S,2010-06-01,SPRINT,ticker reused three times
+S,2024-06-03,SENTINELONE,ticker reused three times
+T,2004-06-01,A ?T ?& ?T CORP,old AT&T before the SBC merger
+T,2010-06-01,AT&T INC|AT & T INC,SBC took the T ticker in 2005
+GM,2008-06-02,GENERAL MOTORS CORP,old GM before bankruptcy
+GM,2012-06-01,GENERAL MOTORS CO,new GM after the 2010 IPO
+FB,2015-06-01,FACEBOOK|META,FB became META in 2022
+META,2023-06-01,META PLATFORMS,FB became META in 2022
+DELL,2012-06-01,DELL INC,Dell taken private in 2013
+DELL,2019-06-03,DELL TECHNOLOGIES,Dell Technologies relisted 2018
+GOOG,2012-06-01,GOOGLE,Google before Alphabet
+GOOG,2017-06-01,ALPHABET,Alphabet holding company from 2015
+KO,2010-06-01,COCA COLA|COCA-COLA,stable control case
+XOM,2026-09-01,EXXON,holding-company reorganization in 2026 (new CIK)
+TWTR,2016-06-01,TWITTER,delisted 2022 after acquisition
+HPQ,2016-06-01,HP INC|HEWLETT,Hewlett-Packard split in 2015
+X,2012-06-01,UNITED STATES STEEL|US STEEL,single-letter ticker

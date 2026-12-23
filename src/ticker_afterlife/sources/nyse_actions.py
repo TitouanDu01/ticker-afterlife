@@ -1,9 +1,8 @@
-"""Evidence-only NYSE CorpAx claims, with strict local date/symbol filtering.
+"""NYSE corporate actions, filtered by date and symbol.
 
-The live service returns null-date records outside its nominal date query.
-Server counts/terminal pages therefore do not prove historical completeness.
-Native action/status/update fields are preserved; updates are NOT publication
-timestamps and asserted action dates are NOT independently verified execution.
+The service also returns rows without a date, whatever dates are asked, so the filter is
+applied here. An update time is not a publication time, and the date of an action is the one
+the NYSE announces.
 """
 from __future__ import annotations
 

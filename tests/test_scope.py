@@ -18,7 +18,7 @@ def test_exchange_group_merges_spellings():
     assert scope.exchange_group("XNYS") == "NYSE"
     assert scope.exchange_group("XASE") == "NYSE American"
     assert scope.exchange_group("") == ""
-    assert scope.exchange_group("F") == "other"
+    assert scope.exchange_group("F") == scope.exchange_group("TXSE") == "TXSE"
 
 
 def test_exchange_from_text_takes_the_exchange_nearest_to_the_ticker():

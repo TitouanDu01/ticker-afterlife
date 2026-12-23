@@ -1,9 +1,7 @@
-"""A discovery universe containing every observed or evidenced ticker.
+"""List of every ticker seen in any source.
 
-This is a symbol inventory, not a delisted-stock ground-truth table. An identity
-row means the resolver contains a period, not that its issuer attribution is
-verified. Evidence date envelopes combine different kinds of dated facts and
-must never be interpreted as listing/delisting dates or continuous lifetimes.
+A row does not say that the company is confirmed or that the ticker was delisted. The first
+and last dates mix several kinds of facts, so they are not listing dates.
 """
 from __future__ import annotations
 

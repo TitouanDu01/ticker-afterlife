@@ -1,9 +1,8 @@
-"""Empirical overlapping source coverage and a count-based review queue.
+"""How many sources support each period, and which periods to check first.
 
-These are attribution diagnostics, not leave-one-source-out reconstruction:
-removing a source can change votes, dates and issuer assignments. A sole-source
-period is not proof that its identity or boundaries are right. Publisher buckets
-collapse known mirrors, but do not establish independence between buckets.
+Removing one source would also change votes and dates, so these counts do not say what the
+table would look like without it. A period with one source is not wrong, only less certain.
+Copies of the same file count as one publisher.
 """
 from __future__ import annotations
 

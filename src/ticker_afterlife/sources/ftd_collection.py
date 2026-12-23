@@ -1,8 +1,7 @@
-"""Bounded, staged collection of official FTD evidence.
+"""Download and check fails-to-deliver files in a working folder.
 
-Raw publisher bytes and failed validations are retained together.  Nothing in
-this module creates identity intervals or treats an FTD disappearance as a
-delisting.  A bad archive label is quarantined, even if some rows look usable.
+Raw files and failed checks are both kept. A file whose label does not match its content is
+set aside, even if some of its rows look right.
 """
 from __future__ import annotations
 

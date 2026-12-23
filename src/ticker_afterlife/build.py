@@ -30,7 +30,8 @@ import pandas as pd
 
 from rapidfuzz import fuzz
 
-from . import config, events, historical, identity_gaps, matching, observed, scope, security, symbols, start_constraints
+from . import (config, cross_checks, events, historical, identity_gaps, listing, matching, observed, permanent_id, scope, security, security_types,
+               symbols, start_constraints)
 from .runs import load_runs, load_state
 
 CIK_SOURCES = {           # source -> vote weight
@@ -307,8 +308,8 @@ def vet_vendor_ciks(claims: pd.DataFrame, sec_names: dict[str, list[str]]) -> tu
     """Check vendor (Massive) CIKs against SEC names; wrong ones lose their CIK.
 
     Returns (claims with cik_check column, one row per vendor (cik, name) checked).
-    cik_check: ok | suspect (name matches no SEC name of that CIK) | unverified (CIK not
-    in the SEC table) | "" (not a vendor claim).
+    cik_check: ok | suspect (name matches no SEC name of that CIK) | investor_number (see
+    _investor_numbers) | unverified (CIK not in the SEC table) | "" (not a vendor claim).
     """
     claims = claims.copy()
     claims["vendor_cik"] = ""
@@ -326,12 +327,29 @@ def vet_vendor_ciks(claims: pd.DataFrame, sec_names: dict[str, list[str]]) -> tu
         best = max(matching.name_score(name, c) for c in cands) if name else 1.0
         checks.append((cik, name, round(best, 3), "ok" if best >= SUSPECT_BELOW else "suspect"))
     table = pd.DataFrame(checks, columns=["cik", "name", "best_score", "cik_check"])
+    table.loc[table["cik"].isin(_investor_numbers(table)), "cik_check"] = "investor_number"
     claims.loc[vend, "vendor_cik"] = claims.loc[vend, "cik"]
     status = claims.loc[vend, ["cik", "name"]].merge(table, on=["cik", "name"], how="left")["cik_check"]
     claims.loc[vend, "cik_check"] = status.to_numpy()
-    bad = claims["cik_check"].eq("suspect")
+    bad = claims["cik_check"].isin(["suspect", "investor_number"])
     claims.loc[bad, "cik"] = ""
     return claims, table
+
+
+def _investor_numbers(checks: pd.DataFrame) -> set[str]:
+    """CIKs that belong to a fund manager, not to the company.
+
+    The vendor sometimes copies the number of the investor who filed about a stock: 1037389
+    stands behind Actel, IDT, Stamps.com and twenty others. Such a number is absent from the
+    list of companies filing reports and carries at least two unrelated names.
+    """
+    unknown = checks[checks["cik_check"].eq("unverified")]
+    found = set()
+    for cik, names in unknown.groupby("cik")["name"]:
+        first, *others = [n for n in names if n] or [""]
+        if any(matching.name_score(first, other) < SUSPECT_BELOW for other in others):
+            found.add(cik)
+    return found
 
 
 LIFETIME_FLOOR = "1997-01-01"   # EDGAR is complete from here: a later first filing means a new CIK
@@ -1562,7 +1580,7 @@ def _finalize_identity(identity: pd.DataFrame, last_snapshot: int,
         single_family = sum(len(s) == 1 for s in family_sets) / len(records)
         summary.append({
             "ticker": ticker, "n_issuers": n_iss, "n_companies": n_comp, "n_segments": len(records),
-            "first_seen": records[0]["valid_from"], "last_seen": last_seen[ticker],
+            "first_seen": records[0]["valid_from"], "last_seen": max(last_seen.get(ticker) or "", _iso(max(_d(r["valid_to"]) if r["valid_to"] else last_snapshot for r in records))),
             "is_active": any(bool(r["is_active"]) for r in records),
             "reused": n_comp > 1, "cik_changed": n_iss > n_comp,
             "boundary_gap_days": gaps, "conflict_days": conflict,
@@ -1598,6 +1616,113 @@ def _claim_quality_metadata(flagged_spans, segment: dict) -> dict[str, str]:
     if segment.get("end_reason"):
         basis += ";event_adjusted_end"
     return {"identity_quality_flags": "", "boundary_basis": basis}
+
+
+def _issuer_key(cik: str, figi: str, name: str) -> str:
+    if cik:
+        return cik
+    return f"FIGI:{figi}" if figi else listing.name_key(f"NAME:{matching.normalize_name(name)}", name)
+
+
+def _number_by_name():
+    """Function (name, first day, last day) -> SEC number, '' unless one filer of these years has that name."""
+    lifetimes, by_name = sec_lifetimes(), defaultdict(set)
+    for cik, names in sec_names_by_cik().items():
+        for name in names:
+            by_name[permanent_id.clean_name(name)].add(cik)
+
+    def find(name: str, first: str, last: str) -> str:
+        key = permanent_id.clean_name(name)
+        found = [c for c in by_name.get(key, ()) if len(key) > 3 and c in lifetimes and lifetimes[c][0] <= last and lifetimes[c][1] >= first]
+        return found[0] if len(found) == 1 else ""
+    return find
+
+
+def _dated_sightings() -> dict[str, list[tuple[str, str, str, str]]]:
+    """ticker -> (first day, last day, SEC number, name) in every source that carries a date."""
+    frames = []
+    for path in sorted(config.RUNS.glob("*.parquet")):
+        if path.stem != "openfigi_last":                # last known ticker, without a date
+            frames.append(pd.read_parquet(path, columns=["ticker", "first_seen", "last_seen", "cik", "name"]))
+    path = config.OUT / "symbol_list_sightings.parquet"
+    if path.exists():
+        lists = pd.read_parquet(path, columns=["ticker", "date", "cik", "company"])
+        day = lists["date"].astype(str).str[:10]
+        frames.append(pd.DataFrame({"ticker": lists["ticker"], "first_seen": day, "last_seen": day, "cik": lists["cik"], "name": lists["company"]}))
+    seen: dict[str, list[tuple[str, str, str, str]]] = defaultdict(list)
+    for frame in frames:
+        for ticker, first, last, cik, name in frame.fillna("").astype(str).itertuples(index=False):
+            seen[ticker].append((first, last, cik, name))
+    return seen
+
+
+def _sic_codes() -> dict[str, str]:
+    path = config.OUT / "sec_issuers.parquet"
+    if not path.exists():
+        return {}
+    frame = pd.read_parquet(path, columns=["cik", "sic"]).fillna("").astype(str)
+    return dict(zip(frame["cik"], frame["sic"]))
+
+
+def _registered_funds() -> frozenset[str]:
+    path = config.ROOT / "data" / "reference" / "registered_funds.csv"
+    return frozenset(pd.read_csv(path, dtype=str)["cik"]) if path.exists() else frozenset()
+
+
+def _not_stocks() -> dict[tuple[str, str], str]:
+    path = config.ROOT / "data" / "reference" / "not_stocks.csv"
+    if not path.exists():
+        return {}
+    d = pd.read_csv(path, dtype=str, keep_default_na=False)
+    return dict(zip(zip(d["ticker"], d["issuer_id"]), d["kind"]))
+
+
+def correct_listings(identity: pd.DataFrame) -> pd.DataFrame:
+    """Security type, exchange by date, ticker changes and trading dates (see listing.py)."""
+    directory = load_runs("nasdaq_daily")
+    latest = directory[directory["last_seen"] == directory["last_seen"].max()] if len(directory) else directory
+    seen = directory.sort_values("last_seen").drop_duplicates("ticker", keep="last") if len(directory) else directory
+    stated = {t: (security_types.directory_class(n, k), day)
+              for t, n, k, day in zip(seen["ticker"], seen["name"], seen["sec_type"], seen["last_seen"])}
+    path = config.OUT / "finra_traded_runs.parquet"
+    traded = pd.read_parquet(path) if path.exists() else pd.DataFrame(
+        columns=["venue", "ticker", "first_date", "last_date", "n_days"])
+    history = listing.load_history(config.RAW / "massive_hist", config.OUT / listing.HISTORY)
+    printed = listing.compile_printed_lists(config.OUT / "symbol_list_sightings.parquet")
+    later = listing.venue_spans(history, [load_runs(s) for s in listing.DATED_SOURCES])
+    path = config.ROOT / "data" / "reference" / "exchanges_by_hand.csv"
+    by_hand = pd.read_csv(path, dtype=str, keep_default_na=False)[["ticker", "group", "first", "last"]] if path.exists() else printed.iloc[:0]
+    history = pd.concat([history, printed, by_hand], ignore_index=True)
+    lists = load_runs("massive_hist")
+    on_list: dict[str, list[tuple]] = defaultdict(list)
+    named: dict[str, list[tuple]] = defaultdict(list)       # the same, with the printed lists of 1990 to 2004
+    for ticker, first, last, name in lists[["ticker", "first_seen", "last_seen", "name"]].itertuples(index=False):
+        on_list[ticker].append((first, last, "", name or ""))
+        named[ticker].append((first, last, "", name or ""))
+    path = config.OUT / "symbol_list_sightings.parquet"
+    if path.exists():
+        for ticker, day, name in pd.read_parquet(path, columns=["ticker", "date", "company"]).astype(str).itertuples(index=False):
+            named[ticker].append((day[:10], day[:10], "", name))
+    identity = listing.name_keys(identity)
+    path = config.ROOT / "data" / "reference" / "sec_number_fixes.csv"
+    if path.exists():
+        fixes = pd.read_csv(path, dtype=str, keep_default_na=False)
+        identity = cross_checks.join_periods(cross_checks.correct_numbers(identity, fixes, _issuer_key), set(fixes["ticker"]))
+    identity = listing.extend_by_lists(listing.join_dotted(identity), lists)
+    if path.exists():                                # a corrected number can make two pieces of one listing meet after the extension
+        identity = cross_checks.join_periods(identity, set(fixes["ticker"]))
+    identity = cross_checks.add_listed(identity, lists, _number_by_name(), _issuer_key)
+    identity = cross_checks.drop_stale_symbols(identity, directory)
+    identity = listing.last_market(identity, printed, later)
+    settled = listing.settle_open(identity, traded, dict(zip(latest["ticker"], latest["name"])))
+    typed = scope.annotate(cross_checks.drop_unplaced(listing.fill_exchange(settled, traded, listing.venue_spans(history, []), named)), stated, _sic_codes(),
+                           _registered_funds(), _not_stocks())
+    path = config.ROOT / "data" / "reference" / "checked_dates.csv"
+    checks = pd.read_csv(path, dtype=str, keep_default_na=False) if path.exists() else None
+    dated = listing.refine(typed, history, [load_runs(s) for s in listing.DATED_SOURCES], traded,
+                           dict(zip(latest["ticker"], latest["name"])), checks, _dated_sightings(),
+                           {directory["first_seen"].min()} if len(directory) else set(), on_list)
+    return cross_checks.number_periods(dated)
 
 
 def build() -> dict[str, pd.DataFrame]:
@@ -1737,8 +1862,9 @@ def build() -> dict[str, pd.DataFrame]:
         _progress("excluding primary-documented issuer-scoped symbol gaps")
         identity = identity_gaps.apply_symbol_gaps(identity, security_reference, as_of=_iso(last_snapshot))
     _progress("finalizing publisher counts, confidence, and ticker summaries")
-    identity, tickers = _finalize_identity(identity, last_snapshot, last_seen_by_ticker)
-    identity = scope.annotate(identity)
+    identity, _ = _finalize_identity(identity, last_snapshot, last_seen_by_ticker)
+    _progress("checking security types, exchanges and dates against dated lists and trading days")
+    identity, tickers = _finalize_identity(correct_listings(identity), last_snapshot, last_seen_by_ticker)
     _progress("building supplemental historical evidence")
     evidence = historical.build_evidence()
     _progress(f"finished: {len(identity):,} identity periods / {len(evidence):,} evidence rows")
@@ -1758,6 +1884,6 @@ def write(tables: dict[str, pd.DataFrame]) -> None:
     tables["identity"].to_csv(config.OUT / "identity.csv.gz", index=False, compression="gzip")
     core = tables["identity"]
     if "scope" in core:                      # the project scope as its own file
-        core = core[core["scope"] == scope.CORE_SCOPE]
+        core = listing.core_table(core)
         config.write_parquet_atomic(core, config.OUT / "nyse_nasdaq_stocks.parquet")
         core.to_csv(config.OUT / "nyse_nasdaq_stocks.csv.gz", index=False, compression="gzip")

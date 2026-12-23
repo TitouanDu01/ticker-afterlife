@@ -1,124 +1,119 @@
-"""Write docs/STATUS.md from data/state/last_update.json (committed daily)."""
+"""Write docs/STATUS.md and refresh the figures in README.md (run by the daily job).
+
+The counts come from the public tables: data/public/ml/, or the copies in site/files/ when
+that folder does not exist. The model scores come from the "model" object of
+site/watchlist.json. In README.md only the text between the markers changes:
+<!-- counts:start --> ... <!-- counts:end --> and <!-- model:start --> ... <!-- model:end -->.
+
+    python scripts/write_status.py        (after build_ml_export.py and build_watchlist.py)
+"""
 from __future__ import annotations
 
 import json
-import sys
+import re
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-
-from ticker_afterlife import config  # noqa: E402
 import pandas as pd
 
+ROOT = Path(__file__).resolve().parents[1]
+NO_SCORES = "The scores are not available yet. `scripts/write_status.py` adds them after each training run."
 
-def _scope_lines() -> list[str]:
-    path = config.OUT / "identity.parquet"
-    if not path.exists():
-        return []
-    frame = pd.read_parquet(path)
-    if "scope" not in frame:
-        return []
-    core = frame[frame["scope"] == "nyse_nasdaq_stock"]
-    counts = frame["scope"].value_counts()
-    return ["", "## Project scope: stocks on the NYSE or the NASDAQ", "",
-            "| Measure | Value |", "|---|---|",
-            f"| Periods in scope | {len(core):,} |",
-            f"| Tickers in scope | {core['ticker'].nunique():,} |",
-            f"| Issuers in scope | {core['issuer_id'].nunique():,} |",
-            f"| In-scope periods open in the release | {int(core['is_active'].sum()):,} |",
-            f"| In-scope periods starting before 1993 | {int((core['valid_from'] < '1993-01-01').sum()):,} |",
-            f"| Periods with unknown exchange or security type | {int(counts.get('unknown', 0)):,} |",
-            f"| Periods on another venue (OTC, NYSE American, Arca, Cboe) | {int(counts.get('other_venue', 0)):,} |",
-            f"| Other securities (funds, warrants, units, preferred) | {int(counts.get('other_security', 0)):,} |"]
+
+def table(name: str) -> pd.DataFrame:
+    fresh = ROOT / "data" / "public" / "ml" / f"{name}.parquet"
+    if fresh.exists():
+        return pd.read_parquet(fresh)
+    return pd.read_csv(ROOT / "site" / "files" / f"{name}.csv.gz", dtype={"cik": str},
+                       keep_default_na=False, na_values=[""], low_memory=False)
+
+
+def read_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def counts(periods: pd.DataFrame, n_free: int | None) -> list[tuple[str, str]]:
+    """The headline figures, all recomputed from the table of ticker periods."""
+    stocks = periods["taid"].nunique()
+    listed = periods.loc[periods["is_active"], "taid"].nunique()
+    reused = int((periods.groupby("ticker")["taid"].nunique() > 1).sum())
+    rows = [("Stocks, dead or alive (one permanent ID each)", f"{stocks:,}"),
+            ("Stocks no longer listed", f"{stocks - listed:,} ({(stocks - listed) / stocks:.0%})"),
+            ("Ticker periods (one stock, one ticker, two dates)", f"{len(periods):,}"),
+            ("Different tickers", f"{periods['ticker'].nunique():,}"),
+            ("Tickers held by at least two different stocks", f"{reused:,}")]
+    return rows + ([("Free tickers ranked by the model", f"{n_free:,}")] if n_free else [])
+
+
+def quality(periods: pd.DataFrame) -> list[tuple[str, str]]:
+    """What is thin in the data."""
+    ended = periods[~periods["is_active"]]
+    unknown = int(ended["ended_because"].eq("ended_reason_unknown").sum())
+    single = int(periods["n_sources"].le(1).sum())
+    return [("Periods starting before 1993", f"{int((periods['valid_from'] < '1993-01-01').sum()):,}"),
+            ("Periods known from one source only", f"{single:,} ({single / len(periods):.0%})"),
+            ("Ended periods without a known reason", f"{unknown:,} ({unknown / max(len(ended), 1):.0%})")]
+
+
+def grid(rows: list[tuple[str, str]]) -> list[str]:
+    return ["| | |", "|---|---:|", *[f"| {name} | {value} |" for name, value in rows]]
+
+
+def number(value, digits: int) -> str:
+    return "" if value is None or pd.isna(value) else f"{value:.{digits}f}"
+
+
+def model_text(model: dict | None) -> list[str]:
+    """Scores on the test quarters, next to simpler rankings. Missing fields are left blank."""
+    if not model or model.get("auc") is None:
+        return [NO_SCORES]
+    n, events, ci = model.get("n"), model.get("events"), model.get("auc_ci") or []
+    ci = ci if len(ci) == 2 and not any(pd.isna(v) for v in ci) else []
+    auc = number(model["auc"], 2) + (f" ({ci[0]:.2f} to {ci[1]:.2f})" if ci else "")
+    lines = [f"| | AUC{' (95% interval)' if ci else ''} | Average precision | Taken in the first 100 | Taken in the first 400 |", "|---|---:|---:|---:|---:|",
+             f"| **This model** | {auc} | {number(model.get('ap'), 3)} | {number(model.get('top100'), 1)} | {number(model.get('top400'), 1)} |"]
+    lines += [f"| {b.get('name', '')} | {number(b.get('auc'), 2)} | {number(b.get('ap'), 3)} | {number(b.get('top100'), 1)} | {number(b.get('top400'), 1)} |"
+              for b in model.get("benchmarks") or [] if "random" not in str(b.get("name", "")).lower()]
+    base = events / n if n and events is not None else None
+    lines += [f"| Random order | 0.50 | {number(base, 3)} | {number(model.get('random_top100'), 1)} | {number(model.get('random_top400'), 1)} |", ""]
+    period = f"Test: {model['test_from']} to {model['test_until']}. " if model.get("test_from") and model.get("test_until") else ""
+    size = f"{n:,} rows, of which {events:,} were followed by a new holder within three months. " if base is not None else ""
+    return lines + [f"{period}{size}Taken in the first 100: tickers really taken among the 100 ranked first, average per quarter. AUC: how often a ticker that was taken is ranked above one that was not (0.50 is a coin flip). Average precision: high when the tickers really taken are near the top of the list."]
+
+
+def fill(text: str, name: str, lines: list[str]) -> str:
+    """Replace what stands between the two markers `name`."""
+    pattern = re.compile(rf"(<!-- {name}:start -->\n).*?(<!-- {name}:end -->)", re.S)
+    if len(pattern.findall(text)) != 1:
+        raise ValueError(f"README.md needs exactly one pair of {name} markers")
+    return pattern.sub(lambda m: m.group(1) + "\n".join(lines) + "\n" + m.group(2), text)
+
+
+def status_page(rows: list[tuple[str, str]], weak: list[tuple[str, str]], model: list[str], update: dict, last: str) -> str:
+    """`last` is the most recent listing in the table. A reading older than that belongs to an earlier table
+    (last_update.json is written by update_daily.py only), so it is left out."""
+    day = (update.get("updated_utc") or "")[:10]
+    known = day >= last[:10]
+    failed = sorted({line.split()[1].rstrip(":") for line in update.get("log", []) if line.startswith("FAILED")})
+    read = f" Sources last read on {day}." if known else ""
+    missed = f" Not refreshed in that run: {', '.join(failed)}." if failed and known else ""
+    return "\n".join(["# Data status", "", f"Most recent listing in the table: {last}.{read}{missed}", "",
+                      "NYSE and NASDAQ common stocks and ADRs, the tables shown on the site.", "", *grid(rows), "",
+                      "## Weak points", "", *grid(weak), "", "## Model", "", *model, "",
+                      "This page is written by `scripts/write_status.py`.", ""])
 
 
 def main() -> None:
-    status = json.loads((config.STATE / "last_update.json").read_text())
-    audit_path = config.OUT / "quality_report.json"
-    audit = json.loads(audit_path.read_text(encoding="utf-8")) if audit_path.exists() else {}
-    # Local rebuilds and backfills also change the release. Derive sizes from
-    # current artifacts instead of repeating stale counts from a daily run.
-    for filename, column, key in [("identity", None, "identity_rows"), ("tickers", None, "tickers"),
-                                  ("events", None, "events"), ("identity", "is_active", "active_segments"),
-                                  ("tickers", "reused", "reused_tickers")]:
-        path = config.OUT / f"{filename}.parquet"
-        if path.exists():
-            frame = pd.read_parquet(path, columns=[column] if column else None)
-            status[key] = int(frame[column].sum()) if column else len(frame)
-    lines = [
-        "# Data status", "",
-        f"Last source-update run: **{status['updated_utc']}**", "",
-        *([f"Last audited local rebuild: **{status['rebuilt_utc']}**", ""] if status.get("rebuilt_utc") else []),
-        *([f"Latest release audit: **{audit['generated_utc']}**", ""] if audit.get("generated_utc") else []),
-        "| Measure | Value |", "|---|---|",
-        f"| Ticker x issuer periods | {status['identity_rows']:,} |",
-        f"| Distinct tickers | {status['tickers']:,} |",
-        f"| Tickers used by 2+ different companies | {status['reused_tickers']:,} |",
-        f"| Periods open in the release | {status['active_segments']:,} |",
-        f"| Dated events | {status['events']:,} |",
-        f"| Changes detected in this run | {status['changes_today']:,} |",
-        *_scope_lines(),
-        "", "## Run log", "", *[f"- {line}" for line in status["log"]], "",
-    ]
-    universe_path = config.OUT / "universe.parquet"
-    if universe_path.exists():
-        universe = pd.read_parquet(universe_path, columns=["has_resolved_identity", "vendor_delisted_unconfirmed"])
-        lines += ["## Discovery inventory", "",
-                  f"- Unique evidenced or observed tickers: {len(universe):,}",
-                  f"- Evidence-only tickers: {int((~universe['has_resolved_identity']).sum()):,}",
-                  f"- Unconfirmed vendor-delisted flags: {int(universe['vendor_delisted_unconfirmed'].sum()):,}", "",
-                  "Inventory counts do not establish exhaustive market coverage or confirmed delistings.", ""]
-    ftd_path = config.OUT / "ftd_evidence.parquet"
-    if ftd_path.exists():
-        ftd = pd.read_parquet(ftd_path, columns=["ticker", "cusip"])
-        lines += ["## Additional evidence and reviewed security examples", "",
-                  f"- SEC settlement evidence envelopes: {len(ftd):,}",
-                  f"- Symbols in these envelopes: {ftd['ticker'].nunique():,}",
-                  f"- CUSIPs in these envelopes: {ftd['cusip'].nunique():,}"]
-        for table, label in (("security_events", "Reviewed security events"),
-                             ("security_episodes", "Bounded security/venue episodes"),
-                             ("symbol_gap_exclusions", "Primary-verified issuer-scoped ticker exclusions")):
-            path = config.OUT / f"{table}.parquet"
-            if path.exists():
-                lines.append(f"- {label}: {len(pd.read_parquet(path)):,}")
-        lines += ["", "Settlement observations are not trading records. Curated security examples "
-                  "do not constitute a complete security master or an independent benchmark.", ""]
-    historical_path = config.OUT / "historical_document_evidence.parquet"
-    if historical_path.exists():
-        historical = pd.read_parquet(historical_path)
-        lines += ["## Historical document additions", "",
-                  f"- Attributed publication claims: {len(historical):,}",
-                  f"- Distinct symbols in these claims: {historical['ticker'].nunique():,}",
-                  "", "Mailing-list inventories and NMS status notices add discovery evidence. "
-                  "They do not establish CIKs, complete listing histories or trading boundaries.", ""]
-    nyse_path = config.OUT / "nyse_action_evidence.parquet"
-    if nyse_path.exists():
-        frame = pd.read_parquet(nyse_path, columns=["ticker"])
-        lines += ["## Bounded primary NYSE action sample", "",
-                  f"- Accepted action claims: {len(frame):,}",
-                  f"- Distinct symbols in these claims: {frame.ticker.nunique():,}", "",
-                  "Effective action dates are distinct from source-update and original publication clocks. "
-                  "Complex symbols remain quarantined and the bounded queries do not establish complete exchange history.", ""]
-    integration = config.DATA / "validation/verified_sec_integration_20261115/promoted.json"
-    if integration.exists():
-        detail = json.loads(integration.read_text(encoding="utf-8"))
-        lines += ["## Verified SEC additions — 15 November 2026", "",
-                  f"Integrated at **{detail['at_utc']}**. Reviewed all 542 raw-symbol leads; 530 were already known after spelling normalization. "
-                  "Admitted 500 current associations, including seven actual new symbols; retained 42 unresolved leads. "
-                  "Nine filing-date observations are separate from current retrieval dates. Old full sec_daily runs remain unchanged.", "",
-                  "[Source integration and graph](VERIFIED_SEC_INTEGRATION_20261115.md). "
-                  "[Historical coverage and its limits](HISTORICAL_COVERAGE_EXPLAINED.md).", ""]
-    current_ml = config.DATA / "experiments/contextual_issuer_pilot_v2/summary.json"
-    if current_ml.exists():
-        result = json.loads(current_ml.read_text(encoding="utf-8"))["metrics"]
-        machine, rule = result["contextual_ML"], result["same_K_rule"]
-        lines += ["## Fresh external-exchange ML study", "",
-                  f"NYSE American/AMEX test: ML {machine['correct_issuer_assignments']}/{machine['all_queries']} "
-                  f"source-CIK agreements versus {rule['correct_issuer_assignments']}/{rule['all_queries']} for the DEV-selected same-candidate rule. "
-                  "This is a new exchange cohort, not a direct improvement percentage over the earlier NYSE/Nasdaq test. "
-                  "Abstentions never count as issuer-correct; source agreement is not independently verified legal/security identity.", "",
-                  "[Frozen protocol, results and graph](../data/experiments/contextual_issuer_pilot_v2/report.md).", ""]
-    (config.ROOT / "docs" / "STATUS.md").write_text("\n".join(lines), encoding="utf-8")
+    periods = table("stock_periods")
+    watch = read_json(ROOT / "site" / "watchlist.json")
+    update = read_json(ROOT / "data" / "state" / "last_update.json")
+    rows, model = counts(periods, watch.get("n_free")), model_text(watch.get("model"))
+    status = ROOT / "docs" / "STATUS.md"
+    status.parent.mkdir(exist_ok=True)
+    status.write_text(status_page(rows, quality(periods), model, update, periods["valid_from"].max()), encoding="utf-8")
+    readme = ROOT / "README.md"
+    text = fill(fill(readme.read_text(encoding="utf-8"), "counts", grid(rows)), "model", model)
+    readme.write_text(text, encoding="utf-8")
+    print(f"docs/STATUS.md and README.md: {rows[0][1]} stocks, scores {'missing' if model == [NO_SCORES] else 'written'}")
 
 
 if __name__ == "__main__":

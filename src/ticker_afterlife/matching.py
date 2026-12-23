@@ -1,8 +1,7 @@
-"""Issuer-name matching for sources without a CIK (Nasdaq directory, FINRA).
+"""Company-name matching for sources without a CIK (Nasdaq directory, FINRA).
 
-`name_score` is the rule-based similarity used by the build. `ml.py` trains a
-classifier on pairs whose answer is known (same ticker + date in two CIK
-sources) and can replace it; see docs/METHOD.md.
+`name_score` is the rule used by the build. `ml.py` compares it with two trained models on
+pairs whose answer is known.
 """
 from __future__ import annotations
 

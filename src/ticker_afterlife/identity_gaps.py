@@ -1,8 +1,7 @@
-"""Apply independently documented, issuer-scoped ticker non-use intervals.
+"""Days on which a company is known not to have used a ticker.
 
-An issuer can survive while its ticker changes. These exclusions remove a
-known false continuity in reconstructed periods; they do not establish global
-ticker absence, identify another issuer, or change raw source observations.
+A company can survive while its ticker changes. Without these documented gaps, the build
+would join two periods that were in fact separate. Each gap concerns one company only.
 """
 from __future__ import annotations
 

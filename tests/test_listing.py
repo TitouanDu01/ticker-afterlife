@@ -1,0 +1,211 @@
+"""Exchange by date, ticker changes and trading dates (listing.py), security types."""
+import pandas as pd
+import pytest
+
+from ticker_afterlife import listing, security_types
+
+COLUMNS = {"ticker": "AAA", "cik": "1", "issuer_name": "ALPHA CORP", "names_seen": "", "exchange": "NYSE", "exchange_group": "NYSE",
+           "security_class": "common_stock", "scope": "core", "valid_from": "2010-01-04", "valid_from_min": "", "valid_to": "",
+           "valid_to_max": "", "is_active": False, "end_reason": "", "next_ticker": "", "n_obs": 5,
+           "start_date_basis": "", "start_source_url": "", "boundary_basis": "", "segment": 1}
+
+
+def table(*rows):
+    return pd.DataFrame([{**COLUMNS, **r} for r in rows])
+
+
+def span(a, b, group):
+    return pd.Timestamp(a), pd.Timestamp(b), group
+
+
+def test_nyse_years_are_kept_when_the_stock_moved_to_the_otc_market():
+    row = {"valid_from": "2010-01-04", "valid_to": "2020-01-10", "exchange_group": "OTC"}
+    path = listing.exchange_path(row, [span("2010-01-04", "2018-06-29", "NYSE"), span("2018-07-02", "2020-01-10", "OTC")])
+    assert path == {"exchanges": "NYSE>OTC", "core_exchange": "NYSE", "core_to": "2018-06-29", "exchanges_since": "2010-01-04>2018-07-02"}
+
+
+def test_stock_still_on_its_exchange_has_no_exit_day():
+    row = {"valid_from": "2010-01-04", "valid_to": "", "exchange_group": "NASDAQ"}
+    path = listing.exchange_path(row, [span("2010-01-04", "2018-06-29", "NYSE"), span("2018-07-02", "2026-12-22", "NASDAQ")])
+    assert path == {"exchanges": "NYSE>NASDAQ", "core_exchange": "NASDAQ", "core_to": "", "exchanges_since": "2010-01-04>2018-07-02"}
+
+
+def test_old_symbol_stops_on_the_day_before_the_new_one():
+    d = listing.cut_renames(table({"ticker": "FB", "valid_to": "2022-06-30"}, {"ticker": "META", "valid_from": "2022-06-09"}))
+    old = d[d["ticker"] == "FB"].iloc[0]
+    assert (old["valid_to"], old["next_ticker"], old["end_reason"]) == ("2022-06-08", "META", "ticker_change")
+
+
+def test_new_symbol_after_a_weekend_is_a_ticker_change():
+    d = listing.cut_renames(table({"ticker": "FULC", "valid_to": "2026-12-11"}, {"ticker": "SLTE", "valid_from": "2026-12-14"}))
+    old = d[d["ticker"] == "FULC"].iloc[0]
+    assert (old["valid_to"], old["next_ticker"], old["end_reason"]) == ("2026-12-11", "SLTE", "ticker_change")
+
+
+def test_dotted_nasdaq_ticker_joins_the_same_stock():
+    d = listing.join_dotted(table(
+        {"ticker": "LBRD.A", "issuer_id": "L", "exchange": "NASDAQ", "valid_from": "2015-01-02", "valid_to": "2016-10-03"},
+        {"ticker": "LBRDA", "issuer_id": "L", "exchange": "NASDAQ", "valid_from": "2017-01-02", "is_active": True},
+        {"ticker": "CWEN.A", "issuer_id": "C", "exchange": "NYSE", "valid_from": "2018-09-04", "is_active": True}))
+    assert d[["ticker", "valid_from"]].to_numpy().tolist() == [["CWEN.A", "2018-09-04"], ["LBRDA", "2015-01-02"]]
+
+
+def test_announced_dates_become_trading_days():
+    spells = {"SWY": [(pd.Timestamp("2009-08-03"), pd.Timestamp("2015-01-29"))], "PFSI": [(pd.Timestamp("2013-05-09"), pd.Timestamp("2026-12-22"))]}
+    d = listing.snap_to_trades(table({"ticker": "SWY", "valid_from": "1990-04-26", "valid_to": "2015-02-02"},
+                                     {"ticker": "PFSI", "valid_from": "2013-05-08", "is_active": True}), spells)
+    assert d["valid_to"].iloc[0] == "2015-01-29"
+    assert d["valid_from"].tolist() == ["1990-04-26", "2013-05-09"]
+
+
+def test_stock_shown_over_the_counter_by_the_last_lists_left_the_exchange():
+    printed = pd.DataFrame([("AXSI", "NASDAQ", "1998-04-02", "2002-09-23"), ("AXSI", "OTC", "2002-11-05", "2004-12-05")],
+                           columns=["ticker", "group", "first", "last"])
+    row = table({"ticker": "AXSI", "exchange": "NASDAQ", "valid_from": "1998-04-02", "valid_to": "2004-12-05"})
+    assert listing.last_market(row, printed, {})["exchange"].item() == "OTC"
+    assert listing.last_market(row, printed, {"AXSI": [span("2003-10-02", "2005-01-03", "NASDAQ")]})["exchange"].item() == "NASDAQ"
+
+
+def test_period_goes_on_while_the_quarterly_lists_name_the_same_company():
+    lists = pd.DataFrame([("TEM", "TELEFONICA MOVILES SA ADS", "XNYS", "2003-10-02", "2006-07-03"),
+                          ("TEM", "Tempus AI, Inc.", "XNAS", "2024-07-02", "2026-10-02")],
+                         columns=["ticker", "name", "exchange", "first_seen", "last_seen"])
+    d = listing.extend_by_lists(table({"ticker": "TEM", "issuer_name": "Telefonica Moviles", "valid_to": "2004-12-07"}), lists)
+    assert d["valid_to"].item() == "2006-07-03"
+
+
+def test_type_read_in_the_name():
+    d = table({"issuer_name": "SATYAM COMPUTER SERVICES LTD ADR"}, {"issuer_name": "Structured Products Corp"},
+              {"issuer_name": "ADS-TEC ENERGY PLC"}, {"issuer_name": "HSBC ADS 6.2% PFD SER A", "ticker": "HSBC.PRA"})
+    assert security_types.reclassify(d, {})["security_class"].tolist() == ["adr", "debt", "common_stock", "preferred"]
+
+
+def test_preferred_shares_are_not_stocks():
+    d = table({"ticker": "WTFCO", "issuer_name": "WINTRUST CAPITAL TRUST II"}, {"ticker": "MWR", "issuer_name": "MORGAN STANLEY CAPITAL TR", "exchange_group": "NYSE"},
+              {"ticker": "GTELP", "issuer_name": "GTE CALIF INC", "exchange_group": "NASDAQ"}, {"ticker": "COSMO", "issuer_name": "COSMO COMMUNICATIONS CORP", "exchange_group": "NASDAQ"},
+              {"ticker": "AMCT", "issuer_name": "AMRESCO CAPITAL TRUST"}, {"ticker": "PFBC", "issuer_name": "Preferred Bank"})
+    assert security_types.reclassify(d, {})["security_class"].tolist() == ["preferred"] * 3 + ["common_stock"] * 3
+
+
+def test_index_notes_and_registered_funds_are_not_stocks():
+    d = table({"issuer_name": 'MERRILL LYN IDX"MITTS"9/30/04'}, {"issuer_name": "West Penn Power Company QUIDS"}, {"issuer_name": "NYSE Transportation Index"},
+              {"issuer_name": "VAN KAMPEN MERR NY QUAL MUNI"}, {"issuer_name": "Oxford Lane Capital Corp.", "cik": "1495222"},
+              {"issuer_name": "Index Technology Corporation"}, {"issuer_name": "PUTNAM TRUST COMPANY"}, {"issuer_name": "UNIVERSAL HEALTH REALTY INCOME TRUST"})
+    assert security_types.reclassify(d, {}, funds=frozenset({"1495222"}))["security_class"].tolist() == ["debt"] * 3 + ["fund"] * 2 + ["common_stock"] * 3
+
+
+def test_two_classes_of_one_company_are_not_a_ticker_change():
+    d = listing.cut_renames(table({"ticker": "GOOG", "valid_to": "2014-04-30"},
+                                  {"ticker": "GOOGL", "valid_from": "2014-04-03", "security_class": "class_a"}))
+    assert d.loc[d["ticker"] == "GOOG", "valid_to"].item() == "2014-04-30"
+
+
+CHECK = {"ticker": "DAL", "name": "delta", "first_day": "", "last_day": "", "first_source": "https://a", "last_source": "https://b"}
+
+
+def test_checked_dates_split_a_line_that_covers_two_stocks():
+    d = table({"ticker": "DAL", "issuer_name": "DELTA AIR LINES", "valid_from": "1957-04-17", "is_active": True})
+    checks = pd.DataFrame([{**CHECK, "last_day": "2005-10-12"}, {**CHECK, "first_day": "2007-05-03"}])
+    out = listing.checked_dates(d, checks)
+    assert out[["valid_from", "valid_to"]].values.tolist() == [["1957-04-17", "2005-10-12"], ["2007-05-03", ""]]
+    assert out["is_active"].tolist() == [False, True]
+    assert out["segment"].tolist() == [1, 2]
+
+
+def test_checked_date_never_runs_over_another_holder():
+    d = table({"ticker": "DAL", "issuer_name": "DELTA AIR LINES", "valid_to": "2012-01-03"},
+              {"ticker": "DAL", "issuer_name": "OTHER CO", "cik": "2", "valid_from": "2013-01-02"})
+    with pytest.warns(UserWarning, match="refused"):
+        out = listing.checked_dates(d, pd.DataFrame([{**CHECK, "last_day": "2014-01-02"}]))
+    pd.testing.assert_frame_equal(out, d)
+
+
+def test_directory_wording_gives_the_security_type():
+    assert security_types.directory_class("Alpha Corp - Warrants", "") == "warrant"
+    assert security_types.directory_class("Alpha Corp - Common Stock", "") == "common_stock"
+
+
+RUNS = pd.DataFrame([("listed", "ANSS", "2009-08-03", "2025-07-16", 4013), ("listed", "ANSS", "2026-11-23", "2026-12-22", 21),
+                     ("listed", "LYRA", "2020-05-01", "2026-03-16", 1400), ("otc", "LYRA", "2026-03-17", "2026-12-22", 190),
+                     ("listed", "MKTX", "2009-08-03", "2026-12-17", 4300)],
+                    columns=["venue", "ticker", "first_date", "last_date", "n_days"])
+
+
+def test_holders_that_left_are_not_shown_as_listed():
+    d = table({"ticker": "ANSS", "issuer_name": "ANSYS INC", "is_active": True}, {"ticker": "LYRA", "is_active": True},
+              {"ticker": "MKTX", "is_active": True})
+    out = listing.settle_open(d, RUNS, {"ANSS": "Leverage Shares 1X Short Anthropic Daily ETF"}).set_index("ticker")
+    assert (out.at["ANSS", "valid_to"], bool(out.at["ANSS", "is_active"])) == ("2025-07-16", False)
+    assert (out.at["LYRA", "exchange_group"], bool(out.at["LYRA", "is_active"])) == ("OTC", True)
+    assert out.at["MKTX", "valid_to"] == "2026-12-17"
+
+
+def test_trading_pause_of_the_same_company_changes_nothing():
+    d = table({"ticker": "ANSS", "issuer_name": "ANSYS INC", "is_active": True})
+    pd.testing.assert_frame_equal(listing.settle_open(d, RUNS, {"ANSS": "ANSYS, Inc. - Common Stock"}), d)
+
+
+def test_nyse_american_stock_is_not_a_nyse_stock():
+    spans = {"BTG": [span("2013-07-02", "2026-10-02", "NYSE American")], "IBM": [span("2003-10-02", "2026-12-23", "NYSE")]}
+    d = listing.coarse_nyse(table({"ticker": "BTG", "valid_from": "2013-06-06", "is_active": True},
+                                  {"ticker": "IBM", "valid_from": "1962-01-02", "is_active": True}), spans)
+    assert d["exchange_group"].tolist() == ["NYSE American", "NYSE"]
+    assert d["scope"].tolist() == ["other_venue", "core"]
+
+
+def test_companies_whose_names_are_all_initials_stay_apart():
+    assert listing.name_key("NAME:D T", "A D T LTD") != listing.name_key("NAME:D T", "D A T A")
+    assert listing.name_key("NAME:M I", "C.M.I. CORP") == "NAME:CMI CORP"
+    assert listing.name_key("NAME:DATA RACE", "DATA RACE INC") == "NAME:DATA RACE"
+    assert listing.name_key("1326801", "Meta Platforms") == "1326801"
+
+
+def test_printed_lists_do_not_join_two_companies(tmp_path):
+    path = tmp_path / "lists.parquet"
+    pd.DataFrame([["A", "NYSE", "1991-12-31", "Attwoods plc"], ["A", "NYSE", "1993-07-30", "ATTWOODS PLC ADS"],
+                  ["A", "NYSE", "1999-12-30", "Agilent Technologies"], ["A", "NYSE", "2002-02-02", "AGILENT TECH INC"]],
+                 columns=["ticker", "exchange", "date", "company"]).to_parquet(path)
+    d = listing.compile_printed_lists(path)
+    assert d[["first", "last"]].to_numpy().tolist() == [["1991-12-31", "1993-07-30"], ["1999-12-30", "2002-02-02"]]
+
+
+def test_ticker_given_weeks_before_the_first_trade():
+    spells = {"ANT": [(pd.Timestamp("2026-11-19"), pd.Timestamp("2026-12-22"))]}
+    d = listing.snap_to_trades(table({"ticker": "ANT", "valid_from": "2026-11-02", "is_active": True}), spells)
+    assert d["valid_from"].tolist() == ["2026-11-19"]
+
+
+def test_stock_renamed_on_the_texas_exchange_stays_in_the_archive():
+    d = table({"ticker": "TCBI", "cik": "9", "valid_to": "2026-11-06", "next_ticker": "TXCP", "exchange_group": "TXSE", "core_exchange": "TXSE"},
+              {"ticker": "TXCP", "cik": "9", "valid_from": "2026-11-09", "exchange_group": "TXSE", "scope": "other_venue", "core_exchange": ""})
+    d = listing._renamed_in_texas(d)
+    assert (d["core_exchange"].iloc[1], d["scope"].iloc[1]) == ("TXSE", "nyse_nasdaq_stock")
+
+
+def test_corporate_units_are_not_the_common_stock():
+    assert security_types.directory_class("Southern Company (The) 2026 Series A Corporate Units", "") == "preferred"
+
+
+def test_short_double_listing_in_the_lists_is_not_a_move():
+    spans = [span("2003-10-02", "2020-01-02", "NYSE"), span("2004-01-02", "2006-10-02", "NASDAQ")]
+    path = listing.exchange_path({"valid_from": "2003-10-02", "valid_to": "2020-01-02", "exchange_group": "NYSE"}, spans)
+    assert path["exchanges"] == "NYSE"
+
+
+def test_path_stops_with_the_period():
+    assert listing.path_until("NYSE>OTC", "2010-01-04>2018-07-02", "2018-06-29") == ("NYSE", "2010-01-04")
+
+
+def test_securities_that_are_not_stocks_are_recognised():
+    from ticker_afterlife import security_types as st
+
+    def kind(ticker, name, by_hand=None, exchange="NYSE"):
+        d = pd.DataFrame([{"ticker": ticker, "issuer_id": "1", "issuer_name": name, "cik": "1", "valid_from": "2001-01-01", "valid_to": "2004-01-01",
+                           "is_active": False, "security_class": "common_stock", "exchange_group": exchange, "sources": "symbol_list"}])
+        return st.reclassify(d, {}, by_hand=by_hand)["security_class"].iloc[0]
+
+    assert kind("GOL", "GOL LINHAS AEREAS S.A. ADS (EA REPTG 1 PFD SH)") == kind("TDK", "TDK CORP AMER DEP SH") == "adr"
+    assert kind("DET", "DECS Trust II") == kind("TZE", "BEAR STEARNS DEPOSITOR IN") == kind("DUT", "DUKE ENERGY 6.60% - C 12/31/38") == "debt"
+    assert kind("HEK.U", "HECKMAN CORPORATION") == "unit" and kind("PG.WD", "PROCTER & GAMBLE") == "when_issued"
+    assert kind("GSCO", "Goldman Sachs & Co", {("GSCO", "1"): "broker_code"}) == "broker_code"
+    assert kind("CNS", "COHEN & STEERS, INC.") == kind("IBM", "INTL BUSINESS MACHINES") == "common_stock"

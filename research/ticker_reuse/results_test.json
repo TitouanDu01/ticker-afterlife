@@ -1,0 +1,350 @@
+{
+ "set": "Final model",
+ "fit_until": "2022-12-31",
+ "test_from": "2023-01-01",
+ "test_until": "2026-06-30",
+ "n": 198695,
+ "events": 748,
+ "base_rate": 0.0038,
+ "auc": 0.763,
+ "ap": 0.0143,
+ "top100": 3.0,
+ "top400": 8.5,
+ "auc_ci": [
+  0.7469,
+  0.7795
+ ],
+ "ap_ci": [
+  0.0123,
+  0.0172
+ ],
+ "top100_ci": [
+  2.4982,
+  3.6429
+ ],
+ "top400_ci": [
+  7.1429,
+  9.9286
+ ],
+ "share_found": 0.056,
+ "share_found_400": 0.159,
+ "random_top100": 0.38,
+ "random_top400": 1.51,
+ "minus_rule": {
+  "auc": 0.109,
+  "auc_ci": [
+   0.0911,
+   0.1268
+  ],
+  "top100": 1.57,
+  "top100_ci": [
+   0.7143,
+   2.4286
+  ],
+  "top400": 2.93,
+  "top400_ci": [
+   1.6429,
+   4.2857
+  ]
+ },
+ "minus_before": {
+  "auc": 0.061,
+  "auc_ci": [
+   0.048,
+   0.0749
+  ],
+  "top100": 1.43,
+  "top100_ci": [
+   0.7143,
+   2.0714
+  ],
+  "top400": 2.5,
+  "top400_ci": [
+   1.1429,
+   4.0
+  ]
+ },
+ "minus_logistic": {
+  "auc": 0.023,
+  "auc_ci": [
+   0.0147,
+   0.0325
+  ],
+  "top100": 0.14,
+  "top100_ci": [
+   -0.5714,
+   0.7857
+  ],
+  "top400": 1.71,
+  "top400_ci": [
+   0.5,
+   3.0
+  ]
+ },
+ "auc_by_taker": {
+  "company": 0.816,
+  "fund": 0.721,
+  "spac": 0.794
+ },
+ "auc_by_taker_before": {
+  "company": 0.773,
+  "fund": 0.667,
+  "spac": 0.583
+ },
+ "by_quarter": [
+  {
+   "q": "2023 Q1",
+   "hits": 2,
+   "hits400": 4,
+   "reuses": 24
+  },
+  {
+   "q": "2023 Q2",
+   "hits": 2,
+   "hits400": 6,
+   "reuses": 32
+  },
+  {
+   "q": "2023 Q3",
+   "hits": 2,
+   "hits400": 7,
+   "reuses": 45
+  },
+  {
+   "q": "2023 Q4",
+   "hits": 2,
+   "hits400": 7,
+   "reuses": 32
+  },
+  {
+   "q": "2024 Q1",
+   "hits": 2,
+   "hits400": 7,
+   "reuses": 33
+  },
+  {
+   "q": "2024 Q2",
+   "hits": 2,
+   "hits400": 8,
+   "reuses": 30
+  },
+  {
+   "q": "2024 Q3",
+   "hits": 3,
+   "hits400": 7,
+   "reuses": 43
+  },
+  {
+   "q": "2024 Q4",
+   "hits": 4,
+   "hits400": 10,
+   "reuses": 54
+  },
+  {
+   "q": "2025 Q1",
+   "hits": 4,
+   "hits400": 7,
+   "reuses": 48
+  },
+  {
+   "q": "2025 Q2",
+   "hits": 4,
+   "hits400": 10,
+   "reuses": 69
+  },
+  {
+   "q": "2025 Q3",
+   "hits": 3,
+   "hits400": 11,
+   "reuses": 81
+  },
+  {
+   "q": "2025 Q4",
+   "hits": 3,
+   "hits400": 12,
+   "reuses": 75
+  },
+  {
+   "q": "2026 Q1",
+   "hits": 3,
+   "hits400": 9,
+   "reuses": 72
+  },
+  {
+   "q": "2026 Q2",
+   "hits": 6,
+   "hits400": 14,
+   "reuses": 110
+  }
+ ],
+ "benchmarks": [
+  {
+   "name": "Picked at random",
+   "auc": 0.5,
+   "ap": 0.0038,
+   "top100": 0.38,
+   "top400": 1.51
+  },
+  {
+   "name": "Shortest tickers first",
+   "auc": 0.586,
+   "ap": 0.005,
+   "top100": 1.32,
+   "top400": 3.26
+  },
+  {
+   "name": "Most common in English texts first",
+   "auc": 0.654,
+   "ap": 0.0079,
+   "top100": 1.43,
+   "top400": 5.57
+  },
+  {
+   "name": "Freed most recently first",
+   "auc": 0.48,
+   "ap": 0.0033,
+   "top100": 0.11,
+   "top400": 0.51
+  },
+  {
+   "name": "Logistic regression, same variables",
+   "auc": 0.74,
+   "ap": 0.0126,
+   "top100": 2.86,
+   "top400": 6.79
+  }
+ ],
+ "sets": [
+  {
+   "name": "The ticker and its past",
+   "auc": 0.705,
+   "ap": 0.0096,
+   "top100": 1.57,
+   "top400": 5.93,
+   "chosen": false,
+   "reads_filings": false
+  },
+  {
+   "name": "With unicorns",
+   "auc": 0.702,
+   "ap": 0.0094,
+   "top100": 1.57,
+   "top400": 6.0,
+   "chosen": false,
+   "reads_filings": false
+  },
+  {
+   "name": "Final model",
+   "auc": 0.763,
+   "ap": 0.0143,
+   "top100": 3.0,
+   "top400": 8.5,
+   "chosen": true,
+   "reads_filings": false
+  },
+  {
+   "name": "With SEC filings that name the ticker",
+   "auc": 0.734,
+   "ap": 0.0615,
+   "top100": 8.14,
+   "top400": 12.0,
+   "chosen": false,
+   "reads_filings": true
+  }
+ ],
+ "calibration": [
+  {
+   "from": 0,
+   "to": 0.0025,
+   "n": 122497,
+   "pred": 0.0012,
+   "obs": 0.0014
+  },
+  {
+   "from": 0.0025,
+   "to": 0.005,
+   "n": 35336,
+   "pred": 0.0035,
+   "obs": 0.0045
+  },
+  {
+   "from": 0.005,
+   "to": 0.01,
+   "n": 24255,
+   "pred": 0.007,
+   "obs": 0.0067
+  },
+  {
+   "from": 0.01,
+   "to": 0.02,
+   "n": 12257,
+   "pred": 0.0137,
+   "obs": 0.0127
+  },
+  {
+   "from": 0.02,
+   "to": 1,
+   "n": 4350,
+   "pred": 0.0303,
+   "obs": 0.0239
+  }
+ ],
+ "takers": {
+  "company": 320,
+  "fund": 354,
+  "spac": 57,
+  "other": 17
+ },
+ "families": [
+  {
+   "label": "Companies about to list whose name gives it",
+   "share": 0.304
+  },
+  {
+   "label": "Letters of the ticker",
+   "share": 0.24
+  },
+  {
+   "label": "What newcomers chose lately",
+   "share": 0.159
+  },
+  {
+   "label": "Private companies whose name fits",
+   "share": 0.09
+  },
+  {
+   "label": "Time since it was freed",
+   "share": 0.076
+  },
+  {
+   "label": "Its earlier holders",
+   "share": 0.071
+  },
+  {
+   "label": "Who held it last",
+   "share": 0.034
+  },
+  {
+   "label": "Size of the last holder",
+   "share": 0.021
+  },
+  {
+   "label": "Trading after it was freed",
+   "share": 0.005
+  }
+ ],
+ "removed": [
+  {
+   "name": "Reason the last period ended",
+   "why": "we only know that a company changed ticker when we also know its next ticker, which is learned later"
+  },
+  {
+   "name": "Number of tickers taken and freed in the 90 days before, number of IPOs in the year before",
+   "why": "some sources are quarterly lists, which put many dates on the same day, so a high count showed that the date came from such a list"
+  },
+  {
+   "name": "Days since the last accounts filed with the SEC",
+   "why": "it also showed which source the date came from"
+  }
+ ]
+}

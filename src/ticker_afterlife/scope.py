@@ -38,9 +38,10 @@ GROUP_BY_EXCHANGE = {
     "XASE": "NYSE American", "AMEX": "NYSE American", "NYSE AMERICAN": "NYSE American",
     "NYSE MKT": "NYSE American",
     "ARCX": "NYSE Arca", "NYSE ARCA": "NYSE Arca",
-    "BATS": "Cboe", "CBOE": "Cboe",
+    "BATS": "Cboe", "CBOE": "Cboe", "CBOE BZX": "Cboe",
     "OTC": "OTC", "OTCBB": "OTC",
     "REGIONAL": "regional",
+    "TXSE": "TXSE", "F": "TXSE",       # Texas Stock Exchange (F in the NASDAQ directory)
 }
 SCOPE_EXCHANGES = {"NYSE", "NASDAQ"}
 CORE_SCOPE = "nyse_nasdaq_stock"
@@ -126,11 +127,17 @@ def inherit_successor_class(identity: pd.DataFrame, classes: list[str]) -> list[
     return out
 
 
-def annotate(identity: pd.DataFrame) -> pd.DataFrame:
-    """Add security_class, exchange_group and scope to the identity table (new frame)."""
+def annotate(identity: pd.DataFrame, directory: dict[str, tuple[str, str]] | None = None,
+             sic: dict[str, str] | None = None, funds: frozenset[str] = frozenset(),
+             by_hand: dict[tuple[str, str], str] | None = None) -> pd.DataFrame:
+    """Add security_class, class_basis, exchange_group and scope to the identity table (new frame)."""
+    from . import security_types
+
     classes = [security_class(t, n, s) for t, n, s in
                zip(identity["sec_type"], identity["issuer_name"], identity["sources"])]
     classes = inherit_successor_class(identity, classes)
     groups = [exchange_group(x) for x in identity["exchange"]]
-    return identity.assign(security_class=classes, exchange_group=groups,
-                           scope=[scope_of(c, g) for c, g in zip(classes, groups)])
+    out = identity.assign(security_class=classes, exchange_group=groups)
+    if {"ticker", "cik", "valid_from", "valid_to", "is_active"} <= set(out.columns):
+        out = security_types.reclassify(out, directory or {}, sic, funds, by_hand)
+    return out.assign(scope=[scope_of(c, g) for c, g in zip(out["security_class"], groups)])

@@ -1,8 +1,7 @@
-"""Attributed delisting references for diagnostics, never training or ingestion.
+"""Outside list of delistings (Quotelinks), used to check the table and never to build it.
 
-Quotelinks is a recent large-company secondary reference. Its dates are claimed
-last trading days, not verified exchange-delisting effective dates. The optional
-primary adjudication table preserves corrections separately from the raw source.
+Its dates are last trading days as the site gives them. Corrections found in exchange
+documents are kept in a separate file.
 """
 from __future__ import annotations
 

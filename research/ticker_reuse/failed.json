@@ -1,0 +1,11 @@
+[
+ "The best score I ever had (0.82) was a leak. The database wrote \"the company changed its ticker\" only when the next ticker was known, so the variable told the future.",
+ "SEC filings that name the wanted ticker find many more tickers. But they come about two weeks before the listing, so they give the answer. They are not used.",
+ "The first choice was made on two years only. After a correction of the tables, the choice changed. Now five periods are used.",
+ "The Wikipedia list of unicorns gives almost nothing (+0.001). It was refused in one training and kept in the next, so for such small gains the rule is partly luck.",
+ "The neural network that reads the letters does worse than simple trees: there are too few tickers taken to learn from.",
+ "A model trained on 12 months sees many more tickers taken, but it answers another question and scores lower.",
+ "The names of new funds do not help. A fund name can give more than a hundred tickers, and the first guess is right about once in seven.",
+ "In July 2009 about 150 free tickers seemed to be taken on the same day. It was the first complete list of NYSE Arca funds in the source, not a real event. They are out, and everything was trained again.",
+ "About 140 tickers seemed to become free on a few days of 2004, and 150 on one day of 2008. The source had stopped there, and most of these stocks were still listed later. They are out too."
+]

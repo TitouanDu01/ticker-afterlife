@@ -1,7 +1,7 @@
-"""Read-only validation of staged historical claims, raw rows and novelty.
+"""Check the output of collect_historical_documents.py against the raw files.
 
-Writes only the requested validation JSON. Never rebuilds or writes production
-tables. Raw locator checks are independent of the source adapter's row parsing.
+It reads each row again in the original document, without the parser. It writes one JSON
+report and changes no table.
 """
 from __future__ import annotations
 

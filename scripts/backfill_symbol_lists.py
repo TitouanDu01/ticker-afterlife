@@ -53,7 +53,7 @@ ESTIMATED = {"symdex_1990"}                     # date inferred from the list's 
 FOLDER = config.RAW / "symbol_lists"
 # More lists of 1987-2001 (software data files, BBS and Usenet postings, NYSE index pages),
 # already normalized to item, company, date, date_basis, ticker, exchange by the collection
-# notebooks (docs/METHOD.md lists each one). Raw files stay local; only facts are kept.
+# notebooks. Raw files stay local; only facts are kept.
 EXTRA_FOLDER = config.RAW / "symbol_lists_extra"
 OUT = config.OUT / "symbol_list_sightings.parquet"
 COLS = ["item", "layout", "company", "form", "date", "date_basis", "ticker", "exchange", "cik", "sentence"]

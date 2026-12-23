@@ -1,0 +1,95 @@
+/* Effects and finish: field behind the page, flaps, rolling years, light on the borders, titles that print. */
+
+/* ---------- the field of tickers ---------- */
+#field { position: fixed; inset: 0; z-index: -1; overflow: hidden; opacity: 0; transition: opacity 1.6s; pointer-events: none; contain: strict; }
+#field.on { opacity: 1; }
+#field canvas { position: absolute; left: 0; top: 0; }
+#field .lamp { position: absolute; left: 0; top: 0; width: 600px; height: 600px; overflow: hidden; opacity: .5; will-change: transform; -webkit-mask: radial-gradient(closest-side,#000,rgba(0,0,0,.45) 45%,transparent); mask: radial-gradient(closest-side,#000,rgba(0,0,0,.45) 45%,transparent); }
+#field .lamp canvas { will-change: transform; }
+.still #field .lamp { display: none; }
+/* text that lies on the field keeps a dark ground */
+.scene { background: linear-gradient(90deg,transparent,rgba(0,0,0,.86) var(--side),rgba(0,0,0,.86) calc(100% - var(--side)),transparent); }
+.scene .fn, .scene > .lede, .scene > .small { background: rgba(0,0,0,.7); }
+.say, #cover .menu { background: radial-gradient(closest-side,rgba(0,0,0,.94) 70%,rgba(0,0,0,.7)); }
+footer { background: #000; }
+
+/* ---------- finish ---------- */
+.panel { background: linear-gradient(#0A0805,#040302 180px); }
+.tiles > *, .wall { transition: background-color .25s; }
+.tiles { background: radial-gradient(240px circle at var(--mx,-500px) var(--my,-500px),rgba(255,190,80,.95),transparent) var(--rule); }
+.tiles > * { background-color: #050403; }
+.panel::before { content: ""; position: absolute; z-index: 2; inset: -1px; padding: 1px; background: radial-gradient(300px circle at var(--mx,-500px) var(--my,-500px),#FFD07A,rgba(255,176,46,.25) 55%,transparent 75%); -webkit-mask: linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0); opacity: 0; transition: opacity .45s; pointer-events: none; }
+.panel.lit-up::before { opacity: 1; }
+.btn { position: relative; overflow: hidden; transition: background .22s, color .22s, border-color .22s, box-shadow .3s, transform .18s var(--ease); }
+.btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%); transform: translateX(-110%); pointer-events: none; }
+.btn:hover { box-shadow: 0 0 26px -6px var(--blue); }
+.btn:hover::after { transform: translateX(110%); transition: transform .6s var(--ease); }
+.btn:active { transform: scale(.975); }
+.menu a { position: relative; transition: color .2s; }
+.menu a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #2B2110; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.menu a:hover { background: none; }
+.menu a:hover::before { transform: none; }
+.menu li { position: relative; z-index: 0; }
+.wall span { transition: transform .22s var(--ease), filter .22s; }
+.wall span:hover { transform: scale(1.14); filter: brightness(1.25); }
+.gc .gt, .bd .tk { transition: transform .3s var(--ease), text-shadow .3s; transform-origin: left; }
+.gc:hover .gt, .bd:hover .tk { transform: scale(1.07); text-shadow: 0 0 22px rgba(255,176,46,.55); }
+.bd .pc::after { transform-origin: left; }
+.tape::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 90px; background: linear-gradient(90deg,transparent,#000); pointer-events: none; }
+input[type=range]::-webkit-slider-thumb { transition: box-shadow .25s; }
+input[type=range]:hover::-webkit-slider-thumb, input[type=range]:active::-webkit-slider-thumb { box-shadow: 0 0 20px 2px rgba(255,176,46,.6); }
+
+/* ---------- menu mark ---------- */
+#bar nav { position: relative; }
+#bar nav .at { position: absolute; left: 0; top: 0; height: 100%; background: var(--amber); transition: transform .45s var(--ease), width .45s var(--ease), opacity .3s; }
+#bar nav a { position: relative; transition: color .25s; }
+#bar nav a b { transition: color .25s; }
+#bar nav a.on { background: none; }
+#bar::after { box-shadow: 0 0 12px var(--amber); }
+
+/* ---------- flaps ---------- */
+.lv-t { will-change: transform; }
+.lv-t i { flex: none; padding: 0; background: none; animation: none; perspective: 700px; height: 1.12em; min-width: .64em; text-align: center; }
+.lv-t i b { display: block; padding: .09em .08em 0; height: 1.12em; font-weight: 600; background: linear-gradient(#241C0F,#171108 49.4%,#000 49.4%,#000 50.6%,#140F07 50.6%,#0D0A05); backface-visibility: hidden; }
+.lv-t i b:not(:first-child) { position: absolute; inset: 0; }
+.lv-t .u { clip-path: inset(0 0 50% 0); }
+.lv-t .d { clip-path: inset(50% 0 0 0); }
+.lv-t.free i { color: inherit; }
+.lv-t.free i b { color: #6E6551; }
+
+/* ---------- years that roll ---------- */
+.od { display: inline-flex; height: 1em; line-height: 1; overflow: hidden; -webkit-mask: linear-gradient(transparent,#000 5%,#000 93%,transparent); mask: linear-gradient(transparent,#000 5%,#000 93%,transparent); }
+.od i { display: block; height: 1em; font-style: normal; }
+.od b { display: block; font-weight: inherit; line-height: 1; white-space: pre; will-change: transform; }
+
+/* ---------- titles that print ---------- */
+h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; margin-bottom: -.06em; }
+h1 .w > span { display: inline-block; animation: rise .8s var(--ease) backwards; animation-delay: calc(var(--i)*45ms); }
+@keyframes rise { from { transform: translateY(105%); } }
+.js .fn { border-bottom-color: transparent; }
+.js .fn::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--amber); transform-origin: left; }
+.js .scene .fn:not(.seen)::after { transform: scaleX(0); }
+.js .scene .fn:not(.seen) > b { transform: perspective(500px) rotateX(-90deg); }
+.js .scene .fn:not(.seen) > h2 { clip-path: inset(0 100% 0 0); }
+.fn::after { transition: transform 1s var(--ease); }
+.fn > b { transform-origin: top; transition: transform .5s var(--ease); }
+.fn > h2 { clip-path: inset(0 -5% 0 0); transition: clip-path .8s .12s var(--ease); }
+
+/* ---------- rows of a result ---------- */
+.owners tbody tr, table.data tbody tr:nth-child(-n+12), .cert, .gs > div { animation: row .5s var(--ease) backwards; }
+:is(.owners,table.data) tbody tr:nth-child(2) { animation-delay: 35ms; }
+:is(.owners,table.data) tbody tr:nth-child(3) { animation-delay: 70ms; }
+:is(.owners,table.data) tbody tr:nth-child(4) { animation-delay: 105ms; }
+:is(.owners,table.data) tbody tr:nth-child(5) { animation-delay: 140ms; }
+:is(.owners,table.data) tbody tr:nth-child(n+6) { animation-delay: 175ms; }
+@keyframes row { from { opacity: 0; transform: translateX(-14px); } }
+
+@media (max-width: 900px) {
+  .js .panel.tm::before { inset: 0; }
+  #field .lamp { opacity: .35; }
+}
+@media print {
+  #field { display: none; }
+  .js .scene .fn > h2 { clip-path: none !important; }
+  .js .scene .fn > b, .js .scene .fn::after { transform: none !important; }
+}

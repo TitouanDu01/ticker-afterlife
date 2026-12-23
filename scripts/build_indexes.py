@@ -2,7 +2,7 @@
 
     python scripts/build_indexes.py
 
-Sources (all openly licensed; see docs/METHOD.md):
+Sources (terms in DATA_TERMS.md):
   sp500  fja05680/sp500 dated rosters (MIT, 1996-)        lawcal/sp500-components-history (MIT, CIK)
          WRDS classroom PERMNO spans (1925-2022)          Wikipedia change table (CC BY-SA)
   djia   unliftedq/index-constitution dow30 (MIT, 1924-)

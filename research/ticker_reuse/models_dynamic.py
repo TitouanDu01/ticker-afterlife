@@ -32,6 +32,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 import models_v3 as v3
+from make_dataset import FINRA_FROM, exchange_lists, traded_runs
 
 HERE = Path(__file__).resolve().parent
 SEED = 7
@@ -41,7 +42,7 @@ REPORT_YEARS = (0, 1, 2, 3, 5, 10)        # test scores also shown by years sinc
 RECENT = 180
 VALID_START, TEST_START = pd.Timestamp("2013-01-01"), pd.Timestamp("2016-01-01")
 LAST_TEST = v3.CUTOFF - pd.Timedelta(days=HORIZON)
-STATIC = [c for g in ("base", "history", "symbol", "climate", "fame", "profile", "size", "trading")
+STATIC = [c for g in ("base", "history", "symbol", "fame", "profile", "size", "trading")
           for c in v3.GROUPS[g]]
 CLAIMS = ["years_free", "log_claims_all", "log_claims_recent", "claim_recent", "log_days_since_claim",
           "no_claim_yet"]
@@ -49,6 +50,23 @@ CLAIM_BASE = ["log_claims_all", "log_claims_recent", "claim_recent", "log_days_s
 EXTRA_KINDS = {"8k": "symbol_claims_8k.parquet", "fund": "symbol_claims_fund.parquet"}   # second pass
 EXTRA = [f"{k}_{c}" for k in EXTRA_KINDS for c in CLAIM_BASE]
 SETS = {"static": ["years_free"] + STATIC, "+claims": STATIC + CLAIMS, "+claims+8k+fund": STATIC + CLAIMS + EXTRA}
+
+
+def trading_on(tickers: pd.Series, days: pd.Series) -> np.ndarray:
+    """True where the ticker trades on an exchange on that day (FINRA files), or before August 2009 where an exchange list shows it."""
+    spells = traded_runs(str(v3.CUTOFF.date()))
+    lists = exchange_lists()
+    old = lists[pd.to_datetime(lists["first_seen"]) < FINRA_FROM]
+    for t, a, b in zip(old["ticker"], pd.to_datetime(old["first_seen"]), pd.to_datetime(old["last_seen"]).clip(upper=FINRA_FROM)):
+        spells.setdefault(t, []).append((a, b))
+    return np.array([any(a <= day <= b for a, b in spells.get(t, ())) for t, day in zip(tickers, days)])
+
+
+def unknown_answer(out: pd.DataFrame) -> np.ndarray:
+    """No new holder in the table, but the ticker starts to trade on an exchange within the three months (old rights, mostly)."""
+    spells = traded_runs(str(v3.CUTOFF.date()))
+    return np.array([not y and any(day < a <= end for a, _ in spells.get(t, ()))
+                     for t, day, end, y in zip(out["ticker"], out["landmark_day"], out["window_end"], out["y"])], dtype=bool)
 
 
 def landmark_rows(r: pd.DataFrame) -> pd.DataFrame:
@@ -62,8 +80,9 @@ def landmark_rows(r: pd.DataFrame) -> pd.DataFrame:
     out["s"] = FIRST + STEP * out.groupby(level=0).cumcount().to_numpy()
     out["landmark_day"] = pd.to_datetime(out["release_day"]) + pd.to_timedelta(out["s"], unit="D")
     out["window_end"] = out["landmark_day"] + pd.Timedelta(days=HORIZON)
+    out = out[~trading_on(out["ticker"], out["landmark_day"])]             # already in use again: not a free ticker
     out["y"] = (out["reused"].astype(bool) & (out["days"] <= out["s"] + HORIZON)).astype(int)
-    return out.reset_index(drop=True)
+    return out[~unknown_answer(out)].reset_index(drop=True)
 
 
 def claim_features(rows: pd.DataFrame, claims: pd.DataFrame) -> pd.DataFrame:
@@ -95,10 +114,7 @@ def build() -> pd.DataFrame:
     x["years_free"] = rows["s"] / 365.25
     x = pd.concat([x, claim_features(rows, pd.read_parquet(HERE / "symbol_claims.parquet"))], axis=1)
     for kind, fname in EXTRA_KINDS.items():
-        if (HERE / fname).exists():
-            f = claim_features(rows, pd.read_parquet(HERE / fname))
-        else:
-            f = pd.DataFrame(0.0, index=rows.index, columns=CLAIM_BASE)
+        f = claim_features(rows, pd.read_parquet(HERE / fname))
         x = pd.concat([x, f.add_prefix(f"{kind}_")], axis=1)
     keep = ["ticker", "release_day", "release_year", "s", "landmark_day", "window_end", "y", "days", "end_reason"]
     return pd.concat([rows[keep], x], axis=1)

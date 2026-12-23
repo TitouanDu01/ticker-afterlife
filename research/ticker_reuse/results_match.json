@@ -1,0 +1,32 @@
+{
+ "company": {
+  "newcomers": 46663,
+  "pairs": 1184323,
+  "newcomers_that_took_a_free_ticker": 664,
+  "median_choices": 33.0,
+  "first": 0.452,
+  "first_5": 0.78,
+  "first_by_period": {
+   "2005": 0.455,
+   "2010": 0.367,
+   "2015": 0.471,
+   "2020": 0.491,
+   "2025": 0.423
+  },
+  "readable": 0.647
+ },
+ "fund": {
+  "newcomers": 10932,
+  "pairs": 1684711,
+  "newcomers_that_took_a_free_ticker": 104,
+  "median_choices": 143.0,
+  "first": 0.144,
+  "first_5": 0.346,
+  "first_by_period": {
+   "2015": 0.0,
+   "2020": 0.156,
+   "2025": 0.136
+  },
+  "readable": 0.514
+ }
+}

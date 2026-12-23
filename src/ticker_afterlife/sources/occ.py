@@ -1,10 +1,8 @@
-"""Bounded OCC memo parsing for explicit UNDERLYING-equity symbol transitions.
+"""Ticker changes of stocks in Options Clearing Corporation memos.
 
-OCC memos mostly concern options. Option Symbol/New Symbol headings alone do not
-establish a stock ticker change. This parser accepts only an explicit issuer
-sentence saying its trading symbol changes, and cross-checks an Underlying
-Security section when present. Memos are operational summaries, not guarantees
-of completeness; corrections/superseding memos must be retained separately.
+Most memos are about options, and a new option symbol does not mean a new stock ticker. A row
+is accepted only if a sentence says that the company's trading symbol changes, and if it
+agrees with the "Underlying Security" section when there is one.
 """
 from __future__ import annotations
 

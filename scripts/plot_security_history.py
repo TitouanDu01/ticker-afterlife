@@ -1,7 +1,6 @@
-"""Plot reviewed security episodes against sparse SEC settlement observations.
+"""Plot a few hand-checked securities (Hertz, Google) against the SEC fails-to-deliver files.
 
-This is a worked evidence comparison, not a trading backtest. Run after collecting
-the documented FTD stress archives; the original issuer identity stays intact.
+Run after scripts/collect_ftd_evidence.py.
 """
 from __future__ import annotations
 
@@ -25,7 +24,7 @@ def main() -> None:
     parser.add_argument("--ftd-folder", type=Path, action="append")
     parser.add_argument("--output", type=Path, default=config.ROOT / "docs/figures/security_lifecycle.png")
     args = parser.parse_args()
-    folders = args.ftd_folder or [config.RAW / "continuation/2026-11-14-ftd-stress"]
+    folders = args.ftd_folder or [config.RAW / "ftd_sample"]
     _, episodes = security.tables()
     frames = []
     wanted = {"42806J106", "42806J700", "38259P508", "38259P706"}

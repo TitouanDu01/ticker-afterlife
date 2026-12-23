@@ -1,10 +1,9 @@
-"""Parse bounded OCC underlying-equity transition memos into proposed evidence.
+"""Read ticker changes of stocks in Options Clearing Corporation memos.
 
     python scripts/backfill_occ.py --memo 52179 --memo 52354
     python scripts/backfill_occ.py --manifest data/raw/continuation/occ/manifest.json
 
-Outputs stay under data/raw/continuation/; no events/identity release is changed.
-Manifest local text is explicitly attributed as extraction/excerpt, not PDF bytes.
+At most ten memos per run. Results stay under data/raw/continuation/ to be checked by hand.
 """
 from __future__ import annotations
 
@@ -38,7 +37,7 @@ def main() -> None:
     if not args.memo and args.manifest is None:
         parser.error("specify explicit --memo IDs or --manifest")
     if len(args.memo) > 10:
-        parser.error("bounded collector accepts at most10 explicit memo IDs per invocation")
+        parser.error("at most 10 memo numbers per run")
     folder = config.RAW / "continuation" / "occ"
     folder.mkdir(parents=True, exist_ok=True)
     frames, sources = [], []

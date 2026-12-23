@@ -1,10 +1,8 @@
-"""A bounded, sourced security/venue layer, separate from issuer resolution.
+"""Hand-checked history of a few securities (Hertz, Google), next to the company history.
 
-The curated records are worked examples, not an exhaustive security master or
-an independent evaluation set. ``security_line_id`` is a project-local label;
-it is deliberately neither a CIK nor a claimed permanent market identifier.
-Daily episodes exclude intraday cancellation days. Their end can be a review
-cutoff, so it must not be interpreted as a delisting or disappearance.
+A company number (CIK) can stay the same while the share itself changes, as in a bankruptcy.
+``security_line_id`` is a label of this project, not a CIK or a market identifier. The end of
+an episode can simply be the last day checked, so it is not a delisting date.
 """
 from __future__ import annotations
 
@@ -173,7 +171,7 @@ def load_reference(path: str | Path | None = None) -> dict:
 
 
 def tables(reference: dict | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Flatten factual events and bounded episodes, without editing issuer spans."""
+    """One table of events and one of episodes; the company periods do not change."""
     ref = validate_reference(reference) if reference is not None else load_reference()
     events, episodes = [], []
     for event in ref["events"]:

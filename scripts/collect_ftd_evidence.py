@@ -1,11 +1,10 @@
-"""Collect a bounded official FTD sample into staging without changing the release.
+"""Download SEC fails-to-deliver files into a working folder and check them.
 
-python scripts/collect_ftd_evidence.py --start-year 2004 --end-year 2006 --recent-year 2026 --recent-limit 2
-python scripts/collect_ftd_evidence.py --offline --start-year 2004 --end-year 2006 --recent-year 2026 --recent-limit 2
+    python scripts/collect_ftd_evidence.py --start-year 2004 --end-year 2006 --recent-year 2026 --recent-limit 2
+    (add --offline to use the files already downloaded)
 
-Requires the existing SEC contact configuration for network requests. Archive
-URLs must come from the official index. Failed validations preserve raw ZIPs
-and manifests; only accepted, non-test observations form the evidence proposal.
+Needs the SEC contact (SEC_USER_AGENT). File addresses come from the SEC index page. A file
+that fails a check is kept but its rows are not used. The published tables do not change.
 """
 from __future__ import annotations
 
@@ -41,7 +40,7 @@ def main() -> None:
                         help="additional exact ZIP basename from the official index; repeatable")
     parser.add_argument("--only-explicit", action="store_true", help="collect only the supplied archive basenames")
     parser.add_argument("--max-download-mb", type=float, default=80)
-    parser.add_argument("--folder", type=Path, default=config.RAW / "continuation" / "2026-11-14-ftd")
+    parser.add_argument("--folder", type=Path, default=config.RAW / "ftd_sample")
     parser.add_argument("--offline", action="store_true")
     args = parser.parse_args()
     if args.max_download_mb <= 0:
@@ -80,7 +79,7 @@ def main() -> None:
                 continue
             # The selected SEC ZIPs are small quarterly/half-monthly releases.
             # Leave space for a 16 MiB archive rather than knowingly exceed the
-            # requested bounded total. Existing cached bytes do not redownload.
+            # requested total. Files already on disk are not downloaded again.
             if downloads + 16 * 1024 * 1024 > args.max_download_mb * 1024 * 1024:
                 archive_records.append({"source_url": url, "disposition": "budget_skipped"})
                 continue

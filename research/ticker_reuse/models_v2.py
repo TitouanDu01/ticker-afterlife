@@ -31,21 +31,24 @@ HERE = Path(__file__).resolve().parent
 SEED = 7
 DESIGNS = {"A_all_years": (2004, 2016), "B_size_era": (2011, 2019)}
 
+# Left out on purpose. These five say how a period end was dated, and that depends on what came
+# after it: "ticker_change" is only recorded when the next ticker is known, and the ends found in a
+# quarterly list all fall on the same day, so counts of listings or releases around that day (and
+# the days since the last SEC filing) recognise them. With them the test AUC was 0.82 for a wrong reason.
+LEAKING = ("ticker_change", "log_new_listings_90d", "log_releases_90d", "log_ipos_365d", "log_days_since_xbrl")
 GROUPS = {
     "base": ["len1_2", "len3", "len5", "is_word", "zipf", "vowel_share", "no_vowel", "holder_fund",
              "holder_spac", "holder_other", "holder_nyse", "log_holder_years", "prior_holders",
-             "ticker_change", "year"],
+             "year"],
     "history": ["mean_prior_gap", "mean_prior_gap_missing", "log_free_same_length",
                 "log_ticker_years_held", "log_ticker_age"],
     "symbol": ["ticker_matches_name", "repeated_letter", "letter_rarity", "log_same_prefix_active"],
-    "climate": ["log_new_listings_90d", "log_releases_90d", "log_ipos_365d"],
     "fame": ["famous", "was_sp500", "was_ndx", "was_djia", "index_years"],
     "profile": ["state_de", "foreign_incorp", "foreign_missing", "log_edgar_age", "edgar_age_missing"]
                + [f"sic_{s}" for s in ("finance", "manufacturing", "services", "mining", "retail",
                                          "transport_utilities", "wholesale", "unknown")],
     "size": ["has_xbrl", "log_public_float", "log_shares_out", "log_float_per_share", "log_assets",
-             "log_revenue", "log_cash", "profitable", "negative_equity", "penny_proxy",
-             "log_days_since_xbrl"],
+             "log_revenue", "log_cash", "profitable", "negative_equity", "penny_proxy"],
 }
 
 
@@ -63,7 +66,6 @@ def design(r: pd.DataFrame) -> pd.DataFrame:
     x["holder_nyse"] = r["holder_exchange"].isin(["NYSE", "NYSE American", "NYSE Arca"]).astype(float)
     x["log_holder_years"] = np.log1p(r["holder_years"].clip(lower=0))
     x["prior_holders"] = r["n_prior_holders"].clip(upper=3)
-    x["ticker_change"] = (r["end_reason"] == "ticker_change").astype(float)
     x["year"] = (r["release_year"] - 2004) / 10
     # history
     x["mean_prior_gap_missing"] = r["mean_prior_gap_years"].isna().astype(float)
@@ -75,9 +77,6 @@ def design(r: pd.DataFrame) -> pd.DataFrame:
     for c in ("ticker_matches_name", "repeated_letter", "letter_rarity"):
         x[c] = r[c].astype(float)
     x["log_same_prefix_active"] = np.log1p(r["same_prefix_active"])
-    # climate
-    for c in ("new_listings_90d", "releases_90d", "ipos_365d"):
-        x[f"log_{c}"] = np.log1p(r[c].clip(lower=0))
     # fame
     for c in ("famous", "was_sp500", "was_ndx", "was_djia", "index_years"):
         x[c] = r[c].astype(float)
@@ -95,7 +94,6 @@ def design(r: pd.DataFrame) -> pd.DataFrame:
         x[c] = r[c].fillna(0)
     for c in ("profitable", "negative_equity", "penny_proxy"):
         x[c] = r[c].fillna(0)
-    x["log_days_since_xbrl"] = np.log1p(r["days_since_last_xbrl"].fillna(0).clip(lower=0))
     return x
 
 

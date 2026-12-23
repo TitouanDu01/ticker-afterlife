@@ -1,11 +1,11 @@
-"""Additional free sources found on 2026-11-12.
+"""Smaller free sources, one block each.
 
 - FINRA OTC Daily List archives: yearly zips 2010-2014 (BB*.txt) and daily DL_*.txt
   files 2014-12 .. 2018-12 (the API covers 2019 on). OTC symbol / name changes,
   additions, deletions.
 - Tiingo supported_tickers.zip (public, no key): one row per ticker lifetime with
   startDate / endDate back to the 1960s, delisted tickers included. No name, no CIK.
-- Alpaca corporate actions (user's free keys): symbol changes with CUSIP, from 2018.
+- Alpaca corporate actions (free keys): symbol changes with CUSIP, from 2018.
 - Wikidata SPARQL: listings on NYSE / Nasdaq / NYSE American with ticker, dates and
   CIK when known (crowd-sourced, coarse dates: used as events and for evaluation).
 - rreichel3/US-Stock-Symbols (GitHub): daily NASDAQ / NYSE / AMEX lists with names

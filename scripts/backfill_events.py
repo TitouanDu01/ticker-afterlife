@@ -1,12 +1,13 @@
 """Backfill dated events and SEC issuer tables.
 
-    python scripts/backfill_events.py --part sec      # local SEC bulk submissions.zip
+    python scripts/backfill_events.py --part sec --zip submissions.zip   # SEC bulk file, downloaded first
     python scripts/backfill_events.py --part finra    # FINRA OTC daily list 2019 -> today
     python scripts/backfill_events.py --part nasdaq   # Nasdaq symbol changes (last ~year)
 """
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from datetime import date, timedelta
 from pathlib import Path
@@ -18,7 +19,7 @@ import pandas as pd  # noqa: E402
 from ticker_afterlife import config, events, runs  # noqa: E402
 from ticker_afterlife.sources import finra, nasdaq, sec  # noqa: E402
 
-SUBMISSIONS_ZIP = Path("C:/Users/barou/market_data/edgar/bulk/submissions.zip")
+SUBMISSIONS_ZIP = Path(os.environ.get("SUBMISSIONS", config.RAW / "submissions.zip"))
 
 
 def part_sec(zip_path: Path) -> None:

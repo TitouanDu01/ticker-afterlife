@@ -78,7 +78,6 @@ def main() -> None:
                                     "otc_after_release", "otc_days_30", "traded_through") if c in r])
     out = pd.concat([r, trading_features(r, pd.read_parquet(RUNS))], axis=1)
     out.to_parquet(HERE / "releases_plus.parquet", index=False)
-    out.to_csv(HERE / "releases_plus.csv", index=False)
     covered = out[out["finra_missing"] == 0]
     print(f"{len(out)} releases; FINRA-covered {len(covered)}; OTC after release {covered['otc_after_release'].mean():.1%};"
           f" reuse rate OTC kept {covered.loc[covered.otc_after_release == 1, 'reused'].mean():.1%}"

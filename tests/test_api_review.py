@@ -1,4 +1,4 @@
-"""Regression checks for API uncertainty and honest entity-resolution validation."""
+"""resolve, history and audit on uncertain cases; folds of the name-matching test."""
 import os
 import json
 

@@ -11,16 +11,18 @@ Before July 2009 there is no Form D data: the features are left missing (NaN), n
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-FORM_D = HERE / "form_d.parquet"
+FORM_D, FORM_D_DAILY = HERE / "form_d.parquet", HERE / "watch" / "form_d.parquet"      # the second one is in git
 REGISTRANTS = HERE.parents[1] / "data" / "raw" / "sec_registrants.parquet"
 if not REGISTRANTS.exists():                  # in the daily job: the small copy kept in git
     REGISTRANTS = HERE / "watch" / "registrants.parquet"
+NEWCOMERS = HERE / "watch" / "newcomers.parquet"                    # kept up to date by the daily job
 DATA_START = pd.Timestamp("2009-07-01")
 LOOKBACK = np.timedelta64(3 * 365, "D")
 YEAR = np.timedelta64(365, "D")
@@ -31,7 +33,7 @@ SKIP = {"THE", "INC", "CORP", "CORPORATION", "CO", "COMPANY", "LTD", "LIMITED", 
 FEATURES = ["pf_n", "pf_big", "pf_log_max_sold", "pf_new_1y"]
 NEVER = np.datetime64("2262-01-01")
 # investment vehicles that file Form D but are not companies that could list
-VEHICLE = re.compile(r"\b(FUND|FEEDER|SPV|SERIES|CO-?INVEST\w*|INVESTORS?|PORTFOLIO|OFFSHORE|MASTER|L\.?\s?P\.?|TRUST|REIT)\b"
+VEHICLE = re.compile(r"\b(?:FUND|FEEDER|SPV|SERIES|CO-?INVEST\w*|INVESTORS?|PORTFOLIO|OFFSHORE|MASTER|L\.?\s?P\.?|TRUST|REIT)\b"
                      r"|\b(?:VENTURES?|CAPITAL|PARTNERS|HOLDINGS)\s+[IVX]+\b", re.I)
 
 
@@ -40,24 +42,26 @@ def words(name: str) -> list[str]:
     return [w for w in clean.split() if w not in SKIP]
 
 
-def load() -> pd.DataFrame:
-    return prepare(pd.read_parquet(FORM_D))
+def load(daily: bool = False) -> pd.DataFrame:
+    return prepare(pd.read_parquet(FORM_D_DAILY if daily or not FORM_D.exists() else FORM_D))
 
 
 def prepare(d: pd.DataFrame) -> pd.DataFrame:
     """One row per Form D filing: cik, name, date, running max of amount sold by that company,
     first Form D date, first public-company filing date (if any)."""
     d = d.dropna(subset=["cik", "file_date"]).copy()
-    d = d[~d["name"].fillna("").str.contains(VEHICLE.pattern, flags=re.I, regex=True)]
+    d = d[~d["name"].fillna("").str.contains(VEHICLE)]
     d["cik"] = d["cik"].astype("int64")
     d["sold"] = d["amount_sold"].clip(lower=0).fillna(0)
     d = d.sort_values(["cik", "file_date"])
     d["sold_to_date"] = d.groupby("cik")["sold"].cummax()
     d["first_d"] = d.groupby("cik")["file_date"].transform("min")
     if REGISTRANTS.exists():
-        pub = pd.read_parquet(REGISTRANTS)[["cik", "first_day"]]
+        files = [REGISTRANTS, *([NEWCOMERS] if NEWCOMERS.exists() else [])]
+        pub = pd.concat([pd.read_parquet(f)[["cik", "first_day"]] for f in files], ignore_index=True)
         pub = pub.assign(cik=pd.to_numeric(pub["cik"], errors="coerce")).dropna()
         pub["cik"] = pub["cik"].astype("int64")
+        pub = pub.sort_values("first_day").drop_duplicates("cik")
         d = d.merge(pub.rename(columns={"first_day": "public_day"}), on="cik", how="left")
         d["public_day"] = pd.to_datetime(d["public_day"], errors="coerce")
     else:
@@ -69,8 +73,9 @@ class Index:
     """All filings of fitting companies, stored by symbol prefix as slices of flat arrays."""
 
     def __init__(self, d: pd.DataFrame):
-        names = d.drop_duplicates("cik", keep="last")[["cik", "name"]]
-        keys, ciks = [], []
+        # a name counts from the filing that shows it: Avive was still called Revive in 2021
+        names = d[["cik", "name"]].drop_duplicates()
+        keys, ciks, used = [], [], []
         for cik, name in names.itertuples(index=False):
             w = words(name)
             if not w:
@@ -80,8 +85,9 @@ class Index:
             ks |= {init[:n] for n in range(2, MAX_LEN + 1) if len(init) >= n}
             keys += ks
             ciks += [cik] * len(ks)
-        km = pd.DataFrame({"key": keys, "cik": ciks})
-        m = km.merge(d, on="cik").sort_values(["key", "cik", "file_date"], kind="stable")
+            used += [name] * len(ks)
+        km = pd.DataFrame({"key": keys, "cik": ciks, "name": used})
+        m = km.merge(d, on=["cik", "name"]).sort_values(["key", "cik", "file_date"], kind="stable")
         self.key = m["key"].to_numpy()
         self.cik = m["cik"].to_numpy()
         self.fd = m["file_date"].to_numpy("datetime64[ns]")
@@ -90,6 +96,7 @@ class Index:
         self.first = m["first_d"].to_numpy("datetime64[ns]")
         self.name = m["name"].to_numpy()
         self.industry = m["industry"].fillna("").to_numpy()
+        self.last = self.fd.max()                # the SEC publishes Form D some months late: the windows end with the file
         u, start = np.unique(self.key, return_index=True)
         end = np.append(start[1:], len(self.key))
         self.span = {k: (a, b) for k, a, b in zip(u, start, end)}
@@ -104,7 +111,7 @@ class Index:
         a, b = self.span[t]
         day = np.datetime64(day, "ns")
         fd = self.fd[a:b]
-        m = (fd <= day) & (fd > day - LOOKBACK) & (self.pub[a:b] > day)
+        m = (fd <= day) & (fd > min(day, self.last) - LOOKBACK) & (self.pub[a:b] > day)
         if holder is not None:
             m &= self.cik[a:b] != holder
         return a + np.flatnonzero(m)
@@ -112,6 +119,11 @@ class Index:
 
 def index(d: pd.DataFrame) -> Index:
     return Index(d)
+
+
+@lru_cache(maxsize=1)
+def ready(daily: bool) -> Index:
+    return index(load(daily))
 
 
 def _per_company(ix: Index, pos: np.ndarray):
@@ -131,19 +143,20 @@ def features_at(ix: Index, t: str, days: np.ndarray, holder: int | None) -> np.n
             res[i] = 0.0
             continue
         starts, sold, first = _per_company(ix, pos)
-        res[i] = [len(starts), (sold >= BIG).sum(), np.log1p(sold.max()), (first > day - YEAR).sum()]
+        res[i] = [len(starts), (sold >= BIG).sum(), np.log1p(sold.max()), (first > min(day, ix.last) - YEAR).sum()]
     return res
 
 
-def compute(rows: pd.DataFrame, day_col: str, holder_col: str | None = None) -> pd.DataFrame:
+def compute(rows: pd.DataFrame, day_col: str, holder_col: str | None = None, daily: bool = False) -> pd.DataFrame:
     """rows: ticker + a day column (+ optional old holder CIK). Returns FEATURES aligned on rows."""
-    ix = index(load())
+    ix = ready(daily)
     out = np.full((len(rows), len(FEATURES)), np.nan)
     days = pd.to_datetime(rows[day_col]).to_numpy("datetime64[ns]")
     tick = rows["ticker"].astype(str).to_numpy()
     hold = pd.to_numeric(rows[holder_col], errors="coerce").to_numpy() if holder_col else np.full(len(rows), np.nan)
-    order = np.argsort(tick, kind="stable")
-    st = np.flatnonzero(np.r_[True, tick[order][1:] != tick[order][:-1]])
+    both, _ = pd.factorize(pd.Series(tick) + "|" + pd.Series(hold).astype(str))       # a ticker freed twice had two holders
+    order = np.argsort(both, kind="stable")
+    st = np.flatnonzero(np.r_[True, both[order][1:] != both[order][:-1]])
     for a, b in zip(st, np.append(st[1:], len(order))):
         pos = order[a:b]
         t = tick[pos[0]]

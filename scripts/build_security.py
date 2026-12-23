@@ -1,4 +1,4 @@
-"""Build the separate curated security/venue example layer, without rewriting issuer spans."""
+"""Write the small table of hand-checked securities (data/reference/security_lifecycle.json)."""
 from __future__ import annotations
 
 import argparse

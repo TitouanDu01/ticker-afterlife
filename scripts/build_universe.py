@@ -1,9 +1,8 @@
-"""Export the union of resolved ticker periods and weaker historical evidence.
+"""List every ticker seen in any source, with or without a known company.
 
-    python scripts/build_universe.py
+    python scripts/build_universe.py        (after scripts/build_release.py)
 
-The output is a discovery inventory, never a claim to list every US stock or to
-verify which symbols are delisted. Run after scripts/build_release.py.
+The list is wider than the ticker history: some of these tickers have no dates and no company.
 """
 from __future__ import annotations
 

@@ -1,0 +1,94 @@
+/* Top bar with the command line, tape at the bottom, help window, footer. */
+
+#bar { position: sticky; top: 0; z-index: 40; background: #000; border-bottom: 1px solid var(--edge); }
+#bar::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 100%; height: 1px; background: var(--amber); transform-origin: left; transform: scaleX(var(--p,0)); }
+.b1 { display: flex; align-items: center; gap: 18px; height: 50px; padding: 0 var(--side); }
+#bar .home { flex: none; font: 600 23px/1 var(--cond); font-stretch: 75%; color: var(--amber); text-decoration: none; }
+#bar .when { margin-left: auto; font-size: 14.5px; color: var(--soft); white-space: nowrap; }
+#motion { flex: none; min-height: 34px; padding: 0 12px; border: 1px solid var(--edge); background: #000; color: var(--ink); font: 14.5px var(--sans); cursor: pointer; }
+#motion:hover { border-color: var(--blue); color: var(--blue); }
+#motion.off { background: var(--amber); border-color: var(--amber); color: #000; }
+
+/* command line */
+#cmd { position: relative; flex: 1 1 380px; max-width: 700px; display: flex; align-items: center; height: 36px; border: 1px solid var(--edge); background: var(--head); }
+#cmd:focus-within { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber), 0 0 26px -4px rgba(255,176,46,.5); }
+#cmd .prompt { padding: 0 2px 0 11px; color: var(--amber); font: 700 17px var(--mono); }
+#cmd input { flex: 1; height: 100%; padding: 0 8px; border: 0; outline: 0 !important; background: none; color: var(--amber); caret-color: var(--amber); font: 16px var(--mono); text-transform: uppercase; }
+#cmd input::placeholder { color: var(--soft); text-transform: none; }
+#cmd kbd { margin-right: 8px; }
+#cmd:focus-within kbd { display: none; }
+#cmd button { height: 100%; padding: 0 16px; border: 0; background: var(--blue); color: #000; font: 600 15px var(--sans); cursor: pointer; }
+#cmd button:hover { background: #fff; }
+#cmd-list { position: absolute; z-index: 3; top: calc(100% + 3px); left: -1px; right: -1px; margin: 0; padding: 0; list-style: none; border: 1px solid var(--amber); background: #000; box-shadow: 0 24px 50px #000; }
+#cmd-list li { display: grid; grid-template-columns: 6.2em minmax(0,1fr) auto; gap: 12px; align-items: baseline; padding: 7px 12px 6px; border-bottom: 1px solid var(--rule); font-size: 15px; cursor: pointer; }
+#cmd-list li:last-child { border: 0; }
+#cmd-list b { color: var(--amber); font: 600 19px/1 var(--cond); font-stretch: 75%; }
+#cmd-list li.gone b { color: var(--red); }
+#cmd-list li.live b { color: var(--green); }
+#cmd-list span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#cmd-list small { font-size: 13.5px; color: var(--soft); }
+#cmd-list li[aria-selected=true] { background: #2B2110; }
+#cmd-list li[aria-selected=true] small::after { content: "  Enter"; color: var(--amber); }
+
+/* functions */
+#bar nav { display: flex; height: 36px; padding: 0 calc(var(--side) - 11px); overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--rule); }
+#bar nav a, #bar nav button { flex: none; display: flex; align-items: center; gap: 5px; padding: 0 11px; border: 0; background: none; color: var(--soft); font: 14.5px var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; }
+#bar nav b { font: 600 17px/1 var(--cond); font-stretch: 75%; color: var(--amber); }
+#bar nav a:hover, #bar nav button:hover { background: #2B2110; color: var(--ink); }
+#bar nav a.on { background: var(--amber); color: #000; }
+#bar nav a.on b { color: #000; }
+#bar nav button { margin-left: auto; }
+#bar nav :focus-visible { outline-offset: -3px; }
+
+/* tape */
+.tape { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; height: var(--tape); border-top: 1px solid var(--edge); background: #000; overflow: hidden; white-space: nowrap; font-size: 14.5px; line-height: calc(var(--tape) - 1px); }
+.tape > div { display: inline-flex; animation: tape 150s linear infinite; }
+.tape:hover > div { animation-play-state: paused; }
+.tape .twice { display: contents; }
+.tape span[data-t] { padding: 0 20px; color: var(--soft); cursor: pointer; }
+.tape span[data-t]:hover { background: #2B2110; color: var(--ink); }
+.tape b { margin-right: 7px; font: 600 18px/1 var(--cond); font-stretch: 75%; color: var(--green); }
+.tape .x b { color: var(--red); text-decoration: line-through; }
+.tape .tl { position: absolute; left: 0; top: 0; bottom: 0; z-index: 2; margin: 0; padding: 0 18px 0 var(--side); background: var(--head); border-right: 1px solid var(--edge); color: var(--ink); }
+.tape .tl i:last-of-type { margin-left: 12px; }
+.still .tape > div { animation: none !important; }
+.still .tape { overflow-x: auto; scrollbar-width: none; }
+
+/* help */
+#help { width: min(860px,calc(100vw - 24px)); max-height: calc(100vh - 40px); padding: 18px 24px 14px; border: 1px solid var(--amber); background: #000; color: var(--ink); }
+#help::backdrop { background: rgba(0,0,0,.78); }
+#help .fn .btn { flex-shrink: 0; min-height: 34px; margin: 4px 0 4px auto; }
+#help td button { padding: 3px 0; border: 0; background: none; color: var(--blue); font: 15px var(--mono); text-align: left; cursor: pointer; }
+#help td button:hover { color: #fff; }
+#help td { white-space: normal; }
+#help p { max-width: none; margin-top: 12px; }
+
+footer { margin-top: 80px; padding: 26px var(--side) 34px; border-top: 1px solid var(--edge); color: var(--soft); font-size: 14.5px; }
+footer .inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; max-width: 1576px; margin: 0 auto; }
+footer b { font-weight: 600; color: var(--amber); }
+
+@media (max-width: 1360px) {
+  #bar .when { display: none; }
+  #motion { margin-left: auto; }
+}
+@media (max-width: 1290px) {
+  #bar nav span { display: none; }
+}
+@media (max-width: 900px) {
+  .b1 { gap: 8px; height: 52px; }
+  #bar .home { display: none; }
+  #cmd { height: 40px; }
+  #cmd kbd { display: none; }
+  #cmd button { padding: 0 13px; }
+  #cmd-list { right: -46px; }
+  #cmd-list li { grid-template-columns: 4.6em minmax(0,1fr) auto; padding: 10px 10px 9px; }
+  #bar nav { height: 38px; }
+  #bar nav button { margin: 0; }
+  /* two bars, or a triangle when motion is off */
+  #motion { width: 38px; min-height: 40px; padding: 0; display: grid; place-items: center; }
+  #motion span { display: none; }
+  #motion::before { content: ""; width: 10px; height: 12px; border: solid currentColor; border-width: 0 3px; }
+  #motion.off::before { width: 0; height: 0; margin-left: 3px; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
+  .tape .tl { display: none; }
+  #help { padding: 12px 14px; }
+}

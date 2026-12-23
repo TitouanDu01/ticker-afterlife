@@ -131,6 +131,7 @@ def test_open_period_name_match_cache_rechecks_lifetime_as_time_passes(monkeypat
     monkeypatch.setattr(build.config, "STATE", tmp_path)
     monkeypatch.setattr(build, "sec_names_by_cik", lambda: {"123": ["ACME INC"]})
     monkeypatch.setattr(build, "sec_lifetimes", lambda: {"123": ("1996-01-01", "2010-01-01")})
+    monkeypatch.setattr(build, "sec_name_adoptions", lambda: {})
     identity = pd.DataFrame([{"ticker": "ABC", "issuer_name": "ACME INC", "issuer_id": "NAME:ACME",
                               "valid_from": "2005-01-01", "valid_to": None, "cik": "", "sec_type": "CS"}])
     first = build.fill_missing_ciks(identity, "2011-01-01")

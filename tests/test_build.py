@@ -209,6 +209,7 @@ def test_old_edgar_cik_is_not_cut_before_1997():
 def test_fill_missing_cik_by_name_skips_etfs(monkeypatch, tmp_path):
     monkeypatch.setattr(build.config, "STATE", tmp_path)
     monkeypatch.setattr(build, "sec_names_by_cik", lambda: {"877273": ["VANS INC"], "9": ["OTHER CO"]})
+    monkeypatch.setattr(build, "sec_name_adoptions", lambda: {})
     monkeypatch.setattr(build, "sec_lifetimes", lambda: {"877273": ("1996-01-01", "2004-08-01"),
                                                          "9": ("1996-01-01", "2020-01-01")})
     ident = pd.DataFrame({"ticker": ["VANS", "XYZ"], "issuer_name": ["VANS INC", "VANS INC"],

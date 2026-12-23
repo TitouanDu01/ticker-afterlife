@@ -9,10 +9,23 @@ import pandas as pd
 
 from . import config, symbols
 
+PUBLISHED = "stock_periods.csv.gz"
+PUBLISHED_URL = "https://titouandu01.github.io/ticker-afterlife/files/" + PUBLISHED
+
 
 def load(path: str | None = None) -> pd.DataFrame:
-    """The identity table; refresh automatically when a release is replaced."""
+    """The table every function below reads.
+
+    In order: `path` if given, the full identity table built locally
+    (data/release/identity.parquet), the table published with the site (site/files/ in a
+    clone), and the same file downloaded from the site. The published table covers NYSE and
+    NASDAQ stocks and ADRs only, so a fund or an OTC ticker is "unknown" there.
+    """
     file = Path(path) if path else config.OUT / "identity.parquet"
+    if path is None and not file.exists():
+        file = config.ROOT / "site" / "files" / PUBLISHED
+        if not file.exists():
+            return _download_published().copy()
     stat = file.stat()
     # Include modification time and size so a daily rebuild in the same process
     # cannot leave the public API pointing at yesterday's cached table.
@@ -21,7 +34,21 @@ def load(path: str | None = None) -> pd.DataFrame:
 
 @lru_cache(maxsize=4)
 def _load_cached(path: str, modified_ns: int, size: int) -> pd.DataFrame:
-    return _prep(pd.read_parquet(path))
+    return _prep(pd.read_parquet(path) if path.endswith(".parquet") else _read_csv(path))
+
+
+@lru_cache(maxsize=1)
+def _download_published() -> pd.DataFrame:
+    try:
+        return _prep(_read_csv(PUBLISHED_URL))
+    except OSError as error:
+        raise FileNotFoundError(f"no local identity table, and {PUBLISHED_URL} could not be read: {error}") from error
+
+
+def _read_csv(source: str) -> pd.DataFrame:
+    """Only an empty cell is missing: NA is a real ticker."""
+    return pd.read_csv(source, dtype={"ticker": str, "cik": str, "issuer_id": str},
+                       keep_default_na=False, na_values=[""])
 
 
 def _prep(frame: pd.DataFrame) -> pd.DataFrame:

@@ -74,6 +74,7 @@ def table(u: pd.DataFrame | None = None) -> pd.DataFrame:
         "u_new_1y": g["new"].sum(),
     }).reset_index()
     out["u_any"] = 1.0
+    out["u_new_1y"] = out["u_new_1y"].where(out["snapshot"] >= u["snapshot"].min() + pd.Timedelta(days=365))      # nobody knows before
     return out
 
 
@@ -88,5 +89,6 @@ def compute(rows: pd.DataFrame, day_col: str, t: pd.DataFrame | None = None) -> 
                       "row": np.arange(len(rows))})
     f = k.merge(t, on=["snapshot", "key"], how="left").sort_values("row")
     f = f[FEATURES].fillna(0.0).reset_index(drop=True)
+    f.loc[np.isin(snap, t.loc[t["u_new_1y"].isna(), "snapshot"].unique()), "u_new_1y"] = np.nan
     f.loc[i < 0, FEATURES] = np.nan                    # before the first snapshot: unknown
     return f.set_index(rows.index)

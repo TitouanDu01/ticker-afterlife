@@ -1,9 +1,8 @@
-"""Verify staged FTD caches and combine accepted sparse evidence proposals.
+"""Check the fails-to-deliver files in one or more working folders and combine their rows.
 
-python scripts/summarize_ftd_collection.py --folder data/raw/continuation/2026-11-14-ftd --folder data/raw/continuation/2026-11-14-ftd-stress
+    python scripts/summarize_ftd_collection.py --folder FOLDER [--folder OTHER_FOLDER]
 
-No release is changed. Raw ZIP hashes and per-archive provenance must match the
-retained collection manifest. Observations remain in per-archive Parquet files.
+The hash of each file must match the one recorded at download.
 """
 from __future__ import annotations
 

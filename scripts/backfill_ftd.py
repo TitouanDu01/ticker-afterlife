@@ -1,13 +1,12 @@
-"""Collect SEC FTD ticker/name/CUSIP evidence without inferring delistings.
+"""Download the SEC fails-to-deliver files: ticker, name and CUSIP on a given day, since 2004.
 
     python scripts/backfill_ftd.py --start-year 2004 --end-year 2006
     python scripts/backfill_ftd.py --start-year 2004 --limit 2
     python scripts/backfill_ftd.py --zip path/to/cnsfails202610a.zip
     python scripts/backfill_ftd.py --offline
 
-Online access requires SEC_USER_AGENT. Raw ZIPs, daily observations and SHA-256
-manifests are cached under data/raw/sec_ftd. --offline rebuilds the compact
-release evidence using only cached observations and never makes a request.
+Needs SEC_USER_AGENT. Files are kept under data/raw/sec_ftd with their hashes. --offline
+rebuilds the table from these files. A stock that is absent from a file is not delisted.
 """
 from __future__ import annotations
 

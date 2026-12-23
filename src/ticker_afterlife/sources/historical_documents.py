@@ -1,8 +1,8 @@
-"""Published historical ticker claims, without turning publication into trading.
+"""Tickers in old published documents: NASD notices and public mailing-list files.
 
-NASD NMS designation/deletion is not exchange listing/delisting. An old public
-inventory can also be stale when posted. These adapters therefore emit dated
-document claims for evidence review only: no CIK, identity run or boundary vote.
+A stock entering the NASD National Market System was often traded before, and an old list can
+be out of date when it is posted. So these rows are dated mentions: they carry no CIK and
+never set the start or the end of a period.
 """
 from __future__ import annotations
 

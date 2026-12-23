@@ -1,6 +1,6 @@
 """Ticker reuse without the SEC filings that name the symbol.
 
-The site's first model leaned on one strong clue: an S-1 or 424B saying "we applied for the
+The first version leaned on one strong clue: an S-1 or 424B saying "we applied for the
 symbol XXXX", filed a median 16 days before the reuse. That is reading the answer, not
 predicting it. This version drops those filings and only uses what one can work out alone:
 - the past of the symbol and of its last holder (static features, years free),
@@ -31,21 +31,28 @@ import unicorn_fit as uf
 
 HERE = Path(__file__).resolve().parent
 VALID_START, TEST_START = pd.Timestamp("2021-01-01"), pd.Timestamp("2023-01-01")
+TEST_END = pd.Timestamp("2026-07-01")                      # last full quarter whose three months are observed
 BASE = md.SETS["static"]                                   # years_free + static, no filing
-SETS = {"no filing: static": BASE,
-        "no filing: +Form D": BASE + pf.FEATURES,
-        "no filing: +unicorns": BASE + uf.FEATURES,
-        "no filing: +unicorns+Form D": BASE + uf.FEATURES + pf.FEATURES}
-REFERENCE = {"with SEC symbol filings (old site model)": md.SETS["+claims"]}
+SETS = {"static": BASE,
+        "+Form D": BASE + pf.FEATURES,
+        "+unicorns": BASE + uf.FEATURES,
+        "+unicorns+Form D": BASE + uf.FEATURES + pf.FEATURES}
+REFERENCE = {"With SEC filings that name the ticker": md.SETS["+claims"]}
+
+
+def samples(d: pd.DataFrame) -> tuple[np.ndarray, ...]:
+    """fit, validation, refit and test rows. The three months of a row end before the next sample starts."""
+    fit = (d["window_end"] < VALID_START).to_numpy()
+    val = ((d["landmark_day"] >= VALID_START) & (d["window_end"] < TEST_START)).to_numpy()
+    train = (d["window_end"] < TEST_START).to_numpy()
+    test = ((d["landmark_day"] >= TEST_START) & (d["landmark_day"] < TEST_END)).to_numpy()
+    return fit, val, train, test
 
 
 def main() -> None:
     d = mp.rows_with_private()
     d = pd.concat([d, uf.compute(d, "landmark_day")], axis=1)
-    fit = (d["window_end"] < VALID_START).to_numpy()
-    val = ((d["landmark_day"] >= VALID_START) & (d["window_end"] < TEST_START)).to_numpy()
-    train = (d["window_end"] < TEST_START).to_numpy()
-    test = (d["landmark_day"] >= TEST_START).to_numpy()
+    fit, val, train, test = samples(d)
     y = d["y"].to_numpy()
     has_u = d["u_any"].fillna(0).gt(0).to_numpy()
     era = d["u_any"].notna().to_numpy()

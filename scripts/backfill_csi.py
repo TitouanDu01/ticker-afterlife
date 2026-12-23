@@ -1,10 +1,10 @@
-"""Collect public CSI NYSE/NASDAQ+OTC/AMEX inventory; never pin identity dates.
+"""Download the CSI stock lists (NYSE, NASDAQ and OTC, AMEX).
 
     python scripts/backfill_csi.py --local-dir data/raw/continuation/csi
     python scripts/backfill_csi.py
 
-The complete requested three-roster collection must validate before release
-evidence is replaced. Raw vendor dates remain attributed fields only.
+The three lists must all pass the checks before the saved table is replaced. CSI dates are
+kept as text and never used as listing dates.
 """
 from __future__ import annotations
 

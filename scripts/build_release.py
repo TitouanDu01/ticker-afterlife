@@ -9,24 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from ticker_afterlife import build, quality, config  # noqa: E402
 
 
-def apply_reviewed_venue_clock(tables):
-    """Reapply the bounded six-pair native-clock policy on future rebuilds."""
-    import json
-    import resolve_latest_venue_ambiguity_20261115 as venue_review
-    contract_path = venue_review.STAGE / "venue_contract.json"
-    if not contract_path.exists():
-        return tables
-    contract = json.loads(contract_path.read_text(encoding="utf-8"))
-    if contract["code_sha256"] != venue_review.sha(Path(venue_review.__file__)):
-        raise RuntimeError("Registered venue-clock policy code changed; review before rebuilding")
-    fingerprints = venue_review.fingerprints(config.DATA)
-    matches = {key: fingerprints[key] == contract["input_fingerprints"][key] for key in venue_review.PAIRS}
-    tables["identity"], changed, skipped = venue_review.restate_frame(tables["identity"], contract["decisions"], matches)
-    print(f"Native venue-clock policy: {len(changed)} reviewed pairs; {len(skipped)} changed-input pairs await new review")
-    return tables
-
 if __name__ == "__main__":
-    tables = apply_reviewed_venue_clock(build.build())
+    tables = build.build()
     report = quality.audit_tables(tables)
     if not report["passed"]:
         candidate = config.RAW / "quarantine" / "release_candidate"

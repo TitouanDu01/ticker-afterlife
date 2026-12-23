@@ -1,8 +1,7 @@
-"""CSI public stock metadata: undated inventory, never ticker ownership dates.
+"""CSI stock lists: tickers, names and status, without usable dates.
 
-The current symbol can label a series that predates a rename. CSI dates also
-contain observed factual anomalies. Preserve vendor coverage text separately
-from blank identity dates and keep the vendor-local number distinct from CIK.
+CSI shows the current ticker for a whole price series, even before a rename, and some of its
+dates are wrong. The dates are kept as text only, and the CSI number is never used as a CIK.
 """
 from __future__ import annotations
 

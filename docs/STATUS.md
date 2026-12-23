@@ -1,90 +1,37 @@
 # Data status
 
-Last source-update run: **2026-11-13T15:21:48+00:00**
+Most recent listing in the table: 2026-12-18.
 
-Last audited local rebuild: **2026-11-15T05:21:50.262487+00:00**
+NYSE and NASDAQ common stocks and ADRs, the tables shown on the site.
 
-Latest release audit: **2026-11-16T17:31:03+00:00**
+| | |
+|---|---:|
+| Stocks, dead or alive (one permanent ID each) | 26,694 |
+| Stocks no longer listed | 21,392 (80%) |
+| Ticker periods (one stock, one ticker, two dates) | 31,574 |
+| Different tickers | 25,766 |
+| Tickers held by at least two different stocks | 3,817 |
+| Free tickers ranked by the model | 16,150 |
 
-| Measure | Value |
-|---|---|
-| Ticker x issuer periods | 84,926 |
-| Distinct tickers | 66,844 |
-| Tickers used by 2+ different companies | 10,952 |
-| Periods open in the release | 15,895 |
-| Dated events | 354,661 |
-| Changes detected in this run | 22 |
+## Weak points
 
-## Project scope: stocks on the NYSE or the NASDAQ
+| | |
+|---|---:|
+| Periods starting before 1993 | 7,947 |
+| Periods known from one source only | 15,657 (50%) |
+| Ended periods without a known reason | 13,251 (50%) |
 
-| Measure | Value |
-|---|---|
-| Periods in scope | 30,985 |
-| Tickers in scope | 25,451 |
-| Issuers in scope | 23,372 |
-| In-scope periods open in the release | 5,620 |
-| In-scope periods starting before 1993 | 7,735 |
-| Periods with unknown exchange or security type | 12,446 |
-| Periods on another venue (OTC, NYSE American, Arca, Cboe) | 22,244 |
-| Other securities (funds, warrants, units, preferred) | 19,251 |
+## Model
 
-## Run log
+| | AUC (95% interval) | Average precision | Taken in the first 100 | Taken in the first 400 |
+|---|---:|---:|---:|---:|
+| **This model** | 0.76 (0.75 to 0.78) | 0.014 | 3.0 | 8.5 |
+| Shortest tickers first | 0.59 | 0.005 | 1.3 | 3.3 |
+| Most common in English texts first | 0.65 | 0.008 | 1.4 | 5.6 |
+| Freed most recently first | 0.48 | 0.003 | 0.1 | 0.5 |
+| Logistic regression, same variables | 0.74 | 0.013 | 2.9 | 6.8 |
+| Random order | 0.50 | 0.004 | 0.4 | 1.5 |
 
-- sec_daily: 2026-11-13 stored (10414 rows)
-- nasdaq_daily: 2026-11-13 stored (13248 rows)
-- massive: no key, skipped
-- nasdaq_symbol_changes: 5 new
-- finra_daily_list: 135 new events
-- FAILED sec_forms: FetchError: GET www.sec.gov/Archives/edgar/daily-index/2026/QTR4/form.20261111.idx failed: HTTP 403
-- eoddata: 42 recent changes, 42 new
-- tiingo: 70847 new events
-- kibot: weekly inventory refresh runs on Mondays
-- alpaca: no keys, skipped
-- rr_symbols: 2026-11-13 stored (7232 rows)
-- regsho: 0 new daily lists
-- finra_shvol: traded-day runs updated
+Test: 2023-01-01 to 2026-06-30. 198,695 rows, of which 748 were followed by a new holder within three months. Taken in the first 100: tickers really taken among the 100 ranked first, average per quarter. AUC: how often a ticker that was taken is ranked above one that was not (0.50 is a coin flip). Average precision: high when the tickers really taken are near the top of the list.
 
-## Discovery inventory
-
-- Unique evidenced or observed tickers: 101,104
-- Evidence-only tickers: 34,260
-- Unconfirmed vendor-delisted flags: 13,754
-
-Inventory counts do not establish exhaustive market coverage or confirmed delistings.
-
-## Additional evidence and reviewed security examples
-
-- SEC settlement evidence envelopes: 198,478
-- Symbols in these envelopes: 42,085
-- CUSIPs in these envelopes: 44,751
-- Reviewed security events: 20
-- Bounded security/venue episodes: 11
-- Primary-verified issuer-scoped ticker exclusions: 1
-
-Settlement observations are not trading records. Curated security examples do not constitute a complete security master or an independent benchmark.
-
-## Historical document additions
-
-- Attributed publication claims: 14,493
-- Distinct symbols in these claims: 11,931
-
-Mailing-list inventories and NMS status notices add discovery evidence. They do not establish CIKs, complete listing histories or trading boundaries.
-
-## Bounded primary NYSE action sample
-
-- Accepted action claims: 367
-- Distinct symbols in these claims: 353
-
-Effective action dates are distinct from source-update and original publication clocks. Complex symbols remain quarantined and the bounded queries do not establish complete exchange history.
-
-## Verified SEC additions — 15 November 2026
-
-Integrated at **2026-11-15T03:56:29.470117+00:00**. Reviewed all 542 raw-symbol leads; 530 were already known after spelling normalization. Admitted 500 current associations, including seven actual new symbols; retained 42 unresolved leads. Nine filing-date observations are separate from current retrieval dates. Old full sec_daily runs remain unchanged.
-
-[Source integration and graph](VERIFIED_SEC_INTEGRATION_20261115.md). [Historical coverage and its limits](HISTORICAL_COVERAGE_EXPLAINED.md).
-
-## Fresh external-exchange ML study
-
-NYSE American/AMEX test: ML 61/65 source-CIK agreements versus 59/65 for the DEV-selected same-candidate rule. This is a new exchange cohort, not a direct improvement percentage over the earlier NYSE/Nasdaq test. Abstentions never count as issuer-correct; source agreement is not independently verified legal/security identity.
-
-[Frozen protocol, results and graph](../data/experiments/contextual_issuer_pilot_v2/report.md).
+This page is written by `scripts/write_status.py`.

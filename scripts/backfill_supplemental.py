@@ -1,7 +1,7 @@
-"""Collect public equity inventories without manufacturing identity intervals.
+"""Download the Kibot instrument lists (tickers and names, no listing dates).
 
     python scripts/backfill_supplemental.py --local-dir data/raw/supplemental
-    python scripts/backfill_supplemental.py  # online; bounded HTTP retries
+    python scripts/backfill_supplemental.py
 """
 from __future__ import annotations
 

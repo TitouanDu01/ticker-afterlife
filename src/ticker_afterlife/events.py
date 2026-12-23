@@ -39,7 +39,7 @@ def _normalize(frame: pd.DataFrame, source: str) -> pd.DataFrame:
         retrospective = out["reason"].str.fullmatch(r"archived page cdx_stockanalysis", case=False)
         mask = retrospective & out["event_type"].eq("symbol_change")
         out.loc[mask, "event_type"] = "symbol_change_unconfirmed"
-        # A bounded audit can retain individual unsupported secondary claims
+        # The manual review lists secondary claims that nothing supports,
         # without changing the native store or trusting them as exact actions.
         reference = config.DATA / "reference/secondary_event_quarantine.csv"
         if reference.exists():

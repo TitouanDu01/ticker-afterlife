@@ -1,4 +1,4 @@
-"""Check release invariants and write reproducible coverage diagnostics.
+"""Check the built tables: no overlap, no impossible date, no missing key. Writes quality_report.json.
 
     python scripts/check_quality.py
     python scripts/check_quality.py --check-only

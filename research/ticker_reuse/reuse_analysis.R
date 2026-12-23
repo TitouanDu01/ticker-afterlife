@@ -28,7 +28,6 @@ r$is_word <- as.integer(r$is_word == "True" | r$is_word == "TRUE" | r$is_word ==
 r$length_group <- factor(ifelse(r$length <= 2, "1-2", as.character(r$length)), levels = c("4", "1-2", "3", "5"))
 r$holder_kind <- relevel(factor(r$holder_kind), ref = "operating_company")
 r$holder_nyse <- as.integer(r$holder_exchange %in% c("NYSE", "NYSE American", "NYSE Arca"))
-r$ticker_change <- as.integer(r$end_reason == "ticker_change")
 r$log_holder_years <- log1p(pmax(r$holder_years, 0))
 r$prior_holders <- pmin(r$n_prior_holders, 3)
 r$year <- (r$release_year - 2004) / 10
@@ -60,7 +59,7 @@ km_plot("holder_kind", "Last holder", "km_holder.png")
 
 # ---- Cox model --------------------------------------------------------------------
 form <- Surv(years, reused) ~ length_group + is_word + zipf + vowel_share + holder_kind + holder_nyse +
-  log_holder_years + prior_holders + ticker_change + year
+  log_holder_years + prior_holders + year
 cox_base <- coxph(form, data = train)
 c_cox_base <- concordance(cox_base, newdata = test)$concordance
 form <- update(form, . ~ . + has_prior_gap + log_prior_gap + log_free_same_length)
@@ -71,7 +70,7 @@ c_len <- concordance(cox_len, newdata = test)$concordance
 
 # ---- Random survival forest -------------------------------------------------------
 vars_base <- c("length", "is_word", "zipf", "vowel_share", "holder_kind", "holder_nyse", "log_holder_years",
-               "prior_holders", "ticker_change", "year")
+               "prior_holders", "year")
 rsf_base <- rfsrc(Surv(years, reused) ~ ., data = train[, c("years", "reused", vars_base)],
                   ntree = 300, nodesize = 20, seed = -7)
 c_rsf_base <- concordance(Surv(test$years, test$reused) ~ predict(rsf_base, newdata = test[, vars_base])$predicted,

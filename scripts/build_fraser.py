@@ -1,11 +1,9 @@
-"""FRASER OCR rows (1928-1985) -> unverified archival name evidence.
-
-Cache inputs stay unchanged. Publication months and OCR section labels never
-establish listing dates, verified exchanges, or continuous issuer ownership.
-There are no ticker mappings in this archive. Whole-name reference matches are
-candidate identifiers requiring independent corroboration.
+"""Rows of the Bank and Quotation Record (FRASER scans, 1928-1985) -> company names by month.
 
     python scripts/build_fraser.py
+
+These pages give names but no tickers. A month of publication is not a listing date, so the
+rows only show that a name existed at that time.
 """
 from __future__ import annotations
 

@@ -1,9 +1,9 @@
-"""Diagnose an external secondary delisting reference; never ingest its claims.
+"""Compare the last day of each ticker with an outside list of 478 delistings (Quotelinks).
 
     python scripts/evaluate_delistings.py
 
-The reference is the attributed Quotelinks 478-company CSV. Primary exchange
-adjudications remain separate. Outputs are diagnostics, not population accuracy.
+The list is used only for this check, never to build the table. It covers large recent
+companies, so the result is not an accuracy rate for the whole table.
 """
 from __future__ import annotations
 

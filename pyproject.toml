@@ -1,13 +1,19 @@
 [project]
 name = "ticker-afterlife"
 version = "0.1.0"
-description = "Point-in-time US ticker identity: who used a ticker when, and audits for identity errors in financial datasets"
+description = "Who held each US stock ticker, and when"
+readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["pandas>=2.0", "pyarrow>=14", "requests>=2.31", "scikit-learn>=1.3", "rapidfuzz>=3.0"]
+dependencies = ["pandas>=2.0,<3", "pyarrow>=14", "requests>=2.31", "scikit-learn>=1.3", "rapidfuzz>=3.0"]
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
-research = ["openpyxl>=3.1", "tabulate>=0.9", "lxml>=5", "pypdf>=5", "matplotlib>=3.7", "cryptography>=41", "xgboost>=2"]
+# collection and daily scripts
+research = ["openpyxl>=3.1", "tabulate>=0.9", "lxml>=5", "pypdf>=5", "matplotlib>=3.7", "xgboost>=2",
+            "pyyaml>=6", "beautifulsoup4>=4.12", "pymupdf>=1.24", "wordfreq>=3", "numba>=0.60"]
+# training of the reuse model (research/ticker_reuse) and the two pilots
+model = ["scikit-survival>=0.23", "lifelines>=0.28", "xgboost>=2", "lightgbm>=4", "scikit-learn>=1.4",
+         "torch>=2", "nbconvert>=7", "ipykernel>=6"]
 
 [build-system]
 requires = ["setuptools>=68"]

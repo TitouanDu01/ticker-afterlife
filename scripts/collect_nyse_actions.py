@@ -1,9 +1,8 @@
-"""One bounded NYSE CorpAx acquisition, evidence only; no release publication.
+"""Download a sample of NYSE corporate actions (symbol changes, listings, removals).
 
-Defaults to three pages; an explicit bounded continuation permits five pages per
-predefined range. Nine network attempts across the
-cache lifetime; at least five seconds between requests. No retry after 403/429.
-Use --offline for byte-verified deterministic reconstruction of the staging data.
+Three pages by default, at least five seconds between requests, no retry after a 403 or 429.
+--offline parses the pages already on disk. Results go to a working folder; the published
+tables do not change.
 """
 from __future__ import annotations
 
@@ -22,8 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from ticker_afterlife.sources import nyse_actions as nyse
 
-DEFAULT_STAGE = ROOT / "data/raw/continuation/2026-11-14-round3-nyse"
-DEFAULT_BASELINE = ROOT / "data/raw/continuation/2026-11-14-round3-root/baseline/universe.parquet"
+DEFAULT_STAGE = ROOT / "data/raw/nyse_actions"
+DEFAULT_BASELINE = ROOT / "data/release/universe.parquet"
 
 
 def sha(raw: bytes) -> str:

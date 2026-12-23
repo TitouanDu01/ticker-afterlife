@@ -27,7 +27,8 @@ CACHE = HERE / "private_fit_rows.parquet"
 
 def rows_with_private() -> pd.DataFrame:
     d = pd.read_parquet(HERE / "dynamic_rows.parquet")
-    if CACHE.exists():
+    fresh = CACHE.exists() and CACHE.stat().st_mtime >= (HERE / "dynamic_rows.parquet").stat().st_mtime
+    if fresh:
         f = pd.read_parquet(CACHE)
     else:
         rel = pd.read_parquet(HERE / "releases_plus.parquet")[["ticker", "release_day", "holder_cik"]]

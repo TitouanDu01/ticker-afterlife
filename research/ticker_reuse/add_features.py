@@ -1,4 +1,6 @@
-"""More variables for each released ticker, all known on the release day (no look-ahead).
+"""More variables for each released ticker, all known on the release day, with two small exceptions:
+the industry code and the state are the current values of the SEC, which keeps no history of them, and about
+40 of the 19,000 releases carry the name the company took afterwards.
 
 Reads releases.parquet (make_dataset.py) and writes releases_plus.parquet.
 
@@ -10,7 +12,6 @@ Groups of variables
             before is a dead shell).
 - profile : SIC industry division, Delaware / foreign incorporation, years since first filing.
 - fame    : was the ticker in the S&P 500, S&P 400/600, Nasdaq-100 or Dow Jones with this holder.
-- climate : new listed periods and releases in the 90 days before, IPOs (Ritter) in the year before.
 - symbol  : ticker = initials of the holder's name, repeated letter, letter rarity, number of
             listed tickers alive on the release day with the same first two letters, years since
             the ticker was first seen, total years it was held.
@@ -22,19 +23,22 @@ XBRL comes from the SEC bulk file companyfacts.zip (local copy; path in COMPANYF
 from __future__ import annotations
 
 import json
+import os
 import re
 import zipfile
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+from make_dataset import LAST_DAY, LISTED, periods
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RELEASE = ROOT / "data" / "release"
-COMPANYFACTS = Path(r"C:/Users/barou/market_data/edgar/bulk/companyfacts.zip")
-LISTED = {"NYSE", "NASDAQ", "NYSE American", "NYSE Arca", "Cboe"}
-WINDOW_DAYS = 90
+READERS = 5
+COMPANYFACTS = Path(os.environ.get("COMPANYFACTS", ROOT / "data" / "raw" / "companyfacts.zip"))   # SEC bulk file, 1.3 GB
 
 CONCEPTS = {  # output name -> (taxonomy, [concepts in order of preference], unit)
     "public_float": ("dei", ["EntityPublicFloat"], "USD"),
@@ -62,25 +66,16 @@ SIC_DIVISION = [(100, 999, "agri"), (1000, 1499, "mining"), (1500, 1799, "constr
 
 # ----------------------------------------------------------------- size (XBRL)
 def _facts_for(raw: dict) -> dict[str, list[tuple[str, str, float]]]:
-    """name -> [(filed, end, value)] for the concepts above, all units merged."""
+    """name -> one list of (filed, end, value) per concept above, in the order of preference."""
     out = {}
     facts = raw.get("facts", {})
     for name, (tax, concepts, unit) in CONCEPTS.items():
-        rows = []
-        for concept in concepts:
-            node = facts.get(tax, {}).get(concept, {}).get("units", {}).get(unit, [])
-            rows += [(f.get("filed", ""), f.get("end", ""), float(f["val"])) for f in node
-                     if f.get("val") is not None and f.get("filed")]
-            if rows:
-                break
-        out[name] = sorted(rows)
+        nodes = [facts.get(tax, {}).get(concept, {}).get("units", {}).get(unit, []) for concept in concepts]
+        out[name] = [sorted((f["filed"], f.get("end", ""), float(f["val"])) for f in node if f.get("val") is not None and f.get("filed")) for node in nodes]
     return out
 
 
-def load_xbrl(ciks: set[str]) -> dict[str, dict]:
-    if not COMPANYFACTS.exists():
-        print("companyfacts.zip missing: size variables left empty")
-        return {}
+def read_facts(ciks: list[str]) -> dict[str, dict]:
     out = {}
     with zipfile.ZipFile(COMPANYFACTS) as z:
         names = set(z.namelist())
@@ -91,6 +86,15 @@ def load_xbrl(ciks: set[str]) -> dict[str, dict]:
     return out
 
 
+def load_xbrl(ciks: set[str]) -> dict[str, dict]:
+    if not COMPANYFACTS.exists():           # never go on without it: the size of every company would be empty
+        raise SystemExit(f"{COMPANYFACTS} is missing, see README.md")
+    ciks = sorted(ciks)
+    with ProcessPoolExecutor(READERS) as pool:
+        parts = pool.map(read_facts, [ciks[i::READERS] for i in range(READERS)])
+    return {cik: facts for part in parts for cik, facts in part.items()}
+
+
 def size_features(r: pd.DataFrame) -> pd.DataFrame:
     ciks = {c for c in r["holder_cik"] if c.isdigit()}
     xbrl = load_xbrl(ciks)
@@ -99,7 +103,9 @@ def size_features(r: pd.DataFrame) -> pd.DataFrame:
         facts = xbrl.get(cik, {})
         row, last_filed = {}, ""
         for name in CONCEPTS:
-            known = [f for f in facts.get(name, []) if f[0] <= day and f[1] <= day]
+            # only what was filed that day, and the concept that the company used last (the first of the list if there are two)
+            by_concept = ([f for f in filed if f[0] <= day and f[1] <= day] for filed in facts.get(name, []))
+            known = max((k for k in by_concept if k), key=lambda k: k[-1][1], default=[])
             row[name] = known[-1][2] if known else np.nan
             if known:
                 last_filed = max(last_filed, known[-1][0])
@@ -174,26 +180,6 @@ def fame_features(r: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-# ----------------------------------------------------------------- market climate
-def climate_features(r: pd.DataFrame, identity: pd.DataFrame) -> pd.DataFrame:
-    listed = identity[identity["exchange_group"].isin(LISTED)]
-    starts = np.sort(pd.to_datetime(listed["valid_from"], errors="coerce").dropna().to_numpy())
-    rel_days = np.sort(pd.to_datetime(r["release_day"]).to_numpy())
-    ipos = pd.read_parquet(RELEASE / "ritter_ipos.parquet", columns=["date"])
-    ipo_days = np.sort(pd.to_datetime(ipos["date"], errors="coerce").dropna().to_numpy())
-    day = pd.to_datetime(r["release_day"]).to_numpy()
-    win = np.timedelta64(WINDOW_DAYS, "D")
-
-    def count(sorted_days, lo, hi):
-        return np.searchsorted(sorted_days, hi, "right") - np.searchsorted(sorted_days, lo, "left")
-
-    out = pd.DataFrame(index=r.index)
-    out["new_listings_90d"] = count(starts, day - win, day)
-    out["releases_90d"] = count(rel_days, day - win, day) - 1
-    out["ipos_365d"] = count(ipo_days, day - np.timedelta64(365, "D"), day)
-    return out
-
-
 # ----------------------------------------------------------------- symbol
 def initials(name: str) -> tuple[str, str]:
     words = [w for w in re.sub(r"[^A-Z0-9 ]", " ", (name or "").upper()).split() if w not in GENERIC]
@@ -212,7 +198,7 @@ def symbol_features(r: pd.DataFrame, identity: pd.DataFrame) -> pd.DataFrame:
     listed = identity[identity["exchange_group"].isin(LISTED) & identity["ticker"].str.match(r"^[A-Z]{1,5}$")]
     listed = listed.assign(vf=listed["valid_from"], vt=listed["valid_to"].fillna("").replace("", "9999-12-31"))
     first_seen = identity.groupby("ticker")["valid_from"].min()
-    held = identity.assign(vt=identity["valid_to"].fillna("").replace("", "2026-11-14"))
+    held = identity.assign(vt=identity["valid_to"].fillna("").replace("", LAST_DAY))
     by_prefix = {p: g[["vf", "vt"]].to_numpy() for p, g in listed.groupby(listed["ticker"].str[:2])}
     by_ticker = {t: g[["valid_from", "vt"]].to_numpy() for t, g in held.groupby("ticker")}
     neigh, age, years = [], [], []
@@ -236,14 +222,11 @@ def symbol_features(r: pd.DataFrame, identity: pd.DataFrame) -> pd.DataFrame:
 
 def main() -> None:
     r = pd.read_parquet(HERE / "releases.parquet")
-    identity = pd.read_parquet(RELEASE / "identity.parquet",
-                               columns=["ticker", "valid_from", "valid_to", "exchange_group"])
-    identity["valid_to"] = identity["valid_to"].fillna("")
+    identity = periods(pd.read_parquet(RELEASE / "identity.parquet"))
     parts = [r, size_features(r), profile_features(r), fame_features(r),
-             climate_features(r, identity), symbol_features(r, identity)]
+             symbol_features(r, identity)]
     out = pd.concat(parts, axis=1)
     out.to_parquet(HERE / "releases_plus.parquet", index=False)
-    out.to_csv(HERE / "releases_plus.csv", index=False)
     cov = out[["has_xbrl", "public_float", "float_per_share", "assets", "famous"]].notna().mean()
     print(f"{len(out)} releases, {out.shape[1]} columns")
     print("XBRL found:", round(out["has_xbrl"].mean(), 3), "| public float known:", round(out["public_float"].notna().mean(), 3),

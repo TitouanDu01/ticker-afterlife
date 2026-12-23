@@ -1,4 +1,4 @@
-"""Report overlapping source attribution and evidence-link review priorities.
+"""Which sources support which periods, and which periods to check first.
 
     python scripts/source_diagnostics.py
     python scripts/source_diagnostics.py --release-dir PATH --output-dir PATH

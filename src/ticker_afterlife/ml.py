@@ -1,17 +1,14 @@
-"""Entity resolution: is name A (no CIK) the same issuer as name B (with CIK)?
+"""Name matching: is name A (no CIK) the same company as name B (with CIK)?
 
-Labels come for free from sources that carry a CIK:
-  positive  = Massive name and SEC name of the same CIK at the same date
+The answers come from sources that carry a CIK:
+  positive  = Massive name and SEC name of the same CIK on the same date
   hard neg. = names of two different CIKs that used the same ticker (ticker reuse)
-  near neg. = names of two different CIKs that share their first name token
+  near neg. = names of two different CIKs that share their first word
   easy neg. = random different CIKs
-Evaluation: split CIKs first, then hold out each unordered pair of issuer folds.
-Every pair is scored once; both endpoint issuers are excluded from its training
-set. Up to k(k+1)/2 fits avoid the earlier selection bias caused by dropping
-cross-fold negatives. This is retrospective cold-start entity matching, not a
-temporal trading backtest. Training-set size varies by held-out fold pair.
-Models: the rule used by the build (name_score >= 0.80), logistic regression,
-gradient boosting. The chosen model's parameters are saved as JSON (no pickle).
+The CIKs are split into folds, and a pair is scored by a model that has seen neither of its
+two companies. Every pair is scored once.
+Models: the rule used by the build (name_score >= 0.80), logistic regression, gradient
+boosting. The parameters of the chosen model are saved as JSON.
 """
 from __future__ import annotations
 

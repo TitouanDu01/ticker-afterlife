@@ -1,98 +1,136 @@
-"""Daily watchlist for the site: which free tickers are likely to be taken again soon?
+"""Watchlist of the site: the free tickers most likely to be taken again in the next three months.
 
-Reads the frozen model of research/ticker_reuse/predict_now.py (watch/) and scores every
-symbol still free, as of today. The model does not read SEC filings that name the symbol.
-Only the time-moving variables are recomputed each day: years since the symbol was freed, and
-the big private companies whose name fits it on that day (unicorns from the Wikipedia list,
-companies raising money on SEC Form D). Symbols that a new company has taken since the freeze leave the list and go to a
-"taken since" table, with the score the model gave them the day before.
+The model does not change (research/ticker_reuse/predict_now.py, folder watch/). Each day this script
+recomputes the variables that move with time (years since the ticker was freed, companies about to list
+whose name gives it...), scores every ticker still free, and explains the score by group of variables.
 
-Output: site/watchlist.json (read by site/index.html).
+A ticker leaves the list when any company or fund has it, on any market. Those that started
+trading on an exchange after the last day of the training data go to "taken since", with the rank the
+model gives them the day before. Only those taken after the day the model was finished ("fixed_on")
+are a real forecast.
 
-    python scripts/build_watchlist.py            (after build_ml_export.py when the data is fresh)
+Output: site/watchlist.json (the first of the ranking, read by site/index.html) and site/free.json
+(every free ticker, for the tool that looks for a ticker that fits a name).
+
+    python scripts/build_watchlist.py            (after the identity table is rebuilt)
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
-from datetime import date, timedelta
+import sys
+from datetime import date
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import xgboost as xgb
 
 ROOT = Path(__file__).resolve().parents[1]
-WATCH = ROOT / "research" / "ticker_reuse" / "watch"
-RESULTS = ROOT / "research" / "ticker_reuse" / "results_unicorn.json"
 RESEARCH = ROOT / "research" / "ticker_reuse"
+sys.path[:0] = [str(RESEARCH), str(ROOT / "src")]
+
+import live  # noqa: E402
+import private_fit as pf  # noqa: E402
+import reasons  # noqa: E402
+import unicorn_fit as uf  # noqa: E402
+from make_dataset import LISTED, MIN_TRADED_DAYS, holder_kind, load_runs, same_name, units_trade  # noqa: E402
+from ticker_afterlife.permanent_id import clean_name  # noqa: E402
+
+WATCH = RESEARCH / "watch"
+RESULTS = RESEARCH / "results_test.json"
+LABEL_CHECK = {"n": 100, "wrong": 2}          # 100 answers drawn at random and compared with outside sources, December 2026
 UNICORNS = RESEARCH / "unicorns.parquet"
-N_UNICORNS = 120
-PERIODS = ROOT / "data" / "public" / "ml" / "stock_periods.parquet"
-SITE_DATA = ROOT / "site" / "data.json"
+START_OF_NAME = "start of the name or initials"
+IDENTITY = ROOT / "data" / "release" / "identity.parquet"
+RUNS = ROOT / "data" / "release" / "finra_traded_runs.parquet"
+STOCKS = ROOT / "data" / "public" / "ml" / "stock_periods.parquet"
 OUT = ROOT / "site" / "watchlist.json"
-TOP = 400
+OUT_FREE = ROOT / "site" / "free.json"
 FORM_D = WATCH / "form_d.parquet"          # copy of research/ticker_reuse/form_d.parquet (SEC Form D)
+TOP, N_UNICORNS, N_PRIVATE = 400, 120, 80
+MIN_CHANCE = 0.01                          # below, a name fits by chance
+RECENT_DAYS = 10                           # traded in the last days: in use, whatever the lists say
+SEEN_DAYS = 60
 BIG = 100e6
-N_PRIVATE = 80
+KINDS = {"operating_company": "company", "fund": "fund", "spac": "spac"}
 # shown list only: insurers' separate accounts, bank and finance vehicles, LLCs rarely list as such
 NOT_LISTABLE = {"Insurance", "Investing", "Pooled Investment Fund", "Other Banking and Financial Services",
                 "Commercial Banking", "REITS and Finance", "Commercial", "Residential", "Other Real Estate"}
 NOT_A_COMPANY = re.compile(r"\b(ACCOUNT|INSURANCE|L\.?L\.?C|LLP|FUNDING|HOLDCO|PARENT|TOPCO|BIDCO|MIDCO)\b", re.I)
 
 
-def load_periods() -> pd.DataFrame:
-    """Stock periods from the fresh export, or from the committed site data when the export is absent."""
-    if PERIODS.exists():
-        p = pd.read_parquet(PERIODS, columns=["ticker", "issuer_name", "valid_from"])
-        return p.rename(columns={"issuer_name": "name"})
-    d = json.loads(SITE_DATA.read_text(encoding="utf-8"))
-    p = pd.DataFrame(d["rows"], columns=d["cols"])[["ticker", "name", "from"]]
-    return p.rename(columns={"from": "valid_from"})
+def shown(name) -> str:
+    return " ".join(str(name).replace("\ufffd", "").split())
 
 
-def research_modules():
-    import sys
-    sys.path.insert(0, str(RESEARCH))
-    import private_fit as pf
-    import unicorn_fit as uf
-    return pf, uf
+# ---------- who holds a ticker now ----------
+
+def recent_runs(runs: pd.DataFrame) -> pd.DataFrame:
+    """Tickers traded on an exchange in the last days of the FINRA files, with their first day."""
+    r = runs[(runs["venue"] == "listed") & (runs["n_days"] >= MIN_TRADED_DAYS)]
+    last = pd.to_datetime(r["last_date"])
+    end = pd.to_datetime(runs["last_date"]).max()
+    return r[last >= end - pd.Timedelta(days=RECENT_DAYS)].sort_values("first_date").drop_duplicates("ticker", keep="last")
 
 
-def features(free: pd.DataFrame, day: pd.Timestamp, prep: dict, u_table=None) -> pd.DataFrame:
-    """Model inputs on `day`: static features, years free, fitting unicorns and Form D companies."""
-    pf, uf = research_modules()
-    x = free.copy().reset_index(drop=True)
-    x["years_free"] = (day - pd.to_datetime(x["release_day"])).dt.days / 365.25
-    x["day"] = day
-    need = set(prep["features"])
-    if need & set(uf.FEATURES):
-        x = pd.concat([x, uf.compute(x, "day", u_table)], axis=1)
-    if need & set(pf.FEATURES):
-        f = pf.compute(x[["ticker", "day", "holder_cik"]], "day", "holder_cik")
-        x = pd.concat([x, f.reset_index(drop=True)], axis=1)
-    return x
+def seen_again(runs: pd.DataFrame, released: dict[str, str]) -> set[str]:
+    """Tickers with an exchange trade after their release and in the last two months: rights and warrants that seldom trade."""
+    r = runs[runs["venue"].eq("listed") & runs["ticker"].isin(released)]
+    last = r["last_date"].astype(str).str[:10]
+    since = str((pd.Timestamp(runs["last_date"].astype(str).max()) - pd.Timedelta(days=SEEN_DAYS)).date())
+    return set(r.loc[(last > r["ticker"].map(released)) & (last >= since), "ticker"])
 
 
-def score(free: pd.DataFrame, day: pd.Timestamp, booster, prep: dict, u_table=None) -> np.ndarray:
-    x = features(free, day, prep, u_table)[prep["features"]]
-    for c in prep["cont"]:
-        x[c] = x[c].clip(prep["lo"][c], prep["hi"][c])
-    return booster.predict(xgb.DMatrix(x))
+def split(free: pd.DataFrame, identity: pd.DataFrame, runs: pd.DataFrame, names: pd.DataFrame, frozen: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """(still free, taken on an exchange since the freeze). Tickers in use in any other way are left out."""
+    released = dict(zip(free["ticker"], free["release_day"].astype(str).str[:10]))
+    d = identity[identity["ticker"].isin(released)].copy()
+    d["valid_to"] = d["valid_to"].fillna("")
+    later = d[d["valid_from"] > d["ticker"].map(released)].sort_values("valid_from")
+    trading = recent_runs(runs[runs["ticker"].isin(released)]).set_index("ticker")["first_date"].astype(str).str[:10]
+    in_use = set(d.loc[d["valid_to"].eq(""), "ticker"]) | set(later.loc[later["exchange_group"].isin(LISTED), "ticker"]) | set(trading.index) | seen_again(runs, released)
+
+    started = trading[trading > frozen]
+    names = names.sort_values("last_seen").drop_duplicates("ticker", keep="last").set_index("ticker")
+    new = names.reindex(started.index).dropna(subset=["name"])           # the daily exchange list names funds too
+    new = pd.DataFrame({"ticker": new.index, "on": started[new.index].to_numpy(),
+                        "by": [re.sub(r"\s+-?\s*(?:Class [A-Z] )?(?:Common Stock|Ordinary Shares).*$", "", n) for n in new["name"]],
+                        "by_kind": [KINDS.get(holder_kind(t, "warrant" if "Warrant" in n else "unit" if "Units" in n else "", n), "other")
+                                    for t, n in zip(new["sec_type"].fillna(""), new["name"])]})
+    taken = free.merge(new, on="ticker")
+    # the same company coming back is not a reuse, as in the training data
+    other = [clean_name(a) != clean_name(b) and not same_name(a, b) for a, b in zip(taken["holder_name"], taken["by"])]
+    taken = taken[pd.Series(other, index=taken.index, dtype=bool)]
+    return free[~free["ticker"].isin(in_use)].reset_index(drop=True), taken
 
 
-def km_odds(free: pd.DataFrame, day: pd.Timestamp, km: dict) -> pd.DataFrame:
-    """Chance of a new holder within 1, 5 and 10 years, given the symbol is still free today."""
-    step = km["step_days"]
-    out = {f"p{h}y": [] for h in (1, 5, 10)}
-    held = (day - pd.to_datetime(free["release_day"])).dt.days.to_numpy()
-    for length, t0 in zip(free["length"].to_numpy(), held):
-        g = next(k for k, (lo, hi) in km["groups"].items() if lo <= length <= hi)
-        s = km["still_free"][g]
-        at = lambda t: s[min(int(t // step), len(s) - 1)]
-        for h in (1, 5, 10):
-            out[f"p{h}y"].append(round(1 - at(t0 + 365.25 * h) / max(at(t0), 1e-9), 4))
-    return pd.DataFrame(out, index=free.index)
+# ---------- scores ----------
+
+def score(free: pd.DataFrame, day: pd.Timestamp, model: list, prep: dict, u_table=None) -> np.ndarray:
+    x = live.compute(free, day, set(prep["features"]), u_table)
+    return live.predict(model, x[prep["features"]])
+
+
+def scoreboard(taken: pd.DataFrame, free: pd.DataFrame, model: list, prep: dict, u_table, known: list[dict] = ()) -> list[dict]:
+    """Rank of each ticker taken since the freeze, among all those free the day before.
+    `known`: the rows of the last run with the same model. A rank already given is not computed again."""
+    done = {(r["t"], r["on"], r["by"]): r for r in known}
+    rows, gone = [], dict(zip(taken["ticker"], taken["on"]))
+    old = [done.get((r.ticker, r.on, shown(r.by))) for r in taken.itertuples()]
+    rows += [r for r in old if r]
+    taken = taken[pd.Series([r is None for r in old], index=taken.index, dtype=bool)]   # keeps the columns when nothing was taken
+    pool = free[free["ticker"].map(lambda t: t in gone)]
+    still = free[~free["ticker"].isin(gone)]
+    for on, group in taken.groupby("on"):
+        day = pd.Timestamp(on) - pd.Timedelta(days=1)
+        waiting = pd.concat([still, pool[pool["ticker"].map(gone) >= on]], ignore_index=True)
+        p = pd.Series(score(waiting, day, model, prep, u_table), index=waiting["ticker"])
+        for r in group.itertuples():
+            rows.append({"t": r.ticker, "on": on, "by": shown(r.by), "kind": r.by_kind,
+                         "was": shown(r.holder_name), "rank": int((p > p[r.ticker]).sum()) + 1,
+                         "n_free": len(p), "p3m": round(float(p[r.ticker]), 4)})
+    return sorted(rows, key=lambda r: (r["on"], r["t"]), reverse=True)
 
 
 def unicorn_fits(still: pd.DataFrame, day: pd.Timestamp) -> tuple[list, dict, str | None]:
@@ -101,7 +139,6 @@ def unicorn_fits(still: pd.DataFrame, day: pd.Timestamp) -> tuple[list, dict, st
     ticker by model score), ticker -> fitting unicorns for the ranking rows, and the snapshot."""
     if not UNICORNS.exists():
         return [], {}, None
-    _, uf = research_modules()
     u = pd.read_parquet(UNICORNS)
     u = u[u["snapshot"] <= day]
     snap = u["snapshot"].max()
@@ -110,15 +147,15 @@ def unicorn_fits(still: pd.DataFrame, day: pd.Timestamp) -> tuple[list, dict, st
     by_t, listed = {}, []
     for r in u.itertuples():
         pre, let = uf.name_keys(r.name)
-        fits = [(k, "name starts with it") for k in pre if k in score_of and len(k) >= 2] + \
+        fits = [(k, START_OF_NAME) for k in pre if k in score_of and len(k) >= 2] + \
                [(k, "letters in order") for k in let if k in score_of]
         if not fits:
             continue
-        info = {"name": r.name, "val": r.valuation_bn, "country": r.country}
+        info = {"name": r.name, "val": r.valuation_bn}
         for k, how in fits:
             by_t.setdefault(k, []).append({**info, "how": how})
         # the plainest fit first: the start of the name, 3 letters or more, then the model's score
-        k, how = max(fits, key=lambda f: (f[1] == "name starts with it" and len(f[0]) >= 3, len(f[0]) >= 3,
+        k, how = max(fits, key=lambda f: (f[1] == START_OF_NAME and len(f[0]) >= 3, len(f[0]) >= 3,
                                           score_of[f[0]]))
         listed.append({**info, "t": k, "how": how, "p3m": round(float(score_of[k]), 4)})
     for k in by_t:
@@ -126,15 +163,13 @@ def unicorn_fits(still: pd.DataFrame, day: pd.Timestamp) -> tuple[list, dict, st
     return listed[:N_UNICORNS], by_t, str(snap.date())
 
 
-def private_pairs(still: pd.DataFrame, day: pd.Timestamp) -> tuple[list, dict]:
+def private_pairs(still: pd.DataFrame, day: pd.Timestamp, listed: set[str]) -> tuple[list, dict]:
     """Big private companies (Form D, >= USD 100M sold, no public filing yet) whose name fits a free
     ticker: first word or initials start with the ticker. Returns the list for the site (biggest
-    first, one line per company) and ticker -> its top 3 companies for the ranking rows."""
+    first, one line per company) and ticker -> its top 3 companies for the ranking rows.
+    A company whose name is in `listed` is on an exchange already, under another ticker."""
     if not FORM_D.exists():
         return [], {}
-    import sys
-    sys.path.insert(0, str(ROOT / "research" / "ticker_reuse"))
-    import private_fit as pf
     d = pd.read_parquet(FORM_D)
     pf_idx = pf.index(pf.prepare(d))
     free_t = set(still["ticker"])
@@ -144,7 +179,7 @@ def private_pairs(still: pd.DataFrame, day: pd.Timestamp) -> tuple[list, dict]:
         if not (2 <= len(t) <= pf.MAX_LEN and t.isalpha()) or t not in pf_idx:
             continue
         h = holder.get(t)
-        c = pf.candidates(t, day, pf_idx, n=3, holder=None if pd.isna(h) else int(h))
+        c = [x for x in pf.candidates(t, day, pf_idx, n=6, holder=None if pd.isna(h) else int(h)) if clean_name(x["name"]) not in listed][:3]
         if c:
             by_t[t] = c
             pairs += [{"t": t, **x} for x in c if x["sold"] >= BIG]
@@ -155,56 +190,81 @@ def private_pairs(still: pd.DataFrame, day: pd.Timestamp) -> tuple[list, dict]:
     return sorted(best.values(), key=lambda x: -x["sold"])[:N_PRIVATE], by_t
 
 
-def main() -> None:
+def coming(still: pd.DataFrame, day: pd.Timestamp) -> dict[str, list]:
+    """ticker -> the companies about to list that are most likely to choose it, from their name alone."""
+    m = live.matches(still, day)
+    m = m[m["p"] >= MIN_CHANCE].sort_values("p", ascending=False)
+    return {t: [{"name": shown(r.name_), "day": str(r.day.date()), "p": round(float(r.p), 3)} for r in g.head(3).itertuples()]
+            for t, g in m.rename(columns={"name": "name_"}).groupby("ticker")}
+
+
+def listed_names(identity: pd.DataFrame, names: pd.DataFrame) -> set[str]:
+    """Names of the companies on an exchange today, written the same way as in the archive."""
+    live = identity.loc[identity["valid_to"].fillna("").eq("") & identity["exchange_group"].fillna("").ne(""), "issuer_name"]
+    last = names[names["last_seen"] == names["last_seen"].max()]["name"].str.split(" - ").str[0]
+    return {clean_name(n) for n in [*live, *last.dropna()]} - {""}
+
+
+def write_free(still: pd.DataFrame, until: str) -> None:
+    rows = [[r.ticker, shown(r.holder_name), str(r.release_day)[:10], round(float(r.p3m), 4)]
+            for r in still.sort_values("p3m", ascending=False, kind="stable").itertuples()]
+    text = json.dumps({"until": until, "rows": rows}, separators=(",", ":"), ensure_ascii=False)
+    OUT_FREE.write_text(text, encoding="utf-8")
+
+
+def fingerprint() -> str:
+    """Changes when the model, its variables or its list of tickers do."""
+    files = ("model_1.json", "model_2.json", "model_3.json", "name_model.json", "name_clock.json", "free.parquet")
     prep = json.loads((WATCH / "prep.json").read_text(encoding="utf-8"))
-    km = json.loads((WATCH / "km.json").read_text(encoding="utf-8"))
-    booster = xgb.Booster()
-    booster.load_model(WATCH / "model.json")
-    free = pd.read_parquet(WATCH / "free.parquet")
-    today = pd.Timestamp(date.today())
+    settings = json.dumps({k: prep[k] for k in ("features", "data_cutoff")}).encode()
+    return hashlib.sha256(settings + b"".join((WATCH / f).read_bytes() for f in files)).hexdigest()[:12]
 
-    periods = load_periods()
-    first_new = (periods.merge(free[["ticker", "release_day"]], on="ticker")
-                 .query("valid_from > release_day").sort_values("valid_from").groupby("ticker").head(1))
-    taken = free.merge(first_new[["ticker", "name", "valid_from"]], on="ticker")
-    still = free[~free["ticker"].isin(set(taken["ticker"]))].reset_index(drop=True)
 
-    _, uf = research_modules()
+def main() -> None:
+    if not IDENTITY.exists():
+        sys.exit("data/release/identity.parquet is missing: run scripts/build_release.py first")
+    prep = json.loads((WATCH / "prep.json").read_text(encoding="utf-8"))
+    model = live.load_model()
+    today, frozen = pd.Timestamp(date.today()), prep["data_cutoff"]
+    identity, runs = pd.read_parquet(IDENTITY), pd.read_parquet(RUNS)
+    listed_at_freeze = pd.read_parquet(WATCH / "free.parquet")
+    exchange_list = load_runs("nasdaq_daily")
+    still, taken = split(listed_at_freeze, identity, runs, exchange_list, frozen)
+
+    still = still[~units_trade(still["ticker"], pd.Series(today, index=still.index), identity)].reset_index(drop=True)
+    taken = taken[~units_trade(taken["ticker"], pd.to_datetime(taken["on"]) - pd.Timedelta(days=1), identity)]
+
     u_table = uf.table() if UNICORNS.exists() else None
-    p3 = score(still, today, booster, prep, u_table)
-    still = pd.concat([still, km_odds(still, today, km)], axis=1)
-    still["p3m"] = p3
+    x = live.compute(still, today, set(prep["features"]), u_table)
+    inputs = x[prep["features"]]
+    still = still.assign(p3m=live.predict(model, inputs))
     unicorns, uni_by_t, uni_snap = unicorn_fits(still, today)
-    private, priv_by_t = private_pairs(still, today)
-    top = still.sort_values("p3m", ascending=False).head(TOP)
-    rows = [{"t": r.ticker, "p3m": round(float(r.p3m), 4), "p1y": r.p1y, "p5y": r.p5y, "p10y": r.p10y,
-             "freed": str(r.release_day)[:10], "was": " ".join(str(r.holder_name).split()),
-             "ex": r.holder_exchange or "", "why": r.end_reason, "unicorns": uni_by_t.get(r.ticker, []),
-             "private": priv_by_t.get(r.ticker, [])}
-            for r in top.itertuples()]
+    private, priv_by_t = private_pairs(still, today, listed_names(identity, exchange_list))
+    coming_by_t = coming(still, today)
+    top = still["p3m"].sort_values(ascending=False, kind="stable").head(TOP).index
+    why = reasons.explain(reasons.contributions(model, inputs.loc[top].reset_index(drop=True)), x.loc[top])
+    archive = set(pd.read_parquet(STOCKS, columns=["ticker"])["ticker"]) if STOCKS.exists() else set()
+    rows = [{"t": r.ticker, "p3m": round(float(r.p3m), 4), "freed": str(r.release_day)[:10],
+             "was": shown(r.holder_name), "ex": r.holder_exchange or "", "why": r.end_reason,
+             "kind": KINDS.get(r.holder_kind, "other"), "in_archive": r.ticker in archive, "reasons": given,
+             "unicorns": uni_by_t.get(r.ticker, []), "private": priv_by_t.get(r.ticker, []),
+             "coming": coming_by_t.get(r.ticker, [])}
+            for r, given in zip(still.loc[top].itertuples(), why)]
 
-    taken_rows = []
-    for r in taken.sort_values("valid_from", ascending=False).itertuples():
-        day_before = pd.Timestamp(r.valid_from) - timedelta(days=1)
-        one = free[free["ticker"] == r.ticker]
-        p = float(score(one.reset_index(drop=True), day_before, booster, prep, u_table)[0])
-        rank = int((p3 > p).sum()) + 1
-        taken_rows.append({"t": r.ticker, "on": str(r.valid_from)[:10], "by": " ".join(str(r.name).split()),
-                           "was": " ".join(str(r.holder_name).split()), "p3m": round(p, 4), "rank_today": rank})
-
-    res = json.loads(RESULTS.read_text(encoding="utf-8"))
-    test = res["sets"][prep["set"]]["test"]
-    payload = {"built": today.date().isoformat(), "frozen": prep["data_cutoff"], "n_free": int(len(still)),
-               "base_rate_3m": test["base_rate"],
-               "test": {k: test[k] for k in ("auc", "avg_precision", "base_rate", "n", "events")},
-               "model_set": prep["set"], "results": res["sets"], "protocol": res["protocol"],
-               "by_quarter": res.get("by_quarter"),
-               "rows": rows, "taken_since": taken_rows, "private": private, "unicorns": unicorns,
-               "unicorns_snapshot": uni_snap,
+    before = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    known = before.get("taken_since", []) if before.get("model_id") == fingerprint() else []
+    scores = {**json.loads(RESULTS.read_text(encoding="utf-8")), "label_check": LABEL_CHECK}
+    payload = {"built": today.date().isoformat(), "data_until": str(pd.to_datetime(runs["last_date"]).max().date()),
+               "frozen": frozen, "fixed_on": prep.get("fixed_on"), "n_free": len(still), "base_rate_3m": scores["base_rate"], "rows": rows,
+               "taken_since": scoreboard(taken, pd.concat([still[listed_at_freeze.columns], taken[listed_at_freeze.columns]]),
+                                         model, prep, u_table, known), "model_id": fingerprint(),
+               "unicorns": unicorns, "unicorns_snapshot": uni_snap, "private": private,
                "form_d_until": str(pd.read_parquet(FORM_D, columns=["file_date"])["file_date"].max())[:10]
-               if FORM_D.exists() else None}
+               if FORM_D.exists() else None, "model": scores}
+    write_free(still, payload["data_until"])
     OUT.write_text(json.dumps(payload, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
-    print(f"watchlist: {len(still)} free, top {len(rows)} written, {len(taken_rows)} taken since the freeze")
+    print(f"watchlist: {len(listed_at_freeze)} free at the freeze, {len(still)} still free, "
+          f"{len(taken)} taken on an exchange since")
 
 
 if __name__ == "__main__":

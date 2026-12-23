@@ -1,9 +1,7 @@
-"""SEC fails-to-deliver: sparse dated ticker/name/CUSIP observations, since 2004.
+"""SEC fails-to-deliver files: ticker, name and CUSIP on some days, since 2004.
 
-This source is NOT a listing directory. A security is present only when it has
-reportable fails; no record never means a delisting. The archive's first/last
-observations do not establish continuous ownership or listing dates. Publication
-is delayed, so settlement dates must not be interpreted as data-known-at dates.
+A stock appears only on days with fails, so an absence never means a delisting, and the first
+and last rows are not listing dates. The files are published with a delay.
 """
 from __future__ import annotations
 

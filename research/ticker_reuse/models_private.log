@@ -1,7 +1,0 @@
-C:\Users\barou\OneDrive\Bureau\EMLYON\Machine learning with R\ticker_afterlife\research\ticker_reuse\private_fit.py:49: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
-  d = d[~d["name"].fillna("").str.contains(VEHICLE)]
-rows 606800; with a fitting private company 162059; reuse rate with 0.0073 vs without 0.0021
-+claims          valid AP=0.0865 | TEST AUC=0.759 AP=0.0672 top100=41 | no filing: AUC=0.706 AP=0.0080 top100=2
-+claims+private  valid AP=0.0797 | TEST AUC=0.768 AP=0.0773 top100=46 | no filing: AUC=0.717 AP=0.0091 top100=3
-static+private   valid AP=0.0114 | TEST AUC=0.724 AP=0.0110 top100=2 | no filing: AUC=0.716 AP=0.0087 top100=1
-chosen on validation: +claims

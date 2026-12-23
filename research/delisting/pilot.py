@@ -1,7 +1,8 @@
 """Pilot: predict that a listed company disappears within 12 months, with labels from the
 identity table, against the naive label 'the symbol leaves the price files'.
 
-Panel: daily SIP bars 2016-2025 (quant program daily/<year>.parquet, raw closes, symbol keyed).
+Panel: daily price bars 2016-2025, one file <year>.parquet per year (symbol, date, raw close, dollar
+volume), in the folder named by the DAILY_BARS environment variable. The bars are not in the repository.
 Prediction dates: month-ends 2016-12 .. 2024-12. Each (symbol, month-end) is mapped to the
 identity period that holds the symbol that day (NYSE/NASDAQ stocks only).
 
@@ -18,6 +19,7 @@ between the last training label window and the first test month-end).
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -30,7 +32,7 @@ from sklearn.preprocessing import StandardScaler
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-PANEL = Path(r"C:\Users\barou\OneDrive\Bureau\Finance\outputs\quant_program_2026_09_25\data\daily")
+PANEL = Path(os.environ.get("DAILY_BARS", ROOT / "data" / "raw" / "daily_bars"))
 HORIZON = pd.Timedelta(days=365)
 CONTINUE_DAYS = 60
 TRAIN_END, TEST_START, LAST_DATE = "2021-12-31", "2022-12-01", "2024-12-31"

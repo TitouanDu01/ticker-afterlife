@@ -1,4 +1,4 @@
-"""Conservative FRASER OCR quality filters; accepted names remain unverified."""
+"""Filters for the scanned names of the Bank and Quotation Record (FRASER)."""
 from __future__ import annotations
 
 import re

@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import bisect
 import json
+import os
 import re
 import zipfile
 from collections import defaultdict
@@ -27,8 +28,9 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-SUBMISSIONS = Path(r"C:/Users/barou/market_data/edgar/bulk/submissions.zip")
-REGISTRANTS = HERE.parents[1] / "data" / "raw" / "sec_registrants.parquet"
+ROOT = HERE.parents[1]
+SUBMISSIONS = Path(os.environ.get("SUBMISSIONS", ROOT / "data" / "raw" / "submissions.zip"))   # SEC bulk file
+REGISTRANTS = ROOT / "data" / "raw" / "sec_registrants.parquet"
 CLAIMS = HERE / "symbol_claims.parquet"
 LANDMARK, WINDOW = 30, 365
 MAX_PREFIX = 5
@@ -45,6 +47,13 @@ def words(name: str) -> list[str]:
 
 PUBLIC_FORMS = {"S-1", "S-1/A", "F-1", "F-1/A", "424B1", "424B4", "10-K", "10-Q", "20-F", "40-F", "8-A12B",
                 "8-A12G", "S-4", "F-4", "10-12B", "10-12G", "N-1A", "485APOS"}
+
+
+def name_on(day: str, name: str, former: list[dict]) -> str:
+    """The name on that day. The SEC sometimes starts its list of former names after the first filing: then the oldest one."""
+    old = sorted(((x.get("from") or "")[:10], (x.get("to") or "9999")[:10], x["name"]) for x in former)
+    covers = [n for a, b, n in old if a <= day <= b]
+    return covers[0] if covers else old[0][2] if old and day < old[0][0] else name
 
 
 def registrants() -> pd.DataFrame:
@@ -77,8 +86,7 @@ def registrants() -> pd.DataFrame:
     rows = []
     for cik, day in first.items():
         name, former, etype = meta.get(cik, ("", [], ""))
-        early = [x["name"] for x in former if (x.get("from") or "")[:10] <= day <= (x.get("to") or "9999")[:10]]
-        rows.append({"cik": cik, "first_day": day, "name": early[0] if early else name, "is_company": True})
+        rows.append({"cik": cik, "first_day": day, "name": name_on(day, name, former), "is_company": True})
     out = pd.DataFrame(rows)
     out.to_parquet(REGISTRANTS, index=False)
     return out
