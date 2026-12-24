@@ -6,20 +6,20 @@ NYSE and NASDAQ common stocks and ADRs, the tables shown on the site.
 
 | | |
 |---|---:|
-| Stocks, dead or alive (one permanent ID each) | 26,650 |
-| Stocks no longer listed | 21,351 (80%) |
-| Ticker periods (one stock, one ticker, two dates) | 31,519 |
-| Different tickers | 25,715 |
-| Tickers held by at least two different stocks | 3,825 |
+| Stocks, dead or alive (one permanent ID each) | 26,630 |
+| Stocks no longer listed | 21,331 (80%) |
+| Ticker periods (one stock, one ticker, two dates) | 31,504 |
+| Different tickers | 25,707 |
+| Tickers held by at least two different stocks | 3,822 |
 | Free tickers ranked by the model | 16,147 |
 
 ## Weak points
 
 | | |
 |---|---:|
-| Periods starting before 1993 | 7,941 |
-| Periods known from one source only | 15,587 (49%) |
-| Ended periods without a known reason | 13,206 (50%) |
+| Periods starting before 1993 | 7,963 |
+| Periods known from one source only | 15,570 (49%) |
+| Ended periods without a known reason | 13,184 (50%) |
 
 ## Model
 
