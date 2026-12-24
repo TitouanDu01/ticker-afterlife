@@ -15,7 +15,7 @@ about four thousand old periods without any type. This module corrects them:
    unless they belong to the name (COSMO, NOXSO). W, U and V always mean a warrant, a unit and a when-issued share;
 6. what is left without a type on NYSE or NASDAQ is a common stock when the company has an
    SEC number or is in a quarterly list, and nothing in its ticker or name says otherwise
-   (`class_basis = inferred`). The lists give no type before 2017.
+   (`class_basis = inferred`). The lists give no type before 2017, or after a stock has left for the OTC market.
 """
 from __future__ import annotations
 
@@ -159,7 +159,7 @@ def reclassify(identity: pd.DataFrame, directory: dict[str, tuple[str, str]], si
                 new, why = stated, "directory"
             elif sibling:
                 new, why = fifth, "ticker"
-            elif cls == "unknown" and not live and (cik and group in ("NYSE", "NASDAQ") or listed and group in ("NYSE", "NASDAQ", "NYSE American", "OTC", "")) and _can_infer(t, name):
+            elif cls == "unknown" and (not live or group == "OTC") and (cik and group in ("NYSE", "NASDAQ") or listed and group in ("NYSE", "NASDAQ", "NYSE American", "OTC", "")) and _can_infer(t, name):
                 new, why = "common_stock", "inferred"
             if new in STOCK_CLASSES and (".PR" in t or stated == "preferred"):
                 new, why = "preferred", "ticker"

@@ -117,6 +117,14 @@ def test_index_notes_and_registered_funds_are_not_stocks():
     assert security_types.reclassify(d, {}, funds=frozenset({"1495222"}))["security_class"].tolist() == ["debt"] * 3 + ["fund"] * 2 + ["common_stock"] * 3
 
 
+def test_stock_that_left_for_the_otc_market_gets_a_type_while_it_still_trades():
+    """Pressure BioSciences left the NASDAQ in 2012. The lists give no type to a stock that is not on an exchange any more."""
+    row = {"ticker": "PBIO", "issuer_name": "PRESSURE BIOSCIENCES INC", "cik": "830656", "exchange_group": "OTC", "security_class": "unknown", "sources": "nasdaq_cross,regsho"}
+    d = table({**row, "valid_to": "2026-12-10"}, {**row, "is_active": True}, {**row, "is_active": True, "sources": "regsho"},
+              {**row, "is_active": True, "exchange_group": "NYSE American"}, {**row, "is_active": True, "ticker": "PBIOQ"})
+    assert security_types.reclassify(d, {})["security_class"].tolist() == ["common_stock"] * 2 + ["unknown"] * 3
+
+
 def test_two_classes_of_one_company_are_not_a_ticker_change():
     d = listing.cut_renames(table({"ticker": "GOOG", "valid_to": "2014-04-30"},
                                   {"ticker": "GOOGL", "valid_from": "2014-04-03", "security_class": "class_a"}))
