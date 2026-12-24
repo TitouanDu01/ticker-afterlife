@@ -1,5 +1,8 @@
 """Ticker reuse without the SEC filings that name the symbol.
 
+This is the version before the final one. The final model is chosen in experiments.py and checks.py, and tested in
+eval_by_quarter.py.
+
 The first version leaned on one strong clue: an S-1 or 424B saying "we applied for the
 symbol XXXX", filed a median 16 days before the reuse. That is reading the answer, not
 predicting it. This version drops those filings and only uses what one can work out alone:

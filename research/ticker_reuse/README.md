@@ -1,9 +1,14 @@
 # Which free ticker is taken again?
 
-One row per free ticker and quarter. Target: a new holder takes the ticker within the next
-three months. The scores are in the [main README](../../README.md#the-machine-learning).
+This is the machine learning part of Ticker Afterlife. When a stock leaves the exchange or changes its ticker, the old
+ticker becomes free. The model ranks the free tickers by the chance that a new company or fund takes them in the next
+three months. Each free ticker gets one row every 91 days, and the answer is yes or no.
 
 **Start with [experiments.ipynb](experiments.ipynb): it shows the results of steps 4 to 11 with graphs, one question at a time.**
+
+Steps 1 to 8 prepare the data. Steps 9 to 12 choose, test and train the final model. Its scores are in `results_test.json` and in
+the [main README](../../README.md#the-test). The `models_*.py` files are earlier models. Three of them are still steps 4 to 6: the
+final model needs the rows of the first two, and the test compares it with the third.
 
 ## Running order
 

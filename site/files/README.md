@@ -1,6 +1,6 @@
 # The dataset
 
-Who held each NYSE and NASDAQ ticker, and between which dates. Three csv tables (compressed with gzip), made by
+Who held each NYSE and NASDAQ ticker, and between which dates. Three csv tables (compressed with gzip, no prices), made by
 [build_ml_export.py](../../scripts/build_ml_export.py). They can also be downloaded and searched on the
 [site](https://titouandu01.github.io/ticker-afterlife/). The files of this folder change on Mondays, those on the site every
 day, so the counts of the main page can differ a little from the ones here.
@@ -10,6 +10,14 @@ day, so the counts of the main page can differ a little from the ones here.
 | `stock_periods.csv.gz` | period: one stock, one ticker, two dates. This is the main table |
 | `stocks.csv.gz` | stock, for its whole life |
 | `ticker_timeline.csv.gz` | ticker and holder: who had the ticker first, second, third |
+
+For example, these are the three holders of `S` in `stock_periods`, with 5 of the 25 columns:
+
+| taid | ticker | issuer_name | valid_from | valid_to |
+|---|---|---|---|---|
+| TA0012236 | S | SEARS ROEBUCK CO | 1980-01-31 | 2005-03-24 |
+| TA0000946 | S | Sprint Corporation | 2005-08-15 | 2020-03-31 |
+| TA0006995 | S | SentinelOne, Inc. | 2021-06-30 | |
 
 `NA` is a real ticker (Nano Labs), so only empty cells should be read as missing:
 
@@ -44,8 +52,8 @@ the old stocks keep their number and only new stocks get a new one. This plays t
 | `cik` | the number of the company at the SEC, empty when it is not known |
 | `issuer_id` | the CIK. When there is none, a code made from the name or from the FIGI code |
 | `issuer_name` | the name of the company |
-| `exchange_group` | the exchange at the end of the period: NYSE, NASDAQ or TXSE (Texas, since 2026) |
-| `exchanges`, `exchanges_since` | all the exchanges in order (`NYSE>NASDAQ`) and the first day on each. When a stock came from NYSE American or NYSE Arca (about 400 periods), its days there are inside the period |
+| `exchange_group` | the exchange at the end of the period: NYSE, NASDAQ or TXSE (Texas, since 2026). For the exchange on an earlier day, use the next two columns |
+| `exchanges`, `exchanges_since` | all the exchanges in order (`NYSE American>NYSE`) and the first day on each (`1998-04-14>2005-01-03`). When a stock came from NYSE American or NYSE Arca (about 400 periods), its days there are inside the period |
 | `security_class` | `common_stock` or `adr` |
 | `class_basis` | how the type is known: given by a source, read in the name, inferred... |
 | `valid_from`, `valid_to` | first and last day of the period. `valid_to` is empty when the stock is still listed |
@@ -55,13 +63,17 @@ the old stocks keep their number and only new stocks get a new one. This plays t
 | `ticker_holder_no` | 2 when this stock is the second one to use the ticker, and so on |
 | `ticker_free_days_before` | days between the last day of the holder before and the first day of this one |
 | `ticker_taken_again_on` | the day another stock took the ticker, empty if nobody did |
-| `confidence` | from 0 to 1. It is higher when more sources show the period, and lower when they do not agree |
+| `confidence` | from 0 to 1. It is higher when more sources show the period, and lower when they do not agree. With one source it is about 0.5, with three or more nearly always above 0.9 |
 | `n_sources` | the number of sources |
 | `start_date_basis`, `boundary_basis` | where the dates come from |
 
 `stocks` has the same information for each stock: all its `tickers` in order, `listed_from`, `listed_to`, the first and
-the last exchange, the number of ticker changes, the reason for the end and the years listed. `ticker_timeline` has the
-holders of each ticker in order, with `held_from`, `held_to` and `free_days_before`.
+the last exchange, the number of ticker changes, the reason for the end and the years listed. Its column `delisted` is
+true for every stock that is no longer listed, whatever the reason. `ticker_timeline` has the holders of each ticker in
+order, with `held_from`, `held_to` and `free_days_before`.
+
+To know which stocks were listed on a day, use `stock_periods`: the dates of the two other tables also cover the days between
+two periods of a stock.
 
 ## Why a period ended
 
@@ -78,7 +90,7 @@ holders of each ticker in order, with `held_from`, `held_to` and `free_days_befo
 
 **Do not use `ended_because` to predict something that happens later.** One of my sources writes `delisted` only for the last
 holder of a ticker. When another company takes the ticker, the period before usually becomes `ended_reason_unknown`. Among the periods that
-end after 2003, the ticker was used again in 1 % of the `delisted` cases and in 44 % of the `ended_reason_unknown` ones.
+end after 2003, the ticker was used again in 1% of the `delisted` cases and in 44% of the `ended_reason_unknown` ones.
 So this column knows a part of the future. I found it while testing the model.
 
 ## What counts as a stock

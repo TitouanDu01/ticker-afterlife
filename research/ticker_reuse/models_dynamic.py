@@ -1,5 +1,8 @@
 """Quarterly re-prediction: is a still-free symbol reused within the next 3 months?
 
+This is an earlier model. The final one starts from the rows and the answers made here, but it does not read the
+SEC filings described below, and it is trained and tested on other years (experiments.py, eval_by_quarter.py).
+
 The static models (models_v3.py) predict once, 30 days after the release. Here a released
 symbol gets a new row every 91 days from 30 days after its release (s = 30, 121, 212, ...),
 as long as it is still free at s. A first yearly version (landmarks 30 d, 1-8 y, 12-month target)
