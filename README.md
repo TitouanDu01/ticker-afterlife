@@ -44,11 +44,11 @@ ta.audit_report(audited)        # S: 3 rows, mixed_issuers, 3 companies
 <!-- counts:start -->
 | | |
 |---|---:|
-| Stocks, dead or alive (one permanent ID each) | 26,630 |
-| Stocks no longer listed | 21,331 (80%) |
-| Ticker periods (one stock, one ticker, two dates) | 31,504 |
-| Different tickers | 25,707 |
-| Tickers held by at least two different stocks | 3,822 |
+| Stocks, dead or alive (one permanent ID each) | 26,605 |
+| Stocks no longer listed | 21,306 (80%) |
+| Ticker periods (one stock, one ticker, two dates) | 31,523 |
+| Different tickers | 25,719 |
+| Tickers held by at least two different stocks | 3,796 |
 | Free tickers ranked by the model | 16,147 |
 <!-- counts:end -->
 
