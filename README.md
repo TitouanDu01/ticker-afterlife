@@ -44,12 +44,12 @@ ta.audit_report(audited)        # S: 3 rows, mixed_issuers, 3 companies
 <!-- counts:start -->
 | | |
 |---|---:|
-| Stocks, dead or alive (one permanent ID each) | 26,694 |
-| Stocks no longer listed | 21,392 (80%) |
-| Ticker periods (one stock, one ticker, two dates) | 31,574 |
-| Different tickers | 25,766 |
-| Tickers held by at least two different stocks | 3,817 |
-| Free tickers ranked by the model | 16,150 |
+| Stocks, dead or alive (one permanent ID each) | 26,688 |
+| Stocks no longer listed | 21,388 (80%) |
+| Ticker periods (one stock, one ticker, two dates) | 31,558 |
+| Different tickers | 25,752 |
+| Tickers held by at least two different stocks | 3,815 |
+| Free tickers ranked by the model | 16,148 |
 <!-- counts:end -->
 
 The scope is common stocks and ADRs (the US-listed shares of foreign companies) on the NYSE or the NASDAQ.
