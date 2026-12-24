@@ -20,7 +20,8 @@ import re
 import hashlib
 import os
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
+from collections.abc import Iterable
 from functools import lru_cache
 from datetime import date, timedelta
 from itertools import groupby
@@ -29,6 +30,7 @@ from urllib.parse import urlparse
 import pandas as pd
 
 from rapidfuzz import fuzz
+from rapidfuzz.distance import Levenshtein
 
 from . import (config, cross_checks, events, historical, identity_gaps, listing, matching, observed, permanent_id, scope, security, security_types,
                symbols, start_constraints)
@@ -992,6 +994,15 @@ NASD_FLAG = "start_from_nasd_notice"
 MAGAZINE_FILE = "magazine_list_sightings.parquet"   # Forbes 500s 1980-89, S&P Stockpak 1980: confirm only
 MAGAZINE_FLAG = "start_from_magazine_list"
 SNAPSHOT_FLAGS = {LIST_FLAG, NASD_FLAG}      # a dated document printing who held the symbol that day
+DAMAGED_LISTS = {"digitaltrader_1997"}       # lost its small t and d when it was read: "Sarbucks Corporaion"
+DAMAGED_LEGAL_WORDS = re.compile(r"\b(CORPORAION|INCORPORAE|LIMIE|L|HOLINGS?|RUS|SOCK|ORINARY|UNIS?|INERESS?|RIGHS?)\b")   # what is left of them there
+NAME_WORD = re.compile(r"[A-Za-z']+")
+GLUED_LEGAL_WORD = re.compile(r"(?<=[a-z])(?=(?:Inc|Incorporae|Corp|Corporaion|Limie|L)\.?$)")   # "InernaionalInc"
+LAST_L = re.compile(r"(?<!N\.)\bL\.?$")     # "Magal Securiy Sysems L", but not "Grea Cenral Mines N.L"
+CARE_OF = re.compile(r"(?:\s+|(?<=\.))c/?o\s.*$")   # the address after the name: "Tramfor Inernaional, L. co Jing Tai"
+MISPRINT_SCORE = 0.80                        # GREENBERG and GREENBURG, MINAURE and MINIATURE
+MISPRINT_LETTERS = 8                         # in a shorter word one other letter is another name (NOVAN, NOVEN)
+LOOK_ALIKE = ("IL1JT", "OQ0DCG", "UV", "BE8RP", "SZ5", "MNHW", "FPET", "KX")   # letters that a scan confuses
 
 
 def usable_fiche_rows(frame: pd.DataFrame) -> pd.DataFrame:
@@ -1003,6 +1014,132 @@ def usable_fiche_rows(frame: pd.DataFrame) -> pd.DataFrame:
     metadata = frame["company"].fillna("").str.match(
         r"^\s*Fiscal\s+Year\s+Ends\s*:", case=False)
     return frame.loc[~metadata]
+
+
+def _without_t_and_d(name: str) -> str:
+    """The name as the damaged list prints it, without the legal words ("CORPORAION")."""
+    return DAMAGED_LEGAL_WORDS.sub(" ", re.sub("[TD]", "", " ".join(_start_tokens(name))))
+
+
+def _letters(word: str) -> str:
+    return re.sub("[TD']", "", word.upper())
+
+
+def _first_words_found(mine: str, theirs: str) -> bool:
+    """The first two words are in the other name too, maybe shortened or misprinted. HUDSON CHARTERED
+    is not HUDSON CITY, and FIRST ALLIANCE is not FIRST ALA, even if the score of the names is high."""
+    words, others = mine.split(), theirs.split()
+    return "".join(words) == "".join(others) or all(
+        any(_first_words_agree(word, other) or _token_set(word, other) >= MISPRINT_SCORE for other in others) for word in words[:2])
+
+
+def _usual_words(names: Iterable[str]) -> dict[str, str]:
+    """Letters without t and d -> the word printed most often with these letters (INERNAIONAL -> INTERNATIONAL)."""
+    usual: dict[str, str] = {}
+    for word, _ in Counter(word for name in names for word in NAME_WORD.findall(name.upper())).most_common():
+        usual.setdefault(_letters(word), word)
+    return usual
+
+
+def _letters_back(damaged: str, near: list[str], usual: dict[str, str]) -> str:
+    """The damaged name with its t and d put back in each word: as printed on the same ticker, or else
+    the usual word with these letters. Empty when a word is found nowhere."""
+    here = {_letters(word): word for name in reversed(near) for word in NAME_WORD.findall(name)}      # the first name wins
+    unknown = []
+
+    def back(found: re.Match) -> str:
+        word = found.group()
+        if word.isupper() or len(word) == 1:           # the list only lost small letters
+            return word
+        right = here.get(_letters(word)) or usual.get(_letters(word))
+        if not right:
+            unknown.append(word)
+            return word
+        return right.capitalize() if word[0].isupper() else right.lower()
+
+    name = GLUED_LEGAL_WORD.sub(" ", CARE_OF.sub("", damaged))
+    full = NAME_WORD.sub(back, LAST_L.sub("Ltd", name))
+    return "" if unknown else full
+
+
+def read_lists(path) -> pd.DataFrame:
+    """The dated symbol lists. A damaged list prints "Sarbucks Corporaion": such a name is replaced
+    by the one that the other lists print most often for the same company on the same ticker, if any
+    (the nearest list decides between equals). When that one is shortened ("Hertz Tech Group"), the
+    damaged name gets its letters back instead: the SEC number is found with the full name only."""
+    frame = pd.read_parquet(path).fillna("")
+    damaged = frame["item"].isin(DAMAGED_LISTS)
+    others: dict[str, dict[str, list[int]]] = defaultdict(lambda: defaultdict(list))
+    rest = frame[~damaged & frame["date"].ne("") & frame["ticker"].isin(set(frame.loc[damaged, "ticker"]))]
+    for day, ticker, company in rest[["date", "ticker", "company"]].itertuples(index=False, name=None):
+        others[ticker][company].append(_d(day))
+    usual = _usual_words(frame.loc[~damaged, "company"]) if damaged.any() else {}
+
+    def right(day: str, ticker: str, company: str) -> str:
+        if not day or re.search("[td]", company) or any(_start_tokens(name) == _start_tokens(company) for name in others[ticker]):
+            return company                         # nothing is lost
+        printed = _without_t_and_d(GLUED_LEGAL_WORD.sub(" ", company))
+        same = sorted((-len(days), min(abs(seen - _d(day)) for seen in days), name) for name, days in others[ticker].items()
+                      if _same_company(printed, [_without_t_and_d(name)]))
+        if not same:
+            return company
+        full = _letters_back(company, [other for *_, other in same], usual)
+        name = next((other for *_, other in same if _first_words_found(printed, _without_t_and_d(other))), "")
+        if not name:
+            return full or company
+        shortened = matching.normalize_name(full) != matching.normalize_name(name) and len(_start_tokens(name)) <= len(_start_tokens(full))
+        return full if shortened and _same_company(full, [name]) else name
+
+    names = {index: right(*row) for index, *row in frame.loc[damaged, ["date", "ticker", "company"]].itertuples(name=None)}
+    return frame.assign(company=[names.get(index, company) for index, company in frame["company"].items()])
+
+
+def _look_alikes(ticker: str) -> set[str]:
+    """The tickers that a scan can turn into this one: one letter replaced by a similar one."""
+    return {ticker[:at] + other + ticker[at + 1:] for at, letter in enumerate(ticker)
+            for group in LOOK_ALIKE if letter in group for other in group if other != letter}
+
+
+def correct_misread_tickers(fiche: pd.DataFrame, lists: pd.DataFrame, notices: pd.DataFrame | None = None) -> pd.DataFrame:
+    """A scan can read HAL as HAI. The row takes the ticker that printed lists give to the same
+    company before and after the report, when one look-alike letter differs and no list or notice
+    gives the ticker as read to this company. Common words are not enough: FIRST NATIONAL of Ohio
+    is not FIRST NATIONAL of Canton. The column read_as keeps what was read."""
+    confirmed: dict[str, set[str]] = defaultdict(set)
+    for frame in (lists, notices) if notices is not None else (lists,):
+        for ticker, company in frame[["ticker", "company"]].itertuples(index=False, name=None):
+            confirmed[ticker].add(company)
+    printed: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
+    for day, ticker, company in lists[["date", "ticker", "company"]].itertuples(index=False, name=None):
+        if day:
+            printed[ticker][company].append(day)
+
+    def own_word(name: str, company: str) -> bool:
+        return bool((set(_start_tokens(name)) & set(_start_tokens(company))) - COMMON_FIRST_WORDS)
+
+    def right(ticker: str, company: str, report: str) -> str:
+        if ticker in confirmed and _same_company(company, sorted(confirmed[ticker])):
+            return ticker
+        seen = {other: [day for name, days in printed[other].items() if own_word(name, company) and _same_company(name, [company]) for day in days]
+                for other in sorted(_look_alikes(ticker)) if other in printed}
+        around = {other: len(d) for other, d in seen.items() if d and min(d) < report < max(d)}
+        return max(around, key=around.get) if around else ticker
+
+    return fiche.assign(read_as=fiche["ticker"],
+                        ticker=[right(*row) for row in fiche[["ticker", "company", "date"]].itertuples(index=False, name=None)])
+
+
+def read_fiche(path) -> pd.DataFrame:
+    """The microfiche rows, corrected with the printed lists and notices that sit next to them."""
+    frame = usable_fiche_rows(pd.read_parquet(path).fillna(""))
+    columns = ["date", "ticker", "company"]
+
+    def printed(*files: str) -> pd.DataFrame:
+        found = [(read_lists if f == LIST_FILE else pd.read_parquet)(path.parent / f)[columns].fillna("")
+                 for f in files if (path.parent / f).exists()]
+        return pd.concat(found, ignore_index=True) if found else pd.DataFrame(columns=columns)
+
+    return correct_misread_tickers(frame, printed(LIST_FILE, MAGAZINE_FILE), printed(NASD_FILE))
 
 
 def directory_sightings(path=None, fiche_path=None) -> dict[str, list[tuple[int, str, str, str]]]:
@@ -1017,14 +1154,13 @@ def directory_sightings(path=None, fiche_path=None) -> dict[str, list[tuple[int,
             out[ticker].append((_d(day), name, DIRECTORY_FLAG, "NASDAQ"))
     fiche_path = fiche_path or config.OUT / FICHE_FILE
     if fiche_path.exists():
-        frame = pd.read_parquet(fiche_path, columns=["date", "ticker", "company", "exchange"]).fillna("")
-        frame = usable_fiche_rows(frame)
+        frame = read_fiche(fiche_path)[["date", "ticker", "company", "exchange"]]
         for day, ticker, name, exchange in frame.itertuples(index=False, name=None):
             out[ticker].append((_d(day), name, FICHE_FLAG, exchange))
     if path.parent == fiche_path.parent:            # the two other files sit next to them
         folder = path.parent
         if (folder / LIST_FILE).exists():
-            frame = pd.read_parquet(folder / LIST_FILE, columns=["date", "ticker", "company", "exchange"]).fillna("")
+            frame = read_lists(folder / LIST_FILE)[["date", "ticker", "company", "exchange"]]
             for day, ticker, name, exchange in frame.itertuples(index=False, name=None):
                 out[ticker].append((_d(day), name, LIST_FLAG, exchange))
         if (folder / NASD_FILE).exists():
@@ -1210,16 +1346,20 @@ def fiche_claims(claims: pd.DataFrame, names: dict, path=None, list_path=None, n
     rows = []
     path = path or config.OUT / FICHE_FILE
     if path.exists():
-        frame = pd.read_parquet(path).fillna("")
-        frame = usable_fiche_rows(frame)
+        frame = read_fiche(path)
         frame = frame[frame["exchange"].ne("") & frame["date"].ne("")]
-        for ticker, owner in _unknown_owners(frame, known, known_ciks, first_known):
-            for day in sorted(owner["days"]):
+        as_read = frame["ticker"].eq(frame["read_as"])
+        corrected = {ticker: rows for ticker, rows in frame[~as_read].groupby("ticker")}
+        for ticker, owner in _unknown_owners(frame[as_read], known, known_ciks, first_known):
+            # a corrected ticker adds its year to an owner but makes none: the lists before and after give the whole period
+            more = corrected[ticker][["date", "company"]].itertuples(index=False, name=None) if ticker in corrected else ()
+            years = owner["days"] | {day for day, company in more if _same_company(company, owner["names"]) and _d(day) < first_known.get(ticker, 10 ** 9)}
+            for day in sorted(years):
                 rows.append(_claim_row(FICHE_SOURCE, FICHE_WEIGHT, ticker, owner, _shift(day, -FICHE_YEAR_DAYS), day, 1))
             known[ticker] = known[ticker] + list(dict.fromkeys(owner["names"]))   # the lists must not re-create it
     list_path = list_path or config.OUT / LIST_FILE
     if list_path.exists():
-        frame = pd.read_parquet(list_path).fillna("")
+        frame = read_lists(list_path)
         frame = frame[frame["date"].ne("")]
         for ticker, owner in _unknown_owners(frame, known, known_ciks, first_known):
             for run in _day_runs(list(owner["days"]), owner["other_days"]):
@@ -1414,6 +1554,19 @@ def rejoin_same_issuer(segs: list[dict]) -> list[dict]:
     return out
 
 
+def _misprinted(printed: str, known: list[str]) -> bool:
+    """The first word is long and one letter is wrong, missing or added: "HALIBURTON" for
+    "HALLIBURTON". It can also be another company (MEDIPLEX, MEDIAPLEX), so such a row never
+    gives a start: the search only goes on, until a list prints the right name again."""
+    mine = _start_tokens(printed)[:1]
+    for other in dict.fromkeys(known):
+        theirs = _start_tokens(other)[:1]
+        if mine and theirs and not {*mine, *theirs} & COMMON_FIRST_WORDS \
+                and min(len(mine[0]), len(theirs[0])) >= MISPRINT_LETTERS and Levenshtein.distance(mine[0], theirs[0]) == 1:
+            return True
+    return False
+
+
 def _documented_start(s: dict) -> bool:
     """Only the new issuer's first day of a verified transition is a documented start."""
     d = s.get("verified_transition_date")
@@ -1445,7 +1598,7 @@ def start_from_directory(ticker: str, segs: list[dict], sightings: dict, names: 
         if _same_company(name, _names_at(s["issuer"], day, mine, dated_names)):
             best = (day, kind)
             exchange = exchange or (rest[1] if len(rest) > 1 else "")      # the one nearest to the known period
-        elif kind in SNAPSHOT_FLAGS and not _possibly_same(name, mine):
+        elif kind in SNAPSHOT_FLAGS and not _possibly_same(name, mine) and not _misprinted(name, mine):
             break                                  # a list shows another company on the symbol then
     if best:
         s["inferred_days"] += s["lo"] - best[0]

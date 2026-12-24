@@ -329,3 +329,9 @@ WINEA,16918,,16918,,,1997-09-01,CBRNA from the next day (8-K of 29 August 1997)
 WINEB,16918,,16918,,,1997-09-01,CBRNB from the next day (8-K of 29 August 1997)
 CBRNA,16918,,16918,,1997-09-02,1999-10-11,CDB on the NYSE from 12 October 1999; later reports only name the old symbol
 CBRNB,16918,,16918,,1997-09-02,1999-10-11,CDB.B on the NYSE from 12 October 1999; later reports only name the old symbol
+NOIZ,NAME:MICRONETICS,,820097,,,,"same company: Micronetics Inc, Micronetics Wireless Inc from 1996 to 2003, then Micronetics Inc again"
+GLCCF,NAME:GAMING LOTTERY,,,,,1999-01-26,"same company: the lists print its old name Laser Friendly in 1998 and its new name GLC Ltd in January 1999"
+FSKY,895094,,,First Security Corporation of Kentucky,,,"SEC number of another company, right one not found"
+ORCTF,944075,,1021620,,,,SEC number of another company
+TRIXY,NAME:TRANSCOM INERNAIONAL LIMIE,,,Transcom International Limited,,,"same company: the list of 1997 lost its t and d, the others shorten the name (Transcom Inter Ltd)"
+SUDS,811801,,811801,,,1997-02-21,"last list that prints it, the lists of 1998 do not have it any more (2002 is only its last SEC filing)"
