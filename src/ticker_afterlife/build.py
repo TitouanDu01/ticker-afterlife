@@ -40,7 +40,7 @@ CIK_SOURCES = {           # source -> vote weight
     "sec_daily": 1.0,
     "sec_verified_additions": 1.0,  # bounded native-profile confirmations, not a full daily universe
     "sec_primary_additions": 1.0,   # explicitly attributed filing-date symbol observations
-    "curated_primary": 1.5,         # periods read by hand from exchange notices / SEC filings (data/reference)
+    "curated_primary": 1.5,         # periods read by hand from exchange notices / SEC filings
     "sec_verified_round2": 1.0,
     "sec_primary_round2": 1.0,
     "wb_sec_company_tickers": 1.0,
@@ -48,7 +48,7 @@ CIK_SOURCES = {           # source -> vote weight
     "massive_hist": 1.0,
     "massive_daily": 1.0,
     "edgar_fts": 0.6,      # 2001-2003 owners found in 8-K press releases (mid-year points)
-    "nasdaq_com": 0.5,     # 2000-03 Nasdaq.com lists, CIK linked by name (see backfill_nasdaq_com.py)
+    "nasdaq_com": 0.5,     # 2000-03 Nasdaq.com lists, CIK linked by name
     "tenk_item5": 0.6,     # 1993-2003 symbol stated by the filer in 10-K Item 5; dated by report year only
     "prospectus_424b": 0.6,  # 1996-2004 symbol stated in the filer's own IPO/offering prospectus, on the filing day
     "regsho": 0.5,         # Nasdaq Reg SHO threshold lists 2005+: dated ticker + name, CIK by exact SEC name

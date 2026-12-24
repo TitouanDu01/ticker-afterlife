@@ -8,21 +8,19 @@ it nearly always fell between two yearly landmarks. Each row uses only what is k
 - everything the static model uses (known at the release),
 - years since the release (how long the symbol has stayed free),
 - SEC filings (S-1, F-1, 424B, S-4) by another company that named the symbol before s, all
-  of them and those of the last 180 days, plus days since the latest one,
-- listed companies that first filed in the year before s and whose name fits the symbol.
+  of them and those of the last 180 days, plus days since the latest one.
 Target: reused in (s, s + 91]. A row counts only if those 91 days were observed.
 
 Course protocol: rows are ordered by landmark date. Fit on dates < 2013, validate on
-2013-2015; refit on dates < 2016 and test on 2016 to cutoff - 365 days. Training labels are
+2013-2015; refit on dates < 2016 and test on 2016 to cutoff - 91 days. Training labels are
 purged: a training row's 3-month window must end before the next sample starts. Groups
-(static, + claims, + name fits) and settings are chosen on validation only.
+(static, + claims, + 8-K and fund filings) and settings are chosen on validation only.
 
     python research/ticker_reuse/models_dynamic.py
 """
 from __future__ import annotations
 
 import json
-from itertools import product
 from pathlib import Path
 
 import numpy as np

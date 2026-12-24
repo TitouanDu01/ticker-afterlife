@@ -156,7 +156,7 @@ def profile_features(r: pd.DataFrame) -> pd.DataFrame:
 
 # ----------------------------------------------------------------- fame
 def fame_features(r: pd.DataFrame) -> pd.DataFrame:
-    idx = pd.read_parquet(RELEASE / "index_membership.parquet")
+    idx = pd.read_parquet(RELEASE / "index_membership.parquet")    # members of the S&P 500, Nasdaq-100 and Dow, made by the older version
     idx["issuer_id"] = idx["issuer_id"].astype(str)
     idx = idx[idx["start_date"].fillna("") != ""]
     groups = {"sp500": {"sp500"}, "sp_mid_small": {"sp400", "sp600"}, "ndx": {"ndx"}, "djia": {"djia"}}

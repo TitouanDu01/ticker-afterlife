@@ -1,0 +1,166 @@
+{
+  "n_releases": 18908,
+  "share_reused": 0.13983499048022002,
+  "km_by_length": {
+    "1": {
+      "n": 16,
+      "p_reused_365d": 0.125,
+      "p_reused_1825d": 0.63
+    },
+    "2": {
+      "n": 337,
+      "p_reused_365d": 0.034,
+      "p_reused_1825d": 0.267
+    },
+    "3": {
+      "n": 5634,
+      "p_reused_365d": 0.031,
+      "p_reused_1825d": 0.138
+    },
+    "4": {
+      "n": 9811,
+      "p_reused_365d": 0.005,
+      "p_reused_1825d": 0.056
+    },
+    "5": {
+      "n": 3110,
+      "p_reused_365d": 0.001,
+      "p_reused_1825d": 0.028
+    }
+  },
+  "km_by_word": {
+    "False": {
+      "n": 15913,
+      "p_reused_365d": 0.009,
+      "p_reused_1825d": 0.06
+    },
+    "True": {
+      "n": 2995,
+      "p_reused_365d": 0.032,
+      "p_reused_1825d": 0.195
+    }
+  },
+  "km_by_holder": {
+    "fund": {
+      "n": 3767,
+      "p_reused_365d": 0.012,
+      "p_reused_1825d": 0.083
+    },
+    "operating_company": {
+      "n": 10813,
+      "p_reused_365d": 0.017,
+      "p_reused_1825d": 0.093
+    },
+    "other_security": {
+      "n": 2100,
+      "p_reused_365d": 0.004,
+      "p_reused_1825d": 0.04
+    },
+    "spac": {
+      "n": 2228,
+      "p_reused_365d": 0.004,
+      "p_reused_1825d": 0.076
+    }
+  },
+  "km_by_era": {
+    "2004-09": {
+      "n": 4471,
+      "p_reused_365d": 0.036,
+      "p_reused_1825d": 0.129
+    },
+    "2010-15": {
+      "n": 3424,
+      "p_reused_365d": 0.005,
+      "p_reused_1825d": 0.056
+    },
+    "2016-20": {
+      "n": 3652,
+      "p_reused_365d": 0.004,
+      "p_reused_1825d": 0.072
+    },
+    "2021-26": {
+      "n": 7361,
+      "p_reused_365d": 0.006,
+      "p_reused_1825d": 0.073
+    }
+  },
+  "survival": {
+    "n_train": 7895,
+    "n_test": 11013,
+    "test_events": 733,
+    "cox_c_test": 0.6553657466655549,
+    "cox_hazard_ratios": {
+      "len1_2": 1.24,
+      "len3": 1.12,
+      "len5": 0.18,
+      "is_word": 1.03,
+      "zipf": 1.46,
+      "vowel_share": 0.71,
+      "no_vowel": 1.0,
+      "holder_fund": 0.96,
+      "holder_spac": 0.87,
+      "holder_other_security": 0.68,
+      "holder_nyse": 1.16,
+      "log_holder_years": 1.07,
+      "prior_holders": 1.31,
+      "year": 0.63
+    },
+    "cox_p": {
+      "len1_2": 0.157,
+      "len3": 0.306,
+      "len5": 0.0,
+      "is_word": 0.6395,
+      "zipf": 0.0,
+      "vowel_share": 0.0641,
+      "no_vowel": 0.9786,
+      "holder_fund": 0.5921,
+      "holder_spac": 0.5868,
+      "holder_other_security": 0.0001,
+      "holder_nyse": 0.1918,
+      "log_holder_years": 0.0402,
+      "prior_holders": 0.0,
+      "year": 0.0
+    },
+    "length_only_c_test": 0.5826696996008455,
+    "rsf_c_test": 0.684334928199309,
+    "placebo_c_test": 0.5129156500491239
+  },
+  "one_year": {
+    "base_rate_train": 0.02241925269157695,
+    "base_rate_test": 0.004953049220926633,
+    "n_test": 9691,
+    "positives_test": 48,
+    "logit_auc": 0.5795838518441703,
+    "gbm_auc": 0.6305426648000276,
+    "length_only_auc": 0.6151882626430226
+  },
+  "next_kind": {
+    "classes_test": {
+      "operating_company": 331,
+      "fund": 294,
+      "spac": 108
+    },
+    "majority_accuracy": 0.451568894952251,
+    "logit_accuracy": 0.5225102319236017,
+    "by_holder_kind": {
+      "fund": {
+        "fund": 0.52,
+        "operating_company": 0.29,
+        "other_security": 0.32,
+        "spac": 0.17
+      },
+      "operating_company": {
+        "fund": 0.44,
+        "operating_company": 0.66,
+        "other_security": 0.56,
+        "spac": 0.33
+      },
+      "spac": {
+        "fund": 0.04,
+        "operating_company": 0.05,
+        "other_security": 0.12,
+        "spac": 0.5
+      }
+    }
+  }
+}

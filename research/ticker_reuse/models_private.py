@@ -2,7 +2,7 @@
 
 Same quarterly rows, same purged splits and same grid as models_dynamic.py. Added group:
 private_fit.FEATURES (Form D, missing before July 2009). Compared on validation only:
-  +claims            (the model on the site so far)
+  +claims            (the model on the site at that time, replaced since)
   +claims+private
   static+private     (no filing at all: can the private list predict on its own?)
 The test is reported for every set, and also on the rows with no filing naming the symbol,

@@ -140,11 +140,3 @@ def add_snapshot(source: str, day: str, obs: pd.DataFrame) -> bool:
     state.setdefault(source, {})["dates"] = dates + [day]
     save_state(state)
     return True
-
-
-def compile_source(source: str, snapshots: dict[str, pd.DataFrame]) -> None:
-    """Rebuild a backfill source from its full set of snapshots."""
-    save_runs(source, runs_from_snapshots(source, snapshots))
-    state = load_state()
-    state.setdefault(source, {})["dates"] = sorted(snapshots)
-    save_state(state)

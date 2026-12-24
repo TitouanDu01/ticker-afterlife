@@ -1,0 +1,7 @@
+"model","c_index_test"
+"placebo",0.517
+"length only (Cox)",0.593
+"Cox, first variables",0.668
+"Cox, with new variables",0.672
+"random survival forest, first variables",0.664
+"random survival forest, with new variables",0.667

@@ -29,16 +29,6 @@ def test_tiingo_price_bounds_are_never_listing_events():
     assert set(e.event_type) == {"price_coverage_start", "price_coverage_end"}
 
 
-def test_wikidata_rejects_uri_qualifier_as_date(monkeypatch):
-    bindings = [{"c": {"value": "http://www.wikidata.org/entity/Q1"}, "ticker": {"value": "ABC"},
-                 "start": {"type": "uri", "value": "http://www.wikidata.org/entity/Q10"},
-                 "end": {"type": "literal", "value": "2020-05-01T00:00:00Z"}}]
-    monkeypatch.setattr(extra.http, "get", lambda *a, **k: SimpleNamespace(json=lambda: {"results": {"bindings": bindings}}))
-    f = extra.wikidata_listings()
-    assert f.iloc[0].start == ""
-    assert f.iloc[0].end == "2020-05-01"
-
-
 def test_rr_does_not_compile_incomplete_exchange_snapshot(monkeypatch):
     def get(url, **kwargs):
         if "/nyse/" in url:

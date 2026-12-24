@@ -1,0 +1,17 @@
+"term","hazard_ratio","p"
+"length_group1-2",0.14,7.1e-05
+"length_group3",0.74,0.11
+"length_group5",0.04,6.4e-14
+"is_word",1.04,0.6
+"zipf",1.43,2e-39
+"vowel_share",0.83,0.12
+"holder_kindfund",1.39,0.00026
+"holder_kindother_security",1.04,0.92
+"holder_kindspac",1.04,0.89
+"holder_nyse",0.83,0.25
+"log_holder_years",1.17,9.6e-06
+"prior_holders",1.14,0.032
+"year",1.12,0.21
+"has_prior_gap",1.27,0.039
+"log_prior_gap",0.99,0.87
+"log_free_same_length",0.54,5.7e-08

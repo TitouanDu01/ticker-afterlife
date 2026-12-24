@@ -6,8 +6,8 @@
    fits the symbol T:
    - word fit: the first meaningful word starts with T ("ACME HOLDINGS" fits ACME, AC);
    - initials fit: the initials of the meaningful words start with T ("Ares Acquisition Corp"
-     fits AAC). People (Form 3/4 filers) are dropped: only names with a company word or an
-     operating-company flag count.
+     fits AAC). People and private funds are left out: only names with a public report
+     (S-1, 10-K, 20-F...) count.
 2. Filing claims (collect_symbol_claims.py): another company (not the old holder) names the
    symbol as its own in an S-1/F-1/424B/S-4 filed between the release and L. Filings dated
    after L are never used.

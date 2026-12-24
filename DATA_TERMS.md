@@ -5,8 +5,8 @@ each source keeps its own terms.
 
 **Public**: the code, the documentation, the three tables in `site/files/`, the site data
 (`site/data.json`, `site/watchlist.json`, `site/free.json`, `site/duel.json`,
-`site/experiments.json`), the TAID registry, and the model tables in
-`research/`. When the daily job runs, it also attaches to the `data-latest` release the identity
+`site/experiments.json`), the TAID registry and the corrections (`data/reference/`), and the model
+tables in `research/`. When the daily job runs, it also attaches to the `data-latest` release the identity
 table, the stock and ticker tables, a few small tables checked by hand and the quality report.
 All of these hold derived facts: ticker, company name, SEC number (CIK), FIGI code, dates,
 exchange, the reason why a listing ended, the names of the sources, and for the model the size
@@ -14,8 +14,8 @@ and industry stated in SEC filings.
 
 **Not public**: the raw downloads (`data/raw/`, never committed) and the full internal state,
 which holds CUSIP codes and vendor rows (among them the event table and the inventory of all
-tickers seen). The state is stored encrypted only (`bootstrap/`, and
-`state.tar.gz.enc` in the release).
+tickers seen). The state is stored encrypted only: `state.tar.gz.enc` in the
+release, and a first copy in the older commits.
 
 In the last column, "check" means that I have not confirmed that the terms allow
 redistribution. Anyone who reuses the tables commercially should look at these sources first.
@@ -60,8 +60,7 @@ They are used to cross-check dates and names, and Massive also supplies many of 
 
 CUSIP codes are licensed by CUSIP Global Services. `scripts/export_public.py` drops every column
 that holds one before a table becomes public. Exception: a few CUSIPs quoted from public filings and OCC memos
-(Gold Resource and Goldgroup, Hertz, Google, and two examples in the tests) are in
-`data/reference/security_lifecycle.json`, `scripts/plot_security_history.py` and the tests.
+(Gold Resource and Goldgroup, Hertz, Google) are in `data/reference/security_lifecycle.json` and in the tests.
 
 ## Sources of the reuse model
 

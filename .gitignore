@@ -3,7 +3,7 @@ config.local.json
 .env
 data/experiments/**/private/
 
-# downloaded snapshot cache (large, rebuilt by scripts/backfill_*.py)
+# downloaded source files (large)
 data/raw/
 
 # python
@@ -35,7 +35,6 @@ data/runs/
 data/events/
 data/experiments/
 state_passphrase.txt
-bootstrap/*.tmp
 
 # Alpaca-derived price variables (vendor data, not ours to publish)
 research/ticker_reuse/price_features.parquet
@@ -49,5 +48,7 @@ research/ticker_reuse/watch/claims.parquet
 
 # scores of every experiment, row by row (30 MB): made again by experiments.py
 research/ticker_reuse/experiments_oof.parquet
+# cache of step 5, made again by models_private.py
+research/ticker_reuse/private_fit_rows.parquet
 # web copy of the notebook (GitHub shows the notebook itself)
 research/ticker_reuse/experiments.html

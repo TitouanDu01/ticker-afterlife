@@ -2,7 +2,7 @@
   "schema_version": 1,
   "reference_role": "curated_production_facts_not_independent_benchmark",
   "reviewed_on": "2026-11-14",
-  "coverage_note": "Hertz bankruptcy and Google2014 share-class worked examples only. CIK/ticker continuity can differ from security continuity. Open-ended current security status is not inferred. GORO2026 adds a directly adjudicated NYSEAmerican successor listing, five clock-specific events and two bounded sessions; contrary issuer listing text is retained in the research packet. New source availability dates remain unknown when not verified.",
+  "coverage_note": "Hand-checked examples only: the Hertz bankruptcy, the Google share classes of 2014 and the merger of Gold Resource with Goldgroup in July 2026. A line without an end date does not mean that the security still trades. The publication date of a source is left empty when it was not checked.",
   "sources": {
     "nyse_20201029": {
       "url": "https://s2.q4cdn.com/154085107/files/doc_news/NYSE-Announces-Decision-to-Suspend-and-Remove-Hertz-Global-Holdings-Inc.-HTZ-From-the-List-2020.pdf",

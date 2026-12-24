@@ -25,7 +25,6 @@ WATCH = mk.HERE / "watch"
 MODEL, SEEDS, SEED = "model_{}.json", 3, 7
 NEWCOMERS, NAME_MODEL, CLOCK = WATCH / "newcomers.parquet", WATCH / "name_model.json", WATCH / "name_clock.json"
 SPELLS = WATCH / "spells.parquet"          # every time a ticker was free, up to the freeze
-NEEDS_IDENTITY = set(af.FEATURES) | set(mm.FEATURES)
 
 
 def fit(x: pd.DataFrame, y: pd.Series, hp: dict) -> list[xgb.Booster]:

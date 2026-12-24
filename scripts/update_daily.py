@@ -24,7 +24,7 @@ import pandas as pd  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from ticker_afterlife import build, config, events, http, runs, quality  # noqa: E402
-from ticker_afterlife.sources import archives, extra, finra, massive, nasdaq, sec, supplemental  # noqa: E402
+from ticker_afterlife.sources import archives, eoddata, extra, finra, massive, nasdaq, sec, supplemental  # noqa: E402
 
 TODAY = datetime.now(timezone.utc).date()
 LOOKBACK_DAYS = 14          # how far back to recover missed days / events
@@ -91,7 +91,7 @@ def massive_step() -> None:
         runs.add_snapshot("massive_daily", TODAY.isoformat(), frame)
         say(f"massive_daily: {len(frame)} tickers")
     # Going forward, a ticker leaving the daily active list ends its run (last_seen),
-    # so the slow full "inactive" listing is only needed once, in the backfill.
+    # so the slow full "inactive" listing was only needed once, for the past.
 
 
 def _days_to_do(key: str) -> list[date]:
@@ -136,13 +136,7 @@ def nasdaq_changes_step() -> None:
 
 def eoddata_step() -> None:
     """eoddata.com shows the last ~2 weeks of symbol changes; keep them every day."""
-    if not (Path(__file__).resolve().parent / "backfill_change_pages.py").exists():
-        say("eoddata: optional parser unavailable, skipped")
-        return
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from backfill_change_pages import parse_eoddata
-    page = http.get("https://www.eoddata.com/symbolchanges.aspx", headers={"User-Agent": config.BROWSER_UA}).content
-    frame = parse_eoddata(page)
+    frame = eoddata.fetch()
     if frame.empty:
         raise ValueError("eoddata symbol-change page: no rows parsed (format change?)")
     ev = pd.DataFrame({"date": frame["date"], "event_type": "symbol_change", "old_ticker": frame["old_ticker"],

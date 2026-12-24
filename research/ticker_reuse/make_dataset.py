@@ -333,7 +333,7 @@ def is_listed(period: dict, spells: list) -> bool:
     """On an exchange according to the lists, or to five days of exchange trading in the period.
 
     A holder that the lists announce in the last months before LAST_DAY must have traded: the SEC shows a
-    ticker weeks before the first trade (Anthropic and ANT).
+    ticker weeks before the first trade.
     """
     recent = pd.Timestamp(period["valid_from"]) > pd.Timestamp(LAST_DAY) - pd.Timedelta(days=TRADE_AFTER)
     if recent and not any(y >= pd.Timestamp(period["valid_from"]) - pd.Timedelta(days=TRADE_BEFORE) for _, y in spells):

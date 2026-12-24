@@ -1,11 +1,11 @@
-"""resolve, history and audit on uncertain cases; folds of the name-matching test."""
+"""resolve, history and audit on uncertain cases."""
 import os
 import json
 
 import pandas as pd
 import pytest
 
-from ticker_afterlife import api, ml
+from ticker_afterlife import api
 
 
 def identity():
@@ -136,44 +136,3 @@ def test_release_cache_refreshes_and_is_not_mutable_by_callers(tmp_path):
     ident.to_parquet(path)
     os.utime(path, ns=(stamp + 1_000_000, stamp + 1_000_000))
     assert api.load(str(path)).issuer_name[0] == "Updated issuer"
-
-
-def pair_fixture():
-    rows = []
-    for a in range(12):
-        for b in range(12):
-            rows.append({"a": f"Company {a}", "b": f"Company {b}",
-                         "label": int(a == b), "kind": "positive" if a == b else "negative",
-                         "cik_a": str(a + 1), "cik_b": str(b + 1), "group": str(a + 1)})
-    return pd.DataFrame(rows)
-
-
-def test_cv_excludes_both_name_endpoints_and_reports_omitted_pairs():
-    pairs = pair_fixture()
-    scored = set()
-    for tr, te in ml.issuer_folds(pairs, folds=3):
-        train_ciks = set(pairs.iloc[tr].cik_a) | set(pairs.iloc[tr].cik_b)
-        test_ciks = set(pairs.iloc[te].cik_a) | set(pairs.iloc[te].cik_b)
-        assert train_ciks.isdisjoint(test_ciks)
-        scored.update(te)
-    assert 0 < len(scored) < len(pairs)
-    table, kinds = ml.evaluate(pairs, folds=3, full_pair_coverage=False)
-    assert set(table.threshold) == {0.5, ml.MATCH_THRESHOLD}
-    assert (table.evaluated_pairs == len(scored)).all()
-    assert kinds.n.sum() == len(scored)
-
-
-def test_legacy_left_only_groups_are_rejected_for_cv():
-    with pytest.raises(ValueError, match="cik_a and cik_b"):
-        list(ml.issuer_folds(pair_fixture().drop(columns=["cik_b"])))
-
-
-def test_pair_generation_is_reproducible_and_keeps_both_issuer_ids():
-    obs = pd.DataFrame({"ticker": ["ABC", "ABC", "DEF"], "cik": ["1", "2", "3"],
-                        "name": ["Alpha Co", "Beta Co", "Alpha Holdings"]})
-    names = pd.DataFrame({"cik": ["1", "2", "3"], "name": obs["name"], "from": "", "to": ""})
-    a = ml.make_pairs({"2020-01-01": obs}, names, max_per_class=10)
-    b = ml.make_pairs({"2020-01-01": obs}, names, max_per_class=10)
-    pd.testing.assert_frame_equal(a, b)
-    assert {"cik_a", "cik_b"} <= set(a)
-    assert (a.loc[a.label == 1, "cik_a"].to_numpy() == a.loc[a.label == 1, "cik_b"].to_numpy()).all()

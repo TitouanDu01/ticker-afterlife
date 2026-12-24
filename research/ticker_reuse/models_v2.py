@@ -1,7 +1,7 @@
-"""Ticker reuse, version 2: many more variables, more models, honest time-split tests.
+"""Ticker reuse, version 2: many more variables, more models, time-split tests.
 
 Two test designs
-- A (all years): train on releases 2004-2015, test on 2016+ (as in models.py).
+- A (all years): train on releases 2004-2015, test on 2016+ (as in survival/models.py).
 - B (size era): train on releases 2011-2018, test on 2019+; size variables (XBRL) exist here.
 
 Models: Cox (penalized), random survival forest, gradient-boosted survival trees (sksurv),

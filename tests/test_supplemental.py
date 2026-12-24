@@ -1,4 +1,3 @@
-import pandas as pd
 import pytest
 
 from ticker_afterlife.sources import supplemental as s

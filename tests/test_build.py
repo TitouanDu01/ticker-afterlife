@@ -430,26 +430,6 @@ def test_undated_claim_does_not_take_trading_days_of_a_dated_issuer():
     assert out.iloc[0]["last_seen"] == "2021-02-22"
 
 
-def test_tenk_mentions_drop_former_symbols_and_symbols_shared_by_two_filers():
-    import importlib.util
-    from pathlib import Path
-    spec = importlib.util.spec_from_file_location(
-        "compile_tenk", Path(__file__).resolve().parents[1] / "scripts" / "compile_tenk.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    mentions = pd.DataFrame([
-        {"cik": "1", "year": 1996, "ticker": "ABC", "sentence": "traded under the symbol ABC."},
-        {"cik": "1", "year": 1996, "ticker": "OLD", "sentence": "prior to June 1996 under the symbol OLD"},
-        {"cik": "2", "year": 1996, "ticker": "PAR", "sentence": "the parent trades under the symbol PAR"},
-        {"cik": "3", "year": 1996, "ticker": "PAR", "sentence": "listed under the symbol PAR"},
-        {"cik": "9", "year": 1996, "ticker": "UNK", "sentence": "under the symbol UNK"}])
-
-    out = module.claims(mentions, {"1": (), "2": (), "3": ()}, {"1": ["ABC CORP"]})
-
-    assert out[["ticker", "cik", "first_seen", "last_seen", "name"]].values.tolist() == [
-        ["ABC", "1", "1996-01-01", "1996-12-31", "ABC CORP"]]
-
-
 def test_search_owner_contradicted_by_a_10k_statement_is_dropped():
     claims = _claim_rows([
         ("tenk_item5", "NKE", "320187", "2003-01-01", "2003-12-31"),

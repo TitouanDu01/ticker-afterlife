@@ -47,17 +47,6 @@ GROUP_BY_EXCHANGE = {
 SCOPE_EXCHANGES = {"NYSE", "NASDAQ"}
 CORE_SCOPE = "nyse_nasdaq_stock"
 
-# Exchange named in a sentence. NASDAQ is tested before OTC: old reports describe the
-# NASDAQ National Market as "over-the-counter".
-TEXT_EXCHANGES = [
-    ("NYSE", re.compile(r"new york stock exchange|\bnyse\b(?!\s+(?:american|amex|mkt|arca))", re.I)),
-    ("NYSE American", re.compile(r"american stock exchange|\bamex\b|\bnyse\s+(?:american|mkt|amex)\b", re.I)),
-    ("NYSE Arca", re.compile(r"\bnyse\s+arca\b", re.I)),
-    ("NASDAQ", re.compile(r"nasdaq|national market|small-?cap market", re.I)),
-    ("OTC", re.compile(r"bulletin board|otcbb|pink sheets|over-the-counter", re.I)),
-    ("regional", re.compile(r"(?:pacific|boston|chicago|philadelphia|midwest) stock exchange", re.I)),
-]
-
 
 def security_class(sec_type: str, name: str = "", sources: str = "") -> str:
     """common_stock, adr, fund, warrant, right, unit, preferred or unknown."""
@@ -80,26 +69,6 @@ def exchange_group(exchange: str) -> str:
     if not text:
         return ""
     return GROUP_BY_EXCHANGE.get(text, "other")
-
-
-def exchange_from_text(sentence: str, ticker: str = "") -> str:
-    """Exchange named closest to the ticker in a sentence; '' when none is named."""
-    text = str(sentence or "")
-    anchor = len(text)
-    if ticker:                                     # whole-word ticker, preferably after the word "symbol"
-        word = re.compile(r"(?<![A-Za-z])" + re.escape(ticker) + r"(?![A-Za-z])")
-        marker = re.search(r"symbol", text, re.I)
-        found = (word.search(text, marker.end()) if marker else None) or word.search(text)
-        anchor = found.start() if found else len(text)
-    # an exchange named before the ticker wins over one named after it ("...; formerly Nasdaq")
-    hits = [((m.start() > anchor, abs(m.start() - anchor)), label)
-            for label, pattern in TEXT_EXCHANGES for m in pattern.finditer(text)]
-    if not hits:
-        return ""
-    labels = {label for _, label in hits}
-    if "NASDAQ" in labels:
-        hits = [h for h in hits if h[1] != "OTC"]
-    return min(hits)[1]
 
 
 def scope_of(sec_class: str, group: str) -> str:

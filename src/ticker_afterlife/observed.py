@@ -14,7 +14,6 @@ from . import config
 
 FILES = ("finra_traded_runs.parquet", "regsho_evidence.parquet")
 CLUSTER_GAP_DAYS = 180          # two sightings further apart may be two different issuers
-FINRA_FIRST_DAY = "2009-08-03"  # a cluster starting here is left-censored, not a first trading day
 
 
 def _gap(a: str, b: str) -> int:

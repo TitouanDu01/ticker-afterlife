@@ -2,8 +2,8 @@
 
 Free key, 5 calls/min, but historical depth depends on the current plan. As of
 2026-11, Stocks Basic has two years of reference history; older backfills require
-an eligible plan. Licensed vendor data: keep the repository private, or drop
-the `massive_*` sources from the public release (see README, "Data terms").
+an eligible plan. The downloaded rows stay in the encrypted state of the daily job;
+the public tables hold facts built from them (see DATA_TERMS.md).
 """
 from __future__ import annotations
 

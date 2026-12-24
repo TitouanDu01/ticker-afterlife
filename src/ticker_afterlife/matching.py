@@ -1,8 +1,4 @@
-"""Company-name matching for sources without a CIK (Nasdaq directory, FINRA).
-
-`name_score` is the rule used by the build. `ml.py` compares it with two trained models on
-pairs whose answer is known.
-"""
+"""Company-name matching for sources without a CIK (Nasdaq directory, FINRA): `name_score` is the rule."""
 from __future__ import annotations
 
 import re

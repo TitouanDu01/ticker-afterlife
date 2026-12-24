@@ -5,7 +5,6 @@ from config.sec_user_agent().
 """
 from __future__ import annotations
 
-import io
 import json
 import zipfile
 from datetime import date
@@ -16,8 +15,6 @@ import pandas as pd
 from .. import config, http
 
 TICKERS_EXCHANGE = "https://www.sec.gov/files/company_tickers_exchange.json"
-TICKERS = "https://www.sec.gov/files/company_tickers.json"
-TICKER_TXT = "https://www.sec.gov/include/ticker.txt"
 DAILY_INDEX = "https://www.sec.gov/Archives/edgar/daily-index/{y}/QTR{q}/form.{ymd}.idx"
 
 # Forms that end or signal the end of an exchange listing / registration.
@@ -55,17 +52,6 @@ def parse_company_tickers(payload: bytes | str) -> pd.DataFrame:
         "exchange": frame.get("exchange", "").fillna("").astype(str) if "exchange" in frame else "",
         "sec_type": "",
         "figi": "",
-    }).drop_duplicates(["ticker", "cik"])
-
-
-def parse_ticker_txt(payload: bytes | str) -> pd.DataFrame:
-    text = payload.decode("utf-8", "replace") if isinstance(payload, bytes) else payload
-    rows = [line.split("\t")[:2] for line in text.splitlines() if "\t" in line]
-    frame = pd.DataFrame(rows, columns=["ticker", "cik"])
-    return pd.DataFrame({
-        "ticker": frame["ticker"].str.upper().str.strip(),
-        "cik": frame["cik"].str.strip().str.lstrip("0"),
-        "name": "", "exchange": "", "sec_type": "", "figi": "",
     }).drop_duplicates(["ticker", "cik"])
 
 
@@ -154,9 +140,3 @@ def parse_submissions_zip(path: Path) -> tuple[pd.DataFrame, pd.DataFrame, pd.Da
                     events.append({"date": fdate, "cik": cik, "form": form,
                                    "event_type": EVENT_FORMS[form], "name": doc.get("name", "")})
     return pd.DataFrame(profiles), pd.DataFrame(names), pd.DataFrame(events)
-
-
-def bytes_to_frame(kind: str, payload: bytes) -> pd.DataFrame:
-    if kind == "ticker_txt":
-        return parse_ticker_txt(payload)
-    return parse_company_tickers(io.BytesIO(payload).read())

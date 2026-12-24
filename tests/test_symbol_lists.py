@@ -1,67 +1,15 @@
-import importlib.util
-import sys
-from pathlib import Path
-
 import pandas as pd
 
 from ticker_afterlife import build, scope
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 CLAIM_COLS = ["source", "ticker", "cik", "figi", "key_name", "name", "exchange", "sec_type", "first_seen",
               "last_seen", "n_obs", "weight", "raw_claim_cik", "cik_check", "vendor_cik", "cik_lifetime_heuristic",
               "issuer", "start", "end"]
 
 
-def load(name: str):
-    sys.path.insert(0, str(SCRIPTS))
-    spec = importlib.util.spec_from_file_location(name, SCRIPTS / f"{name}.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
 def sighting(item, company, date, ticker, exchange="NYSE"):
     return {"item": item, "layout": "symbol_list", "company": company, "form": "", "date": date,
             "date_basis": "list_day", "ticker": ticker, "exchange": exchange, "cik": "", "sentence": ""}
-
-
-def test_lotus_sheet_gives_name_ticker_and_code_including_one_word_names():
-    lists = load("backfill_symbol_lists")
-    raw = b"".join(b"'" + cell + b"\x00" for cell in
-                   (b"*", b"ALUMINUM CO OF AMERICA", b"AA", b"N", b"CITICORP", b"CCI", b"N", b"FORD MOTOR CO", b"F", b"N"))
-    assert lists.parse_lotus(raw) == [("AA", "ALUMINUM CO OF AMERICA", "N"), ("CCI", "CITICORP", "N"),
-                                      ("F", "FORD MOTOR CO", "N")]
-
-
-def test_symdex_records_are_read_by_their_length_bytes():
-    lists = load("backfill_symbol_lists")
-    raw = b"\x00\x00" + b"\n\x03\x03AIRA A R CORPN" + b"\x0e\x04\x28MSFTMICROSOFT CORPO"
-    assert lists.parse_symdex(raw) == [("AIR", "A A R CORP", "N"), ("MSFT", "MICROSOFT CORP", "O")]
-
-
-def test_fixed_and_netmci_lists_keep_market_and_drop_preferred_and_funds():
-    lists = load("backfill_symbol_lists")
-    fixed = b"DEC      DIGITAL EQUIP CORP/COM                (N)\r\nAA       ALUMINUM CO OF AMERICA                   \r\n$LGFA    NO RECORD\r\n"
-    assert lists.parse_fixed(fixed) == [("DEC", "DIGITAL EQUIP CORP/COM", "N"), ("AA", "ALUMINUM CO OF AMERICA", "")]
-    netmci = b'[COMPANY TABLE]\r\nAA.N,"ALUMINUM CO OF AMERICA"\r\nAA_p.A,"ALUMINUM CO OF AMERICA"\r\nAABCX.O,"PUTNAM FUND"\r\nAACE.O,"Ace Cash Express Inc"\r\n'
-    assert lists.parse_netmci(netmci) == [("AA", "ALUMINUM CO OF AMERICA", "N"), ("AACE", "Ace Cash Express Inc", "O")]
-
-
-def test_list_rows_clean_names_and_skip_rows_without_a_known_market():
-    lists = load("backfill_symbol_lists")
-    fixed = b"DEC      DIGITAL EQUIP CORP/COM                (N)\r\nAA       ALUMINUM CO OF AMERICA                   \r\nWAN B    WANG LABORATORIES -CL B               (A)\r\n"
-    rows = lists.list_rows("company_lst_1993", fixed)
-    assert [(r["ticker"], r["company"], r["exchange"], r["date"]) for r in rows] == \
-        [("DEC", "DIGITAL EQUIP CORP", "NYSE", "1993-06-12"), ("WAN.B", "WANG LABORATORIES", "NYSE American", "1993-06-12")]
-
-
-def test_nyse_page_gives_listing_day_and_two_digit_years_are_read_as_19xx_except_00():
-    lists = load("backfill_symbol_lists")
-    html = ("<b>LISTING DATE:</b><b>INDUSTRY</b><b>ISSUE TYPE:</b></tr><tr><td><font>06/11/51</font></td>"
-            "<td><font>Primary aluminum</font></td><td><font>Common Stock</font></td></tr>")
-    assert lists.company_page(html) == ("1951-06-11", "Common Stock")
-    assert lists.listing_day("03", "15", "00") == "2000-03-15" and lists.listing_day("13", "40", "99") == ""
-    assert lists.company_page("<html>no table</html>") == ("", "")
 
 
 def test_possibly_same_holds_back_renamed_companies_but_not_common_first_words():
@@ -123,14 +71,6 @@ def test_start_goes_back_to_the_nyse_listing_day_when_the_lists_agree():
 def test_symbol_list_periods_are_stocks_unless_the_name_says_otherwise():
     assert scope.security_class("", "PAN AM CORP", "symbol_list") == "common_stock"
     assert scope.security_class("", "ACME CORP WARRANTS", "symbol_list") == "warrant"
-
-
-def test_list_row_with_a_symbol_of_the_wrong_length_for_its_market_is_dropped():
-    lists = load("backfill_symbol_lists")
-    raw = b"".join(b"'" + cell + b"\x00" for cell in
-                   (b"*", b"OFF STORES INC        FOF", b"F", b"O", b"FORD MOTOR CO", b"F", b"N", b"FINNIGAN CORP", b"FNNG", b"O"))
-    assert [(r["ticker"], r["company"]) for r in lists.list_rows("symb_all_1990", raw)] == \
-        [("F", "FORD MOTOR CO"), ("FNNG", "FINNIGAN CORP")]
 
 
 def test_list_claim_uses_days_without_a_market_and_stops_at_another_company(tmp_path):

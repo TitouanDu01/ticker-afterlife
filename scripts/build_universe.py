@@ -1,6 +1,6 @@
 """List every ticker seen in any source, with or without a known company.
 
-    python scripts/build_universe.py        (after scripts/build_release.py)
+    python scripts/build_universe.py        (after scripts/update_daily.py)
 
 The list is wider than the ticker history: some of these tickers have no dates and no company.
 """

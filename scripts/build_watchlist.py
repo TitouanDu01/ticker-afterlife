@@ -222,7 +222,7 @@ def fingerprint() -> str:
 
 def main() -> None:
     if not IDENTITY.exists():
-        sys.exit("data/release/identity.parquet is missing: run scripts/build_release.py first")
+        sys.exit("data/release/identity.parquet is missing: run scripts/update_daily.py first")
     prep = json.loads((WATCH / "prep.json").read_text(encoding="utf-8"))
     model = live.load_model()
     today, frozen = pd.Timestamp(date.today()), prep["data_cutoff"]

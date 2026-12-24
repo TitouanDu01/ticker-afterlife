@@ -27,16 +27,6 @@ def test_exchange_group_merges_spellings():
     assert scope.exchange_group("F") == scope.exchange_group("TXSE") == "TXSE"
 
 
-def test_exchange_from_text_takes_the_exchange_nearest_to_the_ticker():
-    moved = "transferred its listing from the NASDAQ National Market to the American Stock Exchange under the symbol AB."
-    assert scope.exchange_from_text(moved, "AB") == "NYSE American"
-    assert scope.exchange_from_text('listed on the New York Stock Exchange ("NYSE") under the symbol "DJT."', "DJT") == "NYSE"
-    otc = "traded over-the-counter on the NASDAQ National Market under the symbol ABCD"
-    assert scope.exchange_from_text(otc, "ABCD") == "NASDAQ"
-    assert scope.exchange_from_text("quoted on the OTC Bulletin Board under the symbol ABCD", "ABCD") == "OTC"
-    assert scope.exchange_from_text("trades under the symbol ABCD", "ABCD") == ""
-
-
 def test_scope_keeps_only_stocks_on_nyse_or_nasdaq():
     assert scope.scope_of("common_stock", "NYSE") == "nyse_nasdaq_stock"
     assert scope.scope_of("adr", "NASDAQ") == "nyse_nasdaq_stock"
@@ -100,19 +90,6 @@ def test_directory_sighting_moves_start_back_to_earliest_matching_year_end():
                           (day("1990-12-31"), "Acme Widgets Inc")]}
     build.start_from_directory("ACME", [seg], sightings, {"1": ["ACME WIDGETS INC"]})
     assert build._iso(seg["lo"]) == "1987-12-31" and seg["directory_start"]
-
-
-def test_factbook_parser_keeps_symbol_and_name_and_dates_by_label():
-    import importlib.util
-    from pathlib import Path
-    spec = importlib.util.spec_from_file_location(
-        "factbook", Path(__file__).resolve().parents[1] / "scripts" / "backfill_nasdaq_factbook.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    text = "WSAU Wausau Paper Mills Co., Arnold M. Nemirow, Pres 81 78\n262 One Clark's Island\nACIG Academy Ins Group (M) 105731\nTOTAL 104. 036"
-    out = module.parse(text, 1992)
-    assert out[["ticker", "printed_name"]].values.tolist() == [["WSAU", "Wausau Paper Mills Co"], ["ACIG", "Academy Ins Group"]]
-    assert out["date"].unique().tolist() == ["1991-12-31"] and module.data_year(1983) == 1983
 
 
 def test_sec_daily_index_refused_on_a_holiday_is_an_empty_day(monkeypatch):

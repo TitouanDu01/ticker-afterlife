@@ -130,26 +130,9 @@ def test_ci_installs_the_research_extra():
     assert '.[dev,research]' in wf
 
 
-def test_nasd_notice_rows_become_dated_sightings(tmp_path):
-    import importlib.util, sys
-    from pathlib import Path
-    scripts = Path(__file__).resolve().parents[1] / "scripts"
-    spec = importlib.util.spec_from_file_location("build_nasd_sightings", scripts / "build_nasd_sightings.py")
-    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
-    base = {"source": "nasd_nms_notice", "document_id": "d", "source_url": "u", "related_ticker": "",
-            "published_date": "1989-10-01", "effective_date_basis": "explicit_row_change_date"}
-    frame = pd.DataFrame([
-        {**base, "ticker": "SAXO", "name": "Saxon Oil", "announced_effective_date": "1989-08-21",
-         "claim_type": "announced_symbol_or_name_change", "transition_role": "outgoing"},
-        {**base, "ticker": "HWEC", "name": "Howell Energy", "announced_effective_date": "1989-08-21",
-         "claim_type": "announced_symbol_or_name_change", "transition_role": "incoming"},
-        {**base, "ticker": "ACMEW", "name": "Acme Corp Wts", "announced_effective_date": "1989-08-01",
-         "claim_type": "reported_nms_designation_claim", "transition_role": ""},
-        {**base, "ticker": "PEND", "name": "Pending Inc", "announced_effective_date": "",
-         "claim_type": "pending_nms_designation_claim", "transition_role": ""}])
-    out = mod.build(frame)
-    assert out[["ticker", "date"]].values.tolist() == [["HWEC", "1989-08-21"], ["SAXO", "1989-08-20"]]
-    out.to_parquet(tmp_path / build.NASD_FILE)
+def test_nasd_notice_sightings_are_read_by_the_build(tmp_path):
+    pd.DataFrame({"date": ["1989-08-20"], "ticker": ["SAXO"], "company": ["Saxon Oil"], "exchange": ["NASDAQ"]}).to_parquet(
+        tmp_path / build.NASD_FILE)
     (tmp_path / build.DIRECTORY_FILE).write_bytes(b"")
     sightings = build.directory_sightings(tmp_path / "missing.parquet", tmp_path / "missing2.parquet")
     assert sightings["SAXO"] == [(day("1989-08-20"), "Saxon Oil", build.NASD_FLAG, "NASDAQ")]
@@ -187,22 +170,6 @@ def test_a_later_holder_can_start_earlier_but_not_before_the_previous_one():
     assert build._iso(sears["lo"]) == "1990-07-29"
 
 
-def test_factbook_reocr_rows_keep_edition_dates_and_reject_bad_symbols(tmp_path):
-    import importlib.util
-    spec = importlib.util.spec_from_file_location(
-        "fb", Path(__file__).resolve().parents[1] / "scripts" / "backfill_nasdaq_factbook.py")
-    fb = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(fb)
-    path = tmp_path / "reocr.csv"
-    pd.DataFrame({"item": ["micro_IA40706920_0415", "micro_IA40706920_0415", "unknown_item"],
-                  "date": ["1985-12-31", "1985-12-31", "1985-12-31"],
-                  "ticker": ["MSFT", "MS1", "AAPL"],
-                  "company": ["Microsoft Corp", "Morgan", "Apple Computer"]}).to_csv(path, index=False)
-    rows = fb.reocr_rows(path)
-    assert rows.to_dict("records") == [{"edition": 1986, "date": "1985-12-31", "ticker": "MSFT",
-                                        "printed_name": "Microsoft Corp"}]
-
-
 def test_current_name_counts_after_the_last_former_name():
     dated = {"34088": [(day("1980-01-01"), day("1999-11-30"), "EXXON CORP")]}
     assert "EXXON MOBIL CORP" in build._names_at("34088", day("2000-06-01"), ["EXXON MOBIL CORP"], dated)
@@ -228,33 +195,12 @@ def _script(name):
     return module
 
 
-def test_nyse_factbook_ticker_by_name_needs_one_ticker_on_the_right_side():
-    nfb = _script("build_nyse_factbook_events")
-    index = {"BEAR": [(day("1986-06-30"), "BSC", "BEAR STEARNS COS INC")],
-             "ALLIED": [(day("1984-06-30"), "ALS", "ALLIED STORES CORP"),
-                        (day("1985-06-30"), "ALD", "ALLIED STORES CORP")]}
-    assert nfb.ticker_by_name("Bear Stearns Companies Inc", day("1985-10-29"), "listing", index) == "BSC"
-    assert nfb.ticker_by_name("Bear Stearns Companies Inc", day("1987-10-29"), "listing", index) == ""   # seen before a listing
-    assert nfb.ticker_by_name("Allied Stores Corp", day("1986-01-02"), "removal", index) == ""          # two tickers
-
-
 def test_name_based_cik_needs_the_name_held_at_the_period_start():
     index = build._NameIndex({"19617": ["CHASE MANHATTAN CORP /DE/", "CHEMICAL BANKING CORP"]},
                              {("CHASE MANHATTAN", "19617"): "1996-10-17"})
     lifetimes = {"19617": ("1970-01-01", "2026-11-13")}
     assert index.find("CHASE MANHATTAN", "1988-10-19", "2001-03-12", lifetimes) == ""
     assert index.find("CHASE MANHATTAN", "1996-01-02", "2001-03-12", lifetimes) == "19617"
-
-
-def test_curated_primary_claims_become_runs():
-    cur = _script("build_curated_primary")
-    frame = pd.read_csv(cur.REFERENCE, dtype=str, keep_default_na=False)
-    out = cur.claims_to_runs(frame)
-    googl = out[(out.ticker == "GOOGL") & (out.cik == "1288776")].iloc[0]
-    assert (googl.first_seen, googl.last_seen, googl["name"]) == ("2014-04-03", "2015-10-01", "Google Inc.")
-    bad = frame.head(1).assign(first_seen="2015-01-01", last_seen="2014-01-01")
-    with pytest.raises(ValueError):
-        cur.claims_to_runs(bad)
 
 
 def test_public_export_drops_cusip_keys_at_any_depth():

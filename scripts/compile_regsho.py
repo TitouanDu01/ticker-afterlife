@@ -13,17 +13,38 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import pandas as pd  # noqa: E402
 
-from compile_openfigi_last import name_windows  # noqa: E402
 from ticker_afterlife import build, config, matching, runs  # noqa: E402
 
 SOURCE = "regsho"
 NAME_SLACK_DAYS = 365           # SEC name-change dates lag or lead the market name
 TICKER = r"^[A-Z][A-Z.]{0,5}$"
 MARKETS = {"Q": "NASDAQ", "G": "NASDAQ", "S": "NASDAQ", "U": "OTC", "u": "OTC"}   # Nasdaq tiers; U/u = OTC
+
+
+def name_windows(lifetimes: dict) -> dict[str, list[tuple[str, str, str]]]:
+    """normalized SEC name -> [(cik, first day, last day)] the CIK filed under that name.
+    A name without dated history (current name only) gets the whole filing lifetime."""
+    out: dict[str, list[tuple[str, str, str]]] = {}
+    history = pd.read_parquet(config.OUT / "sec_name_history.parquet").fillna("")
+    seen = set()
+    for cik, name, start, end in history[["cik", "name", "from", "to"]].itertuples(index=False, name=None):
+        cik = str(cik)
+        if cik in lifetimes and name and start and end:
+            key = matching.normalize_name(name)
+            out.setdefault(key, []).append((cik, start, end))
+            seen.add((cik, key))
+    for cik, names in build.sec_names_by_cik().items():
+        if cik not in lifetimes:
+            continue
+        for name in names:
+            key = matching.normalize_name(name)
+            if (cik, key) not in seen:
+                out.setdefault(key, []).append((cik, *lifetimes[cik]))
+                seen.add((cik, key))
+    return out
 
 
 def claims(evidence: pd.DataFrame, windows: dict) -> pd.DataFrame:

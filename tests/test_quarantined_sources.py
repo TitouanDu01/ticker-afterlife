@@ -1,6 +1,4 @@
 import json
-import importlib.util
-from pathlib import Path
 
 import pandas as pd
 
@@ -25,23 +23,6 @@ def test_quality_gate_rejects_quarantined_source_votes():
         "confidence": .8, "is_active": True, "sources": "wb_sec_company_tickers", "n_sources": 1}])
     report = quality.audit_tables({"identity": identity, "quarantined_source_claims": pd.DataFrame({"source": ["wb_sec_company_tickers"]})})
     assert any(item["code"] == "quarantined_source_in_identity" for item in report["issues"])
-
-
-def test_quarantined_directories_are_not_used_to_make_ml_labels(monkeypatch, tmp_path):
-    source = Path(__file__).resolve().parents[1] / "scripts" / "evaluate.py"
-    spec = importlib.util.spec_from_file_location("evaluate_source_policy_regression", source)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    monkeypatch.setattr(module.config, "RAW", tmp_path)
-    monkeypatch.setattr(module.build, "source_assessments", lambda: {"wb_sec_company_tickers": {"status": "quarantined"}})
-    called = []
-    def load(source):
-        called.append(source)
-        return pd.DataFrame(columns=["ticker", "cik", "first_seen", "last_seen"])
-    monkeypatch.setattr(module, "load_runs", load)
-    assert module.confirmed_massive_snaps() == {}
-    assert "sec_daily" in called
-    assert "wb_sec_company_tickers" not in called
 
 
 def test_quarantined_observation_dates_do_not_extend_identity_evidence(monkeypatch, tmp_path):

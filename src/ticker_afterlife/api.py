@@ -239,16 +239,5 @@ def evidence(ticker: str) -> pd.DataFrame:
     return frame[frame["ticker"] == symbols.canonical(ticker)].reset_index(drop=True)
 
 
-def index_members(index: str, day, source: str | None = None) -> pd.DataFrame:
-    """Members of an index on a day: "sp500" (1925-), "djia" (1884-), "ndx" (2007-),
-    "sp400" (2012-), "sp600" (2019-). One row per security with issuer_id where the ticker
-    resolves. `source` forces one of the sources kept in index_membership.parquet."""
-    from . import indexes
-    path = config.OUT / "index_membership.parquet"
-    if not path.exists():
-        return pd.DataFrame()
-    return indexes.members(pd.read_parquet(path), index, day, source)
-
-
 def today() -> str:
     return date.today().isoformat()

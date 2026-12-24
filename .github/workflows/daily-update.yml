@@ -46,8 +46,6 @@ jobs:
           STATE_PASSPHRASE: ${{ secrets.STATE_PASSPHRASE }}
         run: |
           # The repository is public: the full state (CUSIPs, vendor rows) is stored encrypted only.
-          # bootstrap/ holds the first copy. It is used only when GitHub answers 404 for the
-          # release, so an API error can never bring the old copy back.
           stop() {
             echo "::error title=Data not updated::$1. Nothing was published, the site keeps its last version."
             echo "Data not updated: $1." >> "$GITHUB_STEP_SUMMARY"
@@ -57,24 +55,16 @@ jobs:
           dec() { openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:STATE_PASSPHRASE; }
           code=$(curl -sS --retry 3 -o /tmp/release.json -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" \
             "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/releases/tags/data-latest") || code=000
-          case "$code" in
-            200)
-              # The copy of the day before is used only if the last upload broke and left no state file.
-              has() { jq -e --arg n "$1" 'any(.assets[]; .name == $n and .state == "uploaded")' /tmp/release.json >/dev/null; }
-              if has state.tar.gz.enc; then file=state.tar.gz.enc
-              elif has state.previous.tar.gz.enc; then file=state.previous.tar.gz.enc
-                echo "::warning::state.tar.gz.enc is missing in the release, using the copy of the run before"
-              else stop "the data-latest release has no state file (delete the release to start again from bootstrap/)"; fi
-              gh release download data-latest -p "$file" -D /tmp --clobber || stop "$file could not be downloaded"
-              dec < "/tmp/$file" | tar -xzf - || stop "STATE_PASSPHRASE does not decrypt $file"
-              echo "state restored from $file" ;;
-            404)
-              cat bootstrap/state.tar.gz.enc.part* | dec | tar -xzf - \
-                || stop "STATE_PASSPHRASE does not decrypt bootstrap/ (it must be the exact passphrase, with no extra space or line)"
-              echo "no release yet: state restored from bootstrap/" ;;
-            *)
-              stop "GitHub answered HTTP $code for the data-latest release" ;;
-          esac
+          [ "$code" = 200 ] || stop "GitHub answered HTTP $code for the data-latest release"
+          # The copy of the day before is used only if the last upload broke and left no state file.
+          has() { jq -e --arg n "$1" 'any(.assets[]; .name == $n and .state == "uploaded")' /tmp/release.json >/dev/null; }
+          if has state.tar.gz.enc; then file=state.tar.gz.enc
+          elif has state.previous.tar.gz.enc; then file=state.previous.tar.gz.enc
+            echo "::warning::state.tar.gz.enc is missing in the release, using the copy of the run before"
+          else stop "the data-latest release has no state file"; fi
+          gh release download data-latest -p "$file" -D /tmp --clobber || stop "$file could not be downloaded"
+          dec < "/tmp/$file" | tar -xzf - || stop "STATE_PASSPHRASE does not decrypt $file"
+          echo "state restored from $file"
           # without this file the build still runs, but it loses stocks and dates
           [ -f data/release/venue_history.parquet ] || stop "the restored state has no exchange history (venue_history.parquet)"
 
@@ -146,10 +136,6 @@ jobs:
           # the workflow's own memory (full files, CUSIPs included) is published encrypted only
           tar -czf - data/runs data/events data/state data/release | \
             openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:STATE_PASSPHRASE > state.tar.gz.enc
-          # the first release is created with its state file, so it never exists without one
-          gh release view data-latest >/dev/null 2>&1 || \
-            gh release create data-latest state.tar.gz.enc --title "Ticker Afterlife data (latest)" \
-              --notes "Updated daily by GitHub Actions. Start with stock_periods.csv.gz (one row per stock x ticker period, permanent TAID). No CUSIPs. state.tar.gz.enc is the workflow's encrypted memory. See DATA_TERMS.md."
           python scripts/export_public.py
           # An upload deletes the old file first, so the state this run started from is kept too.
           if [ -f /tmp/state.tar.gz.enc ]; then
