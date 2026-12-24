@@ -5,7 +5,8 @@ leaves two kinds of mistakes: notes, preferred shares and funds taken for common
 about four thousand old periods without any type. This module corrects them:
 
 1. notes and trust certificates, recognised by their name, and ADRs that a list calls a plain stock;
-2. when-issued lines that lasted two months or less;
+2. when-issued lines that lasted two months or less, by their name or because the symbol is another symbol of the company
+   and a W (UTXW, eight days before UTX became RTX);
 3. closed-end funds, by their name or because they send the SEC the reports of a fund and never the annual report
    of a company (`data/reference/registered_funds.csv`); the listed lending companies with "Fund" in their name stay;
 4. for a ticker in use, or that left a few weeks ago, the wording of the latest NASDAQ directory;
@@ -131,6 +132,7 @@ def reclassify(identity: pd.DataFrame, directory: dict[str, tuple[str, str]], si
     for ticker, cik, name, a, b in zip(identity["ticker"], identity["cik"].fillna(""), identity["issuer_name"].fillna(""), start, end):
         for key in {cik, _first_word(name)} - {""} if len(ticker) == 4 else ():
             roots.setdefault((ticker, key), []).append((a, b))
+    symbols = identity[identity["cik"].fillna("").ne("")].groupby("cik")["ticker"].agg(set).to_dict()
     classes, basis = [], []
     in_lists = identity["sources"].fillna("").map(lambda s: bool(LISTS & set(s.split(",")))) if "sources" in identity else [False] * len(identity)
     issuers = identity["issuer_id"].astype(str) if "issuer_id" in identity else [""] * len(identity)
@@ -172,6 +174,8 @@ def reclassify(identity: pd.DataFrame, directory: dict[str, tuple[str, str]], si
                 new, why = "adr", "name"
             if new in STOCK_CLASSES and (t.endswith(".U") or t.endswith(".WD")):
                 new, why = "unit" if t.endswith(".U") else "when_issued", "ticker"
+            if new in STOCK_CLASSES and n <= WHEN_ISSUED_DAYS and t.endswith("W") and t[:-1] in symbols.get(cik, ()):
+                new, why = "when_issued", "ticker"
         if (t, issuer) in (by_hand or {}):
             new, why = by_hand[(t, issuer)], "checked_by_hand"
         classes.append(new)

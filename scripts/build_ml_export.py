@@ -28,6 +28,7 @@ from ticker_afterlife.permanent_id import label_periods  # noqa: E402
 
 SOURCE = ROOT / "data" / "release" / "nyse_nasdaq_stocks.parquet"
 DECISIONS = ROOT / "data" / "reference" / "same_stock.csv"
+CHANGES = ROOT / "data" / "reference" / "next_symbols.csv"
 REGISTRY = ROOT / "data" / "reference" / "taid_registry.csv"
 IDENTITY = ROOT / "data" / "release" / "identity.parquet"
 OUT = ROOT / "data" / "public" / "ml"
@@ -195,7 +196,7 @@ def main() -> None:
     src["valid_to"] = src["valid_to"].fillna("")
     src["issuer_id"] = src["issuer_id"].astype(str)
     src["issuer_name"] = [best_name(n, seen) for n, seen in zip(src["issuer_name"], src["names_seen"])]
-    labelled, registry = label_periods(src, REGISTRY, date.today().isoformat(), DECISIONS)
+    labelled, registry = label_periods(src, REGISTRY, date.today().isoformat(), DECISIONS, CHANGES)
     REGISTRY.parent.mkdir(parents=True, exist_ok=True)
     registry.to_csv(REGISTRY, index=False)
     everything = pd.read_parquet(IDENTITY, columns=["ticker", "exchange_group"])

@@ -122,7 +122,7 @@ FWONK,FIGI:BBG00BFHDFR4,,1560385,,,,tracking stock of Liberty Media
 LMCK,FIGI:BBG00BFHDFR4,,1560385,,,,tracking stock of Liberty Media
 BATRK,FIGI:BBG00BFHD5R6,,1560385,,,,tracking stock of Liberty Media
 LINTA,NAME:LIBERTY INTERACTIVE INTERACTIVE,,1355096,,,,tracking stock of Liberty Interactive
-LMCB,NAME:LIBERTY MEDIA DELAWARE,,1507934,,,,B shares of the company of LMCA
+LMCB,NAME:LIBERTY MEDIA DELAWARE,,1507934,,,2013-01-13,"B shares of the company of LMCA, Starz (STRZB) from the next day"
 UNT,FIGI:BBG00JVX7003,,798949,,,,same company
 WCN,NAME:WASTE CONNECTIONS,,1057058,,,,same company
 LNET,NAME:LODGENET INTERACTIVE,,911002,,,,same company
@@ -319,3 +319,13 @@ FMCGA,831259,,831259,,,1900-01-01,not its NYSE or NASDAQ ticker: a word or a for
 ACSEF,354807,,1038144,,,,SEC number of another company (MSI Electronics)
 ROME,NAME:ROAN MEYERS ASSOCIATES L P,,,,,1900-01-01,code of a broker in a NASDAQ notice
 ROME,1088144,,1088144,,1999-10-06,,listed since the IPO of October 1999; a broker code in a NASDAQ notice hid the first years
+MSG,1636519,,1636519,,2015-10-01,,"spin-off of MSG Networks, which took MSGN on that day"
+ALEX,1545654,,1545654,,2012-07-02,,"spin-off of the old Alexander & Baldwin, Matson (MATX) from that day"
+AAN,1821393,,1821393,,2020-12-01,,"spin-off of the old Aaron's, PROG Holdings (PRG) from that day"
+BCEI,1496707,,1509589,,,,second SEC number of the same company with a single filing
+LMCA,1560385,,1560385,,2013-01-14,,"spin-off of the old Liberty Media, Starz (STRZA) from that day; written LMCAD in the first week"
+LMCB,1560385,,1560385,,2013-01-14,,"spin-off of the old Liberty Media, Starz (STRZB) from that day; written LMCBD in the first week"
+WINEA,16918,,16918,,,1997-09-01,CBRNA from the next day (8-K of 29 August 1997)
+WINEB,16918,,16918,,,1997-09-01,CBRNB from the next day (8-K of 29 August 1997)
+CBRNA,16918,,16918,,1997-09-02,1999-10-11,CDB on the NYSE from 12 October 1999; later reports only name the old symbol
+CBRNB,16918,,16918,,1997-09-02,1999-10-11,CDB.B on the NYSE from 12 October 1999; later reports only name the old symbol

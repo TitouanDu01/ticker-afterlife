@@ -46,6 +46,7 @@ STOCK_TYPES = ("CS", "ADRC")
 ADDED = "quarterly_lists"                            # boundary_basis of the periods made by add_listed
 CORE_CODES = {"XNYS": "NYSE", "XNAS": "NASDAQ"}
 NOT_A_SHARE = re.compile(r"\.(?:U|W|R|P)")            # units, warrants, rights, preferred shares
+TEST_SYMBOL = r"[AN]TEST(?:\.[A-Z])?"               # test symbols of NYSE American and NYSE
 TEXT_SOURCES = {"tenk_item5", "prospectus_424b"}   # symbol read in a filing, which can name a foreign exchange
 DAY = pd.Timedelta(days=1)
 
@@ -98,10 +99,7 @@ def join_periods(identity: pd.DataFrame, tickers: set[str], pause: int = listing
             if listing._day(d.at[ix, "valid_to"]) >= listing._day(d.at[kept, "valid_to"]):
                 for column in ("valid_to", "valid_to_max", "is_active", "end_reason", "next_ticker", "issuer_name", "exchange", "sec_type"):
                     d.at[kept, column] = d.at[ix, column] or d.at[kept, column] if column in ("exchange", "sec_type") else d.at[ix, column]
-            for column, sep in (("sources", ","), ("names_seen", " | ")):
-                words = f"{d.at[kept, column] or ''}{sep}{d.at[ix, column] or ''}".split(sep)
-                d.at[kept, column] = sep.join(sorted({w for w in words if w}) if sep == "," else dict.fromkeys(w for w in words if w))
-            d.at[kept, "n_obs"] = int(d.at[kept, "n_obs"]) + int(d.at[ix, "n_obs"])
+            listing.add_evidence(d, kept, ix)
             if d.at[kept, "boundary_basis"] == ADDED:              # the older row was in the table without the lists
                 d.at[kept, "boundary_basis"] = d.at[ix, "boundary_basis"]
     return d.drop(index=drop).reset_index(drop=True)
@@ -252,14 +250,16 @@ def end_at_last_evidence(identity: pd.DataFrame, sightings: dict[str, list[tuple
 
 
 def drop_never_traded(identity: pd.DataFrame, spells: dict) -> pd.DataFrame:
-    """When-issued lines, test symbols and withdrawn offerings: listed since 2009 without one exchange trade."""
+    """When-issued lines, test symbols and withdrawn offerings: listed since 2009 without one exchange trade.
+
+    The price vendor gives test symbols the name of a real company, so their type is no help (NTEST, a preferred share)."""
     last_day = max((s[-1][1] for s in spells.values()), default=listing.FINRA_START)
     start = pd.to_datetime(identity["valid_from"])
     use = identity["exchange_group"].isin(listing.LISTED) & start.gt(listing.FINRA_START) & start.lt(last_day - pd.Timedelta(days=listing.SNAP_DAYS))
     idle = [ix for ix, t, a, b in identity.loc[use, ["ticker", "valid_from", "valid_to"]].itertuples()
             if not any(s[0] <= listing._day(b) and s[1] >= pd.Timestamp(a) for s in spells.get(t, []))]
-    stock = identity.loc[idle, "security_class"].isin(scope.STOCK_CLASSES)
-    return identity.drop(index=stock.index[stock]).reset_index(drop=True)
+    out = identity.loc[idle, "security_class"].isin(scope.STOCK_CLASSES) | identity.loc[idle, "ticker"].str.fullmatch(TEST_SYMBOL)
+    return identity.drop(index=out.index[out]).reset_index(drop=True)
 
 
 def follow_trades(identity: pd.DataFrame, spells: dict, names_now: dict[str, str], sightings: dict[str, list[tuple]]) -> pd.DataFrame:

@@ -1,6 +1,7 @@
 ticker,issuer_a,issuer_b,same_stock,why
 AA,4281,1675149,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 AAF,NAME:GOVT PORT,NAME:GOVERNMENT INCOME PORTFOLIO,yes,Same company under a second spelling
+AAN,706688,1821393,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 ACFC,1284077,1404296,yes,Same listing continued under a new parent or CIK
 ACI,833890,1037676,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 ACOI,NAME:ACO INC,NAME:ACOI,yes,Same company under a second spelling
@@ -18,6 +19,7 @@ AIIC,922865,NAME:INTERGRITY,yes,Same company under a second spelling
 AIR,NAME:AAR CORP,1750,yes,Same company under a second spelling
 AKO.A,FIGI:BBG000J82W71,925261,yes,Same company under a second spelling
 AKO.B,FIGI:BBG000DZ2SW8,925261,yes,Same company under a second spelling
+ALEX,3453,1545654,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 AM,1598968,1623925,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 AMAL,919192,1823608,yes,Same listing continued under a new parent or CIK
 AMMD,1114200,1049332,yes,Same listing continued under a new parent or CIK
@@ -269,6 +271,8 @@ LLYVA,869614,2078416,yes,Same listing continued under a new parent or CIK
 LLYVA,FIGI:BBG01HMFL081,1560385,yes,Same company under a second spelling
 LLYVK,869614,2078416,yes,Same listing continued under a new parent or CIK
 LLYVK,FIGI:BBG01HMFLTN1,869614,yes,Same company under a second spelling
+LMCA,1507934,1560385,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
+LMCB,1507934,1560385,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 LMCK,1560385,FIGI:BBG00BFHDFR4,yes,Same company under a second spelling
 LNCB,1070259,NAME:LINCOLN BANCORP IND,yes,Same company under a second spelling
 LNET,911002,NAME:LODGENET INTERACTIVE,yes,Same company under a second spelling
@@ -297,6 +301,7 @@ MSA,66570,932691,yes,Same listing continued under a new parent or CIK
 MSA,932691,66570,yes,Same listing continued under a new parent or CIK
 MSADY,NAME:MID STATE,NAME:MIDSTATES,yes,Same company under a second spelling
 MSADY,NAME:MIDSTATES,NAME:MID STATE,yes,Same company under a second spelling
+MSG,1469372,1636519,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 MSGE,1795250,1952073,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 MSON,NAME:MEDSONIC,880432,yes,Same company under a second spelling
 MSSL,NAME:MID STATE FEDERAL SAVINGS AND LOAN ASSOCIATION,NAME:MID STATE FED L S AND L,yes,Same company under a second spelling

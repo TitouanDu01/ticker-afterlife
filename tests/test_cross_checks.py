@@ -77,7 +77,7 @@ def test_weeks_of_trading_over_the_counter_are_an_exit_and_a_halt_is_not():
 
 
 def test_test_symbol_that_never_traded_is_dropped():
-    d = table({"ticker": "NTEST", "valid_from": "2016-10-03", "valid_to": "2016-10-03"}, {})
+    d = table({"ticker": "NTEST", "valid_from": "2016-10-03", "valid_to": "2016-10-03", "security_class": "preferred"}, {})
     assert cc.drop_never_traded(d, spells(AAA=[("2009-08-03", "2026-12-22")]))["ticker"].tolist() == ["AAA"]
 
 

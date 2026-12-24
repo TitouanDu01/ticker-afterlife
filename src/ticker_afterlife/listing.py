@@ -29,6 +29,8 @@ from rapidfuzz import fuzz
 from . import scope
 
 CORE = ("NYSE", "NASDAQ")
+COMPANY = ["issuer_id", "cik", "issuer_name"]
+END = ["valid_to", "valid_to_max", "is_active", "end_reason", "next_ticker"]
 LISTED = {"NYSE", "NASDAQ", "NYSE American", "NYSE Arca", "Cboe", "TXSE"}
 DATED_SOURCES = ("nasdaq_daily", "nasdaq_cross")   # runs whose exchange is the one of that day
 HISTORY = "venue_history.parquet"
@@ -49,6 +51,7 @@ SHORT_TICKERS_NYSE_UNTIL = "2007-01-01"             # before 2007 the NASDAQ gav
 NEW_HOLDER_GAP_DAYS = 90                           # no exchange trade for that long, then another name
 LEFT_DAYS = 4                                      # absent from the directory and not traded since
 SAME_COMPANY = 75
+SAME_DAYS = 60                                      # HUBA and HUB.A side by side; VIA.B became VIAB in a day
 DOTTED_GAP_DAYS = 400                               # the two spellings are up to four quarterly lists apart
 SNAP_DAYS = 7                                       # an announced date and the trade it stands for
 THIN_RUN_DAYS = 30                                  # a share that trades a few days, then rests: separate shares of a SPAC
@@ -310,14 +313,33 @@ def _same_company(row: dict, listed_name: str) -> bool:
         fuzz.token_set_ratio(listed_name.upper(), str(row["issuer_name"]).upper()) >= SAME_COMPANY
 
 
+def directory_names(runs: pd.DataFrame, tickers) -> dict[str, list[tuple[str, str]]]:
+    """ticker -> [(first day, name)] in the daily directory, oldest first. A new spelling also starts a new line."""
+    names: dict[str, list[tuple[str, str]]] = {}
+    rows = runs[runs["ticker"].isin(tickers)].sort_values(["first_seen", "last_seen"], kind="stable")
+    for ticker, first, name in rows[["ticker", "first_seen", "name"]].itertuples(index=False):
+        names.setdefault(ticker, []).append((first, name))
+    return names
+
+
+def _next_holder_day(row: dict, names: list[tuple[str, str]]) -> str:
+    """First day in the directory of the holders that came after this one, '' while it is still there."""
+    day = ""
+    for first, name in reversed(names):
+        if _same_company(row, name):
+            break
+        day = first
+    return day
+
+
 def settle_open(identity: pd.DataFrame, traded: pd.DataFrame, directory: dict[str, str],
-                since: dict[str, str] | None = None) -> pd.DataFrame:
+                names: dict[str, list[tuple[str, str]]] | None = None) -> pd.DataFrame:
     """Close, or move to the OTC market, the holders that only an outdated list still shows as listed.
 
     Two cases: the ticker stopped trading for months and the directory now gives it to someone else
     (ANSS, Ansys then an ETF); or it left the directory and no longer trades on an exchange.
-    `since`: first day of today's name in the directory. A period that an outdated list ends on that day or
-    later also stops, when the trades start again with that name: the SEC file showed Ansys four days too long.
+    `names` (see directory_names): a period that an outdated list ends on or after the first day of the next
+    holder also stops, when the trades start again with that one: the SEC file showed Ansys four days too long.
     """
     if not directory or traded.empty:
         return identity
@@ -326,18 +348,19 @@ def settle_open(identity: pd.DataFrame, traded: pd.DataFrame, directory: dict[st
     last_day = max(s[-1][1] for s in spells.values())
     d = identity.copy()
     group = d["exchange"].fillna("").map(scope.exchange_group)      # the column of that name is only added later, by scope.annotate
-    since = since or {}
-    late = d["valid_to"].fillna("") >= d["ticker"].map(since).fillna("9999")
+    names = {t: n for t, n in (names or {}).items() if t in directory}
+    late = d["valid_to"].fillna("") >= d["ticker"].map({t: n[0][0] for t, n in names.items()}).fillna("9999")
     rows = d[(d["is_active"].astype(bool) | late) & group.isin(LISTED) & d["ticker"].isin(spells)]
     ends: dict[int, str] = {}
     moved: list[int] = []
-    for ix, row in rows[["ticker", "issuer_name", "names_seen", "valid_from", "is_active"]].to_dict("index").items():
+    for ix, row in rows[["ticker", "issuer_name", "names_seen", "valid_from", "valid_to", "is_active"]].to_dict("index").items():
         own = [s for s in spells[row["ticker"]] if s[1] >= _day(row["valid_from"])]
-        if not own:
+        came = "" if row["is_active"] else _next_holder_day(row, names[row["ticker"]])
+        if not own or not (row["is_active"] or "" < came <= row["valid_to"]):
             continue
         if row["ticker"] in directory:
             # an old halt of a renamed company is not the arrival of someone else
-            back = own[0][0] if row["is_active"] else _day(since[row["ticker"]]) - pd.Timedelta(days=RENAME_GAP_DAYS)
+            back = own[0][0] if row["is_active"] else _day(came) - pd.Timedelta(days=RENAME_GAP_DAYS)
             stops = [a[1] for a, b in zip(own, own[1:]) if (b[0] - a[1]).days >= NEW_HOLDER_GAP_DAYS and b[0] >= back]
             if stops and not _same_company(row, directory[row["ticker"]]):
                 ends[ix] = _iso(stops[-1])
@@ -392,6 +415,50 @@ def join_dotted(identity: pd.DataFrame) -> pd.DataFrame:
             d.loc[first, ["valid_from", "valid_from_min"]] = row["valid_from"]
         if not d.loc[last, "is_active"] and end > _day(d.loc[last, "valid_to"]):
             d.loc[last, ["valid_to", "valid_to_max"]] = _iso(end)
+    return _number(d.drop(index=drop))
+
+
+def add_evidence(d: pd.DataFrame, kept: int, gone: int) -> None:
+    """The row that stays also has the sources, the names and the observations of the one that goes."""
+    for column, sep in (("sources", ","), ("names_seen", " | ")):
+        words = [w for w in f"{d.at[kept, column] or ''}{sep}{d.at[gone, column] or ''}".split(sep) if w]
+        d.at[kept, column] = sep.join(sorted(set(words)) if sep == "," else dict.fromkeys(words))
+    d.at[kept, "n_obs"] = int(d.at[kept, "n_obs"]) + int(d.at[gone, "n_obs"])
+
+
+def _take_days(d: pd.DataFrame, kept: int, gone: int) -> None:
+    """The kept period also covers the days of the other spelling, up to the next period of its own symbol. A start on
+    1 January is only a year."""
+    own = [(_day(a), _day(b)) for ix, a, b in d.loc[d["ticker"].eq(d.at[kept, "ticker"]), ["valid_from", "valid_to"]].itertuples() if ix != kept]
+    first, last = _day(d.at[kept, "valid_from"]), _day(d.at[kept, "valid_to"])
+    start, end = _day(d.at[gone, "valid_from"]), _day(d.at[gone, "valid_to"])
+    if start < first and not d.at[gone, "valid_from"].endswith("-01-01") and not any(a < first and b >= start for a, b in own):
+        d.loc[kept, ["valid_from", "valid_from_min"]] = d.at[gone, "valid_from"]
+    if end > last and not any(first < a <= end for a, _ in own):
+        d.loc[kept, END] = d.loc[gone, END]
+
+
+def one_spelling(identity: pd.DataFrame) -> pd.DataFrame:
+    """A share class of the NYSE has a dot (HUB.A), but some companies and old lists write HUBA: the same stock, kept
+    under the symbol with the dot and under the SEC number. On NASDAQ it is the other way round (MECA)."""
+    d = identity.copy()
+    group = d["exchange"].fillna("").map(scope.exchange_group)
+    drop: list[int] = []
+    for ix in d.index[group.isin(CORE) & d["ticker"].str.fullmatch(r"[A-Z]{1,4}\.[A-CKL]").fillna(False).astype(bool)]:
+        row = d.loc[ix]
+        others = d[d["ticker"].eq(row["ticker"].replace(".", "")) & ~d.index.isin(drop)]
+        for jx, other in zip(others.index, others.to_dict("records")):
+            both = min(_day(row["valid_to"]), _day(other["valid_to"])) - max(_day(row["valid_from"]), _day(other["valid_from"]))
+            if both.days < SAME_DAYS:
+                continue
+            if other["issuer_id"] != row["issuer_id"] and not _same_company(other, str(row["issuer_name"])):
+                continue
+            kept, gone = (jx, ix) if group[ix] == "NASDAQ" else (ix, jx)
+            _take_days(d, kept, gone)
+            add_evidence(d, kept, gone)
+            if not d.loc[kept, "cik"] and d.loc[gone, "cik"]:
+                d.loc[kept, COMPANY] = d.loc[gone, COMPANY]
+            drop.append(gone)
     return _number(d.drop(index=drop))
 
 
@@ -603,7 +670,7 @@ def checked_dates(identity: pd.DataFrame, checks: pd.DataFrame) -> pd.DataFrame:
                 warnings.warn(f"checked date refused: {ticker} {check['name']} meets another holder", stacklevel=2)
                 continue
             for n, (ix, r) in enumerate(inside):
-                edit = {}
+                edit = {"relation_to_previous": "same_issuer"} if ix in used else {}
                 if check["first_day"] and n == 0:
                     edit.update(valid_from=first, valid_from_min=first, start_date_basis="checked_by_hand",
                                 start_source_url=check["first_source"])
@@ -619,6 +686,19 @@ def checked_dates(identity: pd.DataFrame, checks: pd.DataFrame) -> pd.DataFrame:
             same = d.index[d["ticker"] == ticker]
             d.loc[same, "segment"] = d.loc[same, "valid_from"].rank(method="first").astype(int)
     return d.sort_values(["ticker", "valid_from"], kind="stable").reset_index(drop=True)
+
+
+def next_symbols(identity: pd.DataFrame, changes: pd.DataFrame) -> pd.DataFrame:
+    """Symbol changes read in a filing (data/reference/next_symbols.csv), each one written once, on the period that ends just before."""
+    d = identity.copy()
+    for change in changes.to_dict("records"):
+        company = d[d["cik"].eq(change["cik"])]
+        for start in sorted(company.loc[company["ticker"].eq(change["next_ticker"]), "valid_from"]):
+            old = company[company["ticker"].eq(change["ticker"]) & ~company["is_active"] & company["valid_to"].lt(start)]
+            if len(old):
+                d.loc[old["valid_to"].idxmax(), ["end_reason", "next_ticker"]] = ["ticker_change", change["next_ticker"]]
+                break
+    return d
 
 
 def refine(identity: pd.DataFrame, history: pd.DataFrame, runs: list[pd.DataFrame], traded: pd.DataFrame,

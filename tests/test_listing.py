@@ -7,7 +7,7 @@ from ticker_afterlife import listing, security_types
 COLUMNS = {"ticker": "AAA", "cik": "1", "issuer_name": "ALPHA CORP", "names_seen": "", "exchange": "NYSE", "exchange_group": "NYSE",
            "security_class": "common_stock", "scope": "core", "valid_from": "2010-01-04", "valid_from_min": "", "valid_to": "",
            "valid_to_max": "", "is_active": False, "end_reason": "", "next_ticker": "", "n_obs": 5,
-           "start_date_basis": "", "start_source_url": "", "boundary_basis": "", "segment": 1}
+           "start_date_basis": "", "start_source_url": "", "boundary_basis": "", "segment": 1, "sources": ""}
 
 
 def table(*rows):
@@ -48,6 +48,29 @@ def test_dotted_nasdaq_ticker_joins_the_same_stock():
         {"ticker": "LBRDA", "issuer_id": "L", "exchange": "NASDAQ", "valid_from": "2017-01-02", "is_active": True},
         {"ticker": "CWEN.A", "issuer_id": "C", "exchange": "NYSE", "valid_from": "2018-09-04", "is_active": True}))
     assert d[["ticker", "valid_from"]].to_numpy().tolist() == [["CWEN.A", "2018-09-04"], ["LBRDA", "2015-01-02"]]
+
+
+def test_share_class_written_without_the_dot_is_the_same_stock():
+    d = listing.one_spelling(table(
+        {"ticker": "HUB.A", "issuer_id": "H", "exchange": "NYSE", "valid_from": "1992-04-02", "valid_to": "2015-12-23"},
+        {"ticker": "HUBA", "issuer_id": "H", "exchange": "NYSE", "valid_from": "1990-12-31", "valid_to": "2003-12-31"},
+        {"ticker": "AGM.A", "issuer_id": "F", "exchange": "NYSE", "valid_from": "2002-02-02", "is_active": True},
+        {"ticker": "AGMA", "issuer_id": "F", "exchange": "NYSE", "valid_from": "2002-01-01", "valid_to": "2003-12-31"},
+        {"ticker": "MEC.A", "issuer_id": "M", "exchange": "NASDAQ", "valid_from": "2002-02-01", "valid_to": "2003-12-31"},
+        {"ticker": "MECA", "issuer_id": "M", "exchange": "NASDAQ", "valid_from": "2002-02-01", "valid_to": "2009-03-16"},
+        {"ticker": "AAII.E", "issuer_id": "A", "exchange": "", "valid_from": "2004-04-02", "valid_to": "2004-07-09"},
+        {"ticker": "AAIIE", "issuer_id": "A", "exchange": "NASDAQ", "valid_from": "2004-04-02", "valid_to": "2005-04-18"},
+        {"ticker": "CZN.A", "issuer_id": "NAME:C", "cik": "", "issuer_name": "Citizens Utilities", "exchange": "NYSE", "valid_from": "1992-04-02", "valid_to": "1996-09-06"},
+        {"ticker": "CZNA", "issuer_id": "20520", "cik": "20520", "issuer_name": "Citizens Utilities Co", "exchange": "NYSE", "valid_from": "1993-01-01", "valid_to": "1998-12-31"},
+        {"ticker": "VIA.B", "issuer_id": "V", "exchange": "NYSE", "valid_from": "2006-04-03", "valid_to": "2011-12-01"},
+        {"ticker": "VIAB", "issuer_id": "V", "exchange": "NASDAQ", "valid_from": "2011-12-01", "valid_to": "2019-12-05"},
+        {"ticker": "BIO.B", "issuer_id": "B", "issuer_name": "Bio-Rad Laboratories", "exchange": "NYSE", "valid_from": "1992-04-02", "is_active": True},
+        {"ticker": "BIOB", "issuer_id": "N", "issuer_name": "New York Health Care", "exchange": "NASDAQ", "valid_from": "2003-04-04", "valid_to": "2003-04-06"}))
+    assert d[["ticker", "valid_from"]].to_numpy().tolist() == [
+        ["AAII.E", "2004-04-02"], ["AAIIE", "2004-04-02"], ["AGM.A", "2002-02-02"], ["BIO.B", "1992-04-02"], ["BIOB", "2003-04-04"], ["CZN.A", "1992-04-02"],
+        ["HUB.A", "1990-12-31"], ["MECA", "2002-02-01"], ["VIA.B", "2006-04-03"], ["VIAB", "2011-12-01"]]
+    assert d.loc[d["ticker"].eq("CZN.A"), ["issuer_id", "valid_to"]].to_numpy().tolist() == [["20520", "1998-12-31"]]
+    assert d.loc[d["ticker"].eq("HUB.A"), "valid_to"].item() == "2015-12-23"
 
 
 def test_announced_dates_become_trading_days():
@@ -155,14 +178,42 @@ def test_open_holders_are_settled_before_the_exchange_groups_exist():
 
 
 FUND = {"ANSS": "Leverage Shares 1X Short Daily ETF"}
+def test_second_spelling_that_ended_later_brings_its_end_and_its_sources():
+    d = listing.one_spelling(table(
+        {"ticker": "HUB.A", "issuer_id": "H", "exchange": "NYSE", "valid_from": "1992-04-02", "valid_to": "2015-12-23", "end_reason": "delisted", "next_ticker": "HUBB",
+         "sources": "symbol_list", "names_seen": "HUBBELL A", "n_obs": 2},
+        {"ticker": "HUBA", "issuer_id": "H", "exchange": "NYSE", "valid_from": "1993-01-01", "is_active": True, "end_reason": "", "sources": "massive_hist,symbol_list", "names_seen": "HUBBELL INC", "n_obs": 3}))
+    assert d.loc[0, ["ticker", "valid_from", "valid_to", "is_active", "end_reason", "next_ticker"]].tolist() == ["HUB.A", "1992-04-02", "", True, "", ""]
+    assert d.loc[0, ["sources", "names_seen", "n_obs"]].tolist() == ["massive_hist,symbol_list", "HUBBELL A | HUBBELL INC", 5]
+
+
+def test_one_spelling_never_covers_another_period_of_the_same_symbol():
+    rows = [("HUB.A", "1992-04-02", "2000-01-03"), ("HUB.A", "2001-01-02", "2015-12-23"), ("HUBA", "1990-12-31", "2012-12-31")]
+    d = listing.one_spelling(table(*({"ticker": t, "issuer_id": "H", "exchange": "NYSE", "valid_from": a, "valid_to": b} for t, a, b in rows)))
+    assert d[["ticker", "valid_from", "valid_to"]].to_numpy().tolist() == [["HUB.A", "1990-12-31", "2000-01-03"], ["HUB.A", "2001-01-02", "2015-12-23"]]
+
+
+CAME = {"ANSS": [("2026-11-23", FUND["ANSS"])]}
 
 
 def test_period_ended_by_an_outdated_list_stops_with_its_own_trades():
     """The SEC file still showed Ansys on 27 November 2026, four days after a fund had taken ANSS."""
     d = table({"ticker": "ANSS", "issuer_name": "ANSYS INC", "valid_from": "1996-06-20", "valid_to": "2026-11-27"})
-    out = listing.settle_open(d, RUNS, FUND, {"ANSS": "2026-11-23"})
+    out = listing.settle_open(d, RUNS, FUND, CAME)
     assert (out.at[0, "valid_to"], bool(out.at[0, "is_active"])) == ("2025-07-16", False)
-    assert listing.settle_open(d, RUNS, {"ANSS": "ANSYS, Inc. - Common Stock"}, {"ANSS": "2026-11-23"}).at[0, "valid_to"] == "2026-11-27"
+    same = "ANSYS, Inc. - Common Stock"
+    assert listing.settle_open(d, RUNS, {"ANSS": same}, {"ANSS": [("2026-11-23", same)]}).at[0, "valid_to"] == "2026-11-27"
+
+
+def test_new_name_of_the_fund_does_not_bring_the_old_company_back():
+    """A new spelling, or one missing daily file, starts a new line in the directory: the first one after Ansys counts."""
+    d = table({"ticker": "ANSS", "issuer_name": "ANSYS INC", "valid_from": "1996-06-20", "valid_to": "2026-11-27"})
+    runs = pd.DataFrame([("ANSS", "Themes Short ETF", "2026-12-10", "2026-12-22"), ("ANSS", FUND["ANSS"], "2026-11-23", "2026-12-09"),
+                         ("ANSS", "ANSYS, Inc. - Common Stock", "2025-05-15", "2025-07-16"), ("LYRA", "Lyra Therapeutics", "2025-05-15", "2026-03-16")],
+                        columns=["ticker", "name", "first_seen", "last_seen"])
+    names = listing.directory_names(runs, {"ANSS"})
+    assert [first for first, _ in names["ANSS"]] == ["2025-05-15", "2026-11-23", "2026-12-10"] and "LYRA" not in names
+    assert listing.settle_open(d, RUNS, {"ANSS": "Themes Short ETF"}, names).at[0, "valid_to"] == "2025-07-16"
 
 
 def test_periods_closed_before_the_new_name_keep_their_end():
@@ -170,14 +221,14 @@ def test_periods_closed_before_the_new_name_keep_their_end():
     d = table({"ticker": "ANSS", "issuer_name": "ALPHA CORP", "valid_from": "1996-06-20", "valid_to": "2005-03-01", "end_reason": "deletion"},
               {"ticker": "ANSS", "issuer_name": "ANSYS INC", "valid_from": "2006-01-03", "valid_to": "2025-07-16", "end_reason": "acquisition"})
     halted = pd.concat([RUNS, pd.DataFrame([("listed", "ANSS", "2006-01-03", "2008-01-30", 520)], columns=RUNS.columns)], ignore_index=True)
-    pd.testing.assert_frame_equal(listing.settle_open(d, halted, FUND, {"ANSS": "2026-11-23"}), d)
+    pd.testing.assert_frame_equal(listing.settle_open(d, halted, FUND, CAME), d)
 
 
 def test_old_halt_of_a_renamed_company_does_not_end_its_period():
     """The directory shows a new name since June, the stock never stopped then: its halt of 2011 says nothing."""
     d = table({"ticker": "ABCD", "issuer_name": "ALPHA BETA CORP", "valid_from": "2005-01-03", "valid_to": "2026-07-01"})
     runs = pd.DataFrame([("listed", "ABCD", "2009-08-03", "2011-03-01", 398), ("listed", "ABCD", "2011-09-01", "2026-12-23", 3850)], columns=RUNS.columns)
-    pd.testing.assert_frame_equal(listing.settle_open(d, runs, {"ABCD": "Zenith Holdings"}, {"ABCD": "2026-06-15"}), d)
+    pd.testing.assert_frame_equal(listing.settle_open(d, runs, {"ABCD": "Zenith Holdings"}, {"ABCD": [("2026-06-15", "Zenith Holdings")]}), d)
 
 
 def test_nyse_american_stock_is_not_a_nyse_stock():
@@ -245,6 +296,18 @@ def test_path_stops_with_the_period():
     assert listing.path_until("NYSE>OTC", "2010-01-04>2018-07-02", "2018-06-29") == ("NYSE", "2010-01-04")
 
 
+def test_when_issued_line_of_a_few_days_is_not_a_stock():
+    """UTXW traded for eight days before UTX became RTX. SCHW (Schwab, SCH before 2006) is a real symbol, WXYW belongs to nobody else."""
+    from ticker_afterlife import security_types as st
+
+    rows = [("UTX", "1", "1980-01-31", "2020-04-02"), ("UTXW", "1", "2020-03-26", "2020-04-02"), ("RTX", "1", "2020-04-03", "2026-12-18"),
+            ("SCH", "2", "1987-09-22", "2006-01-01"), ("SCHW", "2", "2006-01-02", "2026-12-18"), ("WXYW", "3", "2020-03-26", "2020-04-02")]
+    d = pd.DataFrame(rows, columns=["ticker", "cik", "valid_from", "valid_to"]).assign(
+        issuer_id=lambda x: x["cik"], issuer_name="SOME COMPANY", is_active=False, security_class="common_stock", exchange_group="NYSE", sources="massive_hist")
+    kinds = dict(zip(d["ticker"], st.reclassify(d, {})["security_class"]))
+    assert kinds.pop("UTXW") == "when_issued" and set(kinds.values()) == {"common_stock"}
+
+
 def test_securities_that_are_not_stocks_are_recognised():
     from ticker_afterlife import security_types as st
 
@@ -258,3 +321,23 @@ def test_securities_that_are_not_stocks_are_recognised():
     assert kind("HEK.U", "HECKMAN CORPORATION") == "unit" and kind("PG.WD", "PROCTER & GAMBLE") == "when_issued"
     assert kind("GSCO", "Goldman Sachs & Co", {("GSCO", "1"): "broker_code"}) == "broker_code"
     assert kind("CNS", "COHEN & STEERS, INC.") == kind("IBM", "INTL BUSINESS MACHINES") == "common_stock"
+
+
+def test_next_symbol_read_in_a_filing_goes_into_the_table():
+    """Under Armour, 7 December 2016: UA.C became UA, and not UAA, the only symbol that starts on that day in the lists."""
+    changes = pd.DataFrame({"cik": ["1", "1", "9"], "ticker": ["UA", "UA.C", "UA"], "next_ticker": ["UAA", "UA", "ZZZ"]})
+    d = listing.next_symbols(table({"ticker": "UA", "valid_from": "2007-01-02", "valid_to": "2016-12-06", "end_reason": "delisted"},
+                                   {"ticker": "UA", "valid_from": "2016-12-07", "valid_to": None, "is_active": True},
+                                   {"ticker": "UA.C", "valid_from": "2016-04-08", "valid_to": "2016-12-06", "end_reason": "ticker_change", "next_ticker": "UAA"},
+                                   {"ticker": "UAA", "valid_from": "2016-12-07", "valid_to": None, "is_active": True}), changes)
+    assert d[["end_reason", "next_ticker"]].fillna("").values.tolist() == [["ticker_change", "UAA"], ["", ""], ["ticker_change", "UA"], ["", ""]]
+
+
+def test_symbol_change_written_by_hand_happens_once():
+    """If UAA comes back years later, the class C, which had the symbol UA in the meantime, has nothing to do with it."""
+    d = listing.next_symbols(table({"ticker": "UAA", "valid_from": "2028-01-03", "valid_to": None, "is_active": True},
+                                   {"ticker": "UA", "valid_from": "2007-01-02", "valid_to": "2016-12-06", "end_reason": "delisted"},
+                                   {"ticker": "UAA", "valid_from": "2016-12-07", "valid_to": "2027-01-04", "end_reason": "delisted"},
+                                   {"ticker": "UA", "valid_from": "2016-12-07", "valid_to": "2027-01-04", "end_reason": "delisted"}),
+                             pd.DataFrame({"cik": ["1"], "ticker": ["UA"], "next_ticker": ["UAA"]}))
+    assert d["next_ticker"].fillna("").tolist() == ["", "UAA", "", ""]

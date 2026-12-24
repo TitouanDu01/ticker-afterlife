@@ -1722,14 +1722,14 @@ def correct_listings(identity: pd.DataFrame) -> pd.DataFrame:
     if path.exists():
         fixes = pd.read_csv(path, dtype=str, keep_default_na=False)
         identity = cross_checks.join_periods(cross_checks.correct_numbers(identity, fixes, _issuer_key), set(fixes["ticker"]))
-    identity = listing.extend_by_lists(listing.join_dotted(identity), lists)
+    identity = listing.extend_by_lists(listing.one_spelling(listing.join_dotted(identity)), lists)
     if path.exists():                                # a corrected number can make two pieces of one listing meet after the extension
         identity = cross_checks.join_periods(identity, set(fixes["ticker"]))
     identity = cross_checks.add_listed(identity, lists, _number_by_name(), _issuer_key)
     identity = cross_checks.drop_stale_symbols(identity, directory)
     identity = listing.last_market(identity, printed, later)
     settled = listing.settle_open(identity, traded, dict(zip(latest["ticker"], latest["name"])),
-                                  dict(zip(latest["ticker"], latest["first_seen"])))
+                                  listing.directory_names(directory, set(latest["ticker"])))
     typed = scope.annotate(cross_checks.drop_unplaced(listing.fill_exchange(settled, traded, listing.venue_spans(history, []), named)), stated, _sic_codes(),
                            _registered_funds(), _not_stocks())
     path = config.ROOT / "data" / "reference" / "checked_dates.csv"
@@ -1738,6 +1738,9 @@ def correct_listings(identity: pd.DataFrame) -> pd.DataFrame:
                            dict(zip(latest["ticker"], latest["name"])), checks, _dated_sightings(),
                            {directory["first_seen"].min()} if len(directory) else set(), on_list,
                            listing.nasdaq_threshold_days(load_runs("regsho")))
+    path = config.ROOT / "data" / "reference" / "next_symbols.csv"
+    if path.exists():
+        dated = listing.next_symbols(dated, pd.read_csv(path, dtype=str, keep_default_na=False))
     return cross_checks.number_periods(dated)
 
 

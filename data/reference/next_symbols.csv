@@ -1,0 +1,17 @@
+cik,ticker,next_ticker,source
+43196,GCS.B,GTN,https://www.sec.gov/Archives/edgar/data/0000043196/000095014403004197/g81467e10vk.htm
+43196,GCS,GTN.A,https://www.sec.gov/Archives/edgar/data/0000043196/000095014403004197/g81467e10vk.htm
+20520,CITUA,CZN.A,https://archive.org/details/micro_IA41159609_0819
+20520,CITUB,CZN.B,https://archive.org/details/micro_IA41159609_0819
+20520,CZN.B,CZN,https://www.sec.gov/Archives/edgar/data/20520/0000020520-98-000002.txt
+34151,FCA.A,JAS.A,https://www.sec.gov/Archives/edgar/data/0000034151/000104746999015265/0001047469-99-015265.txt
+34151,JASB,JAS.B,https://www.sec.gov/Archives/edgar/data/0000034151/000104746999015265/0001047469-99-015265.txt
+34151,JAS.B,JAS,https://www.sec.gov/Archives/edgar/data/0000034151/000095015203005674/l00384asv4.htm
+874992,ROILB,ROIL,https://www.sec.gov/Archives/edgar/data/0000874992/000095013499002195/0000950134-99-002195.txt
+1288776,GOOG,GOOGL,https://nasdaqtrader.com/content/GOOGfaqs.pdf
+1336917,UA,UAA,https://www.sec.gov/Archives/edgar/data/1336917/000133691717000017/ua-20161231x10k.htm
+1336917,UA.C,UA,https://www.sec.gov/Archives/edgar/data/1336917/000133691717000017/ua-20161231x10k.htm
+1617640,Z,ZG,https://www.sec.gov/Archives/edgar/data/0001617640/000119312516461241/d78539d10k.htm
+1567683,NYLD,NYLD.A,https://www.sec.gov/Archives/edgar/data/1567683/000156768316000031/yieldinc1231201510-k.htm
+1034760,ZMAX,WDPT,https://www.sec.gov/Archives/edgar/data/1034760/000089706901000287/0000897069-01-000287.txt
+25475,CRAW,CRD.B,https://www.sec.gov/Archives/edgar/data/25475/0000950144-95-000865.txt
