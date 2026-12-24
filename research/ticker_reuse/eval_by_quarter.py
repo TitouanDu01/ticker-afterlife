@@ -36,9 +36,9 @@ FINAL, FIRST, UNICORNS = "Final model", "The ticker and its past", "With unicorn
 FILINGS = "With SEC filings that name the ticker"
 KINDS = {"operating_company": "company", "fund": "fund", "spac": "spac"}
 REMOVED = [
-    {"name": "Reason the last period ended", "why": "we only know that a company changed ticker when we also know its next ticker, which is learned later"},
+    {"name": "Reason the last period ended", "why": "one source writes \"delisted\" only for the last owner of a ticker, so the reason depends on what happened to the ticker later"},
     {"name": "Number of tickers taken and freed in the 90 days before, number of IPOs in the year before",
-     "why": "some sources are quarterly lists, which put many dates on the same day, so a high count showed that the date came from such a list"},
+     "why": "some sources are quarterly lists, which put many dates on the same day, and all the tickers of one day have the same counts, so the model could recognise these days"},
     {"name": "Days since the last accounts filed with the SEC", "why": "it also showed which source the date came from"},
 ]
 

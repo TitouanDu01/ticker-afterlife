@@ -31,10 +31,12 @@ HERE = Path(__file__).resolve().parent
 SEED = 7
 DESIGNS = {"A_all_years": (2004, 2016), "B_size_era": (2011, 2019)}
 
-# Left out on purpose. These five say how a period end was dated, and that depends on what came
-# after it: "ticker_change" is only recorded when the next ticker is known, and the ends found in a
-# quarterly list all fall on the same day, so counts of listings or releases around that day (and
-# the days since the last SEC filing) recognise them. With them the test AUC was 0.82 for a wrong reason.
+# Left out on purpose. These five say how a period end was dated or explained, and that depends on
+# what came after it. One source writes "delisted" only for the last owner of a ticker: when another
+# company took it later the word is missing, so "ticker_change" was filled much more often. And the ends
+# found in a quarterly list all fall on the same day: the three counts are the same for all the tickers
+# of that day, so they recognise it, and so do the days since the last SEC filing. With them the test
+# AUC was 0.82 for a wrong reason (0.72 without them).
 LEAKING = ("ticker_change", "log_new_listings_90d", "log_releases_90d", "log_ipos_365d", "log_days_since_xbrl")
 GROUPS = {
     "base": ["len1_2", "len3", "len5", "is_word", "zipf", "vowel_share", "no_vowel", "holder_fund",

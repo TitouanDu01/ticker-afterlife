@@ -1,5 +1,5 @@
 [
- "The best score I ever had (0.82) was a leak. The database wrote \"the company changed its ticker\" only when the next ticker was known, so the variable told the future.",
+ "My best score without the SEC filings (0.82) was a leak. One of my sources writes \"delisted\" only for the last owner of a ticker. When another company took the ticker later, this word is missing, and the date of the end comes from somewhere else, often from a quarterly list. Five variables showed this, so they gave a part of the answer.",
  "SEC filings that name the wanted ticker find many more tickers. But they come about two weeks before the listing, so they give the answer. They are not used.",
  "The first choice was made on two years only. After a correction of the tables, the choice changed. Now five periods are used.",
  "The Wikipedia list of unicorns gives almost nothing (+0.001). It was refused in one training and kept in the next, so for such small gains the rule is partly luck.",
