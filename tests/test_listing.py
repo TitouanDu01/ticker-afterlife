@@ -145,6 +145,15 @@ def test_trading_pause_of_the_same_company_changes_nothing():
     pd.testing.assert_frame_equal(listing.settle_open(d, RUNS, {"ANSS": "ANSYS, Inc. - Common Stock"}), d)
 
 
+def test_open_holders_are_settled_before_the_exchange_groups_exist():
+    """In a full build the column `exchange_group` is only added later, by scope.annotate."""
+    d = table({"ticker": "ANSS", "issuer_name": "ANSYS INC", "is_active": True}, {"ticker": "LYRA", "is_active": True})
+    out = listing.settle_open(d.drop(columns=["exchange_group"]), RUNS, {"ANSS": "Leverage Shares 1X Short Anthropic Daily ETF"}).set_index("ticker")
+    assert (out.at["ANSS", "valid_to"], bool(out.at["ANSS", "is_active"])) == ("2025-07-16", False)
+    assert (out.at["LYRA", "exchange"], bool(out.at["LYRA", "is_active"])) == ("OTC", True)
+    assert "exchange_group" not in out
+
+
 def test_nyse_american_stock_is_not_a_nyse_stock():
     spans = {"BTG": [span("2013-07-02", "2026-10-02", "NYSE American")], "IBM": [span("2003-10-02", "2026-12-23", "NYSE")]}
     d = listing.coarse_nyse(table({"ticker": "BTG", "valid_from": "2013-06-06", "is_active": True},

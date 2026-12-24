@@ -308,7 +308,8 @@ def settle_open(identity: pd.DataFrame, traded: pd.DataFrame, directory: dict[st
     otc = traded[traded["venue"] == "otc"].groupby("ticker")["last_date"].max().map(pd.Timestamp)
     last_day = max(s[-1][1] for s in spells.values())
     d = identity.copy()
-    open_rows = d[d["is_active"].astype(bool) & d["exchange_group"].isin(LISTED) & d["ticker"].isin(spells)]
+    group = d["exchange"].fillna("").map(scope.exchange_group)      # the column of that name is only added later, by scope.annotate
+    open_rows = d[d["is_active"].astype(bool) & group.isin(LISTED) & d["ticker"].isin(spells)]
     ends: dict[int, str] = {}
     moved: list[int] = []
     for ix, row in open_rows[["ticker", "issuer_name", "names_seen", "valid_from"]].to_dict("index").items():
@@ -327,7 +328,8 @@ def settle_open(identity: pd.DataFrame, traded: pd.DataFrame, directory: dict[st
     ix = list(ends)
     d.loc[ix, "valid_to"] = d.loc[ix, "valid_to_max"] = list(ends.values())
     d.loc[ix, "is_active"] = False
-    d.loc[moved, ["exchange", "exchange_group"]] = "OTC"
+    for column in {"exchange", "exchange_group"} & set(d.columns):
+        d.loc[moved, column] = "OTC"
     return d
 
 
