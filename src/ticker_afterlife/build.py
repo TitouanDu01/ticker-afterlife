@@ -861,11 +861,25 @@ def _relation(prev_names: list[str], next_names: list[str]) -> str:
     return "successor" if best >= 90 else "different_company"
 
 
+def _last_known(claims: pd.DataFrame) -> pd.DataFrame:
+    """Latest CIK, FIGI, name, exchange and type of each (ticker, issuer).
+
+    The Reg SHO rows of a ticker are all widened to the same trading window, so they end on the same day.
+    The sort has to be stable: it keeps them in the order of the lists. Without that the exchange was a
+    lottery between NASDAQ and OTC, and it changed from one computer to the other (AKNS, SAPX)."""
+    last_nonempty = lambda s: next((x for x in s[::-1] if x), "")  # noqa: E731
+    return claims.sort_values("end", kind="stable").groupby(["ticker", "issuer"]).agg(
+        cik=("cik", "last"), figi=("figi", last_nonempty), name=("name", last_nonempty),
+        vendor_cik_rejected=("vendor_cik", lambda s: next((v for v, c in zip(s[::-1], claims.loc[s.index[::-1], "cik_check"])
+                                                             if c == "suspect"), "")),
+        exchange=("exchange", last_nonempty), sec_type=("sec_type", last_nonempty))
+
+
 def _issuer_names(claims: pd.DataFrame, limit: int | None = 8) -> dict[str, list[str]]:
     """Names per issuer id: names seen in runs, SEC current name, SEC former names. The
     default keeps eight for display; limit=None keeps every name, which the pre-EDGAR
     matching needs (Alcoa's former name "ALUMINUM CO OF AMERICA" is its ninth)."""
-    seen = claims.sort_values("end").groupby("issuer")["name"].agg(lambda s: list(s[::-1]))
+    seen = claims.sort_values("end", kind="stable").groupby("issuer")["name"].agg(lambda s: list(s[::-1]))
     extra: dict[str, list[str]] = defaultdict(list)
     prof, hist = config.OUT / "sec_issuers.parquet", config.OUT / "sec_name_history.parquet"
     if prof.exists():
@@ -1123,7 +1137,7 @@ def _unknown_owners(frame: pd.DataFrame, known: dict, known_ciks: dict, first_kn
     the days before the ticker's first claim from the other sources."""
     for ticker, group in frame.groupby("ticker", sort=True):
         owners: list[dict] = []                    # spellings of one company are one owner
-        for rec in group.sort_values("date").itertuples(index=False):
+        for rec in group.sort_values("date", kind="stable").itertuples(index=False):
             # spellings of one company on one ticker ("ROHR INDS INC", "ROHR INDUSTRIES") are one owner
             owner = next((o for o in owners if _same_company(rec.company, o["names"])
                           or _possibly_same(rec.company, o["names"][-3:])), None)
@@ -1681,7 +1695,7 @@ def correct_listings(identity: pd.DataFrame) -> pd.DataFrame:
     """Security type, exchange by date, ticker changes and trading dates (see listing.py)."""
     directory = load_runs("nasdaq_daily")
     latest = directory[directory["last_seen"] == directory["last_seen"].max()] if len(directory) else directory
-    seen = directory.sort_values("last_seen").drop_duplicates("ticker", keep="last") if len(directory) else directory
+    seen = directory.sort_values("last_seen", kind="stable").drop_duplicates("ticker", keep="last") if len(directory) else directory
     stated = {t: (security_types.directory_class(n, k), day)
               for t, n, k, day in zip(seen["ticker"], seen["name"], seen["sec_type"], seen["last_seen"])}
     path = config.OUT / "finra_traded_runs.parquet"
@@ -1714,14 +1728,16 @@ def correct_listings(identity: pd.DataFrame) -> pd.DataFrame:
     identity = cross_checks.add_listed(identity, lists, _number_by_name(), _issuer_key)
     identity = cross_checks.drop_stale_symbols(identity, directory)
     identity = listing.last_market(identity, printed, later)
-    settled = listing.settle_open(identity, traded, dict(zip(latest["ticker"], latest["name"])))
+    settled = listing.settle_open(identity, traded, dict(zip(latest["ticker"], latest["name"])),
+                                  dict(zip(latest["ticker"], latest["first_seen"])))
     typed = scope.annotate(cross_checks.drop_unplaced(listing.fill_exchange(settled, traded, listing.venue_spans(history, []), named)), stated, _sic_codes(),
                            _registered_funds(), _not_stocks())
     path = config.ROOT / "data" / "reference" / "checked_dates.csv"
     checks = pd.read_csv(path, dtype=str, keep_default_na=False) if path.exists() else None
     dated = listing.refine(typed, history, [load_runs(s) for s in listing.DATED_SOURCES], traded,
                            dict(zip(latest["ticker"], latest["name"])), checks, _dated_sightings(),
-                           {directory["first_seen"].min()} if len(directory) else set(), on_list)
+                           {directory["first_seen"].min()} if len(directory) else set(), on_list,
+                           listing.nasdaq_threshold_days(load_runs("regsho")))
     return cross_checks.number_periods(dated)
 
 
@@ -1750,19 +1766,13 @@ def build() -> dict[str, pd.DataFrame]:
         claims = pd.concat([claims, extra], ignore_index=True)
     names = _issuer_names(claims)
     obs = claims.groupby(["ticker", "issuer"])["n_obs"].sum()
-    last_nonempty = lambda s: next((x for x in s[::-1] if x), "")  # noqa: E731
-    meta = claims.sort_values("end").groupby(["ticker", "issuer"]).agg(
-        cik=("cik", "last"), figi=("figi", last_nonempty), name=("name", last_nonempty),
-        vendor_cik_rejected=("vendor_cik", lambda s: next((v for v, c in zip(s[::-1], claims.loc[s.index[::-1], "cik_check"])
-                                                             if c == "suspect"), "")),
-        exchange=("exchange", lambda s: next((x for x in s[::-1] if x), "")),
-        sec_type=("sec_type", lambda s: next((x for x in s[::-1] if x), "")))
+    meta = _last_known(claims)
 
     # a hand-read primary document names the issuer and the type better than a vendor label
     # ("GOOGLE INC CLASS C" for Google's Class A years)
     curated = claims[claims["source"].eq("curated_primary")]
     if len(curated):
-        best = curated.sort_values("end").groupby(["ticker", "issuer"]).last()
+        best = curated.sort_values("end", kind="stable").groupby(["ticker", "issuer"]).last()
         for column in ("name", "exchange", "sec_type"):
             meta.loc[best.index, column] = best[column]
 

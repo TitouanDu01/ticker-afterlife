@@ -66,7 +66,7 @@ def attach_name_sources(identity: pd.DataFrame, run_tables: list[pd.DataFrame]) 
     hits = pairs.groupby("row")["agree"].agg(["sum", "size"])
     identity.loc[hits.index, "name_source_hits"] = hits["sum"].astype(int)
     identity.loc[hits.index, "name_source_conflicts"] = (hits["size"] - hits["sum"]).astype(int)
-    exch = pairs[pairs["agree"]].sort_values("last_seen").groupby("row")["exchange"].last()
+    exch = pairs[pairs["agree"]].sort_values("last_seen", kind="stable").groupby("row")["exchange"].last()
     missing = identity.loc[exch.index, "exchange"].eq("")
     identity.loc[exch.index[missing.to_numpy()], "exchange"] = exch[missing.to_numpy()]
     agreed_src = pairs[pairs["agree"]].groupby("row")["source"].agg(lambda s: set(s))

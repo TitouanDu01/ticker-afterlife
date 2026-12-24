@@ -31,6 +31,17 @@ def test_three_users_of_S_with_gaps():
     assert segs[1]["sources"] == {"massive_hist", "wb_sec_company_tickers"}
 
 
+def test_rows_that_end_on_the_same_day_keep_the_order_of_the_lists():
+    """Akeena Solar: three threshold lists over the counter, then six on the NASDAQ, all widened to the same dates."""
+    rows = [{"ticker": f"T{i}", "issuer": str(i), "end": o("2008-12-03") + i * 37 % 101, "exchange": market, "name": f"{market} {i}",
+             "cik": str(i), "figi": "", "sec_type": "", "vendor_cik": "", "cik_check": ""}
+            for i in range(300) for market in ("OTC", "OTC", "OTC", "NASDAQ")]
+    out = build._last_known(pd.DataFrame(rows))
+    assert set(out["exchange"]) == {"NASDAQ"}
+    names = build._issuer_names(pd.DataFrame(rows).assign(issuer=lambda d: "NAME:" + d["issuer"]))
+    assert all(names[f"NAME:{i}"] == [f"NASDAQ {i}", f"OTC {i}"] for i in range(300))
+
+
 def test_same_issuer_gap_is_bridged():
     tc = claims([(SPRINT, "2010-01-04", "2010-04-01", 1, "a"), (SPRINT, "2010-07-01", "2010-10-01", 1, "a")])
     segs = build._merge(build._vote(tc))

@@ -134,7 +134,7 @@ RUNS = pd.DataFrame([("listed", "ANSS", "2009-08-03", "2025-07-16", 4013), ("lis
 def test_holders_that_left_are_not_shown_as_listed():
     d = table({"ticker": "ANSS", "issuer_name": "ANSYS INC", "is_active": True}, {"ticker": "LYRA", "is_active": True},
               {"ticker": "MKTX", "is_active": True})
-    out = listing.settle_open(d, RUNS, {"ANSS": "Leverage Shares 1X Short Anthropic Daily ETF"}).set_index("ticker")
+    out = listing.settle_open(d, RUNS, {"ANSS": "Leverage Shares 1X Short Daily ETF"}).set_index("ticker")
     assert (out.at["ANSS", "valid_to"], bool(out.at["ANSS", "is_active"])) == ("2025-07-16", False)
     assert (out.at["LYRA", "exchange_group"], bool(out.at["LYRA", "is_active"])) == ("OTC", True)
     assert out.at["MKTX", "valid_to"] == "2026-12-17"
@@ -148,10 +148,36 @@ def test_trading_pause_of_the_same_company_changes_nothing():
 def test_open_holders_are_settled_before_the_exchange_groups_exist():
     """In a full build the column `exchange_group` is only added later, by scope.annotate."""
     d = table({"ticker": "ANSS", "issuer_name": "ANSYS INC", "is_active": True}, {"ticker": "LYRA", "is_active": True})
-    out = listing.settle_open(d.drop(columns=["exchange_group"]), RUNS, {"ANSS": "Leverage Shares 1X Short Anthropic Daily ETF"}).set_index("ticker")
+    out = listing.settle_open(d.drop(columns=["exchange_group"]), RUNS, {"ANSS": "Leverage Shares 1X Short Daily ETF"}).set_index("ticker")
     assert (out.at["ANSS", "valid_to"], bool(out.at["ANSS", "is_active"])) == ("2025-07-16", False)
     assert (out.at["LYRA", "exchange"], bool(out.at["LYRA", "is_active"])) == ("OTC", True)
     assert "exchange_group" not in out
+
+
+FUND = {"ANSS": "Leverage Shares 1X Short Daily ETF"}
+
+
+def test_period_ended_by_an_outdated_list_stops_with_its_own_trades():
+    """The SEC file still showed Ansys on 27 November 2026, four days after a fund had taken ANSS."""
+    d = table({"ticker": "ANSS", "issuer_name": "ANSYS INC", "valid_from": "1996-06-20", "valid_to": "2026-11-27"})
+    out = listing.settle_open(d, RUNS, FUND, {"ANSS": "2026-11-23"})
+    assert (out.at[0, "valid_to"], bool(out.at[0, "is_active"])) == ("2025-07-16", False)
+    assert listing.settle_open(d, RUNS, {"ANSS": "ANSYS, Inc. - Common Stock"}, {"ANSS": "2026-11-23"}).at[0, "valid_to"] == "2026-11-27"
+
+
+def test_periods_closed_before_the_new_name_keep_their_end():
+    """A long halt of an earlier holder is not the arrival of today's fund."""
+    d = table({"ticker": "ANSS", "issuer_name": "ALPHA CORP", "valid_from": "1996-06-20", "valid_to": "2005-03-01", "end_reason": "deletion"},
+              {"ticker": "ANSS", "issuer_name": "ANSYS INC", "valid_from": "2006-01-03", "valid_to": "2025-07-16", "end_reason": "acquisition"})
+    halted = pd.concat([RUNS, pd.DataFrame([("listed", "ANSS", "2006-01-03", "2008-01-30", 520)], columns=RUNS.columns)], ignore_index=True)
+    pd.testing.assert_frame_equal(listing.settle_open(d, halted, FUND, {"ANSS": "2026-11-23"}), d)
+
+
+def test_old_halt_of_a_renamed_company_does_not_end_its_period():
+    """The directory shows a new name since June, the stock never stopped then: its halt of 2011 says nothing."""
+    d = table({"ticker": "ABCD", "issuer_name": "ALPHA BETA CORP", "valid_from": "2005-01-03", "valid_to": "2026-07-01"})
+    runs = pd.DataFrame([("listed", "ABCD", "2009-08-03", "2011-03-01", 398), ("listed", "ABCD", "2011-09-01", "2026-12-23", 3850)], columns=RUNS.columns)
+    pd.testing.assert_frame_equal(listing.settle_open(d, runs, {"ABCD": "Zenith Holdings"}, {"ABCD": "2026-06-15"}), d)
 
 
 def test_nyse_american_stock_is_not_a_nyse_stock():
@@ -199,6 +225,20 @@ def test_short_double_listing_in_the_lists_is_not_a_move():
     spans = [span("2003-10-02", "2020-01-02", "NYSE"), span("2004-01-02", "2006-10-02", "NASDAQ")]
     path = listing.exchange_path({"valid_from": "2003-10-02", "valid_to": "2020-01-02", "exchange_group": "NYSE"}, spans)
     assert path["exchanges"] == "NYSE"
+
+
+def test_threshold_lists_only_count_when_nothing_else_shows_the_exchange():
+    """Atrinsic: over the counter in its last list, but on the NASDAQ threshold list in August 2011. Same ticker, other CIK: no."""
+    otc = {"exchange": "OTC", "exchange_group": "OTC", "scope": "other_venue", "valid_from": "2009-07-02", "valid_to": "2012-06-18"}
+    d = table({"ticker": "ATRN", "cik": "7", **otc}, {"ticker": "ATRN", "cik": "8", **otc}, {"ticker": "EMIS", "cik": "9", **otc})
+    runs = pd.DataFrame([("ATRN", "7", "NASDAQ", "2011-08-15", "2011-08-31"), ("ATRN", "7", "OTC", "2011-12-20", "2011-12-30"),
+                         ("EMIS", "9", "NASDAQ", "2010-01-04", "2010-01-12")], columns=["ticker", "cik", "exchange", "first_seen", "last_seen"])
+    spells = {"ATRN": [(pd.Timestamp("2009-08-03"), pd.Timestamp("2011-11-02"))]}
+    lists = {"EMIS": [span("2009-07-02", "2011-04-04", "NASDAQ")]}
+    out = listing.add_exchanges(d, lists, spells, threshold=listing.nasdaq_threshold_days(runs))
+    assert out["core_exchange"].tolist() == ["NASDAQ", "", "NASDAQ"]
+    assert out["core_to"].tolist() == ["2011-11-02", "", "2011-04-04"]        # EMIS keeps the day of its own lists
+    assert out["scope"].tolist() == ["nyse_nasdaq_stock", "other_venue", "nyse_nasdaq_stock"]
 
 
 def test_path_stops_with_the_period():

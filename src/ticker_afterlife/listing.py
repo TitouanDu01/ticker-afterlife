@@ -217,12 +217,26 @@ def _core_part(now: str, last: pd.Timestamp, path: list[str], core: list[tuple],
     return {"exchanges": ">".join(path), "core_exchange": core[-1][2], "core_to": _iso(end)}
 
 
+def nasdaq_threshold_days(runs: pd.DataFrame) -> dict[tuple[str, str], list[tuple]]:
+    """(ticker, CIK) -> [(first day, last day, "NASDAQ")] on the Reg SHO threshold lists, oldest first."""
+    days: dict[tuple[str, str], list[tuple]] = {}
+    for ticker, cik, a, b in runs.loc[runs["exchange"].eq("NASDAQ"), ["ticker", "cik", "first_seen", "last_seen"]].sort_values(["first_seen", "last_seen"]).itertuples(index=False):
+        days.setdefault((ticker, cik), []).append((pd.Timestamp(a), pd.Timestamp(b), "NASDAQ"))
+    return days
+
+
 def add_exchanges(identity: pd.DataFrame, spans: dict, spells: dict, left_days: dict[str, str] | None = None,
-                  listed: dict[str, list[tuple]] | None = None) -> pd.DataFrame:
-    """Columns exchanges, exchanges_since, core_exchange, core_to, core_end_reason; scope follows the NYSE/NASDAQ part."""
+                  listed: dict[str, list[tuple]] | None = None, threshold: dict[tuple[str, str], list[tuple]] | None = None) -> pd.DataFrame:
+    """Columns exchanges, exchanges_since, core_exchange, core_to, core_end_reason; scope follows the NYSE/NASDAQ part.
+
+    `threshold` (see nasdaq_threshold_days) only counts when no other list shows the company on an exchange (Atrinsic).
+    These lists give a few days here and there: used everywhere, they moved good dates."""
     rows, left_days = [], left_days or {}
-    for row in identity[["ticker", "issuer_name", "valid_from", "valid_to", "exchange_group", "security_class", "scope"]].to_dict("records"):
-        info = exchange_path(row, spans.get(row["ticker"], []), (listed or {}).get(row["ticker"], []))
+    for row in identity[["ticker", "cik", "issuer_name", "valid_from", "valid_to", "exchange_group", "security_class", "scope"]].to_dict("records"):
+        named = (listed or {}).get(row["ticker"], [])
+        info = exchange_path(row, spans.get(row["ticker"], []), named)
+        if not info["core_exchange"] and (row["ticker"], row["cik"]) in (threshold or {}):
+            info = exchange_path(row, threshold[row["ticker"], row["cik"]], named)
         reason, sc = "", row["scope"]
         left_on = left_days.get(row["ticker"] + row["valid_from"], "") if row["exchange_group"] in CORE else ""
         if info["core_to"]:
@@ -296,11 +310,14 @@ def _same_company(row: dict, listed_name: str) -> bool:
         fuzz.token_set_ratio(listed_name.upper(), str(row["issuer_name"]).upper()) >= SAME_COMPANY
 
 
-def settle_open(identity: pd.DataFrame, traded: pd.DataFrame, directory: dict[str, str]) -> pd.DataFrame:
+def settle_open(identity: pd.DataFrame, traded: pd.DataFrame, directory: dict[str, str],
+                since: dict[str, str] | None = None) -> pd.DataFrame:
     """Close, or move to the OTC market, the holders that only an outdated list still shows as listed.
 
     Two cases: the ticker stopped trading for months and the directory now gives it to someone else
     (ANSS, Ansys then an ETF); or it left the directory and no longer trades on an exchange.
+    `since`: first day of today's name in the directory. A period that an outdated list ends on that day or
+    later also stops, when the trades start again with that name: the SEC file showed Ansys four days too long.
     """
     if not directory or traded.empty:
         return identity
@@ -309,15 +326,19 @@ def settle_open(identity: pd.DataFrame, traded: pd.DataFrame, directory: dict[st
     last_day = max(s[-1][1] for s in spells.values())
     d = identity.copy()
     group = d["exchange"].fillna("").map(scope.exchange_group)      # the column of that name is only added later, by scope.annotate
-    open_rows = d[d["is_active"].astype(bool) & group.isin(LISTED) & d["ticker"].isin(spells)]
+    since = since or {}
+    late = d["valid_to"].fillna("") >= d["ticker"].map(since).fillna("9999")
+    rows = d[(d["is_active"].astype(bool) | late) & group.isin(LISTED) & d["ticker"].isin(spells)]
     ends: dict[int, str] = {}
     moved: list[int] = []
-    for ix, row in open_rows[["ticker", "issuer_name", "names_seen", "valid_from"]].to_dict("index").items():
+    for ix, row in rows[["ticker", "issuer_name", "names_seen", "valid_from", "is_active"]].to_dict("index").items():
         own = [s for s in spells[row["ticker"]] if s[1] >= _day(row["valid_from"])]
         if not own:
             continue
         if row["ticker"] in directory:
-            stops = [a[1] for a, b in zip(own, own[1:]) if (b[0] - a[1]).days >= NEW_HOLDER_GAP_DAYS]
+            # an old halt of a renamed company is not the arrival of someone else
+            back = own[0][0] if row["is_active"] else _day(since[row["ticker"]]) - pd.Timedelta(days=RENAME_GAP_DAYS)
+            stops = [a[1] for a, b in zip(own, own[1:]) if (b[0] - a[1]).days >= NEW_HOLDER_GAP_DAYS and b[0] >= back]
             if stops and not _same_company(row, directory[row["ticker"]]):
                 ends[ix] = _iso(stops[-1])
         elif (last_day - own[-1][1]).days >= LEFT_DAYS:
@@ -602,7 +623,7 @@ def checked_dates(identity: pd.DataFrame, checks: pd.DataFrame) -> pd.DataFrame:
 
 def refine(identity: pd.DataFrame, history: pd.DataFrame, runs: list[pd.DataFrame], traded: pd.DataFrame,
            listed_now: dict[str, str] | set[str], checks: pd.DataFrame | None = None, sightings: dict | None = None,
-           list_days: set[str] = frozenset(), listed: dict | None = None) -> pd.DataFrame:
+           list_days: set[str] = frozenset(), listed: dict | None = None, threshold: dict | None = None) -> pd.DataFrame:
     from . import cross_checks
 
     spells = merge_runs(traded)
@@ -631,4 +652,4 @@ def refine(identity: pd.DataFrame, history: pd.DataFrame, runs: list[pd.DataFram
         last_day = max(s[-1][1] for s in spells.values())
         core = d.loc[d["exchange_group"].isin(CORE), ["ticker", "valid_from", "valid_to"]]
         left = {r["ticker"] + r["valid_from"]: cross_checks.last_listed_day(r, spells, otc, last_day) for r in core.to_dict("records")}
-    return add_exchanges(d, spans, spells, left, listed)
+    return add_exchanges(d, spans, spells, left, listed, threshold)
