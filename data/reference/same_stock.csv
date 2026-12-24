@@ -6,16 +6,21 @@ ACFC,1284077,1404296,yes,Same listing continued under a new parent or CIK
 ACI,833890,1037676,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 ACOI,NAME:ACO INC,NAME:ACOI,yes,Same company under a second spelling
 ACOM,355627,908526,yes,Same listing continued under a new parent or CIK
+ACRG,NAME:ACR GROUP INC,711307,yes,Same company: one old list writes its name with spaces between the letters
 ACRS,945384,NAME:ACROSS DATA SYS,yes,Same company under a second spelling
 ADES,1223112,1515156,yes,Same listing continued under a new parent or CIK
 ADRX,911755,1123337,yes,"New SEC number after a reorganisation, the shares went on one for one"
 AEE,790730,1002910,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 AET,2648,1013761,yes,Same listing continued under a new parent or CIK
 AFG,933537,1042046,yes,"New SEC number after a reorganisation, the shares went on one for one"
+AFL,NAME:AFLAC INC,4977,yes,Same company: one old list writes its name with spaces between the letters
+AFL,NAME:AFLAG,4977,yes,Same company: a scan read AFLAG for AFLAC
+AFL,NAME:FAMILY,4977,yes,Same company: American Family Corporation took the name AFLAC in 1992
 AGII,800082,1091748,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 AHMH,1089504,1256536,yes,Same listing continued under a new parent or CIK
 AHMH,1256536,1089504,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 AIIC,922865,NAME:INTERGRITY,yes,Same company under a second spelling
+AILP,NAME:ALPN,712425,yes,Same company: one old list writes its name with spaces between the letters
 AIR,NAME:AAR CORP,1750,yes,Same company under a second spelling
 AKO.A,FIGI:BBG000J82W71,925261,yes,Same company under a second spelling
 AKO.B,FIGI:BBG000DZ2SW8,925261,yes,Same company under a second spelling
@@ -23,6 +28,7 @@ ALEX,3453,1545654,no,"The symbol went to another stock (acquirer, spin-off or ne
 AM,1598968,1623925,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 AMAL,919192,1823608,yes,Same listing continued under a new parent or CIK
 AMMD,1114200,1049332,yes,Same listing continued under a new parent or CIK
+AMP,NAME:AMP INC,6164,yes,Same company: one old list writes its name with spaces between the letters
 AMR,NAME:AMR CORP,6201,yes,Same company under a second spelling
 AMTC,275053,NAME:NATURE S SUNSHINE PR,yes,Same company under a second spelling
 AMTD,1027401,1173431,yes,"New SEC number after a reorganisation, the shares went on one for one"
@@ -65,6 +71,8 @@ BFEN,814856,NAME:F ENTERPRISES,yes,Same company under a second spelling
 BG,1144519,1996862,yes,Same listing continued under a new parent or CIK
 BH,1002115,1059760,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 BHW,899596,215219,yes,"New SEC number after a reorganisation, the shares went on one for one"
+BIAC,NAME:BI INC,716629,yes,Same company: one old list writes its name with spaces between the letters
+BIC,NAME:BIC CORP,11975,yes,Same company: one old list writes its name with spaces between the letters
 BIFC,NAME:CENTRAL ILL FINAN,NAME:BANKILLINOIS FINL,yes,Same company under a second spelling
 BIP,1406234,2155396,yes,Same listing continued under a new parent or CIK
 BK,9626,1390777,yes,Same listing continued under a new parent or CIK
@@ -86,7 +94,9 @@ BROG,1726146,1774983,yes,Same listing continued under a new parent or CIK
 BRR,2056263,2076163,yes,Same listing continued under a new parent or CIK
 BSG,NAME:I S Y S,883587,yes,Same company under a second spelling
 BSMX,1551975,1698287,yes,Same listing continued under a new parent or CIK
+BTGI,NAME:BTG INC,932279,yes,Same company: one old list writes its name with spaces between the letters
 BURN,721176,NAME:TRILLING MEDICAL TECH,yes,Same company under a second spelling
+BY,NAME:BWAY CORP,943897,yes,Same company: one old list writes its name with spaces between the letters
 CADE,1614184,FIGI:BBG000D3MJP5,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 CAF,NAME:CAPITAL AMERN FINL,21175,yes,Same company under a second spelling
 CARL,353718,919628,yes,Same listing continued under a new parent or CIK
@@ -103,11 +113,14 @@ CCH,1190713,1558633,yes,Same listing continued under a new parent or CIK
 CCK,25890,1219601,yes,Same listing continued under a new parent or CIK
 CCU,739708,FIGI:BBG000BBCT50,no,"Clear Channel left in July 2008, then the Chilean brewer CCU took the ticker"
 CCU,FIGI:BBG000BBCT50,888746,yes,Same company under a second spelling
+CDI,NAME:CDI CORP,18396,yes,Same company: one old list writes its name with spaces between the letters
 CDLR,1978867,2063345,yes,Same listing continued under a new parent or CIK
 CDX,1228862,865937,yes,Same listing continued under a new parent or CIK
 CDX,865937,1228862,yes,Same listing continued under a new parent or CIK
 CEQP,1304464,1136352,yes,Same listing continued under a new parent or CIK
+CFWC,NAME:CFW,829676,yes,Same company: one old list writes its name with spaces between the letters
 CHR,NAME:GENER,NAME:CHILGENER,yes,Same company under a second spelling
+CI,NAME:CIGNA CORP,701221,yes,Same company: one old list writes its name with spaces between the letters
 CIP,860520,NAME:CENTRAL ILL PUB SV,yes,Same company under a second spelling
 CIP,NAME:CENTRAL ILL PUB SV,860520,yes,Same company under a second spelling
 CKN,NAME:CRECKER NATIONAL,NAME:CROCKER NATIONAL,yes,Same company under a second spelling
@@ -116,6 +129,7 @@ CMCSA,22301,1166691,yes,"New SEC number after a reorganisation, the shares went 
 CMCSK,22301,1166691,yes,"New SEC number after a reorganisation, the shares went on one for one"
 CMCT,1761054,908311,yes,Same listing continued under a new parent or CIK
 CMEL,910320,1057207,yes,Same listing continued under a new parent or CIK
+CML,NAME:CML GROUP,729576,yes,Same company: one old list writes its name with spaces between the letters
 COBK,1317019,1485527,yes,Same listing continued under a new parent or CIK
 COMG,811612,109757,yes,Same listing continued under a new parent or CIK
 CONH,796122,NAME:CONT L HOMES HLDG,yes,Same company under a second spelling
@@ -124,10 +138,12 @@ COWN,1355007,1466538,yes,Same listing continued under a new parent or CIK
 CPTL,764841,1092319,yes,Same listing continued under a new parent or CIK
 CR,25445,1944013,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 CRA,77551,1428156,yes,Same listing continued under a new parent or CIK
+CRX,NAME:CRSS INC,25941,yes,Same company: one old list writes its name with spaces between the letters
 CSOU,810958,NAME:CITIZENS AND STHN,yes,Same company under a second spelling
 CSX,NAME:CSX CORP,277948,yes,Same company under a second spelling
 CTHL,354761,NAME:CONT L HEALTH AFFIL,yes,Same company under a second spelling
 CTLI,898287,NAME:CTL CR,yes,Same company under a second spelling
+CTS,NAME:CTS CORP,26058,yes,Same company: one old list writes its name with spaces between the letters
 CVC,1053112,784681,yes,"Same company, a gap in the sources"
 CVTY,867440,1054833,yes,Same listing continued under a new parent or CIK
 CWBC,1051343,1127371,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
@@ -176,6 +192,7 @@ FERG,1832433,2011641,yes,Same listing continued under a new parent or CIK
 FFBS,NAME:FEDFIRST BANCSHARES,899678,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 FISH,886835,NAME:SMALLS OILFIELD SVCS,yes,Same company under a second spelling
 FLC,892179,1045361,yes,Same listing continued under a new parent or CIK
+FMC,NAME:FMC CORP,37785,yes,Same company: one old list writes its name with spaces between the letters
 FMX,FIGI:BBG000BD33X2,1061736,yes,Same company under a second spelling
 FNB,1163199,37808,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 FNF,809398,1331875,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
@@ -205,10 +222,12 @@ GL,889905,1063393,yes,Same listing continued under a new parent or CIK
 GLIBA,FIGI:BBG00L2SFJT0,2057463,yes,Same company under a second spelling
 GLIBK,FIGI:BBG01VV3SMG3,2057463,yes,Same company under a second spelling
 GMRK,44524,1030749,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
+GMT,NAME:GATX CORP,40211,yes,Same company: one old list writes its name with spaces between the letters
 GOL,NAME:GOL LINHAS AEREAS INTELIGENTES S EA REPTG SH,FIGI:BBG000H2WS18,yes,Same company under a second spelling
 GPK,892793,886239,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 GPT,1287701,1297587,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 GRH,NAME:GRC INTL,928447,yes,Same company under a second spelling
+GRH,NAME:GRC INTL,201944,yes,Same company: one old list writes its name with spaces between the letters
 GRIN,814463,1285066,yes,Same listing continued under a new parent or CIK
 GSM,1383571,1639877,yes,Same listing continued under a new parent or CIK
 GSOF,806435,23055,no,"Group 1 merged into its parent COMNET, whose stock was listed before"
@@ -221,7 +240,9 @@ HCCH,NAME:HCC INS,888919,yes,Same company under a second spelling
 HMDY,NAME:HEMONDYNAMICS,NAME:HEMODYNAMICS,yes,Same company under a second spelling
 HMT,314733,1070750,yes,"New SEC number after a reorganisation, the shares went on one for one"
 HOLD,NAME:AMERICAN HLDGS INC NJ,NAME:AMER,yes,Same company under a second spelling
+HOLD,NAME:AMERICAN HLDGS INC NJ,NAME:AMERICAN HOLDINGS INC,yes,Same company under a second spelling
 HOT,48595,316206,yes,Same listing continued under a new parent or CIK
+HPSC,NAME:HPSC INC,718909,yes,Same company: one old list writes its name with spaces between the letters
 HR,899749,1360604,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 HSB,310823,1034588,yes,Same listing continued under a new parent or CIK
 HSKL,918022,NAME:HASKEL,yes,Same company under a second spelling
@@ -231,6 +252,7 @@ HTZ,1364479,1657853,no,"The symbol went to another stock (acquirer, spin-off or 
 HUT,1731805,1964789,yes,Same listing continued under a new parent or CIK
 HWY,840335,1053811,yes,Same listing continued under a new parent or CIK
 ICM,NAME:INTERNACIONAL CERAMICA S V,864948,yes,Same company under a second spelling
+ICOC,NAME:ICO INC,353567,yes,Same company: one old list writes its name with spaces between the letters
 IDCC,354913,1405495,yes,Same listing continued under a new parent or CIK
 IELSF,NAME:SKY GAMES INTL,NAME:INTERACTIVE ENT,yes,Same company under a second spelling
 IIC,NAME:MORGAN CAL ISD MNIINCM TST,894146,yes,Same company under a second spelling
@@ -279,7 +301,9 @@ LNET,911002,NAME:LODGENET INTERACTIVE,yes,Same company under a second spelling
 LOR,60357,1006269,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 LORX,925538,NAME:LORONIX,yes,Same company under a second spelling
 MAGN,880431,41719,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
+MBI,NAME:MBIA INC,814585,yes,Same company: one old list writes its name with spaces between the letters
 MBRK,852164,NAME:MEADOWBROOK REHAB,yes,Same company under a second spelling
+MCN,NAME:MCN CORP,837579,yes,Same company: one old list writes its name with spaces between the letters
 MDCA,773141,876883,yes,"Same company, a gap in the sources"
 MDRX,1061377,1124804,yes,"New SEC number after a reorganisation, the shares went on one for one"
 MEGT,64708,745213,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
@@ -310,6 +334,7 @@ MTMI,763180,NAME:MICROTEK MED,yes,Same company under a second spelling
 MWV,106498,1159297,yes,Same listing continued under a new parent or CIK
 MWV,1159297,106498,yes,Same listing continued under a new parent or CIK
 NASB,NAME:NORTH SVGS BANK,FIGI:BBG000C4HG85,yes,Same listing continued under a new parent or CIK
+NCH,NAME:NCH CORP,69960,yes,Same company: one old list writes its name with spaces between the letters
 NCR,NAME:NCR CORP,70866,yes,Same company under a second spelling
 NDN,1011290,NAME:ONLY STORES,yes,Same company under a second spelling
 NETE,1293330,1499961,yes,Same listing continued under a new parent or CIK
@@ -332,7 +357,9 @@ NWS.A,788509,1308161,yes,Same listing continued under a new parent or CIK
 NWSA,1308161,1564708,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 NX,276889,1423221,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 NXL,798288,NAME:PLAN EXCEL REALTY TR,yes,"Same company, a gap in the sources"
+NYM,NAME:N Y M G I,847431,yes,Same company: one old list writes its name with spaces between the letters
 NYX,1326579,1368007,yes,Same listing continued under a new parent or CIK
+OEA,NAME:OEA INCORPORATED,73864,yes,Same company: one old list writes its name with spaces between the letters
 OGE,74145,1021635,yes,Same listing continued under a new parent or CIK
 OGLE,1082816,1129981,yes,Same listing continued under a new parent or CIK
 OGLE,1129981,1082816,yes,Same listing continued under a new parent or CIK
@@ -352,6 +379,7 @@ PDLB,1703489,1874071,yes,Same listing continued under a new parent or CIK
 PER,NAME:SANDRIDGE PERMIAN TR REPSTG,1521168,yes,Same company under a second spelling
 PERT,NAME:PERPEUAL BANK FEERAL SAVINGS BANK,NAME:PERPETUAL BANK FED SAV,yes,Same company under a second spelling
 PIA,825353,842891,yes,Same listing continued under a new parent or CIK
+PIHC,NAME:PHC INC CL A,915127,yes,Same company: one old list writes its name with spaces between the letters
 PKY,729237,1677761,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 PLD,899881,1045609,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 PMGM,1837607,1821606,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
@@ -366,6 +394,7 @@ PSUN,874841,1534653,yes,Same listing continued under a new parent or CIK
 PTZ,805357,1068848,yes,Same listing continued under a new parent or CIK
 PVR,1144945,NAME:PENN VIRGINIA RESOURCE PTNRS,yes,Same company under a second spelling
 PVR,1366292,1144945,yes,Same listing continued under a new parent or CIK
+PXR,NAME:PAXAR CORP,75681,yes,Same company: one old list writes its name with spaces between the letters
 PYTV,1013608,1120796,yes,Same listing continued under a new parent or CIK
 QDEL,353569,1906324,yes,Same listing continued under a new parent or CIK
 QRTEA,1669600,1355096,yes,Same listing continued under a new parent or CIK
@@ -376,6 +405,7 @@ REGA,901077,NAME:REGIONAL ACCEP,yes,Same company under a second spelling
 RFSB,NAME:REISTERSTOWN FEDERAL SAVINGS BANK,NAME:REISTERTOWN FEDERAL SAV BK,yes,Same company under a second spelling
 RIG,1083269,1451505,yes,Same listing continued under a new parent or CIK
 RIO,917851,915754,yes,Same listing continued under a new parent or CIK
+RLI,NAME:R L I IL,84246,yes,Same company: one old list writes its name with spaces between the letters
 RMCF,1337263,1616262,yes,Same listing continued under a new parent or CIK
 RMCF,785815,1337263,yes,Same listing continued under a new parent or CIK
 ROBE,NAME:ROBERN APPAREL,NAME:ROBERN INDS,yes,Same company under a second spelling
@@ -411,6 +441,7 @@ STRR,707388,1210708,no,"The symbol went to another stock (acquirer, spin-off or 
 SUPN,1356576,1625297,no,"Indivior took the name and ticker of Supernus, its own stock went on"
 SVM,806027,1052045,yes,Same listing continued under a new parent or CIK
 T,5907,732717,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
+TBCC,NAME:TBC CORP,718449,yes,Same company: one old list writes its name with spaces between the letters
 TERA,NAME:TERA COMPUTER,316672,yes,Same company under a second spelling
 TINY,893739,714504,yes,"Same company, a gap in the sources"
 TNH,879575,FIGI:BBG00K1JFL09,yes,Same company under a second spelling
@@ -428,19 +459,25 @@ TWII,899751,NAME:TITAN WHEEL INTL,yes,Same company under a second spelling
 TWX,1021387,1105705,no,"AOL bought Time Warner, its own stock went on"
 TXU,97561,1023291,yes,"New SEC number after a reorganisation, the shares went on one for one"
 TYC,100441,833444,yes,Same listing continued under a new parent or CIK
+UBH,NAME:USB HOLDING CO INC,707805,yes,Same company: one old list writes its name with spaces between the letters
 UBS,1114446,1610520,yes,Same listing continued under a new parent or CIK
 UCFC,217416,707886,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
+UCI,NAME:UICI,773660,yes,Same company: one old list writes its name with spaces between the letters
 UCOMA,887949,1134061,yes,"New SEC number after a reorganisation, the shares went on one for one"
 UDRT,74208,NAME:UNITED DOMINION RLTY,yes,Same company under a second spelling
+UGI,NAME:U G I HLDG,884614,yes,Same company: one old list writes its name with spaces between the letters
+UNC,NAME:UNC INC,276104,yes,Same company: one old list writes its name with spaces between the letters
 UNM,795581,5513,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 UNT,NAME:UNIT CORP,FIGI:BBG00JVX7003,yes,"Same company, a gap in the sources"
 UPJ,102237,949573,yes,Same listing continued under a new parent or CIK
 URI,1047166,1067701,yes,"New SEC number after a reorganisation, the shares went on one for one"
+USNA,NAME:USANA INC,896264,yes,Same company: one old list writes its name with spaces between the letters
 USRE,NAME:US FACS,798085,yes,Same company under a second spelling
 USTC,NAME:US CP,225971,yes,Same company under a second spelling
 USTR,945633,355999,yes,Same listing continued under a new parent or CIK
 USV,785994,1032462,yes,Same listing continued under a new parent or CIK
 USWI,862025,1113227,yes,Same listing continued under a new parent or CIK
+UTA,NAME:UT AUTO,NAME:U T AUTOMOTIVE,yes,Same company: one old list writes its name with spaces between the letters
 UTC,NAME:US CP,NAME:U S TR,yes,Same company under a second spelling
 VBIV,704159,764195,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 VIA,813828,1339947,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
@@ -456,6 +493,7 @@ WCN,NAME:WASTE CONNECTIONS,1318220,yes,Same company under a second spelling
 WEN,105668,30697,no,"The symbol went to another stock (acquirer, spin-off or new fund)"
 WFT,1170565,1453090,yes,Same listing continued under a new parent or CIK
 WFT,1453090,1603923,yes,Same listing continued under a new parent or CIK
+WIC,NAME:W I O R,314890,yes,Same company: one old list writes its name with spaces between the letters
 WLDA,108387,949240,yes,Same listing continued under a new parent or CIK
 WLDA,949240,108387,yes,Same listing continued under a new parent or CIK
 WLP,1013220,1156039,no,"The symbol went to another stock (acquirer, spin-off or new fund)"

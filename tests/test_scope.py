@@ -13,6 +13,12 @@ def test_security_class_reads_source_type_then_name_then_issuer_statement():
     assert scope.security_class("", "ACME CORP", "regsho") == "unknown"
 
 
+def test_american_depositary_shares_are_stocks_and_other_depositary_shares_are_preferred():
+    assert scope.security_class("", "SHIRE PLC AMERICAN DEPOSITARY SHARES") == "adr"
+    assert scope.security_class("", "IBERIABANK Corporation Depositary Shares") == "preferred"
+    assert scope.security_class("", "Bank X American Depositary Shares, 6.5% Non-Cumulative Preferred") == "preferred"
+
+
 def test_exchange_group_merges_spellings():
     assert scope.exchange_group("XNAS") == scope.exchange_group("Nasdaq") == "NASDAQ"
     assert scope.exchange_group("XNYS") == "NYSE"

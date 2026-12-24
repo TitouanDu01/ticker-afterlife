@@ -176,7 +176,7 @@ Two GitHub Actions run the public side:
 | `data/reference/` | the TAID registry and the lists of corrections (more than 800), each with its reason or its source |
 | `site/` | the website and the three tables |
 | `tests/` | the tests, including known cases such as S, T, GM and FB |
-| `presentation/` | slides of the session 7 presentation (November 2026). They show the plan at that date; the final model is described above |
+| `presentation/` | the slides of session 7 (November 2026) as a PDF. They show the plan at that date; the final model is described above |
 
 ## Sources and licence
 

@@ -14,7 +14,7 @@ This is the third version of the rule. The first one was the average precision d
 one only asked for the two averages, and let ideas pass on a difference of 0.002. The part on the first 400 is still
 noisy, since they hold only about five tickers taken per quarter: "taste", the neighbours and the unicorns were refused in
 one training and let in by the next one, after a correction of the data. The rule itself was not changed a fourth time.
-The unicorns were in the model of 17 December, chosen on 2021-2022. They are judged here like the others.
+The unicorns were in the version before this one, chosen on 2021-2022. They are judged here like the others.
 The years from 2023 on are dropped before anything is trained or scored here. They are not new either: older versions of the model were scored on them.
 
     python research/ticker_reuse/experiments.py variables      which groups of variables help

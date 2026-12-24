@@ -144,6 +144,19 @@ def test_vendor_cik_with_foreign_name_is_dropped():
     assert out.loc[2, "cik"] == "732712"
 
 
+def test_an_etf_never_has_the_number_of_the_company_that_had_its_ticker():
+    """The lists give the LionShares ETF the number of Total, and "Total Return" looks like "TOTAL SE"."""
+    rows = [("TOT", "879764", "TOTAL SE", "ADRC"), ("TOT", "879764", "LionShares U.S. Equity Total Return ETF", "ETF"),
+            ("KBWB", "914208", "Invesco KBW Bank ETF", "ETF"),
+            ("JFC", "888137", "JF CHINA REGION FUND INC", "CS"), ("JFC", "888137", "JPMorgan China Region Fund, Inc.", "FUND")]
+    claims = pd.DataFrame(rows, columns=["ticker", "cik", "name", "sec_type"]).assign(source="massive_hist", figi="")
+    out, table = build.vet_vendor_ciks(claims, {"879764": ["TOTAL SE", "TotalEnergies SE"], "914208": ["Invesco Ltd."],
+                                                "888137": ["JF CHINA REGION FUND INC", "JPMorgan China Region Fund, Inc."]})
+    assert list(out["cik_check"]) == ["ok", "suspect", "ok", "ok", "ok"]
+    assert list(out["cik"]) == ["879764", "", "914208", "888137", "888137"]
+    assert table.set_index("name")["cik_check"]["LionShares U.S. Equity Total Return ETF"] == "suspect"
+
+
 def test_api_accepts_identity_without_helper_columns():
     raw = IDENT.drop(columns=["_to", "_to_max"]).assign(valid_to=lambda d: d["valid_to"].fillna(""))
     assert ta.resolve("S", "2025-01-02", raw)["cik"] == S1

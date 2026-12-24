@@ -306,12 +306,30 @@ def sec_names_by_cik() -> dict[str, list[str]]:
     return out
 
 
+EXCHANGE_PRODUCTS = ("ETF", "ETS", "ETN", "ETV")     # types of the quarterly lists
+
+
+def _numbers_taken_with_the_ticker(vendor: pd.DataFrame) -> set[tuple[str, str]]:
+    """(cik, name) of the ETFs that have the SEC number of a company with shares on the same ticker.
+
+    The vendor copies the number of the last holder. The LionShares U.S. Equity Total Return ETF (TOT)
+    has the number of TOTAL SE, and the two names are too much alike for the check by name.
+    """
+    if "sec_type" not in vendor:
+        return set()
+    shares = vendor.loc[vendor["sec_type"].isin(cross_checks.STOCK_TYPES), ["ticker", "cik"]]
+    held = set(shares.itertuples(index=False, name=None))
+    products = vendor.loc[vendor["sec_type"].isin(EXCHANGE_PRODUCTS), ["ticker", "cik", "name"]]
+    return {(cik, name) for ticker, cik, name in products.itertuples(index=False, name=None) if (ticker, cik) in held}
+
+
 def vet_vendor_ciks(claims: pd.DataFrame, sec_names: dict[str, list[str]]) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Check vendor (Massive) CIKs against SEC names; wrong ones lose their CIK.
 
     Returns (claims with cik_check column, one row per vendor (cik, name) checked).
-    cik_check: ok | suspect (name matches no SEC name of that CIK) | investor_number (see
-    _investor_numbers) | unverified (CIK not in the SEC table) | "" (not a vendor claim).
+    cik_check: ok | suspect (name matches no SEC name of that CIK, or an ETF with the number of the
+    company that had the ticker before) | investor_number (see _investor_numbers) |
+    unverified (CIK not in the SEC table) | "" (not a vendor claim).
     """
     claims = claims.copy()
     claims["vendor_cik"] = ""
@@ -330,6 +348,8 @@ def vet_vendor_ciks(claims: pd.DataFrame, sec_names: dict[str, list[str]]) -> tu
         checks.append((cik, name, round(best, 3), "ok" if best >= SUSPECT_BELOW else "suspect"))
     table = pd.DataFrame(checks, columns=["cik", "name", "best_score", "cik_check"])
     table.loc[table["cik"].isin(_investor_numbers(table)), "cik_check"] = "investor_number"
+    taken = _numbers_taken_with_the_ticker(claims[vend])
+    table.loc[[pair in taken for pair in zip(table["cik"], table["name"])], "cik_check"] = "suspect"
     claims.loc[vend, "vendor_cik"] = claims.loc[vend, "cik"]
     status = claims.loc[vend, ["cik", "name"]].merge(table, on=["cik", "name"], how="left")["cik_check"]
     claims.loc[vend, "cik_check"] = status.to_numpy()

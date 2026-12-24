@@ -32,6 +32,7 @@ CHANGES = ROOT / "data" / "reference" / "next_symbols.csv"
 REGISTRY = ROOT / "data" / "reference" / "taid_registry.csv"
 IDENTITY = ROOT / "data" / "release" / "identity.parquet"
 OUT = ROOT / "data" / "public" / "ml"
+COVERED = ("NYSE", "NASDAQ", "TXSE")     # the exchanges of these tables
 SEAM_DAYS = 10                          # two sources meet here (1 and 2 October 2003): not a gap in the listing
 END_REASON = {"delisted": "delisted", "delisting_exchange": "delisted", "deletion": "delisted",
               "delisting_voluntary": "delisted_voluntary", "deregistration": "deregistered",
@@ -157,8 +158,14 @@ def periods_table(labelled: pd.DataFrame, unlisted: set[str] = frozenset()) -> p
     return t[KEEP].sort_values(["taid", "line_seq"]).reset_index(drop=True)
 
 
+def first_covered(path: str, group: str) -> str:
+    """The first exchange of a path like "NYSE American>NYSE>NASDAQ" that the tables cover. The group of a period is its last one."""
+    return next((name for name in (path or "").split(">") if name in COVERED), group)
+
+
 def stocks_table(p: pd.DataFrame) -> pd.DataFrame:
     g = p.sort_values(["taid", "line_seq"]).groupby("taid", sort=True)
+    start = g[["exchanges", "exchange_group"]].first().fillna("")
     out = pd.DataFrame({
         "cik": g["cik"].last(),
         "name": g["issuer_name"].last(),
@@ -166,7 +173,7 @@ def stocks_table(p: pd.DataFrame) -> pd.DataFrame:
         "first_ticker": g["ticker"].first(),
         "last_ticker": g["ticker"].last(),
         "n_ticker_changes": g["ended_because"].apply(lambda s: int((s == "ticker_change").sum())),
-        "first_exchange": g["exchange_group"].first(),
+        "first_exchange": [first_covered(path, group) for path, group in zip(start["exchanges"], start["exchange_group"])],
         "last_exchange": g["exchange_group"].last(),
         "security_class": g["security_class"].last(),
         "listed_from": g["valid_from"].min(),

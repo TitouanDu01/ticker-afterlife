@@ -26,6 +26,7 @@ NAME_CLASSES = [                       # used only when no source gives a securi
     ("warrant", re.compile(r"\bWARRANTS?\b|\bWTS?\b", re.I)),
     ("unit", re.compile(r"\bUNITS?\s*$", re.I)),
     ("right", re.compile(r"\bRIGHTS?\s*$|\bRTS\b", re.I)),
+    ("adr", re.compile(r"^(?!.*\b(?:PREF\w*|PFD)\b).*\bAMERICAN DEPOSITARY SHARES?\b", re.I)),      # Shire (SHPGY); other depositary shares are preferred
     ("preferred", re.compile(r"\bPREFERRED (?:STOCK|SHARES?)\b|\bPFD\b|\bDEPOSITARY SHARES?\b", re.I)),
     ("fund", re.compile(r"\bETF\b|\bETN\b|\bFUNDS?\s*$|\bISHARES\b|\bSPDR\b|\bPROSHARES\b", re.I)),
 ]

@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from build_ml_export import best_name, cut_overlaps, join_seams, periods_table, shown_name  # noqa: E402
+from build_ml_export import best_name, cut_overlaps, join_seams, periods_table, shown_name, stocks_table  # noqa: E402
 
 
 def rows(*periods):
@@ -59,3 +59,24 @@ def test_unreadable_name_is_replaced_by_another_name_seen():
     assert best_name("V", "V | Group V Inc") == "Group V Inc"
     assert best_name("Legend Biotech Corp", "") == "Legend Biotech Corp"
     assert best_name("Legend {A - always included}", "") == ""
+
+
+def one_stock(*lines):
+    """The row of the stock table made from (exchange_group, exchanges) of each period of one stock."""
+    d = pd.DataFrame({"exchange_group": [g for g, _ in lines], "exchanges": [e for _, e in lines]})
+    d = d.assign(taid="TA0000001", line_seq=range(1, len(d) + 1), ticker="WMT", cik="1", issuer_name="WALMART", security_class="common_stock",
+                 valid_from="1972-08-25", valid_to="", is_active=True, ended_because="active")
+    return stocks_table(d).iloc[0]
+
+
+def test_first_exchange_is_where_the_stock_started():
+    walmart = one_stock(("NASDAQ", "NYSE>NASDAQ"))
+    assert (walmart["first_exchange"], walmart["last_exchange"]) == ("NYSE", "NASDAQ")
+
+
+def test_first_exchange_is_one_that_the_tables_cover():
+    assert one_stock(("NYSE", "NYSE American>NYSE"), ("NASDAQ", "NASDAQ"))["first_exchange"] == "NYSE"
+
+
+def test_first_exchange_without_a_path():
+    assert one_stock(("NASDAQ", ""), ("NYSE", "NYSE"))["first_exchange"] == "NASDAQ"

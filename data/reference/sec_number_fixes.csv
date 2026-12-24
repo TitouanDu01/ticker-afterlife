@@ -335,3 +335,18 @@ FSKY,895094,,,First Security Corporation of Kentucky,,,"SEC number of another co
 ORCTF,944075,,1021620,,,,SEC number of another company
 TRIXY,NAME:TRANSCOM INERNAIONAL LIMIE,,,Transcom International Limited,,,"same company: the list of 1997 lost its t and d, the others shorten the name (Transcom Inter Ltd)"
 SUDS,811801,,811801,,,1997-02-21,"last list that prints it, the lists of 1998 do not have it any more (2002 is only its last SEC filing)"
+WIRS,104987,,104987,,,1900-01-01,"a scan read WIRS for WTRS, which the NASDAQ Fact Books print every year from 1982 to 1994"
+WTRS,104987,,104987,,1982-12-31,,printed in the NASDAQ Fact Books since the end of 1982
+FB,1326801,2012-05-18,1326801,"Facebook, Inc.",,,"the lists give the later name Meta Platforms; the company was Facebook, Inc. until 28 October 2021"
+IIVI,820318,,820318,II-VI Incorporated,,2022-09-07,the company took the name Coherent Corp. and the ticker COHR on 8 September 2022; a line of 2023 is a preferred share
+CPNO,NAME:COPANO ENERGY L L REPSNTG PARTNER,,1297067,"Copano Energy, L.L.C.",,,SEC number missing in the first lists
+CPNO,1364541,,1297067,"Copano Energy, L.L.C.",,,SEC number of Eagle Rock Energy Partners
+WES,1414475,,1414475,"Western Gas Partners, LP",,2019-02-27,"merged into Western Gas Equity Partners (WGP), which took the ticker WES on 28 February 2019"
+WES,1423902,,1423902,,2019-02-28,,"WGP took the ticker WES on 28 February 2019, the quarterly lists show it in April"
+LGCY,1358831,,1358831,Legacy Reserves LP,,2018-09-20,the units became shares of Legacy Reserves Inc. on 20 September 2018
+LGCY,1735828,,1735828,,2018-09-21,,"first day of the shares of Legacy Reserves Inc., the quarterly lists show them in October"
+APCFE,1011974,,1011974,,,1900-01-01,"short time with the letter E for a late report, inside the days of the line APCFY"
+EUROE,1041457,,1041457,,,1900-01-01,"short time with the letter E for a late report, inside the days of the line EURO"
+IIJIE,1090633,,1090633,,,1900-01-01,"short time with the letter E for a late report, inside the days of the line IIJI"
+HIBNE,NAME:HIBERNIA FOODS PUBLIC,,879529,Hibernia Foods PLC,,1900-01-01,"one day with the letter E for a late report, after the last day of the line HIBNY"
+IIJI,1090475,,1090633,,,,the SEC gives Internet Initiative Japan the number 1090633

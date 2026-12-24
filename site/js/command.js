@@ -67,9 +67,12 @@
     if (!found.length) add({ code: up.slice(0, 8), text: "No match. Enter opens Look up", kind: "", run: () => TA.openTicker(line) });
     return found.slice(0, SHOWN);
   }
+  /* names are compared without dots and apostrophes: Mr Rooter finds MR. ROOTER, Macys finds Macy's */
+  const plain = name => name.toUpperCase().replace(/['’.]/g, "");
   /* periods of the companies whose name holds the text, those still listed first, one per ticker */
-  function companies(up) {
-    const hits = [];
+  function companies(text) {
+    const hits = [], up = plain(text);
+    if (!up.trim()) return hits;
     for (const p of archive.periods) {
       const i = p.key.indexOf(up);
       if (i === 0 || (i > 0 && p.key[i - 1] === " ")) hits.push([(i ? 2 : 0) + (p.rawTo ? 1 : 0), p.key.length, p]);
@@ -79,7 +82,7 @@
     return [...first.values()].slice(0, 5);
   }
 
-  TA.byName = text => archive && text.length > 2 ? companies(text.toUpperCase()) : [];
+  TA.byName = text => archive && text.length > 2 ? companies(text) : [];
 
   /* ---------- the list ---------- */
   function show() {
@@ -139,7 +142,7 @@
 
   TA.on("data", a => {
     archive = a;
-    for (const p of a.periods) p.key = title(p.name).toUpperCase();
+    for (const p of a.periods) p.key = plain(title(p.name));
     if (document.activeElement === input) show();
   });
 })();
