@@ -33,7 +33,7 @@ full tables, which are not public. Step 2 also reads the SEC bulk file `companyf
 in `data/raw/`, or give its path in the environment variable `COMPANYFACTS`. Step 5 makes
 `private_fit_rows.parquet` again when step 4 is newer; delete it by hand if `form_d.parquet` has changed.
 With an NVIDIA card, `XGB_DEVICE=cuda` makes steps 8 to 10 about four times faster; the scores move by about 0.001.
-Step 14 is the only one that runs every day. It uses `live.py`, which computes the same variables on any day.
+Of these steps, only step 14 runs every day. It uses `live.py`, which computes the same variables on any day.
 
 `results_dynamic.json` (11 December), `results_private.json` (17 December) and `results_unicorn.json` (23 December, before the
 last corrections) are the results of steps 4, 5 and 6 at that time, on older versions of the tables. The final comparison is in `results_experiments.json` and `results_test.json`.
