@@ -52,7 +52,7 @@ business school, finished in December 2026.
 | Ticker periods (one stock, one ticker, two dates) | 31,523 |
 | Different tickers | 25,719 |
 | Tickers held by at least two different stocks | 3,796 |
-| Free tickers ranked by the model | 16,147 |
+| Free tickers ranked by the model | 16,146 |
 <!-- counts:end -->
 
 The scope is common stocks and ADRs (the US-listed shares of foreign companies) on the NYSE or the NASDAQ.

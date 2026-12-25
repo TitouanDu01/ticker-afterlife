@@ -1,6 +1,6 @@
 # Data status
 
-Most recent listing in the table: 2026-12-18. Sources last read on 2026-12-24. Not refreshed in that run: nasdaq_symbol_changes.
+Most recent listing in the table: 2026-12-18. Sources last read on 2026-12-25. Not refreshed in that run: nasdaq_symbol_changes.
 
 NYSE and NASDAQ common stocks and ADRs, the tables shown on the site.
 
@@ -11,7 +11,7 @@ NYSE and NASDAQ common stocks and ADRs, the tables shown on the site.
 | Ticker periods (one stock, one ticker, two dates) | 31,523 |
 | Different tickers | 25,719 |
 | Tickers held by at least two different stocks | 3,796 |
-| Free tickers ranked by the model | 16,147 |
+| Free tickers ranked by the model | 16,146 |
 
 ## Weak points
 
