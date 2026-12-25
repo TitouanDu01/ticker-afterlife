@@ -15,6 +15,7 @@ Pooled investment funds (hedge funds, private equity funds) are dropped: they do
 from __future__ import annotations
 
 import io
+import itertools
 import sys
 import time
 import urllib.error
@@ -30,7 +31,8 @@ from ticker_afterlife.sources.sec import _headers  # noqa: E402
 
 RAW = ROOT / "data" / "raw" / "form_d"
 OUT = Path(__file__).resolve().parent / "form_d.parquet"
-URL = "https://www.sec.gov/files/structureddata/data/form-d-data-sets/{y}q{q}_d{suffix}.zip"
+URL = "https://www.sec.gov/files/{folder}/data/form-d-data-sets/{y}q{q}_d{suffix}.zip"
+FOLDERS = ("structureddata", "datastandardsinnovation")      # the second one from 2026 Q2 on
 SUFFIXES = ("", "_0")              # some quarters were re-posted with a _0 at the end of the name
 FIRST_YEAR = 2009
 PAUSE = 0.5
@@ -47,9 +49,9 @@ def fetch(y: int, q: int) -> Path | None:
     path = RAW / f"{y}q{q}_d.zip"
     if path.exists() and path.stat().st_size > 0:
         return path
-    for suffix in SUFFIXES:
+    for folder, suffix in itertools.product(FOLDERS, SUFFIXES):
         try:
-            req = urllib.request.Request(URL.format(y=y, q=q, suffix=suffix), headers=_headers())
+            req = urllib.request.Request(URL.format(folder=folder, y=y, q=q, suffix=suffix), headers=_headers())
             data = urllib.request.urlopen(req, timeout=120).read()
         except urllib.error.HTTPError as e:
             time.sleep(PAUSE)
@@ -107,21 +109,22 @@ def main() -> None:
     parts, failed = [], 0
     for y, q in todo:
         path = fetch(y, q)
-        if path is None:
-            failed += 1
-            continue
-        try:
-            parts.append(parse(path))
-        except Exception as e:                      # one bad quarter should not stop the rest
-            print(f"{y}q{q}: could not parse ({e})", flush=True)
-            failed += 1
+        if path is not None:
+            try:
+                parts.append(parse(path))
+                continue
+            except Exception as e:                  # one bad quarter should not stop the rest
+                print(f"{y}q{q}: could not parse ({e})", flush=True)
+        failed += 1
+        if old is not None:                         # but the next run starts at the last saved filing: leave no hole
+            break
     if old is not None:
         parts.insert(0, old)
     if not parts:
         print("no Form D data")
         return
     d = pd.concat(parts, ignore_index=True).dropna(subset=["cik", "file_date"])
-    d = d.drop_duplicates("accession").sort_values("file_date")
+    d = d.drop_duplicates("accession").sort_values("file_date", kind="stable")   # same rows, same file
     d.to_parquet(out, index=False)
     print(f"{len(d)} Form D filings by {d['cik'].nunique()} private companies, "
           f"{d['file_date'].min():%Y-%m-%d} to {d['file_date'].max():%Y-%m-%d}; {failed} quarters missing")

@@ -155,7 +155,7 @@ void main(){ if(soft>.5){ float r=length(gl_PointCoord-.5)*2.; float k=max(0.,1.
     const RUSH = Math.max(SLOW, (d.peak - d.fill) / RISE);
     let y = d.fill, playing = false, visible = false, hold = 0, rush = false, before = 0, grid = null, moment = -1, started = false;
     $("tm-title").textContent = `Every stock in the archive, from ${A} to ${Math.floor(B)}`;
-    range.min = A; range.max = B.toFixed(2);
+    range.min = A; range.step = "any"; range.max = B;
 
     function layout() {
       const dpr = Math.min(devicePixelRatio || 1, 2), W = Math.round(canvas.clientWidth * dpr), H = Math.round(canvas.clientHeight * dpr);
@@ -185,7 +185,8 @@ void main(){ if(soft>.5){ float r=length(gl_PointCoord-.5)*2.; float k=max(0.,1.
       svg.innerHTML = `<path class="all" d="${path}"/><path class="past" d="${path}"/>` + list.map(m => `<line class="mk" x1="${X(m.y)}" x2="${X(m.y)}" y1="0" y2="${H}"/>`).join("");
       q(".tm-yr").innerHTML = TA.years(A, B, W < 500 ? 20 : 10);
     }
-    const listed = v => count(d.starts, v, true) - count(d.ends, v);
+    /* a stock that ends on the last day is gone when the slider is at the end, as in the text beside it */
+    const listed = v => count(d.starts, v, true) - count(d.ends, v, v >= B);
 
     function draw() {
       if (!grid) return;
@@ -195,8 +196,8 @@ void main(){ if(soft>.5){ float r=length(gl_PointCoord-.5)*2.; float k=max(0.,1.
       TA.roll($("tm-year"), year);
       put("tm-on", listed(y));
       put("tm-in", count(d.first, y, true) - count(d.first, year));
-      put("tm-out", count(d.last, y) - count(d.last, year));
-      put("tm-off", count(d.last, y));
+      put("tm-out", count(d.last, y, y >= B) - count(d.last, year));
+      put("tm-off", count(d.last, y, y >= B));
       const past = q("#tm-area .past");
       if (past) past.style.clipPath = `inset(0 ${(100 - k * 100).toFixed(2)}% 0 0)`;
       if (document.activeElement !== range || playing) range.value = y;
@@ -246,7 +247,8 @@ void main(){ if(soft>.5){ float r=length(gl_PointCoord-.5)*2.; float k=max(0.,1.
       requestAnimationFrame(step);
     }
     function stop() { playing = false; play.textContent = "Play" }
-    const to = (v, keep) => { stop(); started = true; rush = false; y = clamp(v, A, B); if (!keep) range.value = y; draw() };
+    /* the browser keeps 15 digits of the slider's value, so its last position can be a hair before B */
+    const to = (v, keep) => { stop(); started = true; rush = false; y = v > B - 1e-6 ? B : Math.max(v, A); if (!keep) range.value = y; draw() };
     TA.timeTo = v => { to(v >= Math.floor(B) ? B : v + .5) };
 
     play.addEventListener("click", () => playing ? stop() : go());

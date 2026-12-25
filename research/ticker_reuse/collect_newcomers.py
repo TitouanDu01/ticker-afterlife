@@ -25,6 +25,7 @@ BULK = ROOT / "data" / "raw" / "sec_registrants.parquet"
 KNOWN, OUT = HERE / "watch" / "registrants.parquet", HERE / "watch" / "newcomers.parquet"
 INDEX = "https://www.sec.gov/Archives/edgar/full-index/{year}/QTR{quarter}/form.gz"
 KEEP_DAYS = 500                                          # one year of waiting, and some margin
+FIRST_DAYS = 7                                           # a new quarter has no index before its first working day
 
 
 def read_index(text: str) -> pd.DataFrame:
@@ -56,7 +57,14 @@ def main() -> None:
         old["cik"] = old["cik"].str.lstrip("0")
     quarters = {(d.year, d.quarter) for d in (today, today - pd.Timedelta(days=60))}
     for year, quarter in sorted(quarters):
-        r = http.get(INDEX.format(year=year, quarter=quarter), headers={"User-Agent": config.sec_user_agent()})
+        try:
+            r = http.get(INDEX.format(year=year, quarter=quarter), headers={"User-Agent": config.sec_user_agent()})
+        except http.FetchError:
+            started = pd.Timestamp(year=year, month=3 * quarter - 2, day=1)
+            if (today - started).days >= FIRST_DAYS:
+                raise
+            print(f"{year} QTR{quarter}: no index yet")
+            continue
         old = add(old, known, read_index(gzip.decompress(r.content).decode("latin-1")), today)
     old.to_parquet(OUT, index=False)
     print(f"{len(old)} companies since {old['first_day'].min()}, last on {old['first_day'].max()}")

@@ -159,7 +159,7 @@ jobs:
           if [ "$(date -u +%d)" = "01" ]; then
             tag="data-$(date -u +%Y-%m)"
             gh release view "$tag" >/dev/null 2>&1 || \
-              gh release create "$tag" data/public/identity.parquet \
+              gh release create "$tag" --latest=false data/public/identity.parquet \
                 data/public/identity.csv.gz --title "Ticker Afterlife data $(date -u +%Y-%m)" \
                 --notes "Frozen monthly copy. See DATA_TERMS.md."
           fi
