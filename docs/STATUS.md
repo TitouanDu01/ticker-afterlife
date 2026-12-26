@@ -1,6 +1,6 @@
 # Data status
 
-Most recent listing in the table: 2026-12-18. Sources last read on 2026-12-25. Not refreshed in that run: nasdaq_symbol_changes.
+Most recent listing in the table: 2026-12-18. Sources last read on 2026-12-26. Not refreshed in that run: nasdaq_symbol_changes.
 
 NYSE and NASDAQ common stocks and ADRs, the tables shown on the site.
 
