@@ -48,11 +48,11 @@ business school, finished in December 2026.
 | | |
 |---|---:|
 | Stocks, dead or alive (one permanent ID each) | 26,607 |
-| Stocks no longer listed | 21,308 (80%) |
-| Ticker periods (one stock, one ticker, two dates) | 31,528 |
-| Different tickers | 25,723 |
+| Stocks no longer listed | 21,313 (80%) |
+| Ticker periods (one stock, one ticker, two dates) | 31,529 |
+| Different tickers | 25,724 |
 | Tickers held by at least two different stocks | 3,796 |
-| Free tickers ranked by the model | 16,145 |
+| Free tickers ranked by the model | 16,144 |
 <!-- counts:end -->
 
 The scope is common stocks and ADRs (the US-listed shares of foreign companies) on the NYSE or the NASDAQ.
