@@ -1,25 +1,25 @@
 # Data status
 
-Most recent listing in the table: 2026-12-28. Sources last read on 2026-12-29. Not refreshed in that run: nasdaq_symbol_changes.
+Most recent listing in the table: 2026-12-29. Sources last read on 2026-12-30. Not refreshed in that run: nasdaq_symbol_changes.
 
 NYSE and NASDAQ common stocks and ADRs, the tables shown on the site.
 
 | | |
 |---|---:|
 | Stocks, dead or alive (one permanent ID each) | 26,607 |
-| Stocks no longer listed | 21,313 (80%) |
-| Ticker periods (one stock, one ticker, two dates) | 31,529 |
-| Different tickers | 25,724 |
+| Stocks no longer listed | 21,314 (80%) |
+| Ticker periods (one stock, one ticker, two dates) | 31,531 |
+| Different tickers | 25,726 |
 | Tickers held by at least two different stocks | 3,796 |
-| Free tickers ranked by the model | 16,144 |
+| Free tickers ranked by the model | 16,143 |
 
 ## Weak points
 
 | | |
 |---|---:|
 | Periods starting before 1993 | 7,963 |
-| Periods known from one source only | 15,578 (49%) |
-| Ended periods without a known reason | 13,151 (50%) |
+| Periods known from one source only | 15,579 (49%) |
+| Ended periods without a known reason | 13,153 (50%) |
 
 ## Model
 
